@@ -14,6 +14,7 @@ Woinux est une mascotte mi-manchot, mi-sanglier : la silhouette de Tux, avec un 
 | [`woinux2.blend`](woinux2.blend) | Modèle 3D en couleurs, avec caméra et éclairage |
 | [`woinux2_impression.stl`](woinux2_impression.stl) | Version à imprimer en 3D |
 | [`woinux2_impression.blend`](woinux2_impression.blend) | Version à imprimer, modifiable dans Blender |
+| [`scripts/`](scripts) | Scripts qui génèrent les modèles et les images |
 
 ## Modèle 3D
 
@@ -35,6 +36,18 @@ Le fichier STL contient un seul volume étanche, à plat en dessous.
 - **Couleurs :** absentes du STL ; à peindre, ou à attribuer dans le slicer
 
 Ces réglages sont indicatifs : la pièce n'a pas encore été imprimée.
+
+## Régénérer les fichiers
+
+Les modèles sont construits par des scripts Python à partir de cotes relevées sur le dessin et définies dans [`scripts/woinux.py`](scripts/woinux.py) ; seules les arcades sont lues directement dans `woinux2.svg`. Avec Blender 5.2 :
+
+```sh
+blender -b --factory-startup --python-exit-code 1 --python scripts/modele.py       # woinux2.blend
+blender -b --factory-startup --python-exit-code 1 --python scripts/impression.py   # version à imprimer (.blend et .stl)
+blender -b woinux2.blend --python-exit-code 1 --python scripts/images.py           # images du README
+```
+
+Ces commandes remplacent les fichiers existants, y compris les retouches faites à la main dans Blender. Pour essayer sans rien écraser, ajoutez `-- dossier` aux deux premières.
 
 ## Licence
 
