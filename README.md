@@ -64,7 +64,7 @@ Dans `woinux2_poses.blend`, les images 1, 2 et 3 de la frise correspondent aux t
 
 Le fichier STL contient un seul volume étanche, à plat en dessous.
 
-- **Dimensions :** 111,7 × 69,4 × 100 mm (largeur × profondeur × hauteur)
+- **Dimensions :** 111,7 × 72,3 × 100 mm (largeur × profondeur × hauteur)
 - **Supports :** nécessaires sous les ailerons, le groin, les défenses, les yeux et la queue
 - **Remplissage conseillé :** 10 à 15 %
 - **Couleurs :** absentes du STL ; à peindre, ou à attribuer dans le slicer
@@ -80,7 +80,7 @@ Le fichier STL contient un seul volume étanche, à plat en dessous.
 | Fichier | Contenu |
 |---|---|
 | [`woinux_porte_cles.stl`](variantes/woinux_porte_cles.stl) | Porte-clés de 50 mm (58 mm avec l'anneau), aux pointes renforcées |
-| [`woinux_creux.stl`](variantes/woinux_creux.stl) | Version creuse pour la résine : corps à paroi de 2,5 mm et deux trous d'évacuation de 3,4 mm dessous, 72 cm³ au lieu de 263 |
+| [`woinux_creux.stl`](variantes/woinux_creux.stl) | Version creuse pour la résine : corps à paroi de 2,5 mm et deux trous d'évacuation de 3,4 mm dessous, 73 cm³ au lieu de 263 |
 | [`woinux_tirelire.stl`](variantes/woinux_tirelire.stl) | Tirelire de 100 mm, avec une fente de 31 × 3,8 mm sur la tête (la pièce de 2 € passe) |
 | [`woinux_tirelire_bouchon.stl`](variantes/woinux_tirelire_bouchon.stl) | Bouchon conique pour l'ouverture du dos, avec 0,2 mm de jeu |
 

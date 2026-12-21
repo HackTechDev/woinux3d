@@ -13,7 +13,7 @@ OS={ # nom : (tete, bout, parent)
  'pied_G':((-.372,0,.06),(-.372,-.6,.06),'racine'),'pied_D':((.372,0,.06),(.372,-.6,.06),'racine'),
  'aileron_G':((-.62,0,.9),(-.84,-.02,.89),'corps'),'aileron_D':((.62,0,.9),(.84,-.02,.89),'corps'),
  'main_G':((-.84,-.02,.89),(-1.05,-.05,.85),'aileron_G'),'main_D':((.84,-.02,.89),(1.05,-.05,.85),'aileron_D'),
- 'queue':((-.3,.3,.26),(-.6,.5,.26),'corps'),'queue_bout':((-.6,.5,.26),(-.76,.5,.55),'queue')}
+ 'queue':((0,.42,.28),(-.6,.55,.26),'corps'),'queue_bout':((-.6,.55,.26),(-.76,.5,.55),'queue')}
 def rampe(a,b,x):
     t=max(0,min(1,(x-a)/(b-a)));return t*t*(3-2*t)
 def poids(nom,v):
@@ -24,7 +24,9 @@ def poids(nom,v):
     if nom.startswith('Aileron'):  # la base reste solidaire du corps, sinon elle en ressort quand l'aileron se leve
         t=rampe(.76,.92,abs(v.x));b=rampe(.63,.77,abs(v.x));q=rampe(.6,1.0,v.z)
         return {'main_'+c:t*b,'aileron_'+c:(1-t)*b,'tete':(1-b)*q,'corps':(1-b)*(1-q)}
-    if nom.startswith('Queue'):t=rampe(.28,.42,v.z);return {'queue_bout':t,'queue':1-t}
+    if nom.startswith('Queue'):  # la base reste plantee dans le dos
+        t=rampe(.28,.42,v.z)*rampe(.5,.62,-v.x);b=rampe(.12,.26,math.hypot(v.x,v.y-.3))
+        return {'queue_bout':t*b,'queue':(1-t)*b,'corps':1-b}
     return {'tete':1}
 def attacher(o,arm,f=None):
     """Lie un objet au squelette ; f(nom,sommet) donne les poids."""
@@ -33,6 +35,7 @@ def attacher(o,arm,f=None):
         for n,p in(f or poids)(o.name,v.co).items():
             if p>0:g.setdefault(n,o.vertex_groups.get(n) or o.vertex_groups.new(name=n)).add([v.index],p,'REPLACE')
     o.parent=arm;m=o.modifiers.new('Squelette','ARMATURE');m.object=arm
+    m.use_deform_preserve_volume=o.name.startswith('Queue')  # la queue tourne jusqu'a 150 degres
 def creer():
     """Cree le squelette et les paupieres pour le personnage construit. Renvoie (squelette, paupieres)."""
     col=woinux.col;ad=bpy.data.armatures.new('Squelette');arm=bpy.data.objects.new('Squelette',ad);col.objects.link(arm)
@@ -65,6 +68,8 @@ def creer():
     return arm,L
 def poser(arm,nom,rot=(0,0,0),loc=(0,0,0),ech=(1,1,1),f=None):
     """Place un os (degres, unites Blender) et enregistre une cle a l'image f."""
+    if nom=='queue':  # vers l'avant (z>0) la queue toucherait le corps : on y reduit son balancement
+        z=rot[2];rot=(rot[0],rot[1],.6*z-.4*(math.sqrt(z*z+16)-4))
     p=arm.pose.bones[nom];b=p.bone.matrix_local.to_quaternion();r=Euler([math.radians(a) for a in rot]).to_quaternion()
     p.rotation_quaternion=b.inverted()@r@b;p.location=b.inverted()@Vector(loc);p.scale=ech
     if f is not None:

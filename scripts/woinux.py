@@ -185,9 +185,12 @@ def construire(imp=False,renfort=1):
         o.data.shade_smooth();o.data.set_sharp_from_angle(angle=math.radians(40))
     # --- queue : deux meches
     def W(X,Y,y,r):return(X-CX,y,GY-Y,r)
-    for n,c in(('Queue_1',[W(43,89.5,14,2.6),W(30,90,22,2.8),W(21.5,87.5,24,2.9),W(18,81.5,24,2.1),W(19.5,74.5,24,.7*renfort) if imp else W(19.5,74,24,.1)]),
-               ('Queue_2',[W(40,90.5,14,2),W(28,91.4,23,2.3),W(18.5,90.5,25.5,2.5),W(13.5,86.5,26,1.8),W(13.5,81,26,.7*renfort) if imp else W(13.5,80.5,26,.1)])):
-        c=smooth(c,40);tube(n,c[:,:3],c[:,3],'tail')
+    # elles partent du milieu du dos, passent derriere le corps et ressortent a gauche
+    p1=W(19.5,74.5,25,.7*renfort) if imp else W(19.5,74,25,.1)
+    p2=W(13.5,81,26,.7*renfort) if imp else W(13.5,80.5,26,.1)
+    for n,c in(('Queue_1',[W(CX,88,14,2.8),W(54,88.3,25,3),W(44,89.3,30.5,3),W(31,90,30,2.9),W(21.5,87.5,27,2.9),W(18,81.5,25.5,2.1),p1]),
+               ('Queue_2',[W(CX,90,14,2.2),W(53,90.3,24,2.4),W(43,91.2,29.5,2.5),W(29,91.5,29,2.5),W(18.5,90.5,27.5,2.5),W(13.5,86.5,26.5,1.8),p2])):
+        c=smooth(c,60);tube(n,c[:,:3],c[:,3],'tail')
     return hw,DEP
 
 
