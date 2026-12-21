@@ -21,7 +21,9 @@ def poids(nom,v):
     c=nom[-1]
     if nom in('Corps','Ventre'):t=rampe(.6,1.0,v.z);return {'tete':t,'corps':1-t}
     if nom.startswith('Sabot'):return {'pied_'+c:1}
-    if nom.startswith('Aileron'):t=rampe(.76,.92,abs(v.x));return {'main_'+c:t,'aileron_'+c:1-t}
+    if nom.startswith('Aileron'):  # la base reste solidaire du corps, sinon elle en ressort quand l'aileron se leve
+        t=rampe(.76,.92,abs(v.x));b=rampe(.63,.77,abs(v.x));q=rampe(.6,1.0,v.z)
+        return {'main_'+c:t*b,'aileron_'+c:(1-t)*b,'tete':(1-b)*q,'corps':(1-b)*(1-q)}
     if nom.startswith('Queue'):t=rampe(.28,.42,v.z);return {'queue_bout':t,'queue':1-t}
     return {'tete':1}
 def attacher(o,arm,f=None):
