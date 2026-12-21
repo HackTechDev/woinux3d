@@ -43,7 +43,7 @@ def creer():
     for p in arm.pose.bones:p.rotation_mode='QUATERNION'
     for o in list(col.objects):
         if o.type=='MESH':attacher(o,arm)
-    bpy.data.objects.remove(woinux.root)
+    bpy.data.objects.remove(woinux.root);woinux.root=arm
     L=[]
     for s in 'GD':
         V=[v.co for v in bpy.data.objects['Oeil_'+s].data.vertices]

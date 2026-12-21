@@ -37,15 +37,16 @@ def animer(arm,L):
     debut('Marcher')
     for i,f in enumerate((1,7,13,19,25)):
         c=math.cos(i*math.pi/2);s=math.sin(i*math.pi/2)
-        # le pied au sol recule, l'autre passe devant en se levant
-        poser(arm,'pied_D',(-14*c,0,0),(0,-.13*c,.13*max(0,-s)+(.02 if c>0 else .16)*abs(c)),f=f)
-        poser(arm,'pied_G',(14*c,0,0),(0,.13*c,.13*max(0,s)+(.02 if c<0 else .16)*abs(c)),f=f)
         poser(arm,'corps',(4,7*s,5*c),(.05*s,0,.035*abs(s)),f=f)
         poser(arm,'tete',(-3,-5*s,-4*c),f=f)
         poser(arm,'aileron_D',(0,-10+12*s,-18*c),f=f);poser(arm,'aileron_G',(0,10+12*s,-18*c),f=f)
         poser(arm,'queue',(0,0,14*s),f=f)
-    for n,f in(('pied_D',10),('pied_G',22)):poser(arm,n,(10,0,0),(0,.092,.115),f=f)  # le talon se leve avant la pointe
-    for n,f in(('pied_G',4),('pied_D',16)):poser(arm,n,(-2,0,0),(0,.09,.16),f=f)
+    for f in range(1,26):  # le pied au sol recule, l'autre passe devant en se levant
+        t=2*math.pi*(f-1)/24
+        for n,k in(('pied_D',1),('pied_G',-1)):
+            c,s,r=k*math.cos(t),k*math.sin(t),-14*k*math.cos(t);a=math.radians(r)
+            bas=min(y*math.sin(a)-.06*math.cos(a)+.06 for y in(-.68,.08))  # point le plus bas de la semelle inclinee
+            poser(arm,n,(r,0,0),(0,-.13*c,.13*max(0,-s)-bas),f=f)
     A['Marcher'].ranger(FIN['Marcher'])
     neutre();return A
 if __name__=='__main__':
