@@ -12,7 +12,7 @@ Chaque image renvoie au fichier correspondant.
 
 | Rotation | Spectacle animé | Version à poils |
 |:---:|:---:|:---:|
-| [<img src="images/woinux_rotation.gif" width="260" alt="Woinux qui fait un tour complet sur lui-même">](woinux2.blend) | [<img src="images/woinux_spectacle.png" width="260" alt="Woinux en plein saut pendant son spectacle">](woinux2_spectacle.blend) | [<img src="images/poils_face.png" width="260" alt="Woinux couvert d'un pelage brun">](woinux2_poils.blend) |
+| [<img src="images/woinux_rotation.gif" width="260" alt="Woinux qui fait un tour complet sur lui-même">](woinux2.blend) | [<img src="images/woinux_spectacle.gif" width="260" alt="Woinux qui marche, salue, saute, tourne et danse">](videos/woinux_spectacle.mp4) | [<img src="images/poils_face.png" width="260" alt="Woinux couvert d'un pelage brun">](woinux2_poils.blend) |
 | **Gaulois** | **Noël** | **Au travail** |
 | [<img src="images/pose_gaulois.png" width="260" alt="Woinux avec un casque gaulois ailé">](woinux2_poses.blend) | [<img src="images/pose_noel.png" width="260" alt="Woinux avec un bonnet de Noël">](woinux2_poses.blend) | [<img src="images/pose_portable.png" width="260" alt="Woinux assis devant un ordinateur portable">](woinux2_poses.blend) |
 | **À imprimer** | **Variantes à imprimer** | **Crête de soies** |
@@ -26,6 +26,7 @@ Chaque image renvoie au fichier correspondant.
 | [`woinux2.blend`](woinux2.blend) | Modèle 3D en couleurs, avec caméra et éclairage |
 | [`woinux2_anime.blend`](woinux2_anime.blend) | Modèle articulé, avec trois animations |
 | [`woinux2_spectacle.blend`](woinux2_spectacle.blend) | Spectacle animé de 20 secondes |
+| [`videos/woinux_spectacle.mp4`](videos/woinux_spectacle.mp4) | Vidéo du spectacle, 640 × 480 px |
 | [`woinux2_poses.blend`](woinux2_poses.blend) | Trois poses avec accessoires |
 | [`woinux2_poils.blend`](woinux2_poils.blend) | Version à poils |
 | [`woinux2_impression.stl`](woinux2_impression.stl) | Version à imprimer en 3D |
@@ -104,7 +105,8 @@ blender -b woinux2_poils.blend --python-exit-code 1 --python scripts/rendre.py -
 
 # vidéo du spectacle (480 images)
 blender -b woinux2_spectacle.blend --python-exit-code 1 --python scripts/video.py -- /tmp/spectacle
-ffmpeg -framerate 24 -i /tmp/spectacle/%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p woinux_spectacle.mp4
+ffmpeg -framerate 24 -i /tmp/spectacle/%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p videos/woinux_spectacle.mp4
+ffmpeg -i videos/woinux_spectacle.mp4 -vf "fps=8,scale=260:-1,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" -loop 0 images/woinux_spectacle.gif
 
 # GIF de la rotation
 mkdir -p /tmp/rotation && blender -b woinux2.blend --python-exit-code 1 --python scripts/gif.py -- /tmp/rotation
