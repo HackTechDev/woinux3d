@@ -38,7 +38,9 @@ Chaque image renvoie au fichier correspondant.
 | [`woinux2_impression.stl`](woinux2_impression.stl) | Version à imprimer en 3D |
 | [`woinux2_impression.blend`](woinux2_impression.blend) | Version à imprimer, modifiable dans Blender |
 | [`woinux2_multicolore.3mf`](woinux2_multicolore.3mf) | Version à imprimer en couleurs, une pièce par couleur |
+| [`logos/`](logos) | Logos utilisés par les tenues (voir leurs droits plus bas) |
 | [`scripts/`](scripts) | Scripts qui génèrent les modèles et les images |
+| [`IMPROVEMENTS.md`](IMPROVEMENTS.md) | Idées d'amélioration, faites ou à faire |
 
 ## Modèle 3D
 
@@ -64,13 +66,15 @@ Dans `woinux2_poses.blend`, les images 1, 2 et 3 de la frise correspondent aux t
 
 ### Tenues
 
-Les tenues partagent le t-shirt, la bulle et l'animation de [`scripts/tenue.py`](scripts/tenue.py) ; chacune a son script, qui fixe les couleurs, l'emblème, le couvre-chef et le texte de la bulle. Les logos sont des marques de leurs propriétaires, et ce projet n'est affilié à aucun d'eux ni approuvé par eux.
+Dans chaque tenue, Woinux saute en faisant un tour sur lui-même pour montrer le logo du dos, bombe le torse, puis fait un clin d'œil pendant qu'une bulle affiche une phrase culte. L'animation boucle sur 4 secondes ; la tenue et la bulle ont chacune leur collection, faciles à masquer.
 
-`woinux2_arch.blend` habille Woinux d'un t-shirt et d'une casquette au logo d'Arch Linux. Le [logo](https://commons.wikimedia.org/wiki/File:Archlinux-logo-standard-version.svg) (`logos/archlinux.svg`), de Judd Vinet, Aaron Griffin et Levente Polyák, est dans le domaine public, mais Arch Linux reste une marque protégée. 
+Les tenues partagent le t-shirt, la bulle et l'animation de [`scripts/tenue.py`](scripts/tenue.py) ; chacune a son script, qui fixe les couleurs, l'emblème, le couvre-chef et le texte de la bulle. Pour une nouvelle tenue, copiez `scripts/tenue_arch.py` et changez ces quatre éléments. Les logos sont des marques de leurs propriétaires, et ce projet n'est affilié à aucun d'eux ni approuvé par eux.
 
-`woinux2_freebsd.blend` porte un t-shirt rouge à l'orbe cornu et des cornes rouges sur la tête. L'emblème est redessiné dans le script d'après le logo de FreeBSD, marque de la FreeBSD Foundation ; aucun fichier du logo n'est copié.
+`woinux2_arch.blend` habille Woinux d'un t-shirt bleu et d'une casquette au logo d'Arch Linux ; la bulle dit « I use Arch, btw ». Le [logo](https://commons.wikimedia.org/wiki/File:Archlinux-logo-standard-version.svg) (`logos/archlinux.svg`), de Judd Vinet, Aaron Griffin et Levente Polyák, est dans le domaine public, mais Arch Linux reste une marque protégée. 
 
-`woinux2_nethack.blend` porte une tunique couleur parchemin et un casque de fer nain. Le logo (`logos/nethack.png`), du NetHack DevTeam, est une marque déposée ; il n'est pas couvert par la licence CC BY-SA du projet.
+`woinux2_freebsd.blend` porte un t-shirt rouge à l'orbe cornu et des cornes rouges sur la tête ; la bulle dit « The Power to Serve », l'ancien slogan de FreeBSD. L'emblème est redessiné dans le script d'après le logo de FreeBSD, marque de la FreeBSD Foundation ; aucun fichier du logo n'est copié.
+
+`woinux2_nethack.blend`, pour le jeu NetHack, porte une tunique couleur parchemin et un casque de fer nain ; la bulle reprend le message d'accueil du jeu, « Welcome to NetHack! ». Le logo (`logos/nethack.png`), du NetHack DevTeam, est une marque déposée ; il n'est pas couvert par la licence CC BY-SA du projet.
 
 ### Version à poils
 
@@ -109,18 +113,18 @@ Ces réglages sont indicatifs : rien n'a encore été imprimé.
 Les modèles sont construits par des scripts Python à partir de cotes relevées sur le dessin et définies dans [`scripts/woinux.py`](scripts/woinux.py) ; seules les arcades sont lues directement dans `woinux2.svg`. Avec Blender 5.2 :
 
 ```sh
-blender -b --factory-startup --python-exit-code 1 --python scripts/modele.py       # woinux2.blend
-blender -b --factory-startup --python-exit-code 1 --python scripts/anime.py        # woinux2_anime.blend
-blender -b --factory-startup --python-exit-code 1 --python scripts/spectacle.py    # woinux2_spectacle.blend
-blender -b --factory-startup --python-exit-code 1 --python scripts/tenue_arch.py   # woinux2_arch.blend
-blender -b --factory-startup --python-exit-code 1 --python scripts/tenue_freebsd.py   # woinux2_freebsd.blend
-blender -b --factory-startup --python-exit-code 1 --python scripts/tenue_nethack.py   # woinux2_nethack.blend
-blender -b --factory-startup --python-exit-code 1 --python scripts/poses.py        # woinux2_poses.blend
-blender -b --factory-startup --python-exit-code 1 --python scripts/poils.py        # woinux2_poils.blend
-blender -b --factory-startup --python-exit-code 1 --python scripts/impression.py   # version à imprimer (.blend et .stl)
-blender -b --factory-startup --python-exit-code 1 --python scripts/multicolore.py  # version multicolore (.3mf)
-blender -b --factory-startup --python-exit-code 1 --python scripts/variantes.py    # variantes/*.stl
-blender -b woinux2.blend --python-exit-code 1 --python scripts/images.py           # images du README
+blender -b --factory-startup --python-exit-code 1 --python scripts/modele.py         # woinux2.blend
+blender -b --factory-startup --python-exit-code 1 --python scripts/anime.py          # woinux2_anime.blend
+blender -b --factory-startup --python-exit-code 1 --python scripts/spectacle.py      # woinux2_spectacle.blend
+blender -b --factory-startup --python-exit-code 1 --python scripts/tenue_arch.py     # woinux2_arch.blend
+blender -b --factory-startup --python-exit-code 1 --python scripts/tenue_freebsd.py  # woinux2_freebsd.blend
+blender -b --factory-startup --python-exit-code 1 --python scripts/tenue_nethack.py  # woinux2_nethack.blend
+blender -b --factory-startup --python-exit-code 1 --python scripts/poses.py          # woinux2_poses.blend
+blender -b --factory-startup --python-exit-code 1 --python scripts/poils.py          # woinux2_poils.blend
+blender -b --factory-startup --python-exit-code 1 --python scripts/impression.py     # version à imprimer (.blend et .stl)
+blender -b --factory-startup --python-exit-code 1 --python scripts/multicolore.py    # version multicolore (.3mf)
+blender -b --factory-startup --python-exit-code 1 --python scripts/variantes.py      # variantes/*.stl
+blender -b woinux2.blend --python-exit-code 1 --python scripts/images.py             # images du README
 blender -b woinux2_poses.blend --python-exit-code 1 --python scripts/rendre.py -- 640 1:pose_gaulois 2:pose_noel 3:pose_portable
 blender -b woinux2_poils.blend --python-exit-code 1 --python scripts/rendre.py -- 600 1:poils_face 2:poils_dos
 
