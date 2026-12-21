@@ -12,6 +12,7 @@ Woinux est une mascotte mi-manchot, mi-sanglier : la silhouette de Tux, avec un 
 |---|---|
 | [`woinux2.svg`](woinux2.svg) | Dessin vectoriel d'origine (Inkscape) |
 | [`woinux2.blend`](woinux2.blend) | Modèle 3D en couleurs, avec caméra et éclairage |
+| [`woinux2_anime.blend`](woinux2_anime.blend) | Modèle articulé, avec trois animations |
 | [`woinux2_impression.stl`](woinux2_impression.stl) | Version à imprimer en 3D |
 | [`woinux2_impression.blend`](woinux2_impression.blend) | Version à imprimer, modifiable dans Blender |
 | [`woinux2_multicolore.3mf`](woinux2_multicolore.3mf) | Version à imprimer en couleurs, une pièce par couleur |
@@ -24,6 +25,10 @@ Woinux est une mascotte mi-manchot, mi-sanglier : la silhouette de Tux, avec un 
 | <img src="images/woinux_profil.png" width="380" alt="Woinux vu de côté"> | <img src="images/woinux_dos.png" width="380" alt="Woinux vu de dos"> |
 
 Le modèle a été créé avec Blender 5.2.1. Chaque partie du corps est un objet séparé, rattaché à l'objet `Woinux` : il suffit de déplacer celui-ci pour bouger tout le personnage. La scène est prête pour un rendu (F12).
+
+### Animations
+
+`woinux2_anime.blend` ajoute un squelette, des paupières et trois animations à 24 images/s : `Repos` (respiration et clignements), `Saluer` et `Marcher` (sur place, en boucle). `Saluer` est active à l'ouverture. Pour en changer, coupez-la dans l'éditeur NLA et activez la piste voulue sur le squelette et les deux paupières.
 
 ## Impression 3D
 
@@ -59,6 +64,7 @@ Les modèles sont construits par des scripts Python à partir de cotes relevées
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 --python scripts/modele.py       # woinux2.blend
+blender -b --factory-startup --python-exit-code 1 --python scripts/anime.py        # woinux2_anime.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/impression.py   # version à imprimer (.blend et .stl)
 blender -b --factory-startup --python-exit-code 1 --python scripts/multicolore.py  # version multicolore (.3mf)
 blender -b --factory-startup --python-exit-code 1 --python scripts/variantes.py    # variantes/*.stl

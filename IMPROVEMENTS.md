@@ -11,7 +11,7 @@
 
 ## Modèle 3D
 
-- [ ] **6. Squelette** : faire saluer, marcher et cligner des yeux.
+- [x] **6. Squelette** : faire saluer, marcher et cligner des yeux.
 - [ ] **7. Poses et accessoires** : assis avec un ordinateur portable, casque gaulois, bonnet de Noël.
 - [ ] **8. Pelage** : poils et crête de soies sur le dos.
 
