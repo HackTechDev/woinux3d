@@ -74,6 +74,7 @@ def construire(imp=False,renfort=1):
       for Y in [mid-H*math.cos(t) for t in np.linspace(.03,math.pi-.03,90)]]
     loft('Corps',rings,'body')
     # --- plaque epousant une surface
+    global patch
     def patch(n,poly,f,m,off,thick,step,dome=0):
         poly=[tuple(p) for p in poly];q=[poly[0]]
         for p in poly[1:]:

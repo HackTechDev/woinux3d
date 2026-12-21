@@ -21,3 +21,27 @@
 - [x] **10. GIF animé** : une rotation complète en haut du README.
 - [ ] **11. Version 1.0** : publication sur GitHub avec les STL en téléchargement direct, puis sur Printables ou Thingiverse.
 - [ ] **12. README en anglais** : pour toucher plus de monde.
+
+## Animation et vidéo
+
+- [ ] **13. Mini-histoire de 30 s** : Woinux cherche une truffe, la déterre avec son groin et la mange.
+- [ ] **14. Expressions du visage** : joie, colère, surprise et sommeil, avec les arcades et les paupières.
+- [ ] **15. Boucles courtes** : GIF de 2 s (bravo, non, dodo, café) à utiliser comme autocollants dans Signal, Telegram ou Mastodon.
+- [ ] **16. Vidéo verticale** : le spectacle en 1080 × 1920 pour les réseaux sociaux.
+
+## Univers Linux
+
+- [ ] **17. Tenues par distribution** : accessoires inspirés de Debian, Fedora, Arch, etc., sans suggérer d'affiliation, car les logos sont des marques. Fait : Arch Linux.
+- [ ] **18. Thème de bureau** : fonds d'écran, icône, curseur et animation de démarrage Plymouth.
+- [ ] **19. Woinux dans le terminal** : version ASCII pour `cowsay` et `fastfetch`.
+
+## Objets à imprimer
+
+- [ ] **20. Figurine articulée** : ailerons, pieds et tête mobiles, imprimés d'un bloc ou à clipser.
+- [ ] **21. Objets utiles** : support de téléphone, serre-livres, pot à crayons ou emporte-pièce.
+- [ ] **22. Jeu d'échecs** : les manchots contre les sangliers, avec Woinux en roi.
+
+## Jeu et technique
+
+- [ ] **23. Petit jeu web** : Woinux court et saute par-dessus des obstacles.
+- [ ] **24. Contrôles automatiques sur GitHub** : reconstruire les modèles à chaque modification des scripts et vérifier qu'ils restent imprimables.

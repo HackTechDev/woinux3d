@@ -17,6 +17,8 @@ Chaque image renvoie au fichier correspondant.
 | [<img src="images/pose_gaulois.png" width="260" alt="Woinux avec un casque gaulois ailé">](woinux2_poses.blend) | [<img src="images/pose_noel.png" width="260" alt="Woinux avec un bonnet de Noël">](woinux2_poses.blend) | [<img src="images/pose_portable.png" width="260" alt="Woinux assis devant un ordinateur portable">](woinux2_poses.blend) |
 | **À imprimer** | **Variantes à imprimer** | **Crête de soies** |
 | [<img src="images/woinux_impression.png" width="260" alt="Version à imprimer, en gris uni">](woinux2_impression.stl) | [<img src="images/woinux_variantes.png" width="260" alt="Porte-clés, tirelire vue de dos et son bouchon">](variantes) | [<img src="images/poils_dos.png" width="260" alt="Crête de soies sombres sur le dos">](woinux2_poils.blend) |
+| **Tenue Arch Linux** | | |
+| [<img src="images/woinux_arch.gif" width="260" alt="Woinux en t-shirt et casquette Arch Linux saute, cligne de l'œil et dit : I use Arch, btw">](woinux2_arch.blend) | | |
 
 ## Fichiers
 
@@ -28,6 +30,7 @@ Chaque image renvoie au fichier correspondant.
 | [`woinux2_spectacle.blend`](woinux2_spectacle.blend) | Spectacle animé de 20 secondes |
 | [`videos/woinux_spectacle.mp4`](videos/woinux_spectacle.mp4) | Vidéo du spectacle avec le son, 640 × 480 px |
 | [`sons/woinux_spectacle.ogg`](sons/woinux_spectacle.ogg) | Bande-son du spectacle |
+| [`woinux2_arch.blend`](woinux2_arch.blend) | Tenue Arch Linux animée, boucle de 4 secondes |
 | [`woinux2_poses.blend`](woinux2_poses.blend) | Trois poses avec accessoires |
 | [`woinux2_poils.blend`](woinux2_poils.blend) | Version à poils |
 | [`woinux2_impression.stl`](woinux2_impression.stl) | Version à imprimer en 3D |
@@ -56,6 +59,10 @@ Les bruitages et le rythme de la danse sont entièrement synthétisés par [`scr
 ### Poses et accessoires
 
 Dans `woinux2_poses.blend`, les images 1, 2 et 3 de la frise correspondent aux trois poses, et chaque accessoire a sa collection.
+
+### Tenue Arch Linux
+
+`woinux2_arch.blend` habille Woinux d'un t-shirt et d'une casquette au logo d'Arch Linux. Le [logo](https://commons.wikimedia.org/wiki/File:Archlinux-logo-standard-version.svg) (`logos/archlinux.svg`), de Judd Vinet, Aaron Griffin et Levente Polyák, est dans le domaine public, mais Arch Linux reste une marque protégée. Ce projet n'est ni affilié à Arch Linux ni approuvé par ses auteurs.
 
 ### Version à poils
 
@@ -97,6 +104,7 @@ Les modèles sont construits par des scripts Python à partir de cotes relevées
 blender -b --factory-startup --python-exit-code 1 --python scripts/modele.py       # woinux2.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/anime.py        # woinux2_anime.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/spectacle.py    # woinux2_spectacle.blend
+blender -b --factory-startup --python-exit-code 1 --python scripts/tenue_arch.py   # woinux2_arch.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/poses.py        # woinux2_poses.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/poils.py        # woinux2_poils.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/impression.py   # version à imprimer (.blend et .stl)
@@ -114,6 +122,10 @@ ffmpeg -i /tmp/son.wav -c:a libvorbis -q:a 6 sons/woinux_spectacle.ogg
 blender -b woinux2_spectacle.blend --python-exit-code 1 --python scripts/video.py -- /tmp/spectacle
 ffmpeg -framerate 24 -i /tmp/spectacle/%04d.png -i /tmp/son.wav -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart videos/woinux_spectacle.mp4
 ffmpeg -i videos/woinux_spectacle.mp4 -vf "fps=8,scale=260:-1,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" -loop 0 images/woinux_spectacle.gif
+
+# GIF de la tenue Arch Linux (rend une image sur deux)
+blender -b woinux2_arch.blend --python-exit-code 1 --python scripts/video.py -- /tmp/arch
+ffmpeg -framerate 12 -pattern_type glob -i '/tmp/arch/*.png' -vf "split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" -loop 0 images/woinux_arch.gif
 
 # GIF de la rotation
 mkdir -p /tmp/rotation && blender -b woinux2.blend --python-exit-code 1 --python scripts/gif.py -- /tmp/rotation
