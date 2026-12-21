@@ -7,7 +7,7 @@ import bpy
 from mathutils import Vector
 sc=bpy.context.scene;cam=sc.camera;T=Vector((0,0,.95));R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=os.path.join(R,'images','')
 CHOIX=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
-sc.cycles.samples=32;sc.render.resolution_x=sc.render.resolution_y=800
+sc.cycles.samples=24;sc.render.resolution_x=sc.render.resolution_y=800
 def shot(n,loc):
     if CHOIX and n not in CHOIX:return
     cam.location=loc;cam.rotation_euler=(T-cam.location).to_track_quat('-Z','Y').to_euler()

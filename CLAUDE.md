@@ -14,7 +14,7 @@ Blender is at `/home/util01/GRAPH3D/blender-5.2.1-linux-x64/blender` (not on `PA
 
 ## 3D model
 
-`woinux2.blend` is a 3D version of the mascot. Collection `Woinux` holds one mesh per body part (French names), parented to the empty `Woinux`; collection `Studio` holds camera, lights and backdrop. The character faces -Y and is about 1.9 units tall. Belly, brows, pupils and eye highlights are open surfaces laid just above the body or eyes, not closed volumes.
+`woinux2.blend` is a 3D version of the mascot. Collection `Woinux` holds one mesh per body part (French names), parented to the empty `Woinux`; collection `Studio` holds camera, lights and backdrop. The character faces -Y and is about 1.9 units tall. Belly, pupils and eye highlights are open surfaces laid just above the body or eyes, not closed volumes.
 
 `woinux2_impression.blend` / `.stl` is the 3D-printing version: a single fused watertight mesh, in millimetres, 100 mm tall, flat underneath, with fine tips thickened. It is a separate build, so changes to `woinux2.blend` do not carry over.
 

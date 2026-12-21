@@ -60,7 +60,7 @@ def construire(imp=False):
     preparer()
     # --- corps : profil releve sur la silhouette du SVG
     PY=[6.1,7.5,9,10.9,13.4,16.3,19.9,24,28.4,33.3,39.1,45.1,51,57,62,67,72,77,81.3,85.5,89.7,93,95.5,97.6,99.4,100.8,101.7,102.1]
-    PW=[0,7.2,10.6,13.8,16.9,19.6,22.3,24.7,26.7,28.4,29.8,31,32.7,34.5,35.6,35.8,35.0,33.1,30.7,28,24.8,21.9,19,15.9,12.5,8.8,5,0] if imp else [0,7.2,10.6,13.8,16.9,19.6,22.3,24.7,26.7,28.4,29.8,31,32.6,34.6,35.8,35.8,34.8,32.9,30.7,28,24.8,21.9,19,15.9,12.5,8.8,5,0]
+    PW=[0,7.2,10.6,13.8,16.9,19.6,22.3,24.7,26.7,28.4,29.8,31,32.7,34.5,35.6,35.8,35.0,33.1,30.7,28,24.8,21.9,19,15.9,12.5,8.8,5,0]
     DEP=.86
     def hw(Y):  # demi-largeur ; w^2 est regulier aux poles
         return math.sqrt(max(0,float(cr(PY,np.array(PW)**2,min(max(Y,6.1),102.1)))))
@@ -148,10 +148,7 @@ def construire(imp=False):
     for s,x in(('G',53.1),('D',59.5)):
         ellipsoid('Narine_'+s,(x-CX,-34.95,GY-47.8),(1.9,.35,2.3),'rim')
         tube('Narine_bord_'+s,[(a-CX,-35.05,GY-b) for a,b in ell(x,47.8,2,2.4,48)],[.3]*48,'snout',True,12)
-    if imp:
-        for n,i in BROWS:brow(n,shapes[i])
-    else:
-        for n,i in(('Arcade_G','path4167'),('Arcade_D','path4155')):patch(n,shapes[i],front,'brow',.05,.9,.35,dome=.9)
+    for n,i in BROWS:brow(n,shapes[i])
     # --- courbes effilees
     def smooth(ctrl,n):
         c=np.array(ctrl,float);u=np.linspace(0,1,len(c));return np.stack([cr(u,c[:,k],np.linspace(0,1,n)) for k in range(c.shape[1])],1)
