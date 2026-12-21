@@ -7,7 +7,7 @@
 
 - [ ] **3. Premier exemplaire** : imprimer la figurine pour valider les pointes fines et les supports, puis ajouter une photo au README.
 - [x] **4. Fichier multicolore (3MF)** : une pièce par couleur, pour éviter la peinture.
-- [ ] **5. Variantes** : porte-clés avec anneau, version creuse pour la résine, tirelire.
+- [x] **5. Variantes** : porte-clés avec anneau, version creuse pour la résine, tirelire.
 
 ## Modèle 3D
 

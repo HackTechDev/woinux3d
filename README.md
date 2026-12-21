@@ -40,7 +40,18 @@ Le fichier STL contient un seul volume étanche, à plat en dessous.
 
 `woinux2_multicolore.3mf` contient sept pièces déjà assemblées et emboîtées sans chevauchement, pour les imprimantes multicolores. Si le slicer propose de les traiter comme un seul objet à plusieurs parties, acceptez, puis attribuez un filament à chacune : brun, beige, blanc (yeux et reflets), noir, doré et brun foncé.
 
-Ces réglages sont indicatifs : la pièce n'a pas encore été imprimée.
+### Variantes
+
+<img src="images/woinux_variantes.png" width="560" alt="Porte-clés, tirelire vue de dos et son bouchon">
+
+| Fichier | Contenu |
+|---|---|
+| [`woinux_porte_cles.stl`](variantes/woinux_porte_cles.stl) | Porte-clés de 50 mm (58 mm avec l'anneau), aux pointes renforcées |
+| [`woinux_creux.stl`](variantes/woinux_creux.stl) | Version creuse pour la résine : corps à paroi de 2,5 mm et deux trous d'évacuation de 3,4 mm dessous, 72 cm³ au lieu de 263 |
+| [`woinux_tirelire.stl`](variantes/woinux_tirelire.stl) | Tirelire de 100 mm, avec une fente de 31 × 3,8 mm sur la tête (la pièce de 2 € passe) |
+| [`woinux_tirelire_bouchon.stl`](variantes/woinux_tirelire_bouchon.stl) | Bouchon conique pour l'ouverture du dos, avec 0,2 mm de jeu |
+
+Ces réglages sont indicatifs : rien n'a encore été imprimé.
 
 ## Régénérer les fichiers
 
@@ -50,6 +61,7 @@ Les modèles sont construits par des scripts Python à partir de cotes relevées
 blender -b --factory-startup --python-exit-code 1 --python scripts/modele.py       # woinux2.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/impression.py   # version à imprimer (.blend et .stl)
 blender -b --factory-startup --python-exit-code 1 --python scripts/multicolore.py  # version multicolore (.3mf)
+blender -b --factory-startup --python-exit-code 1 --python scripts/variantes.py    # variantes/*.stl
 blender -b woinux2.blend --python-exit-code 1 --python scripts/images.py           # images du README
 ```
 
