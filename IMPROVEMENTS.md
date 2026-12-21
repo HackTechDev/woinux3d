@@ -31,7 +31,7 @@
 
 ## Univers Linux
 
-- [ ] **17. Tenues par distribution** : accessoires inspirés de Debian, Fedora, Arch, etc., sans suggérer d'affiliation, car les logos sont des marques. Fait : Arch Linux.
+- [ ] **17. Tenues par distribution** : accessoires inspirés de Debian, Fedora, Arch, etc., sans suggérer d'affiliation, car les logos sont des marques. Fait : Arch Linux, FreeBSD et NetHack (un jeu, pas une distribution).
 - [ ] **18. Thème de bureau** : fonds d'écran, icône, curseur et animation de démarrage Plymouth.
 - [ ] **19. Woinux dans le terminal** : version ASCII pour `cowsay` et `fastfetch`.
 
