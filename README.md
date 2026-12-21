@@ -35,3 +35,7 @@ Le fichier STL contient un seul volume étanche, à plat en dessous.
 - **Couleurs :** absentes du STL ; à peindre, ou à attribuer dans le slicer
 
 Ces réglages sont indicatifs : la pièce n'a pas encore été imprimée.
+
+## Licence
+
+Woinux, par [HackTechDev](https://github.com/HackTechDev), est distribué sous licence [Creative Commons Attribution - Partage dans les mêmes conditions 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Vous pouvez le partager et l'adapter, y compris à des fins commerciales, à condition de citer l'auteur et de conserver la même licence. Le texte complet se trouve dans [`LICENSE`](LICENSE).
