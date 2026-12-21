@@ -109,5 +109,9 @@ if __name__=='__main__':
     for n,f in(('Marche',MARCHE),('Salut',SALUT),('Sauts',SAUTS),('Pirouette',PIROUETTE),('Danse',DANSE),('Final',FINAL)):sc.timeline_markers.new(n,frame=f)
     sc.render.engine='BLENDER_EEVEE';sc.eevee.taa_render_samples=8;sc.eevee.use_raytracing=False
     sc.render.resolution_x,sc.render.resolution_y=640,480;sc.frame_set(1);sc.render.filepath='//woinux_spectacle_'
+    son=os.path.join(woinux.RACINE,'sons','woinux_spectacle.ogg')
+    if os.path.exists(son):  # lu avec l'animation, et resynchronise si l'ordinateur ralentit
+        st=sc.sequence_editor_create().strips.new_sound('Bande-son',son,1,1);sc.sync_mode='AUDIO_SYNC'
+        st.sound.pack();sc.render.use_sequencer=False
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(woinux.sortie(),'woinux2_spectacle.blend'),compress=True)

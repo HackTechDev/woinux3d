@@ -26,7 +26,8 @@ Chaque image renvoie au fichier correspondant.
 | [`woinux2.blend`](woinux2.blend) | Modèle 3D en couleurs, avec caméra et éclairage |
 | [`woinux2_anime.blend`](woinux2_anime.blend) | Modèle articulé, avec trois animations |
 | [`woinux2_spectacle.blend`](woinux2_spectacle.blend) | Spectacle animé de 20 secondes |
-| [`videos/woinux_spectacle.mp4`](videos/woinux_spectacle.mp4) | Vidéo du spectacle, 640 × 480 px |
+| [`videos/woinux_spectacle.mp4`](videos/woinux_spectacle.mp4) | Vidéo du spectacle avec le son, 640 × 480 px |
+| [`sons/woinux_spectacle.ogg`](sons/woinux_spectacle.ogg) | Bande-son du spectacle |
 | [`woinux2_poses.blend`](woinux2_poses.blend) | Trois poses avec accessoires |
 | [`woinux2_poils.blend`](woinux2_poils.blend) | Version à poils |
 | [`woinux2_impression.stl`](woinux2_impression.stl) | Version à imprimer en 3D |
@@ -49,6 +50,8 @@ Le modèle a été créé avec Blender 5.2.1. Chaque partie du corps est un obje
 ### Spectacle
 
 Dans `woinux2_spectacle.blend`, Woinux entre en marchant, salue, saute deux fois, fait une pirouette, danse puis termine par un clin d'œil. Des repères sur la frise indiquent chaque numéro. La chorégraphie est décrite dans [`scripts/spectacle.py`](scripts/spectacle.py).
+
+Les bruitages et le rythme de la danse sont entièrement synthétisés par [`scripts/son.py`](scripts/son.py), sans aucun enregistrement extérieur : ils suivent la même licence que le reste. L'option `--sans-musique` ne garde que les bruitages.
 
 ### Poses et accessoires
 
@@ -103,9 +106,13 @@ blender -b woinux2.blend --python-exit-code 1 --python scripts/images.py        
 blender -b woinux2_poses.blend --python-exit-code 1 --python scripts/rendre.py -- 640 1:pose_gaulois 2:pose_noel 3:pose_portable
 blender -b woinux2_poils.blend --python-exit-code 1 --python scripts/rendre.py -- 600 1:poils_face 2:poils_dos
 
+# bande-son (à refaire avant spectacle.py si la chorégraphie change)
+blender -b --factory-startup --python-exit-code 1 --python scripts/son.py -- /tmp/son.wav
+ffmpeg -i /tmp/son.wav -c:a libvorbis -q:a 6 sons/woinux_spectacle.ogg
+
 # vidéo du spectacle (480 images)
 blender -b woinux2_spectacle.blend --python-exit-code 1 --python scripts/video.py -- /tmp/spectacle
-ffmpeg -framerate 24 -i /tmp/spectacle/%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p videos/woinux_spectacle.mp4
+ffmpeg -framerate 24 -i /tmp/spectacle/%04d.png -i /tmp/son.wav -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart videos/woinux_spectacle.mp4
 ffmpeg -i videos/woinux_spectacle.mp4 -vf "fps=8,scale=260:-1,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" -loop 0 images/woinux_spectacle.gif
 
 # GIF de la rotation
