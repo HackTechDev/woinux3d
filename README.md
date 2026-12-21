@@ -63,7 +63,7 @@ Les bruitages et le rythme de la danse sont entièrement synthétisés par [`scr
 
 ### Godot
 
-Le dossier [`godot/`](godot) est un projet Godot 4.7. Ouvrez-le dans Godot (*Importer*, puis choisir `godot/project.godot`) et lancez-le avec F5 : Woinux enchaîne en boucle tous ses mouvements, `Repos`, `Saluer`, `Marcher` puis le `Spectacle` avec sa bande-son. Les touches 1 à 4 jouent un seul mouvement, 0 revient à l'enchaînement et Espace met en pause.
+Le dossier [`godot/`](godot) est un projet Godot 4.7. Ouvrez-le dans Godot (*Importer*, puis choisir `godot/project.godot`) et lancez-le avec F5 : Woinux enchaîne en boucle tous ses mouvements, `Repos`, `Saluer`, `Marcher` puis le `Spectacle` avec sa bande-son. Pour déplacer Woinux, Z le fait avancer, S reculer, Q tourner à gauche et D tourner à droite ; il se repose dès qu'on lâche les touches. Les flèches gauche et droite font tourner la caméra autour de lui, haut et bas la montent et la baissent ; elle vise toujours Woinux et le suit. Les touches 1 à 4 jouent un seul mouvement, 0 ramène Woinux au centre et relance l'enchaînement, et Espace met en pause. Les chiffres marchent sans Maj sur un clavier AZERTY, comme sur le pavé numérique.
 
 <img src="images/woinux_godot.png" width="480" alt="Woinux qui salue dans la scène Godot">
 
