@@ -33,6 +33,7 @@ Chaque image renvoie au fichier correspondant.
 | [`woinux2_arch.blend`](woinux2_arch.blend) | Tenue Arch Linux animée, boucle de 4 secondes |
 | [`woinux2_freebsd.blend`](woinux2_freebsd.blend) | Tenue FreeBSD animée, boucle de 4 secondes |
 | [`woinux2_nethack.blend`](woinux2_nethack.blend) | Tenue NetHack animée, boucle de 4 secondes |
+| [`godot/`](godot) | Projet Godot 4.7 : Woinux enchaîne tous ses mouvements, avec le son |
 | [`woinux2_poses.blend`](woinux2_poses.blend) | Trois poses avec accessoires |
 | [`woinux2_poils.blend`](woinux2_poils.blend) | Version à poils |
 | [`woinux2_impression.stl`](woinux2_impression.stl) | Version à imprimer en 3D |
@@ -59,6 +60,14 @@ Le modèle a été créé avec Blender 5.2.1. Chaque partie du corps est un obje
 Dans `woinux2_spectacle.blend`, Woinux entre en marchant, salue, saute deux fois, fait une pirouette, danse puis termine par un clin d'œil. Des repères sur la frise indiquent chaque numéro. La chorégraphie est décrite dans [`scripts/spectacle.py`](scripts/spectacle.py).
 
 Les bruitages et le rythme de la danse sont entièrement synthétisés par [`scripts/son.py`](scripts/son.py), sans aucun enregistrement extérieur : ils suivent la même licence que le reste. L'option `--sans-musique` ne garde que les bruitages.
+
+### Godot
+
+Le dossier [`godot/`](godot) est un projet Godot 4.7. Ouvrez-le dans Godot (*Importer*, puis choisir `godot/project.godot`) et lancez-le avec F5 : Woinux enchaîne en boucle tous ses mouvements, `Repos`, `Saluer`, `Marcher` puis le `Spectacle` avec sa bande-son. Les touches 1 à 4 jouent un seul mouvement, 0 revient à l'enchaînement et Espace met en pause.
+
+<img src="images/woinux_godot.png" width="480" alt="Woinux qui salue dans la scène Godot">
+
+Le personnage arrive par [`godot/woinux.glb`](godot/woinux.glb), avec son squelette, ses paupières et les quatre animations ; l'enchaînement est dans [`godot/main.gd`](godot/main.gd). Dans l'éditeur, le nœud `AnimationPlayer` de `Woinux` donne accès à chaque animation.
 
 ### Poses et accessoires
 
@@ -121,6 +130,7 @@ blender -b --factory-startup --python-exit-code 1 --python scripts/tenue_freebsd
 blender -b --factory-startup --python-exit-code 1 --python scripts/tenue_nethack.py  # woinux2_nethack.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/poses.py          # woinux2_poses.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/poils.py          # woinux2_poils.blend
+blender -b --factory-startup --python-exit-code 1 --python scripts/godot.py          # godot/woinux.glb
 blender -b --factory-startup --python-exit-code 1 --python scripts/impression.py     # version à imprimer (.blend et .stl)
 blender -b --factory-startup --python-exit-code 1 --python scripts/multicolore.py    # version multicolore (.3mf)
 blender -b --factory-startup --python-exit-code 1 --python scripts/variantes.py      # variantes/*.stl
