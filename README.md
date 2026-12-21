@@ -1,0 +1,37 @@
+# Woinux
+
+Woinux est une mascotte mi-manchot, mi-sanglier : la silhouette de Tux, avec un groin, des défenses, des sabots fendus et une queue en bataille.
+
+| Dessin d'origine | Modèle 3D |
+|:---:|:---:|
+| <img src="woinux2.svg" width="380" alt="Dessin vectoriel de Woinux, vu de face"> | <img src="images/woinux_3d.png" width="380" alt="Modèle 3D de Woinux, vu de trois quarts"> |
+
+## Fichiers
+
+| Fichier | Contenu |
+|---|---|
+| [`woinux2.svg`](woinux2.svg) | Dessin vectoriel d'origine (Inkscape) |
+| [`woinux2.blend`](woinux2.blend) | Modèle 3D en couleurs, avec caméra et éclairage |
+| [`woinux2_impression.stl`](woinux2_impression.stl) | Version à imprimer en 3D |
+| [`woinux2_impression.blend`](woinux2_impression.blend) | Version à imprimer, modifiable dans Blender |
+
+## Modèle 3D
+
+| Profil | Dos |
+|:---:|:---:|
+| <img src="images/woinux_profil.png" width="380" alt="Woinux vu de côté"> | <img src="images/woinux_dos.png" width="380" alt="Woinux vu de dos"> |
+
+Le modèle a été créé avec Blender 5.2.1. Chaque partie du corps est un objet séparé, rattaché à l'objet `Woinux` : il suffit de déplacer celui-ci pour bouger tout le personnage. La scène est prête pour un rendu (F12).
+
+## Impression 3D
+
+<img src="images/woinux_impression.png" width="380" alt="Version à imprimer de Woinux, en gris uni">
+
+Le fichier STL contient un seul volume étanche, à plat en dessous.
+
+- **Dimensions :** 111,7 × 69,4 × 100 mm (largeur × profondeur × hauteur)
+- **Supports :** nécessaires sous les ailerons, le groin, les défenses, les yeux et la queue
+- **Remplissage conseillé :** 10 à 15 %
+- **Couleurs :** absentes du STL ; à peindre, ou à attribuer dans le slicer
+
+Ces réglages sont indicatifs : la pièce n'a pas encore été imprimée.
