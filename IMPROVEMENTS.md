@@ -18,6 +18,6 @@
 ## Présentation et diffusion
 
 - [ ] **9. Page web interactive** : export GLB et visionneuse 3D sur GitHub Pages.
-- [ ] **10. GIF animé** : une rotation complète en haut du README.
+- [x] **10. GIF animé** : une rotation complète en haut du README.
 - [ ] **11. Version 1.0** : publication sur GitHub avec les STL en téléchargement direct, puis sur Printables ou Thingiverse.
 - [ ] **12. README en anglais** : pour toucher plus de monde.

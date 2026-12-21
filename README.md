@@ -6,6 +6,18 @@ Woinux est une mascotte mi-manchot, mi-sanglier : la silhouette de Tux, avec un 
 |:---:|:---:|
 | <img src="woinux2.svg" width="380" alt="Dessin vectoriel de Woinux, vu de face"> | <img src="images/woinux_3d.png" width="380" alt="Modèle 3D de Woinux, vu de trois quarts"> |
 
+## Galerie
+
+Chaque image renvoie au fichier correspondant.
+
+| Rotation | Spectacle animé | Version à poils |
+|:---:|:---:|:---:|
+| [<img src="images/woinux_rotation.gif" width="260" alt="Woinux qui fait un tour complet sur lui-même">](woinux2.blend) | [<img src="images/woinux_spectacle.png" width="260" alt="Woinux en plein saut pendant son spectacle">](woinux2_spectacle.blend) | [<img src="images/poils_face.png" width="260" alt="Woinux couvert d'un pelage brun">](woinux2_poils.blend) |
+| **Gaulois** | **Noël** | **Au travail** |
+| [<img src="images/pose_gaulois.png" width="260" alt="Woinux avec un casque gaulois ailé">](woinux2_poses.blend) | [<img src="images/pose_noel.png" width="260" alt="Woinux avec un bonnet de Noël">](woinux2_poses.blend) | [<img src="images/pose_portable.png" width="260" alt="Woinux assis devant un ordinateur portable">](woinux2_poses.blend) |
+| **À imprimer** | **Variantes à imprimer** | **Crête de soies** |
+| [<img src="images/woinux_impression.png" width="260" alt="Version à imprimer, en gris uni">](woinux2_impression.stl) | [<img src="images/woinux_variantes.png" width="260" alt="Porte-clés, tirelire vue de dos et son bouchon">](variantes) | [<img src="images/poils_dos.png" width="260" alt="Crête de soies sombres sur le dos">](woinux2_poils.blend) |
+
 ## Fichiers
 
 | Fichier | Contenu |
@@ -13,6 +25,7 @@ Woinux est une mascotte mi-manchot, mi-sanglier : la silhouette de Tux, avec un 
 | [`woinux2.svg`](woinux2.svg) | Dessin vectoriel d'origine (Inkscape) |
 | [`woinux2.blend`](woinux2.blend) | Modèle 3D en couleurs, avec caméra et éclairage |
 | [`woinux2_anime.blend`](woinux2_anime.blend) | Modèle articulé, avec trois animations |
+| [`woinux2_spectacle.blend`](woinux2_spectacle.blend) | Spectacle animé de 20 secondes |
 | [`woinux2_poses.blend`](woinux2_poses.blend) | Trois poses avec accessoires |
 | [`woinux2_poils.blend`](woinux2_poils.blend) | Version à poils |
 | [`woinux2_impression.stl`](woinux2_impression.stl) | Version à imprimer en 3D |
@@ -32,19 +45,15 @@ Le modèle a été créé avec Blender 5.2.1. Chaque partie du corps est un obje
 
 `woinux2_anime.blend` ajoute un squelette, des paupières et trois animations à 24 images/s : `Repos` (respiration et clignements), `Saluer` et `Marcher` (sur place, en boucle). `Saluer` est active à l'ouverture. Pour en changer, coupez-la dans l'éditeur NLA et activez la piste voulue sur le squelette et les deux paupières.
 
-### Poses et accessoires
+### Spectacle
 
-| Gaulois | Noël | Au travail |
-|:---:|:---:|:---:|
-| <img src="images/pose_gaulois.png" width="260" alt="Woinux avec un casque gaulois ailé"> | <img src="images/pose_noel.png" width="260" alt="Woinux avec un bonnet de Noël"> | <img src="images/pose_portable.png" width="260" alt="Woinux assis devant un ordinateur portable posé sur une souche"> |
+Dans `woinux2_spectacle.blend`, Woinux entre en marchant, salue, saute deux fois, fait une pirouette, danse puis termine par un clin d'œil. Des repères sur la frise indiquent chaque numéro. La chorégraphie est décrite dans [`scripts/spectacle.py`](scripts/spectacle.py).
+
+### Poses et accessoires
 
 Dans `woinux2_poses.blend`, les images 1, 2 et 3 de la frise correspondent aux trois poses, et chaque accessoire a sa collection.
 
 ### Version à poils
-
-| Face | Dos |
-|:---:|:---:|
-| <img src="images/poils_face.png" width="380" alt="Woinux couvert d'un pelage brun"> | <img src="images/poils_dos.png" width="380" alt="Crête de soies sombres sur le dos de Woinux"> |
 
 `woinux2_poils.blend` ajoute un pelage court et une crête de soies de sanglier, soit environ 38 000 poils. Cette version n'est ni animée ni imprimable.
 
@@ -83,6 +92,7 @@ Les modèles sont construits par des scripts Python à partir de cotes relevées
 ```sh
 blender -b --factory-startup --python-exit-code 1 --python scripts/modele.py       # woinux2.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/anime.py        # woinux2_anime.blend
+blender -b --factory-startup --python-exit-code 1 --python scripts/spectacle.py    # woinux2_spectacle.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/poses.py        # woinux2_poses.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/poils.py        # woinux2_poils.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/impression.py   # version à imprimer (.blend et .stl)
@@ -91,6 +101,14 @@ blender -b --factory-startup --python-exit-code 1 --python scripts/variantes.py 
 blender -b woinux2.blend --python-exit-code 1 --python scripts/images.py           # images du README
 blender -b woinux2_poses.blend --python-exit-code 1 --python scripts/rendre.py -- 640 1:pose_gaulois 2:pose_noel 3:pose_portable
 blender -b woinux2_poils.blend --python-exit-code 1 --python scripts/rendre.py -- 600 1:poils_face 2:poils_dos
+
+# vidéo du spectacle (480 images)
+blender -b woinux2_spectacle.blend --python-exit-code 1 --python scripts/video.py -- /tmp/spectacle
+ffmpeg -framerate 24 -i /tmp/spectacle/%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p woinux_spectacle.mp4
+
+# GIF de la rotation
+mkdir -p /tmp/rotation && blender -b woinux2.blend --python-exit-code 1 --python scripts/gif.py -- /tmp/rotation
+ffmpeg -framerate 12 -i /tmp/rotation/%03d.png -vf "split[a][b];[a]palettegen[p];[b][p]paletteuse" -loop 0 images/woinux_rotation.gif
 ```
 
 Ces commandes remplacent les fichiers existants, y compris les retouches faites à la main dans Blender. Pour essayer sans rien écraser, ajoutez `-- dossier` à la fin des commandes de génération (toutes sauf celles des images).
