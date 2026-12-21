@@ -55,8 +55,11 @@ def cr(xs,ys,x):  # interpolation cubique monotone
     i=np.clip(np.searchsorted(xs,x)-1,0,len(h)-1);t=(x-xs[i])/h[i]
     return (2*t**3-3*t**2+1)*ys[i]+(t**3-2*t**2+t)*h[i]*m[i]+(-2*t**3+3*t**2)*ys[i+1]+(t**3-t**2)*h[i]*m[i+1]
 TAU=2*math.pi
-def construire(imp=False):
-    """Cree toutes les pieces. imp=True : pieces fermees et pointes epaissies pour l'impression."""
+def construire(imp=False,renfort=1):
+    """Cree toutes les pieces. imp=True : pieces fermees et pointes epaissies pour l'impression.
+
+    renfort multiplie l'epaisseur des details fins (petites tailles). Renvoie la fonction
+    demi-largeur du corps hw(Y) et le rapport profondeur/largeur."""
     preparer()
     # --- corps : profil releve sur la silhouette du SVG
     PY=[6.1,7.5,9,10.9,13.4,16.3,19.9,24,28.4,33.3,39.1,45.1,51,57,62,67,72,77,81.3,85.5,89.7,93,95.5,97.6,99.4,100.8,101.7,102.1]
@@ -104,7 +107,7 @@ def construire(imp=False):
             c.append((min(ys)+max(ys))/2)
         c=np.array(c)
         for _ in range(6):c[1:-1]=(c[:-2]+2*c[1:-1]+c[2:])/4
-        t=np.linspace(0,1,60);rad=.55+.55*np.sqrt(np.sin(np.pi*t).clip(0))
+        t=np.linspace(0,1,60);rad=renfort*(.55+.55*np.sqrt(np.sin(np.pi*t).clip(0)))
         tube(n,[(x-CX,front(x,y)-.1,GY-y) for x,y in zip(xs,c)],rad,'brow')
     # --- yeux
     def ellipsoid(n,c,rad,m,rot=None,seg=48):
@@ -133,6 +136,7 @@ def construire(imp=False):
     for y,k in[(y+4,k) for y,k in[(-22,1.3),(-27,1.2),(-30,1.09),(-33,1.0),(-36,.97),(-37.6,1),(-38.5,.985),(-39,.94),(-39.2,.88),(-39.1,.8),(-39.,.6),(-39.,.3)]]:
         R.append([(SX-CX+11.3*k*math.cos(a),y,GY-SY+6.4*k*math.sin(a)) for a in np.linspace(0,TAU,72,endpoint=False)])
     loft('Groin',R,'snout')
+    global tube
     def tube(n,pts,rad,m,closed=False,seg=20,flat=1):
         P=np.array(pts,float);N=len(P);rs=[];prev=None
         for i in range(N):
@@ -153,13 +157,13 @@ def construire(imp=False):
     def smooth(ctrl,n):
         c=np.array(ctrl,float);u=np.linspace(0,1,len(c));return np.stack([cr(u,c[:,k],np.linspace(0,1,n)) for k in range(c.shape[1])],1)
     for s,sg in(('G',-1),('D',1)):
-        c=smooth([(8,-27,52.6,2.3),(11.5,-29.5,52.6,2.3),(14.1,-31.5,54.6,1.9),(14.2,-32.5,57.6,1.25),(12.6,-33,60.4,.65) if imp else (12.6,-33,60.8,.12)],32)
+        c=smooth([(8,-27,52.6,2.3),(11.5,-29.5,52.6,2.3),(14.1,-31.5,54.6,1.9),(14.2,-32.5,57.6,1.25),(12.6,-33,60.4,.65*renfort) if imp else (12.6,-33,60.8,.12)],32)
         tube('Defense_'+s,[(sg*a,b,z) for a,b,z,_ in c],c[:,3],'tusk')
     # --- ailerons : contour haut/bas du SVG, section lenticulaire
     xs=[26,29,31.5,34,37.5,41,45,48.5,51,52.6,53.2]
     top=[50.5,50.8,51.2,51.5,52,52.7,54.3,56.4,58.2,59.5,60.3]
     bot=[70,68.5,66,63,60.9,59.9,59.7,60,60.7,61.1,60.7]
-    th=[6,5.6,5,4.4,3.7,3.2,2.7,2.2,1.8,1.4,.9] if imp else [6,5.6,5,4.4,3.6,3,2.4,1.8,1.2,.7,.2]
+    th=[max(h,.9*renfort) for h in(6,5.6,5,4.4,3.7,3.2,2.7,2.2,1.8,1.4,.9)] if imp else [6,5.6,5,4.4,3.6,3,2.4,1.8,1.2,.7,.2]
     for s,sg in(('G',-1),('D',1)):
         R=[]
         for x in np.linspace(26,53.2,48):
@@ -181,9 +185,10 @@ def construire(imp=False):
         o.data.shade_smooth();o.data.set_sharp_from_angle(angle=math.radians(40))
     # --- queue : deux meches
     def W(X,Y,y,r):return(X-CX,y,GY-Y,r)
-    for n,c in(('Queue_1',[W(43,89.5,14,2.6),W(30,90,22,2.8),W(21.5,87.5,24,2.9),W(18,81.5,24,2.1),W(19.5,74.5,24,.7) if imp else W(19.5,74,24,.1)]),
-               ('Queue_2',[W(40,90.5,14,2),W(28,91.4,23,2.3),W(18.5,90.5,25.5,2.5),W(13.5,86.5,26,1.8),W(13.5,81,26,.7) if imp else W(13.5,80.5,26,.1)])):
+    for n,c in(('Queue_1',[W(43,89.5,14,2.6),W(30,90,22,2.8),W(21.5,87.5,24,2.9),W(18,81.5,24,2.1),W(19.5,74.5,24,.7*renfort) if imp else W(19.5,74,24,.1)]),
+               ('Queue_2',[W(40,90.5,14,2),W(28,91.4,23,2.3),W(18.5,90.5,25.5,2.5),W(13.5,86.5,26,1.8),W(13.5,81,26,.7*renfort) if imp else W(13.5,80.5,26,.1)])):
         c=smooth(c,40);tube(n,c[:,:3],c[:,3],'tail')
+    return hw,DEP
 
 
 def sortie():

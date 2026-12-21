@@ -14,6 +14,7 @@ Woinux est une mascotte mi-manchot, mi-sanglier : la silhouette de Tux, avec un 
 | [`woinux2.blend`](woinux2.blend) | Modèle 3D en couleurs, avec caméra et éclairage |
 | [`woinux2_impression.stl`](woinux2_impression.stl) | Version à imprimer en 3D |
 | [`woinux2_impression.blend`](woinux2_impression.blend) | Version à imprimer, modifiable dans Blender |
+| [`woinux2_multicolore.3mf`](woinux2_multicolore.3mf) | Version à imprimer en couleurs, une pièce par couleur |
 | [`scripts/`](scripts) | Scripts qui génèrent les modèles et les images |
 
 ## Modèle 3D
@@ -35,6 +36,10 @@ Le fichier STL contient un seul volume étanche, à plat en dessous.
 - **Remplissage conseillé :** 10 à 15 %
 - **Couleurs :** absentes du STL ; à peindre, ou à attribuer dans le slicer
 
+### En couleurs
+
+`woinux2_multicolore.3mf` contient sept pièces déjà assemblées et emboîtées sans chevauchement, pour les imprimantes multicolores. Si le slicer propose de les traiter comme un seul objet à plusieurs parties, acceptez, puis attribuez un filament à chacune : brun, beige, blanc (yeux et reflets), noir, doré et brun foncé.
+
 Ces réglages sont indicatifs : la pièce n'a pas encore été imprimée.
 
 ## Régénérer les fichiers
@@ -44,10 +49,11 @@ Les modèles sont construits par des scripts Python à partir de cotes relevées
 ```sh
 blender -b --factory-startup --python-exit-code 1 --python scripts/modele.py       # woinux2.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/impression.py   # version à imprimer (.blend et .stl)
+blender -b --factory-startup --python-exit-code 1 --python scripts/multicolore.py  # version multicolore (.3mf)
 blender -b woinux2.blend --python-exit-code 1 --python scripts/images.py           # images du README
 ```
 
-Ces commandes remplacent les fichiers existants, y compris les retouches faites à la main dans Blender. Pour essayer sans rien écraser, ajoutez `-- dossier` aux deux premières.
+Ces commandes remplacent les fichiers existants, y compris les retouches faites à la main dans Blender. Pour essayer sans rien écraser, ajoutez `-- dossier` à la fin des commandes de génération (toutes sauf celle des images).
 
 ## Licence
 
