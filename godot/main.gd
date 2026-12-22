@@ -55,8 +55,8 @@ const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_mon
 @export var acceleration := 0.35
 ## Degres par seconde.
 @export var virage := 103.0
-## Woinux ne s'eloigne pas plus du centre de la clairiere.
-@export var limite := 40.0
+## Woinux ne s'eloigne pas plus du centre de la clairiere (le terrain s'arrete a 60).
+@export var limite := 57.0
 
 @export_group("Relief")
 ## En montee, perte de vitesse par unite de pente (pente 0,3 : 30 cm de montee par metre).

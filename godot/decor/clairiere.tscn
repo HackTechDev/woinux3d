@@ -225,10 +225,6 @@ instance_shader_parameters/nuance = Color(0.9293271, 0.91029304, 0.891259, 1)
 transform = Transform3D(-0.34958714, 0, -0.7070074, 0, 0.7887145, 0, 0.7070074, 0, -0.34958714, 6.185325, 0.4919349, 15.644519)
 instance_shader_parameters/nuance = Color(1.0413132, 1.0364159, 1.0315187, 1)
 
-[node name="Epicea3" parent="Arbres" unique_id=1918584951 instance=ExtResource("12_6q6md")]
-transform = Transform3D(-0.1493093, 0, -1.1854, 0, 1.1947663, 0, 1.1854, 0, -0.1493093, 13.809438, 0.8742383, -45.840225)
-instance_shader_parameters/nuance = Color(1.0100361, 1.0293012, 1.0485662, 1)
-
 [node name="Feuillu4" parent="Arbres" unique_id=1023815615 instance=ExtResource("8_dalfp")]
 transform = Transform3D(0.5926446, 0, 0.9873012, 0, 1.1515169, 0, -0.9873012, 0, 0.5926446, 45.995388, 1.2875286, 0.37497813)
 instance_shader_parameters/nuance = Color(1.1195797, 1.1104597, 1.1013397, 1)
@@ -265,10 +261,6 @@ instance_shader_parameters/nuance = Color(1.0551462, 1.055637, 1.0561278, 1)
 transform = Transform3D(-0.7151774, 0, 0.391565, 0, 0.8153538, 0, -0.391565, 0, -0.7151774, -28.2032, 3.6852875, -40.920723)
 instance_shader_parameters/nuance = Color(0.9279535, 0.9357595, 0.9435655, 1)
 
-[node name="Epicea13" parent="Arbres" unique_id=208180320 instance=ExtResource("12_6q6md")]
-transform = Transform3D(-0.9631717, 0, 0.64365333, 0, 1.1584426, 0, -0.64365333, 0, -0.9631717, 5.147519, 2.8974214, 34.73106)
-instance_shader_parameters/nuance = Color(1.0676913, 1.0526267, 1.0375621, 1)
-
 [node name="Epicea14" parent="Arbres" unique_id=373386764 instance=ExtResource("16_x3li7")]
 transform = Transform3D(0.55676454, 0, 0.88527334, 0, 1.045799, 0, -0.88527334, 0, 0.55676454, -6.1390433, 2.1124568, -29.193733)
 instance_shader_parameters/nuance = Color(1.0427767, 1.02187, 1.0009633, 1)
@@ -284,10 +276,6 @@ instance_shader_parameters/nuance = Color(1.1259786, 1.1072265, 1.0884744, 1)
 [node name="Epicea17" parent="Arbres" unique_id=1839363395 instance=ExtResource("16_x3li7")]
 transform = Transform3D(-0.7590147, 0, -0.53613853, 0, 0.9292728, 0, 0.53613853, 0, -0.7590147, -8.964342, 1.710232, -30.794277)
 instance_shader_parameters/nuance = Color(1.053115, 1.0409336, 1.0287522, 1)
-
-[node name="Feuillu18" parent="Arbres" unique_id=165861496 instance=ExtResource("8_dalfp")]
-transform = Transform3D(-0.82063776, 0, 0.2900755, 0, 0.87039655, 0, -0.2900755, 0, -0.82063776, 0.8481927, 3.8573716, 41.612503)
-instance_shader_parameters/nuance = Color(1.1313739, 1.1090376, 1.0867014, 1)
 
 [node name="Epicea19" parent="Arbres" unique_id=604599957 instance=ExtResource("16_x3li7")]
 transform = Transform3D(0.7395595, 0, 0.5368139, 0, 0.91384757, 0, -0.5368139, 0, 0.7395595, 30.164095, 3.3477836, -21.760134)
@@ -316,10 +304,6 @@ instance_shader_parameters/nuance = Color(0.9068702, 0.9066615, 0.90645283, 1)
 [node name="Feuillu25" parent="Arbres" unique_id=261407305 instance=ExtResource("8_dalfp")]
 transform = Transform3D(0.3213695, 0, 1.0114213, 0, 1.06125, 0, -1.0114213, 0, 0.3213695, -22.813932, 0.62331516, -7.0918)
 instance_shader_parameters/nuance = Color(0.9179615, 0.887212, 0.8564625, 1)
-
-[node name="Epicea26" parent="Arbres" unique_id=1890789049 instance=ExtResource("12_6q6md")]
-transform = Transform3D(0.3395714, 0, 1.0753323, 0, 1.1276739, 0, -1.0753323, 0, 0.3395714, 34.74078, 1.988773, -19.90975)
-instance_shader_parameters/nuance = Color(1.1193383, 1.0957701, 1.072202, 1)
 
 [node name="Epicea27" parent="Arbres" unique_id=1351727509 instance=ExtResource("12_6q6md")]
 transform = Transform3D(0.2190922, 0, 1.0268781, 0, 1.0499905, 0, -1.0268781, 0, 0.2190922, -5.4298453, 1.2088906, -15.511259)
@@ -373,10 +357,6 @@ instance_shader_parameters/nuance = Color(1.1109945, 1.0864868, 1.0619792, 1)
 transform = Transform3D(-0.84566903, 0, 0.38114324, 0, 0.9275917, 0, -0.38114324, 0, -0.84566903, -9.073794, 0.3595299, 11.032105)
 instance_shader_parameters/nuance = Color(0.9501748, 0.95141774, 0.9526607, 1)
 
-[node name="Epicea40" parent="Arbres" unique_id=2012666280 instance=ExtResource("12_6q6md")]
-transform = Transform3D(-0.43167162, 0, -1.0701295, 0, 1.153914, 0, 1.0701295, 0, -0.43167162, 2.8635666, -0.0078477, 11.865273)
-instance_shader_parameters/nuance = Color(1.0102881, 0.98977566, 0.9692632, 1)
-
 [node name="Feuillu41" parent="Arbres" unique_id=518554514 instance=ExtResource("10_70scp")]
 transform = Transform3D(-0.6740143, 0, 0.5051804, 0, 0.84231967, 0, -0.5051804, 0, -0.6740143, -23.837845, 2.4946945, 22.087662)
 instance_shader_parameters/nuance = Color(0.90725297, 0.9307681, 0.9542832, 1)
@@ -392,10 +372,6 @@ instance_shader_parameters/nuance = Color(0.9067436, 0.92846805, 0.9501925, 1)
 [node name="Epicea44" parent="Arbres" unique_id=889659324 instance=ExtResource("12_6q6md")]
 transform = Transform3D(-0.7364169, 0, -1.0052805, 0, 1.2461535, 0, 1.0052805, 0, -0.7364169, -27.544443, 2.2510428, 1.5628349)
 instance_shader_parameters/nuance = Color(0.96778554, 1.0045652, 1.041345, 1)
-
-[node name="Epicea45" parent="Arbres" unique_id=1202800738 instance=ExtResource("12_6q6md")]
-transform = Transform3D(0.75398046, 0, 0.5269533, 0, 0.919873, 0, -0.5269533, 0, 0.75398046, 1.7569892, 2.5744994, -32.944855)
-instance_shader_parameters/nuance = Color(1.1041794, 1.0808929, 1.0576065, 1)
 
 [node name="Feuillu46" parent="Arbres" unique_id=1020941726 instance=ExtResource("8_dalfp")]
 transform = Transform3D(1.0717175, 0, 0.26586702, 0, 1.1042027, 0, -0.26586702, 0, 1.0717175, 34.547974, 1.3787034, -9.292935)
@@ -433,10 +409,6 @@ instance_shader_parameters/nuance = Color(1.028642, 1.0681678, 1.1076936, 1)
 transform = Transform3D(-0.86626744, 0, -0.32408583, 0, 0.9249059, 0, 0.32408583, 0, -0.86626744, 14.905177, 0.41158608, -1.3239489)
 instance_shader_parameters/nuance = Color(1.0021012, 0.96985453, 0.9376079, 1)
 
-[node name="Epicea55" parent="Arbres" unique_id=200102862 instance=ExtResource("16_x3li7")]
-transform = Transform3D(0.16960011, 0, -0.82991856, 0, 0.8470709, 0, 0.82991856, 0, 0.16960011, -38.290604, 1.8258045, -18.590607)
-instance_shader_parameters/nuance = Color(1.0545595, 1.0784364, 1.1023133, 1)
-
 [node name="Feuillu56" parent="Arbres" unique_id=923365448 instance=ExtResource("8_dalfp")]
 transform = Transform3D(0.11323255, 0, -1.139295, 0, 1.1449082, 0, 1.139295, 0, 0.11323255, -41.30047, 2.6545875, 7.2707486)
 instance_shader_parameters/nuance = Color(0.9223635, 0.9146142, 0.9068649, 1)
@@ -465,18 +437,6 @@ instance_shader_parameters/nuance = Color(1.0117851, 1.0160009, 1.0202166, 1)
 transform = Transform3D(1.0942038, 0, -0.2595417, 0, 1.1245638, 0, 0.2595417, 0, 1.0942038, -39.854523, 1.4647954, 24.914206)
 instance_shader_parameters/nuance = Color(0.99502915, 0.9969506, 0.9988721, 1)
 
-[node name="Feuillu63" parent="Arbres" unique_id=1879235788 instance=ExtResource("10_70scp")]
-transform = Transform3D(-0.336247, 0, -1.1231701, 0, 1.1724219, 0, 1.1231701, 0, -0.336247, 13.970584, 0.34461534, -6.1789103)
-instance_shader_parameters/nuance = Color(1.0561777, 1.0416179, 1.027058, 1)
-
-[node name="Feuillu64" parent="Arbres" unique_id=570879159 instance=ExtResource("10_70scp")]
-transform = Transform3D(0.3623514, 0, -0.81149566, 0, 0.8887203, 0, 0.81149566, 0, 0.3623514, -1.6003642, 1.5764481, 19.913422)
-instance_shader_parameters/nuance = Color(0.97846884, 0.98916084, 0.99985284, 1)
-
-[node name="Feuillu65" parent="Arbres" unique_id=257620933 instance=ExtResource("8_dalfp")]
-transform = Transform3D(0.6410087, 0, -0.557869, 0, 0.8497705, 0, 0.557869, 0, 0.6410087, 11.991339, 2.531557, -39.223553)
-instance_shader_parameters/nuance = Color(0.98130596, 0.9876278, 0.99394965, 1)
-
 [node name="Epicea66" parent="Arbres" unique_id=78735137 instance=ExtResource("14_xnrsp")]
 transform = Transform3D(-0.8376869, 0, 0.2909699, 0, 0.8867823, 0, -0.2909699, 0, -0.8376869, 23.382557, 3.5632288, -44.99421)
 instance_shader_parameters/nuance = Color(0.95092, 0.92414534, 0.8973707, 1)
@@ -488,10 +448,6 @@ instance_shader_parameters/nuance = Color(0.922646, 0.9498266, 0.9770072, 1)
 [node name="Epicea68" parent="Arbres" unique_id=1560293115 instance=ExtResource("14_xnrsp")]
 transform = Transform3D(-0.7788396, 0, -0.43574953, 0, 0.892451, 0, 0.43574953, 0, -0.7788396, -9.238146, 2.3968687, 27.811562)
 instance_shader_parameters/nuance = Color(1.0056268, 1.0210915, 1.0365561, 1)
-
-[node name="Epicea69" parent="Arbres" unique_id=586183413 instance=ExtResource("14_xnrsp")]
-transform = Transform3D(-0.19044517, 0, -0.77159405, 0, 0.7947495, 0, 0.77159405, 0, -0.19044517, 10.978435, 0.04839357, -6.960793)
-instance_shader_parameters/nuance = Color(1.1056525, 1.0759482, 1.046244, 1)
 
 [node name="Epicea70" parent="Arbres" unique_id=948696628 instance=ExtResource("12_6q6md")]
 transform = Transform3D(0.5174583, 0, 0.67889243, 0, 0.8536147, 0, -0.67889243, 0, 0.5174583, 12.459793, 0.6588548, -10.446922)
@@ -509,14 +465,6 @@ instance_shader_parameters/nuance = Color(1.0142794, 0.9928493, 0.9714192, 1)
 transform = Transform3D(-0.63707733, 0, 0.86772466, 0, 1.076482, 0, -0.86772466, 0, -0.63707733, 36.13112, 2.9858165, 28.679497)
 instance_shader_parameters/nuance = Color(0.8889926, 0.8968527, 0.90471274, 1)
 
-[node name="Feuillu74" parent="Arbres" unique_id=2103768015 instance=ExtResource("10_70scp")]
-transform = Transform3D(0.16049606, 0, 0.7466139, 0, 0.76366967, 0, -0.7466139, 0, 0.16049606, 44.198265, 1.7871279, -23.79004)
-instance_shader_parameters/nuance = Color(0.88436687, 0.9105167, 0.9366665, 1)
-
-[node name="Feuillu75" parent="Arbres" unique_id=1647099642 instance=ExtResource("10_70scp")]
-transform = Transform3D(-0.5334557, 0, -0.7831978, 0, 0.9476148, 0, 0.7831978, 0, -0.5334557, -14.541957, 0.8479476, -8.212355)
-instance_shader_parameters/nuance = Color(0.8705142, 0.8908542, 0.91119415, 1)
-
 [node name="Epicea76" parent="Arbres" unique_id=1631366678 instance=ExtResource("16_x3li7")]
 transform = Transform3D(0.8894528, 0, -0.40888786, 0, 0.9789359, 0, 0.40888786, 0, 0.8894528, -12.924708, 1.7934073, -14.820945)
 instance_shader_parameters/nuance = Color(1.1024815, 1.098448, 1.0944146, 1)
@@ -533,10 +481,6 @@ instance_shader_parameters/nuance = Color(0.99906856, 0.9809323, 0.96279603, 1)
 transform = Transform3D(0.3586039, 0, -0.8291756, 0, 0.9033986, 0, 0.8291756, 0, 0.3586039, -1.872829, 3.1929822, 31.862709)
 instance_shader_parameters/nuance = Color(0.9645682, 0.99922967, 1.0338912, 1)
 
-[node name="Feuillu80" parent="Arbres" unique_id=1517220618 instance=ExtResource("8_dalfp")]
-transform = Transform3D(1.1404146, 0, 0.30897883, 0, 1.1815301, 0, -0.30897883, 0, 1.1404146, -11.000414, 0.056197636, -6.5123825)
-instance_shader_parameters/nuance = Color(1.0894631, 1.0623968, 1.0353304, 1)
-
 [node name="Epicea81" parent="Arbres" unique_id=933203482 instance=ExtResource("16_x3li7")]
 transform = Transform3D(-0.11070804, 0, 0.79063517, 0, 0.7983484, 0, -0.79063517, 0, -0.11070804, -14.940886, 1.8325316, 32.78583)
 instance_shader_parameters/nuance = Color(0.9918904, 0.9707077, 0.94952506, 1)
@@ -544,10 +488,6 @@ instance_shader_parameters/nuance = Color(0.9918904, 0.9707077, 0.94952506, 1)
 [node name="Epicea82" parent="Arbres" unique_id=2135616583 instance=ExtResource("14_xnrsp")]
 transform = Transform3D(0.017403325, 0, 0.836268, 0, 0.8364491, 0, -0.836268, 0, 0.017403325, 16.244524, 1.4099576, 7.4336863)
 instance_shader_parameters/nuance = Color(1.0477268, 1.0505978, 1.0534688, 1)
-
-[node name="Epicea83" parent="Arbres" unique_id=1178920208 instance=ExtResource("12_6q6md")]
-transform = Transform3D(-0.6021032, 0, -0.5198243, 0, 0.7954531, 0, 0.5198243, 0, -0.6021032, 4.8806715, 1.6310328, -46.869762)
-instance_shader_parameters/nuance = Color(1.1282154, 1.1197255, 1.1112355, 1)
 
 [node name="Epicea84" parent="Arbres" unique_id=1202526613 instance=ExtResource("16_x3li7")]
 transform = Transform3D(-0.118914396, 0, -1.0581832, 0, 1.0648438, 0, 1.0581832, 0, -0.118914396, -27.487791, 2.113258, 18.135855)
@@ -568,10 +508,6 @@ instance_shader_parameters/nuance = Color(1.0125006, 1.0209044, 1.0293082, 1)
 [node name="Epicea88" parent="Arbres" unique_id=1427468080 instance=ExtResource("16_x3li7")]
 transform = Transform3D(-0.29866278, 0, 0.91195256, 0, 0.9596129, 0, -0.91195256, 0, -0.29866278, -45.78523, 2.3490522, -23.554413)
 instance_shader_parameters/nuance = Color(0.9302787, 0.9411388, 0.9519989, 1)
-
-[node name="Feuillu89" parent="Arbres" unique_id=1458649826 instance=ExtResource("10_70scp")]
-transform = Transform3D(-0.65469605, 0, -0.5570743, 0, 0.85962707, 0, 0.5570743, 0, -0.65469605, -1.7361699, 0.14634638, 13.360775)
-instance_shader_parameters/nuance = Color(0.9418611, 0.9122009, 0.88254076, 1)
 
 [node name="Epicea90" parent="Arbres" unique_id=1300469314 instance=ExtResource("16_x3li7")]
 transform = Transform3D(-1.1813133, 0, 0.088427335, 0, 1.1846182, 0, -0.088427335, 0, -1.1813133, 23.294083, 4.2441773, 4.6970186)
@@ -597,10 +533,6 @@ instance_shader_parameters/nuance = Color(0.933852, 0.922934, 0.912016, 1)
 transform = Transform3D(-0.7179179, 0, 0.56373936, 0, 0.9128024, 0, -0.56373936, 0, -0.7179179, 32.72978, 2.8807962, 12.429167)
 instance_shader_parameters/nuance = Color(0.94050103, 0.9691994, 0.9978978, 1)
 
-[node name="Feuillu96" parent="Arbres" unique_id=1434781198 instance=ExtResource("10_70scp")]
-transform = Transform3D(0.80480903, 0, 0.9507376, 0, 1.2456403, 0, -0.9507376, 0, 0.80480903, 0.6283132, 3.2003381, -40.704975)
-instance_shader_parameters/nuance = Color(0.9380895, 0.94808644, 0.9580834, 1)
-
 [node name="Epicea97" parent="Arbres" unique_id=407634752 instance=ExtResource("16_x3li7")]
 transform = Transform3D(-0.45785818, 0, 0.69797045, 0, 0.8347436, 0, -0.69797045, 0, -0.45785818, -8.706685, 2.0163584, -16.25304)
 instance_shader_parameters/nuance = Color(0.8574404, 0.88602954, 0.9146187, 1)
@@ -608,10 +540,6 @@ instance_shader_parameters/nuance = Color(0.8574404, 0.88602954, 0.9146187, 1)
 [node name="Feuillu98" parent="Arbres" unique_id=555540431 instance=ExtResource("10_70scp")]
 transform = Transform3D(1.1799097, 0, 0.09713871, 0, 1.1839015, 0, -0.09713871, 0, 1.1799097, 23.802757, 3.6786025, 0.2647562)
 instance_shader_parameters/nuance = Color(0.9843431, 1.0045372, 1.0247314, 1)
-
-[node name="Feuillu99" parent="Arbres" unique_id=803128282 instance=ExtResource("10_70scp")]
-transform = Transform3D(0.4904567, 0, -0.94974816, 0, 1.0689104, 0, 0.94974816, 0, 0.4904567, 14.47374, 1.3445078, -49.487045)
-instance_shader_parameters/nuance = Color(0.9552574, 0.9775173, 0.9997772, 1)
 
 [node name="Epicea100" parent="Arbres" unique_id=2132491352 instance=ExtResource("14_xnrsp")]
 transform = Transform3D(-0.24328868, 0, 0.98388886, 0, 1.0135219, 0, -0.98388886, 0, -0.24328868, 6.3329597, -0.014091494, -10.39029)
@@ -735,10 +663,6 @@ instance_shader_parameters/nuance = Color(0.92358065, 0.9063884, 0.88919616, 1)
 transform = Transform3D(-0.50890416, 0, -0.7636646, 0, 0.9176966, 0, 0.7636646, 0, -0.50890416, 6.783539, 2.6091902, -27.053892)
 instance_shader_parameters/nuance = Color(0.9421089, 0.9468281, 0.9515473, 1)
 
-[node name="Rocher20" parent="Rochers" unique_id=677600245 instance=ExtResource("20_avc4a")]
-transform = Transform3D(0.44292948, 0, 0.26649946, 0, 0.5169221, 0, -0.26649946, 0, 0.44292948, -18.521048, 1.0940807, -6.131663)
-instance_shader_parameters/nuance = Color(1.0737168, 1.0755901, 1.0774635, 1)
-
 [node name="Rocher21" parent="Rochers" unique_id=796326865 instance=ExtResource("18_1dw7t")]
 transform = Transform3D(-0.06708823, 0, 0.58266497, 0, 0.58651453, 0, -0.58266497, 0, -0.06708823, 24.516468, 3.9152167, 2.5306997)
 instance_shader_parameters/nuance = Color(0.9960888, 1.0343667, 1.0726446, 1)
@@ -763,10 +687,6 @@ instance_shader_parameters/nuance = Color(1.0786302, 1.0940579, 1.1094856, 1)
 transform = Transform3D(0.17546478, 0, 1.5516403, 0, 1.5615298, 0, -1.5516403, 0, 0.17546478, 17.534052, 3.3638854, 17.283144)
 instance_shader_parameters/nuance = Color(1.0529476, 1.0908885, 1.1288294, 1)
 
-[node name="Rocher27" parent="Rochers" unique_id=1836426312 instance=ExtResource("20_avc4a")]
-transform = Transform3D(-0.4638288, 0, 0.118318155, 0, 0.47868186, 0, -0.118318155, 0, -0.4638288, 33.508404, 2.2782626, -20.10283)
-instance_shader_parameters/nuance = Color(1.0287374, 1.0698576, 1.1109778, 1)
-
 [node name="Rocher28" parent="Rochers" unique_id=1569307445 instance=ExtResource("20_avc4a")]
 transform = Transform3D(0.9360288, 0, -0.1727808, 0, 0.95184195, 0, 0.1727808, 0, 0.9360288, 9.349738, 2.160959, 32.853138)
 instance_shader_parameters/nuance = Color(0.88860023, 0.9141759, 0.9397516, 1)
@@ -774,14 +694,6 @@ instance_shader_parameters/nuance = Color(0.88860023, 0.9141759, 0.9397516, 1)
 [node name="Rocher29" parent="Rochers" unique_id=441885322 instance=ExtResource("18_1dw7t")]
 transform = Transform3D(0.35890588, 0, 0.20365655, 0, 0.4126614, 0, -0.20365655, 0, 0.35890588, 25.550104, 3.8893075, 9.49941)
 instance_shader_parameters/nuance = Color(1.0772989, 1.0872213, 1.0971437, 1)
-
-[node name="Rocher30" parent="Rochers" unique_id=2109933054 instance=ExtResource("22_gwa3i")]
-transform = Transform3D(0.80344456, 0, 0.66777676, 0, 1.0447243, 0, -0.66777676, 0, 0.80344456, 1.523349, 2.0172155, 26.338303)
-instance_shader_parameters/nuance = Color(1.1366597, 1.0992194, 1.0617791, 1)
-
-[node name="Rocher31" parent="Rochers" unique_id=719397640 instance=ExtResource("18_1dw7t")]
-transform = Transform3D(0.5074004, 0, 0.18603194, 0, 0.5404286, 0, -0.18603194, 0, 0.5074004, -32.704037, 2.2854106, -19.210373)
-instance_shader_parameters/nuance = Color(1.0659782, 1.0827788, 1.0995795, 1)
 
 [node name="Rocher32" parent="Rochers" unique_id=2110094697 instance=ExtResource("18_1dw7t")]
 transform = Transform3D(-0.61047345, 0, 1.1854405, 0, 1.3333968, 0, -1.1854405, 0, -0.61047345, 44.2246, 3.412454, -6.035082)
@@ -795,14 +707,6 @@ instance_shader_parameters/nuance = Color(0.95545775, 0.92360306, 0.89174837, 1)
 transform = Transform3D(0.45601824, 0, 0.35658455, 0, 0.5788827, 0, -0.35658455, 0, 0.45601824, 15.16921, 2.4307077, -36.95991)
 instance_shader_parameters/nuance = Color(1.0785089, 1.0750257, 1.0715425, 1)
 
-[node name="Rocher35" parent="Rochers" unique_id=2141372241 instance=ExtResource("18_1dw7t")]
-transform = Transform3D(0.17714342, 0, -0.3797492, 0, 0.4190337, 0, 0.3797492, 0, 0.17714342, 3.7625597, 4.111778, 36.17183)
-instance_shader_parameters/nuance = Color(0.9013454, 0.9380622, 0.974779, 1)
-
-[node name="Rocher36" parent="Rochers" unique_id=1751931703 instance=ExtResource("20_avc4a")]
-transform = Transform3D(0.96145004, 0, 0.16336453, 0, 0.97523034, 0, -0.16336453, 0, 0.96145004, -17.153772, 1.6511363, -9.856832)
-instance_shader_parameters/nuance = Color(1.100754, 1.0693489, 1.0379438, 1)
-
 [node name="Rocher37" parent="Rochers" unique_id=1224578787 instance=ExtResource("20_avc4a")]
 transform = Transform3D(-0.8295853, 0, 1.3876747, 0, 1.6167414, 0, -1.3876747, 0, -0.8295853, 35.77674, 2.91021, 11.555713)
 instance_shader_parameters/nuance = Color(0.965624, 0.93167996, 0.89773595, 1)
@@ -815,10 +719,6 @@ instance_shader_parameters/nuance = Color(1.0813528, 1.0881628, 1.0949727, 1)
 transform = Transform3D(1.3384448, 0, 1.1511055, 0, 1.765355, 0, -1.1511055, 0, 1.3384448, -1.891875, 0.40424037, -13.9770775)
 instance_shader_parameters/nuance = Color(0.98632544, 1.0060892, 1.0258529, 1)
 
-[node name="Rocher40" parent="Rochers" unique_id=1006268557 instance=ExtResource("20_avc4a")]
-transform = Transform3D(0.13041984, 0, -1.1219213, 0, 1.1294763, 0, 1.1219213, 0, 0.13041984, -28.202417, 2.1976023, -17.626554)
-instance_shader_parameters/nuance = Color(1.0944103, 1.0953903, 1.0963703, 1)
-
 [node name="Rocher41" parent="Rochers" unique_id=231035136 instance=ExtResource("18_1dw7t")]
 transform = Transform3D(-0.08103912, 0, 0.915734, 0, 0.91931283, 0, -0.915734, 0, -0.08103912, -8.094696, -0.01857529, 8.86994)
 instance_shader_parameters/nuance = Color(1.1041697, 1.0732656, 1.0423614, 1)
@@ -830,10 +730,6 @@ instance_shader_parameters/nuance = Color(1.0288473, 1.0613039, 1.0937604, 1)
 [node name="Rocher43" parent="Rochers" unique_id=534724106 instance=ExtResource("18_1dw7t")]
 transform = Transform3D(-0.36257455, 0, -0.7640297, 0, 0.845696, 0, 0.7640297, 0, -0.36257455, 16.477093, 0.9923264, -0.6375627)
 instance_shader_parameters/nuance = Color(1.0205852, 1.0613204, 1.1020557, 1)
-
-[node name="Rocher44" parent="Rochers" unique_id=388108551 instance=ExtResource("18_1dw7t")]
-transform = Transform3D(-0.065003, 0, -0.6509088, 0, 0.65414655, 0, 0.6509088, 0, -0.065003, 30.430737, 2.5520225, -17.754406)
-instance_shader_parameters/nuance = Color(1.046287, 1.0277101, 1.0091332, 1)
 
 [node name="Rocher45" parent="Rochers" unique_id=183575773 instance=ExtResource("20_avc4a")]
 transform = Transform3D(0.10756272, 0, 0.4949535, 0, 0.5065064, 0, -0.4949535, 0, 0.10756272, 24.914034, 1.3764018, 23.445)
@@ -899,10 +795,6 @@ instance_shader_parameters/nuance = Color(1.0543789, 1.0689478, 1.0835167, 1)
 transform = Transform3D(1.6000596, 0, -0.06648252, 0, 1.6014402, 0, 0.06648252, 0, 1.6000596, 42.101276, 1.3297855, 9.246251)
 instance_shader_parameters/nuance = Color(1.0135947, 1.0226176, 1.0316404, 1)
 
-[node name="Rocher61" parent="Rochers" unique_id=1954699473 instance=ExtResource("18_1dw7t")]
-transform = Transform3D(0.18638143, 0, -0.57099426, 0, 0.6006434, 0, 0.57099426, 0, 0.18638143, -11.383099, 0.06915486, -5.567919)
-instance_shader_parameters/nuance = Color(0.99079096, 0.97927165, 0.96775234, 1)
-
 [node name="Rocher62" parent="Rochers" unique_id=275157864 instance=ExtResource("18_1dw7t")]
 transform = Transform3D(0.7275519, 0, -0.07349645, 0, 0.7312547, 0, 0.07349645, 0, 0.7275519, -17.053698, 3.147656, -39.947094)
 instance_shader_parameters/nuance = Color(0.89723617, 0.91470456, 0.93217295, 1)
@@ -915,10 +807,6 @@ instance_shader_parameters/nuance = Color(1.0037286, 0.9776315, 0.95153445, 1)
 transform = Transform3D(-1.013258, 0, 0.10002644, 0, 1.0181832, 0, -0.10002644, 0, -1.013258, -7.6978297, 0.4190559, -11.651511)
 instance_shader_parameters/nuance = Color(0.98368603, 0.9814162, 0.9791464, 1)
 
-[node name="Rocher65" parent="Rochers" unique_id=2142268580 instance=ExtResource("22_gwa3i")]
-transform = Transform3D(-0.84945995, 0, 0.90153456, 0, 1.2386875, 0, -0.90153456, 0, -0.84945995, -19.487148, 0.8660356, -6.1583657)
-instance_shader_parameters/nuance = Color(0.9979982, 0.9713079, 0.94461757, 1)
-
 [node name="Rocher66" parent="Rochers" unique_id=409284668 instance=ExtResource("20_avc4a")]
 transform = Transform3D(-0.4490315, 0, -0.21328986, 0, 0.49711353, 0, 0.21328986, 0, -0.4490315, -21.980942, 1.5930711, 3.726538)
 instance_shader_parameters/nuance = Color(0.9414571, 0.9365359, 0.9316147, 1)
@@ -926,14 +814,6 @@ instance_shader_parameters/nuance = Color(0.9414571, 0.9365359, 0.9316147, 1)
 [node name="Rocher67" parent="Rochers" unique_id=1689082097 instance=ExtResource("22_gwa3i")]
 transform = Transform3D(0.7273572, 0, -1.6224937, 0, 1.7780704, 0, 1.6224937, 0, 0.7273572, 20.104378, 2.6179087, -0.43065503)
 instance_shader_parameters/nuance = Color(1.045258, 1.0573896, 1.0695212, 1)
-
-[node name="Rocher68" parent="Rochers" unique_id=720019075 instance=ExtResource("22_gwa3i")]
-transform = Transform3D(-0.197316, 0, -0.47682446, 0, 0.51603794, 0, 0.47682446, 0, -0.197316, 14.193916, 0.43147874, -6.303259)
-instance_shader_parameters/nuance = Color(1.1263725, 1.0931165, 1.0598606, 1)
-
-[node name="Rocher69" parent="Rochers" unique_id=966352061 instance=ExtResource("18_1dw7t")]
-transform = Transform3D(0.4994946, 0, 1.781361, 0, 1.8500654, 0, -1.781361, 0, 0.4994946, 0.3197292, 1.8541664, 23.839882)
-instance_shader_parameters/nuance = Color(1.052614, 1.0793883, 1.1061625, 1)
 
 [node name="TroncCouche" parent="." unique_id=1269069740 instance=ExtResource("24_rhecc")]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, -5.6, 0, -2.4)
