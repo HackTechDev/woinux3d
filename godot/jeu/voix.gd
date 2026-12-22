@@ -10,8 +10,12 @@ extends AudioStreamPlayer3D
 	"surpris": preload("res://sons/voix_surpris.tres"),
 	"decu": preload("res://sons/voix_decu.tres"),
 	"ronflement": preload("res://sons/voix_ronflement.tres"),
+	"salut": preload("res://sons/voix_salut.tres"),
+	"fouille": preload("res://sons/voix_fouille.tres"),
 }
 @export var scene: NodePath = ^"../.."
+## Secondes entre la touche de salut et le petit cri (quand l'aileron se leve).
+@export var delai_salut := 0.25
 @export var fouille: NodePath = ^"../../Fouille"
 ## Distance a laquelle un oiseau qui s'envole le fait sursauter.
 @export var distance_surprise := 6.0
@@ -34,6 +38,11 @@ func _ready() -> void:
 	var f := get_node_or_null(fouille)
 	if f and f.has_signal("fouille_finie"):
 		f.fouille_finie.connect(func(trouve): if not trouve: dire("decu"))
+	if f and f.has_signal("fouille_commencee"):
+		f.fouille_commencee.connect(func(): dire("fouille", true))
+	var sc := get_node_or_null(scene)
+	if sc and sc.has_signal("salut"):
+		sc.salut.connect(func(): get_tree().create_timer(delai_salut).timeout.connect(dire.bind("salut", true)))
 	_brancher_oiseaux.call_deferred()
 
 

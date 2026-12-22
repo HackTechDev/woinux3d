@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://sons/voix_salut_1.wav" id="1_v"]
+[ext_resource type="AudioStream" path="res://sons/voix_salut_2.wav" id="2_v"]
+[ext_resource type="AudioStream" path="res://sons/voix_salut_3.wav" id="3_v"]
+
+[resource]
+random_pitch = 1.08
+streams_count = 3
+stream_0/stream = ExtResource("1_v")
+stream_1/stream = ExtResource("2_v")
+stream_2/stream = ExtResource("3_v")

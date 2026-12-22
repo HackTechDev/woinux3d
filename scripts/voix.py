@@ -1,6 +1,7 @@
 """Synthetise la voix de Woinux pour le jeu Godot : petits grognements de sanglier selon l'humeur,
 dans godot/sons/voix_<humeur>_<n>.wav : content (deux grognements qui montent), petit (un seul,
-bref), surpris (un cri qui monte vite), decu (un grognement qui descend) et ronflement.
+bref), surpris (un cri qui monte vite), decu (un grognement qui descend), ronflement, salut (petit
+cri joyeux qui monte et redescend) et fouille (reniflements et grognements du groin dans la terre).
 Mono, 44,1 kHz. Plusieurs variantes, que le jeu tire au hasard.
 
     python3 scripts/voix.py [dossier de sortie]
@@ -55,5 +56,19 @@ def ronflement(k):
 sortie=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','godot','sons')
 os.makedirs(sortie,exist_ok=True)
 for nom,f,n in [('content',content,3),('petit',petit,3),('surpris',surpris,3),('decu',decu,2),('ronflement',ronflement,2)]:
+    for k in range(n):ecrire(f(k),os.path.join(sortie,'voix_%s_%d.wav'%(nom,k+1)))
+# ajoutees ensuite (apres les autres, pour ne pas changer leurs tirages au hasard)
+def salut(k):
+    g=rng.uniform(.95,1.1)
+    return np.concatenate([grogne(.12,220*g,380*g,.25,((700,220,1),(1500,300,.8),(3000,500,.3))),
+        grogne(.16,380*g,300*g,.25,((700,220,1),(1500,300,.8),(3000,500,.3)))])
+def renifle(d):
+    t=temps(d);return bande(rng.normal(0,1,len(t)),900,5000)*np.sin(math.pi*t/d)**2*.6
+def fouille(k):
+    g=rng.uniform(.9,1.1);m=[]
+    for _ in range(3):m+=[renifle(rng.uniform(.07,.11)),silence(rng.uniform(.04,.08))]
+    m+=[grogne(.18,100*g,90*g,.8),silence(.08),renifle(.09),silence(.05),grogne(.14,95*g,110*g,.8)]
+    return np.concatenate(m)
+for nom,f,n in [('salut',salut,3),('fouille',fouille,3)]:
     for k in range(n):ecrire(f(k),os.path.join(sortie,'voix_%s_%d.wav'%(nom,k+1)))
 print('voix dans',os.path.normpath(sortie))

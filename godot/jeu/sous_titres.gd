@@ -15,6 +15,8 @@ extends Label
 	"petit": "[petit grognement]",
 	"surpris": "[Woinux pousse un cri de surprise]",
 	"decu": "[grognement déçu]",
+	"salut": "[Woinux pousse un petit cri joyeux]",
+	"fouille": "[Woinux renifle et grogne dans la terre]",
 	"ronflement": "[Woinux ronfle]",
 }
 @export var texte_oiseau := "[un oiseau s'envole]"

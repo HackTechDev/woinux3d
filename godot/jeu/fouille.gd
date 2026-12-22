@@ -29,6 +29,8 @@ var trous: Array[Vector3] = []
 var _rng := RandomNumberGenerator.new()
 ## Emis a la fin de chaque fouille : truffe trouvee ou non.
 signal fouille_finie(trouve: bool)
+## Woinux commence a fouiller.
+signal fouille_commencee
 
 var _en_cours := false  # le geste en cours est une fouille (pas une plantation)
 
@@ -42,6 +44,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("fouiller") and not event.is_echo():
 		if scene.faire_geste(animation):
 			_en_cours = true
+			fouille_commencee.emit()
 			get_viewport().set_input_as_handled()
 
 
