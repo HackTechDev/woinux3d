@@ -73,7 +73,8 @@ func _remplir() -> void:
 		_bouton(_tenues, t, texte, Partie.tenue == t, gagnee, func(): Partie.porter(t))
 	_bouton(_chapeaux, "", sans_chapeau, Partie.chapeau == "", true, func(): Partie.coiffer(""))
 	for c in g.chapeaux:
-		_bouton(_chapeaux, c, c, Partie.chapeau == c, true, func(): Partie.coiffer(c))
+		var permis: bool = g.chapeau_permis(c) if g.has_method("chapeau_permis") else true
+		_bouton(_chapeaux, c, c if permis else "%s  (au troc)" % c, Partie.chapeau == c, permis, func(): Partie.coiffer(c))
 	if garder != &"":
 		var b := find_child(garder, true, false) as Control
 		if b:

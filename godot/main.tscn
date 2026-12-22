@@ -46,6 +46,14 @@
 [ext_resource type="Script" path="res://jeu/glissade.gd" id="44_glissade"]
 [ext_resource type="Script" path="res://jeu/carnet.gd" id="45_carnet"]
 [ext_resource type="Script" path="res://jeu/espece.gd" id="47_espece"]
+[ext_resource type="PackedScene" path="res://jeu/objets/etal.tscn" id="48_etal"]
+[ext_resource type="PackedScene" path="res://interface/troc.tscn" id="49_menu_troc"]
+[ext_resource type="Script" path="res://jeu/offre.gd" id="50_offre"]
+[ext_resource type="Resource" path="res://jeu/troc/chapeau_paille.tres" id="o_chapeau_paille"]
+[ext_resource type="Resource" path="res://jeu/troc/lanterne.tres" id="o_lanterne"]
+[ext_resource type="Resource" path="res://jeu/troc/nichoir.tres" id="o_nichoir"]
+[ext_resource type="PackedScene" path="res://jeu/objets/nichoir.tscn" id="51_nichoir"]
+[ext_resource type="Script" path="res://jeu/lanterne.gd" id="52_lanterne"]
 [ext_resource type="PackedScene" path="res://interface/carnet.tscn" id="46_menu_carnet"]
 [ext_resource type="Resource" path="res://jeu/carnet/papillon.tres" id="e_papillon"]
 [ext_resource type="Resource" path="res://jeu/carnet/oiseau.tres" id="e_oiseau"]
@@ -240,6 +248,14 @@ script = ExtResource("22_traces")
 
 [node name="Roulants" parent="." instance=ExtResource("42_roulants")]
 
+[node name="Etal" parent="." instance=ExtResource("48_etal")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3, 2.07, -47.8)
+offres = Array[ExtResource("50_offre")]([ExtResource("o_chapeau_paille"), ExtResource("o_lanterne"), ExtResource("o_nichoir")])
+menu = NodePath("../Interface/Troc")
+
+[node name="Nichoir" parent="." instance=ExtResource("51_nichoir")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.51, 2.35, -13.07)
+
 [node name="Bauges" type="Node3D" parent="."]
 
 [node name="Bauge1" parent="Bauges" instance=ExtResource("39_bauge")]
@@ -322,6 +338,15 @@ script = ExtResource("44_glissade")
 scene = NodePath("../..")
 corps = NodePath("..")
 meteo = NodePath("../../Meteo")
+
+[node name="Lanterne" type="OmniLight3D" parent="Joueur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.1, 0.35)
+visible = false
+light_color = Color(1, 0.72, 0.38, 1)
+light_energy = 0.0
+shadow_enabled = false
+omni_range = 7.0
+script = ExtResource("52_lanterne")
 
 [node name="GardeRobe" type="Node" parent="Joueur"]
 script = ExtResource("9_garde_robe")
@@ -531,5 +556,7 @@ horizontal_alignment = 1
 [node name="GardeRobe" parent="Interface" instance=ExtResource("27_garde_robe")]
 
 [node name="Carnet" parent="Interface" instance=ExtResource("46_menu_carnet")]
+
+[node name="Troc" parent="Interface" instance=ExtResource("49_menu_troc")]
 
 [node name="Menu" parent="Interface" instance=ExtResource("28_menu")]

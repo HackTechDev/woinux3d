@@ -14,7 +14,15 @@ extends Node
 @export var chapeaux := {
 	"Casque gaulois": ["Tenue_Casque_gaulois"],
 	"Bonnet de Noël": ["Tenue_Bonnet_Noel"],
+	"Chapeau de paille": ["Tenue_Chapeau_paille"],
 }
+## Chapeaux qu'il faut d'abord obtenir au troc du village (Partie.objets).
+@export var chapeaux_a_gagner: PackedStringArray = ["Chapeau de paille"]
+
+
+## Le chapeau peut-il etre porte ?
+func chapeau_permis(c: String) -> bool:
+	return not chapeaux_a_gagner.has(c) or Partie.objets.has(c)
 
 
 func _ready() -> void:

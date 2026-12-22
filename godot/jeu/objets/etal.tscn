@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/etal.gd" id="1_etal"]
+[ext_resource type="Script" path="res://interaction.gd" id="2_interaction"]
+
+[sub_resource type="StandardMaterial3D" id="Material_bois"]
+albedo_color = Color(0.48, 0.33, 0.2, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Material_toile"]
+albedo_color = Color(0.78, 0.2, 0.16, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Material_toile_claire"]
+albedo_color = Color(0.95, 0.9, 0.8, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Material_chataigne"]
+albedo_color = Color(0.4, 0.22, 0.12, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Material_gland"]
+albedo_color = Color(0.6, 0.45, 0.2, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_plateau"]
+material = SubResource("Material_bois")
+size = Vector3(2.2, 0.08, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pied"]
+material = SubResource("Material_bois")
+size = Vector3(0.08, 0.9, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_poteau"]
+material = SubResource("Material_bois")
+size = Vector3(0.08, 2.3, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bande"]
+material = SubResource("Material_toile")
+size = Vector3(0.44, 0.03, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bande_claire"]
+material = SubResource("Material_toile_claire")
+size = Vector3(0.44, 0.03, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cagette"]
+material = SubResource("Material_bois")
+size = Vector3(0.5, 0.18, 0.4)
+
+[sub_resource type="SphereMesh" id="SphereMesh_chataigne"]
+material = SubResource("Material_chataigne")
+radius = 0.05
+height = 0.09
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_gland"]
+material = SubResource("Material_gland")
+radius = 0.04
+height = 0.1
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_table"]
+size = Vector3(2.3, 1.0, 1.0)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_portee"]
+height = 2.0
+radius = 2.0
+
+[node name="Etal" type="Node3D"]
+script = ExtResource("1_etal")
+
+[node name="Plateau" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_plateau")
+
+[node name="Pied1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0.45, -0.38)
+mesh = SubResource("BoxMesh_pied")
+
+[node name="Pied2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0.45, -0.38)
+mesh = SubResource("BoxMesh_pied")
+
+[node name="Pied3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0.45, 0.38)
+mesh = SubResource("BoxMesh_pied")
+
+[node name="Pied4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0.45, 0.38)
+mesh = SubResource("BoxMesh_pied")
+
+[node name="Poteau1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.15, -0.45)
+mesh = SubResource("BoxMesh_poteau")
+
+[node name="Poteau2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 1.15, -0.45)
+mesh = SubResource("BoxMesh_poteau")
+
+[node name="Auvent" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.94, -0.34, 0, 0.34, 0.94, 0, 2.2, 0.05)
+
+[node name="Bande1" type="MeshInstance3D" parent="Auvent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0, 0)
+mesh = SubResource("BoxMesh_bande")
+
+[node name="Bande2" type="MeshInstance3D" parent="Auvent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 0, 0)
+mesh = SubResource("BoxMesh_bande_claire")
+
+[node name="Bande3" type="MeshInstance3D" parent="Auvent"]
+mesh = SubResource("BoxMesh_bande")
+
+[node name="Bande4" type="MeshInstance3D" parent="Auvent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0, 0)
+mesh = SubResource("BoxMesh_bande_claire")
+
+[node name="Bande5" type="MeshInstance3D" parent="Auvent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 0, 0)
+mesh = SubResource("BoxMesh_bande")
+
+[node name="Cagette1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.03, 0.05)
+mesh = SubResource("BoxMesh_cagette")
+
+[node name="Chataignes" type="Node3D" parent="Cagette1"]
+
+[node name="C1" type="MeshInstance3D" parent="Cagette1/Chataignes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.1, 0.05)
+mesh = SubResource("SphereMesh_chataigne")
+
+[node name="C2" type="MeshInstance3D" parent="Cagette1/Chataignes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.1, -0.06)
+mesh = SubResource("SphereMesh_chataigne")
+
+[node name="C3" type="MeshInstance3D" parent="Cagette1/Chataignes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.1, 0.08)
+mesh = SubResource("SphereMesh_chataigne")
+
+[node name="Cagette2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.03, 0.05)
+mesh = SubResource("BoxMesh_cagette")
+
+[node name="Glands" type="Node3D" parent="Cagette2"]
+
+[node name="G1" type="MeshInstance3D" parent="Cagette2/Glands"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.1, 0.0)
+mesh = SubResource("SphereMesh_gland")
+
+[node name="G2" type="MeshInstance3D" parent="Cagette2/Glands"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.1, 0.07)
+mesh = SubResource("SphereMesh_gland")
+
+[node name="G3" type="MeshInstance3D" parent="Cagette2/Glands"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.1, -0.05)
+mesh = SubResource("SphereMesh_gland")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="Table" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.05)
+shape = SubResource("BoxShape3D_table")
+
+[node name="Interaction" type="Area3D" parent="."]
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_interaction")
+animation = "Saluer"
+invite = "troquer"
+
+[node name="Portee" type="CollisionShape3D" parent="Interaction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.6)
+shape = SubResource("CylinderShape3D_portee")

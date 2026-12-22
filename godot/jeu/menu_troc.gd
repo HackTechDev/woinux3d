@@ -1,0 +1,81 @@
+extends Control
+## Menu du troc (ouvert par un etal, jeu/etal.gd) : chaque offre, avec son prix ; « Échanger »
+## paie avec le panier et donne l'objet (Partie.objets). Le jeu ne repond plus aux commandes
+## tant que le menu est ouvert.
+
+@export var main: NodePath = ^"../.."
+@export var deja := "Déjà à vous"
+
+@onready var _liste: VBoxContainer = $Panneau/Contenu/Liste
+var _offres: Array[Offre] = []
+
+
+func _ready() -> void:
+	visible = false
+	$Panneau/Contenu/Fermer.pressed.connect(fermer)
+
+
+func ouvrir(offres: Array[Offre]) -> void:
+	_offres = offres
+	visible = true
+	var m := get_node_or_null(main)
+	if m:
+		m.commandes_bloquees = true
+	_remplir()
+	$Panneau/Contenu/Fermer.grab_focus()
+
+
+func fermer() -> void:
+	visible = false
+	var m := get_node_or_null(main)
+	if m:
+		m.commandes_bloquees = false
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and not event.is_echo() and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("interagir")):
+		fermer()
+		get_viewport().set_input_as_handled()
+
+
+func _partie() -> Node:
+	return get_tree().root.get_node("Partie")
+
+
+func echanger(o: Offre) -> bool:
+	var p := _partie()
+	if p.objets.has(o.objet) or not p.payer(o.prix()):
+		return false
+	p.objets.append(o.objet)
+	p.change.emit()
+	p.annoncer("Troc : %s !" % o.nom)
+	if visible:
+		_remplir()
+	return true
+
+
+func _remplir() -> void:
+	for n in _liste.get_children():
+		_liste.remove_child(n)
+		n.queue_free()
+	var p := _partie()
+	for o in _offres:
+		var titre := Label.new()
+		titre.text = "%s — %s" % [o.nom, o.prix_texte()]
+		_liste.add_child(titre)
+		var d := Label.new()
+		d.text = o.description
+		d.theme_type_variation = &"Discret"
+		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		d.custom_minimum_size.x = 380
+		_liste.add_child(d)
+		var b := Button.new()
+		var a: bool = p.objets.has(o.objet)
+		var assez := true
+		var prix := o.prix()
+		for k in prix:
+			assez = assez and p.panier.get(k, 0) >= prix[k]
+		b.text = deja if a else ("Échanger" if assez else "Pas assez dans le panier")
+		b.disabled = a or not assez
+		b.pressed.connect(func(): echanger(o))
+		_liste.add_child(b)

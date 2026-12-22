@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Offre" format=3]
+
+[ext_resource type="Script" path="res://jeu/offre.gd" id="1_offre"]
+
+[resource]
+script = ExtResource("1_offre")
+nom = "Nichoir"
+description = "Un nichoir à accrocher au chêne près de la mare : un couple de rouges-gorges viendra s'y installer."
+objet = "nichoir"
+glands = 8
+chataignes = 0
+truffes = 0

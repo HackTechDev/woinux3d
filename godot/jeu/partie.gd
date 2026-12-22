@@ -23,6 +23,8 @@ var chapeau := ""
 ## Heure de la partie (0 a 24 ; negative : pas encore fixee par le noeud Journee).
 var heure := -1.0
 var lucioles := 0
+## Objets obtenus au troc du village (Offre.objet).
+var objets: PackedStringArray = []
 ## Especes photographiees pour le carnet de nature (noms des fichiers de jeu/carnet/).
 var carnet: PackedStringArray = []
 ## Records, gardes d'une partie a l'autre dans user://records.cfg : temps de la course aux fanions
@@ -50,6 +52,7 @@ func reinitialiser() -> void:
 	heure = -1.0
 	lucioles = 0
 	carnet = PackedStringArray()
+	objets = PackedStringArray()
 	change.emit()
 
 
@@ -106,3 +109,14 @@ func attraper_luciole() -> void:
 
 func annoncer(texte: String) -> void:
 	annonce.emit(texte)
+
+
+## Paie un prix en glands, chataignes et truffes du panier ; renvoie false (sans rien prendre) s'il n'y en a pas assez.
+func payer(prix: Dictionary) -> bool:
+	for k in prix:
+		if panier.get(k, 0) < prix[k]:
+			return false
+	for k in prix:
+		panier[k] = panier.get(k, 0) - prix[k]
+	change.emit()
+	return true

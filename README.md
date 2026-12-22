@@ -83,7 +83,7 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | Échap | menu : Jouer (ou Continuer), Nouvelle partie, Spectacle, Commandes, Réglages, Quitter |
 | M | changer le temps : pluie, brume, neige, beau temps |
 | R | Spectacle en rythme (← ↓ ↑ → en mesure ; R de nouveau pour arrêter) |
-| E | agir, près d'un objet : renifler une amanite, s'asseoir sur la souche, lire le panneau, faire des ronds dans la mare, se rouler dans la bauge |
+| E | agir, près d'un objet : renifler une amanite, s'asseoir sur la souche, lire le panneau, faire des ronds dans la mare, se rouler dans la bauge, troquer à l'étal du village |
 | Q / D | tourner à gauche / à droite |
 | ← / → | faire tourner la caméra autour de Woinux |
 | ↑ / ↓ | monter / baisser la caméra |
@@ -126,6 +126,7 @@ Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme aill
 - **Glissades** : avec C, Woinux se jette à plat ventre comme un manchot et glisse en suivant la pente : très loin sur la neige, à peine sur l'herbe. On le dirige avec Q et D ; il se relève quand il s'arrête ou bute, ou avec C ou S. Élan, frottements, vitesse maximale et virage se règlent sur le nœud `Joueur/Glissade` ([`jeu/glissade.gd`](godot/jeu/glissade.gd)).
 - **Compagnon** : quand Tux traverse la clairière, saluez-le (touche 2) : il devient le compagnon de Woinux et le suit. De temps en temps, près d'un chêne, il flaire une truffe et fait signe de l'aileron à l'endroit ; en y fouillant (F), Woinux la trouve à coup sûr. À la tombée du jour (19 h 30), Tux rentre au village. Distances, vitesses, intervalle du flair et heure du retour se règlent dans le groupe *Compagnon* du nœud `Animaux/Tux`.
 - **Carnet de nature** : chaque photo (F12) ajoute au carnet les animaux, plantes et champignons visibles, assez près ; N ouvre le carnet, avec une courte fiche par espèce photographiée et des « ??? » pour les autres. Chaque espèce est une ressource de `jeu/carnet/` (nom, fiche, début du nom des nœuds qui la représentent), listée sur le nœud `Carnet` ; le carnet est gardé dans la sauvegarde.
+- **Troc au village** : au village, près du puits, un étal (E : troquer) échange le contenu du panier contre un chapeau de paille (2 truffes, ensuite dans la garde-robe), une lanterne qui éclaire Woinux la nuit (6 châtaignes) et un nichoir accroché au chêne au nord de la mare, où s'installent deux rouges-gorges (8 glands). Chaque offre est une ressource de `jeu/troc/` (nom, description, prix, objet obtenu), listée sur le nœud `Etal` ; les objets obtenus sont gardés dans la sauvegarde. Le chapeau de paille est fait dans Godot, dans `personnage/woinux.tscn`.
 
 **Tout se modifie dans l'éditeur Godot :**
 
