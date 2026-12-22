@@ -18,7 +18,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 theme = ExtResource("1_sj848")
 script = ExtResource("2_uwb57")
-commandes = Array[PackedStringArray]([PackedStringArray("avancer", "avancer"), PackedStringArray("reculer", "reculer"), PackedStringArray("tourner_gauche", "tourner à gauche"), PackedStringArray("tourner_droite", "tourner à droite"), PackedStringArray("courir", "courir (maintenir)"), PackedStringArray("sauter", "sauter"), PackedStringArray("interagir", "renifler, lire, s\'asseoir..."), PackedStringArray("fouiller", "fouiller la terre"), PackedStringArray("danser", "Spectacle en rythme"), PackedStringArray("meteo", "changer le temps"), PackedStringArray("garde_robe", "garde-robe"), PackedStringArray("mouvement_2", "saluer"), PackedStringArray("photo", "photo (sans l\'interface)"), PackedStringArray("camera_gauche", "caméra à gauche"), PackedStringArray("camera_droite", "caméra à droite"), PackedStringArray("camera_monter", "caméra plus haut"), PackedStringArray("camera_baisser", "caméra plus bas"), PackedStringArray("camera_souris", "tourner la caméra (maintenir)"), PackedStringArray("camera_approcher", "zoom"), PackedStringArray("pause", "pause"), PackedStringArray("menu", "ce menu")])
+commandes = Array[PackedStringArray]([PackedStringArray("avancer", "avancer"), PackedStringArray("reculer", "reculer"), PackedStringArray("tourner_gauche", "tourner à gauche"), PackedStringArray("tourner_droite", "tourner à droite"), PackedStringArray("courir", "courir (maintenir)"), PackedStringArray("sauter", "sauter"), PackedStringArray("interagir", "renifler, lire, s\'asseoir..."), PackedStringArray("fouiller", "fouiller la terre"), PackedStringArray("glisser", "glisser sur le ventre"), PackedStringArray("planter", "planter un gland"), PackedStringArray("danser", "Spectacle en rythme"), PackedStringArray("meteo", "changer le temps"), PackedStringArray("garde_robe", "garde-robe"), PackedStringArray("carnet", "carnet de nature"), PackedStringArray("carte", "carte de la forêt"), PackedStringArray("mouvement_2", "saluer"), PackedStringArray("photo", "photo (sans l\'interface)"), PackedStringArray("camera_gauche", "caméra à gauche"), PackedStringArray("camera_droite", "caméra à droite"), PackedStringArray("camera_monter", "caméra plus haut"), PackedStringArray("camera_baisser", "caméra plus bas"), PackedStringArray("camera_souris", "tourner la caméra (maintenir)"), PackedStringArray("camera_approcher", "zoom"), PackedStringArray("pause", "pause"), PackedStringArray("menu", "ce menu")])
 
 [node name="Voile" type="TextureRect" parent="." unique_id=1894243627]
 layout_mode = 0
@@ -104,7 +104,13 @@ layout_mode = 2
 theme_type_variation = &"Titre"
 text = "Commandes"
 
-[node name="Liste" type="GridContainer" parent="Commandes/Contenu" unique_id=1601492530]
+[node name="Defilement" type="ScrollContainer" parent="Commandes/Contenu"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Liste" type="GridContainer" parent="Commandes/Contenu/Defilement" unique_id=1601492530]
 layout_mode = 2
 theme_override_constants/h_separation = 18
 theme_override_constants/v_separation = 4
@@ -113,7 +119,12 @@ columns = 4
 [node name="Note" type="Label" parent="Commandes/Contenu" unique_id=1718728502]
 layout_mode = 2
 theme_type_variation = &"Discret"
-text = "Toutes les touches se changent dans Projet > Paramètres du projet > Contrôles."
+text = "Cliquez sur une touche puis appuyez sur la nouvelle (Échap : annuler).
+Celles d'origine sont dans Projet > Paramètres du projet > Contrôles."
+
+[node name="Retablir" type="Button" parent="Commandes/Contenu"]
+layout_mode = 2
+text = "Rétablir les touches"
 
 [node name="Retour" type="Button" parent="Commandes/Contenu" unique_id=1559918263]
 layout_mode = 2

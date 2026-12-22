@@ -220,8 +220,15 @@ func _menu(theme: Theme) -> Control:
 	grille.columns = 4
 	grille.add_theme_constant_override("h_separation", 18)
 	grille.add_theme_constant_override("v_separation", 4)
-	c.add_child(grille)
-	_label(c, "Note", "Toutes les touches se changent dans Projet > Paramètres du projet > Contrôles.", "Discret")
+	var defil := ScrollContainer.new()  # la liste defile : elle ne tient pas toujours a l'ecran
+	defil.name = "Defilement"
+	defil.custom_minimum_size.y = 400
+	defil.follow_focus = true
+	defil.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	c.add_child(defil)
+	defil.add_child(grille)
+	_label(c, "Note", "Cliquez sur une touche puis appuyez sur la nouvelle (Échap : annuler).\nCelles d'origine sont dans Projet > Paramètres du projet > Contrôles.", "Discret")
+	_bouton(c, "Retablir", "Rétablir les touches")
 	_bouton(c, "Retour", "Retour")
 	_succes(r)
 	_reglages(r)

@@ -36,8 +36,14 @@ const NOMS_QUALITE := ["Basse", "Moyenne", "Haute"]
 var _instances := {}  # nombre d'origine des touffes de chaque MultiMesh
 
 
+## Touches changees dans le menu : action -> code de touche (les autres gardent celles des
+## Controles du projet).
+var touches := {}
+
+
 func _ready() -> void:
 	charger()
+	appliquer_touches()
 	appliquer.call_deferred()
 
 
@@ -51,6 +57,10 @@ func charger() -> void:
 	qualite = c.get_value("image", "qualite", qualite)
 	plein_ecran = c.get_value("image", "plein_ecran", plein_ecran)
 	sensibilite = c.get_value("camera", "sensibilite", sensibilite)
+	touches = {}
+	if c.has_section("touches"):
+		for a in c.get_section_keys("touches"):
+			touches[a] = c.get_value("touches", a)
 
 
 func enregistrer() -> void:
@@ -59,7 +69,56 @@ func enregistrer() -> void:
 	c.set_value("image", "qualite", qualite)
 	c.set_value("image", "plein_ecran", plein_ecran)
 	c.set_value("camera", "sensibilite", sensibilite)
+	for a in touches:
+		c.set_value("touches", a, touches[a])
 	c.save(fichier)
+
+
+## Donne la touche « code » a l'action : elle remplace ses touches de clavier (souris et manette
+## restent). L'action qui avait deja cette touche la perd.
+func changer_touche(action: String, code: Key) -> void:
+	for a in touches.keys():
+		if touches[a] == code and a != action:
+			touches.erase(a)
+	for a in InputMap.get_actions():
+		if a != action and not String(a).begins_with("ui_"):
+			for e in InputMap.action_get_events(a):
+				if e is InputEventKey and _code(e) == code:
+					InputMap.action_erase_event(a, e)
+	touches[action] = code
+	appliquer_touches()
+	enregistrer()
+
+
+## Remet les touches des Controles du projet.
+func retablir_touches() -> void:
+	touches = {}
+	InputMap.load_from_project_settings()
+	enregistrer()
+	_touches_changees()
+
+
+func appliquer_touches() -> void:
+	for a in touches:
+		if not InputMap.has_action(a):
+			continue
+		for e in InputMap.action_get_events(a):
+			if e is InputEventKey:
+				InputMap.action_erase_event(a, e)
+		var k := InputEventKey.new()
+		k.keycode = touches[a]
+		InputMap.action_add_event(a, k)
+	_touches_changees()
+
+
+func _touches_changees() -> void:
+	var m := get_node_or_null(main)
+	if m and m.get("aide_automatique") and m.has_method("_aide") and m.get("aide"):
+		m.aide.text = m._aide()
+
+
+static func _code(e: InputEventKey) -> Key:
+	return e.keycode if e.keycode != KEY_NONE else e.physical_keycode
 
 
 ## Change un reglage (volume, qualite, sensibilite, plein_ecran), l'applique et l'enregistre.

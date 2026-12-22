@@ -23,7 +23,9 @@ extends Control
 	["avancer", "avancer"], ["reculer", "reculer"], ["tourner_gauche", "tourner à gauche"],
 	["tourner_droite", "tourner à droite"], ["courir", "courir (maintenir)"], ["sauter", "sauter"],
 	["interagir", "renifler, lire, s'asseoir..."], ["fouiller", "fouiller la terre"],
+	["glisser", "glisser sur le ventre"], ["planter", "planter un gland"],
 	["danser", "Spectacle en rythme"], ["meteo", "changer le temps"], ["garde_robe", "garde-robe"],
+	["carnet", "carnet de nature"], ["carte", "carte de la forêt"],
 	["mouvement_2", "saluer"], ["photo", "photo (sans l'interface)"], ["camera_gauche", "caméra à gauche"], ["camera_droite", "caméra à droite"],
 	["camera_monter", "caméra plus haut"], ["camera_baisser", "caméra plus bas"],
 	["camera_souris", "tourner la caméra (maintenir)"], ["camera_approcher", "zoom"],
@@ -31,7 +33,7 @@ extends Control
 ]
 
 @onready var _choix: Control = $Choix
-@onready var _liste: GridContainer = $Commandes/Contenu/Liste
+@onready var _liste: GridContainer = $Commandes/Contenu/Defilement/Liste
 
 
 func _ready() -> void:
@@ -41,6 +43,7 @@ func _ready() -> void:
 	$Choix/Quitter.pressed.connect(quitter)
 	$Choix/Nouvelle.pressed.connect(nouvelle_partie)
 	$Commandes/Contenu/Retour.pressed.connect(_retour)
+	$Commandes/Contenu/Retablir.pressed.connect(retablir_touches)
 	$Choix/Reglages.pressed.connect(montrer_reglages)
 	$Choix/Succes.pressed.connect(montrer_succes)
 	$Succes/Contenu/Retour.pressed.connect(_retour)
@@ -120,7 +123,21 @@ func spectacle() -> void:
 		m.jouer_spectacle()
 
 
+## Les commandes : chaque touche est un bouton ; le presser puis appuyer sur une autre touche la
+## change (Echap annule). « Retablir les touches » remet celles des Controles du projet.
 func montrer_commandes() -> void:
+	_remplir_commandes()
+	_choix.visible = false
+	$Commandes.visible = true
+	$Commandes/Contenu/Retour.grab_focus()
+
+
+var _attend: Button = null  # bouton dont on attend la nouvelle touche
+
+
+func _remplir_commandes() -> void:
+	var garder := _attend.name if _attend else &""
+	_attend = null
 	for c in _liste.get_children():
 		_liste.remove_child(c)
 		c.queue_free()
@@ -128,18 +145,51 @@ func montrer_commandes() -> void:
 	for c in commandes:
 		if not InputMap.has_action(c[0]):
 			continue
-		var t := Label.new()
+		var t := Button.new()
+		t.name = "Touche_" + c[0]
 		t.text = m._touche(c[0]) if m and m.has_method("_touche") else c[0]
-		t.theme_type_variation = "Titre"
-		t.add_theme_font_size_override("font_size", 20)
-		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		t.custom_minimum_size.x = 110
+		t.tooltip_text = "Changer la touche"
+		var action: String = c[0]
+		t.pressed.connect(func(): _attendre(t, action))
 		_liste.add_child(t)
 		var l := Label.new()
 		l.text = c[1]
 		_liste.add_child(l)
-	_choix.visible = false
-	$Commandes.visible = true
-	$Commandes/Contenu/Retour.grab_focus()
+	if garder != &"":
+		var b := _liste.get_node_or_null(NodePath(garder)) as Button
+		if b:
+			b.grab_focus()
+
+
+func _attendre(b: Button, action: String) -> void:
+	if _attend:
+		_remplir_commandes()
+	_attend = b
+	b.set_meta("action", action)
+	b.text = "…"
+
+
+func _input(event: InputEvent) -> void:
+	if _attend == null or not (event is InputEventKey) or not event.pressed or event.is_echo():
+		return
+	get_viewport().set_input_as_handled()
+	var k := event as InputEventKey
+	var code := k.keycode if k.keycode != KEY_NONE else k.physical_keycode
+	var b := _attend
+	if code != KEY_ESCAPE:
+		var r := get_node_or_null(reglages)
+		if r and r.has_method("changer_touche"):
+			r.changer_touche(b.get_meta("action"), code)
+	_attend = b  # pour lui rendre le focus
+	_remplir_commandes()
+
+
+func retablir_touches() -> void:
+	var r := get_node_or_null(reglages)
+	if r and r.has_method("retablir_touches"):
+		r.retablir_touches()
+	_remplir_commandes()
 
 
 func montrer_reglages() -> void:
