@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://jeu/chasse_lucioles.gd" id="12_lucioles"]
 [ext_resource type="PackedScene" path="res://jeu/course.tscn" id="13_course"]
 [ext_resource type="Script" path="res://jeu/spectacle_rythme.gd" id="14_rythme"]
+[ext_resource type="Script" path="res://jeu/ciel.gd" id="15_ciel"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -59,6 +60,18 @@ outline_color = Color(1, 1, 1, 0.8)
 font_size = 30
 outline_size = 8
 outline_color = Color(0.1, 0.08, 0.05, 0.85)
+
+[sub_resource type="Gradient" id="Gradient_soleil"]
+offsets = PackedFloat32Array(0.0, 0.2417, 0.3125, 0.4167, 0.6667, 0.7917, 0.85, 1.0)
+colors = PackedColorArray(0.6, 0.7, 1, 1, 1, 0.45, 0.25, 1, 1, 0.8, 0.6, 1, 1, 0.96, 0.88, 1, 1, 0.93, 0.8, 1, 1, 0.7, 0.45, 1, 1, 0.42, 0.22, 1, 0.6, 0.7, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_haut"]
+offsets = PackedFloat32Array(0.0, 0.2167, 0.2708, 0.375, 0.7292, 0.8167, 0.8667, 0.9083, 1.0)
+colors = PackedColorArray(0.015, 0.025, 0.07, 1, 0.02, 0.03, 0.09, 1, 0.22, 0.3, 0.55, 1, 0.24, 0.44, 0.78, 1, 0.24, 0.44, 0.78, 1, 0.26, 0.3, 0.55, 1, 0.07, 0.07, 0.2, 1, 0.015, 0.025, 0.07, 1, 0.015, 0.025, 0.07, 1)
+
+[sub_resource type="Gradient" id="Gradient_horizon"]
+offsets = PackedFloat32Array(0.0, 0.2167, 0.2625, 0.3542, 0.7292, 0.8167, 0.8583, 0.9, 1.0)
+colors = PackedColorArray(0.04, 0.06, 0.12, 1, 0.05, 0.06, 0.13, 1, 0.95, 0.6, 0.42, 1, 0.62, 0.71, 0.8, 1, 0.62, 0.71, 0.8, 1, 1, 0.55, 0.3, 1, 0.45, 0.2, 0.22, 1, 0.04, 0.06, 0.12, 1, 0.04, 0.06, 0.12, 1)
 
 [node name="Scene" type="Node3D"]
 script = ExtResource("1_main")
@@ -106,6 +119,18 @@ light_energy = 1.1
 shadow_enabled = true
 shadow_blur = 2.0
 directional_shadow_max_distance = 25.0
+
+[node name="Lune" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 6, 0)
+light_color = Color(0.6, 0.72, 1, 1)
+light_energy = 0.0
+visible = false
+
+[node name="Ciel" type="Node" parent="."]
+script = ExtResource("15_ciel")
+couleur_soleil = SubResource("Gradient_soleil")
+ciel_haut = SubResource("Gradient_haut")
+ciel_horizon = SubResource("Gradient_horizon")
 
 [node name="Appoint" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.6585, -0.26504, 0.70436, 0, 0.93593, 0.35218, -0.75258, -0.23191, 0.61632, 4, 2, 3.5)

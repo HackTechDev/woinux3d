@@ -96,6 +96,7 @@ Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme aill
 - **Chasse aux lucioles** : l'heure tourne (affichée en haut à droite) ; il faut attraper dix lucioles avant 21 h. Elles s'écartent quand Woinux approche, et les plus hautes s'attrapent en sautant. Le nœud `Journee` règle l'heure de départ et la vitesse du temps, `ChasseLucioles` le nombre de lucioles, l'objectif et l'heure de la nuit.
 - **Course contre la montre** : neuf fanions font une boucle dans la forêt. Le chrono part au fanion *Départ* ; le prochain fanion à franchir est orange, sous un rayon de lumière. Le meilleur temps est gardé d'une partie à l'autre. Dans `jeu/course.tscn`, ajouter, déplacer ou réordonner les fanions change le parcours (`outils/placer_course.gd` le recrée).
 - **Spectacle en rythme** : avec R, Woinux danse le Spectacle et des notes descendent vers une ligne ; il faut presser la flèche indiquée au bon moment, sur les pas, les sauts et les gestes. Les points et le record s'affichent à la fin. Les instants et les touches des notes se modifient dans le nœud `Interface/Rythme`.
+- **Jour et nuit** : le soleil se lève vers 6 h à l'est et se couche vers 20 h 30 à l'ouest ; le ciel rougit au couchant, puis les étoiles, la lune et les lucioles s'allument. Le nœud `Ciel` règle les heures, la hauteur du soleil et les degrés de couleur du ciel et de la lumière (un dégradé de minuit à minuit, modifiable dans l'inspecteur) ; *arretee* dans `Journee` fige l'heure.
 
 **Tout se modifie dans l'éditeur Godot :**
 
