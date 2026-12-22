@@ -19,7 +19,7 @@ enum Saut { AUCUN, ELAN, VOL, RECEPTION }
 const ACTIONS_MOUVEMENTS := ["mouvement_1", "mouvement_2", "mouvement_3", "mouvement_4"]
 ## Libelles de l'aide, par action ; la touche est lue dans les Controles.
 const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "courir"],
-	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["interagir", "agir"], ["fouiller", "fouiller"]]
+	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["interagir", "agir"], ["fouiller", "fouiller"], ["danser", "danser"]]
 const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_monter", ""], ["camera_baisser", ""],
 	["camera_souris", ""], ["camera_approcher", "caméra"]]
 
@@ -137,6 +137,8 @@ var place_debout := Vector3.ZERO  # ou il se tenait avant de s'asseoir
 var pente := 0.0  # montee par unite de distance, droit devant Woinux (negative en descente)
 var devers := 0.0  # montee par unite de distance, vers sa gauche
 var geste := ""  # animation jouee sur place a la demande d'un autre noeud (fouiller...)
+## Un autre noeud (Spectacle en rythme, menu...) prend les touches : Woinux et la camera n'y obeissent plus.
+var commandes_bloquees := false
 
 
 func _ready() -> void:
@@ -185,8 +187,8 @@ func _aide() -> String:
 
 
 func _physics_process(delta: float) -> void:
-	var marche := Input.get_axis("reculer", "avancer")
-	var tourne := Input.get_axis("tourner_droite", "tourner_gauche")
+	var marche := 0.0 if commandes_bloquees else Input.get_axis("reculer", "avancer")
+	var tourne := 0.0 if commandes_bloquees else Input.get_axis("tourner_droite", "tourner_gauche")
 	var course := Input.is_action_pressed("courir") and marche > 0.0
 	var proche := _proche() if zone == null and geste == "" and saut == Saut.AUCUN else null
 	invite.text = "%s : %s" % [_touche("interagir"), proche.invite] if proche else ""
@@ -330,7 +332,7 @@ func _finir_interaction() -> void:
 ## Joue une animation sur place, Woinux immobile, jusqu'a sa fin ou jusqu'a ce qu'on le fasse bouger.
 ## Renvoie false s'il est occupe (en l'air, en pause, deja en train d'agir).
 func faire_geste(nom: String) -> bool:
-	if zone or geste != "" or saut != Saut.AUCUN or en_pause or not anim.has_animation(nom):
+	if commandes_bloquees or zone or geste != "" or saut != Saut.AUCUN or en_pause or not anim.has_animation(nom):
 		return false
 	mode = Mode.LIBRE
 	allure = 0.0
@@ -342,7 +344,7 @@ func faire_geste(nom: String) -> bool:
 
 ## Woinux est libre d'agir : ni en l'air, ni assis, ni en plein geste.
 func disponible() -> bool:
-	return zone == null and geste == "" and saut == Saut.AUCUN and not en_pause
+	return not commandes_bloquees and zone == null and geste == "" and saut == Saut.AUCUN and not en_pause
 
 
 func _commencer_saut() -> void:
@@ -379,9 +381,10 @@ func _cadence(delta: float) -> void:
 
 
 func _camera(delta: float) -> void:
-	camera_angle += Input.get_axis("camera_gauche", "camera_droite") * deg_to_rad(camera_rotation) * delta
-	camera_hauteur = clampf(camera_hauteur + Input.get_axis("camera_baisser", "camera_monter") * camera_montee * delta,
-		camera_hauteur_min, camera_hauteur_max)
+	if not commandes_bloquees:
+		camera_angle += Input.get_axis("camera_gauche", "camera_droite") * deg_to_rad(camera_rotation) * delta
+		camera_hauteur = clampf(camera_hauteur + Input.get_axis("camera_baisser", "camera_monter") * camera_montee * delta,
+			camera_hauteur_min, camera_hauteur_max)
 	var cible := joueur.position + Vector3(sin(camera_angle) * camera_distance, camera_hauteur,
 		cos(camera_angle) * camera_distance)
 	# jamais sous le sol : rayon vertical sur la couche 2, celle du relief
@@ -453,7 +456,7 @@ func _fini(nom: StringName) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_echo():
+	if event.is_echo() or commandes_bloquees:
 		return
 	if _souris(event):
 		return
@@ -503,6 +506,25 @@ func _souris(event: InputEvent) -> bool:
 		camera_distance = d
 		return true
 	return false
+
+
+## Remet Woinux au centre, face a la camera, et lance le Spectacle avec sa musique, une fois.
+func jouer_spectacle() -> void:
+	_reprendre()
+	mode = Mode.SEUL
+	seul = animation_musicale
+	sens = 1.0
+	joueur.position = Vector3.ZERO
+	joueur.velocity = Vector3.ZERO
+	joueur.rotation.y = 0.0
+	_jouer(animation_musicale)
+
+
+## Fin d'un spectacle lance par jouer_spectacle : Woinux revient au repos, libre.
+func arreter_spectacle() -> void:
+	son.stop()
+	mode = Mode.LIBRE
+	_jouer(animation_arret)
 
 
 func _reprendre() -> void:

@@ -23,25 +23,28 @@ var chapeau := ""
 ## Heure de la partie (0 a 24 ; negative : pas encore fixee par le noeud Journee).
 var heure := -1.0
 var lucioles := 0
-## Meilleur temps de la course aux fanions, en secondes (0 : pas encore couru), garde d'une partie
-## a l'autre dans user://records.cfg.
-var record_course := 0.0
+## Records, gardes d'une partie a l'autre dans user://records.cfg : temps de la course aux fanions
+## (en secondes, le plus petit gagne), points du Spectacle en rythme (le plus grand gagne). 0 : aucun.
+var records := {"course": 0.0, "rythme": 0.0}
 const RECORDS := "user://records.cfg"
 
 
 func _ready() -> void:
 	var c := ConfigFile.new()
 	if c.load(RECORDS) == OK:
-		record_course = c.get_value("course", "record", 0.0)
+		for k in records:
+			records[k] = c.get_value(k, "record", 0.0)
 
 
-func battre_record(temps: float) -> bool:
-	if record_course > 0.0 and temps >= record_course:
+## Enregistre valeur si elle bat le record (plus petite si plus_petit, sinon plus grande).
+func battre_record(cle: String, valeur: float, plus_petit := true) -> bool:
+	var r: float = records.get(cle, 0.0)
+	if r > 0.0 and (valeur >= r if plus_petit else valeur <= r):
 		return false
-	record_course = temps
+	records[cle] = valeur
 	var c := ConfigFile.new()
 	c.load(RECORDS)
-	c.set_value("course", "record", temps)
+	c.set_value(cle, "record", valeur)
 	c.save(RECORDS)
 	change.emit()
 	return true

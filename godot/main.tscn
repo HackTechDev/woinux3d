@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://jeu/journee.gd" id="11_journee"]
 [ext_resource type="Script" path="res://jeu/chasse_lucioles.gd" id="12_lucioles"]
 [ext_resource type="PackedScene" path="res://jeu/course.tscn" id="13_course"]
+[ext_resource type="Script" path="res://jeu/spectacle_rythme.gd" id="14_rythme"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -175,6 +176,16 @@ offset_bottom = 140.0
 grow_horizontal = 0
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 2
+
+[node name="Rythme" type="Control" parent="Interface"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("14_rythme")
 
 [node name="Annonce" type="Label" parent="Interface"]
 anchors_preset = 5

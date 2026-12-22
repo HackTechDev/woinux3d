@@ -1,6 +1,6 @@
 extends Node3D
 ## Course contre la montre : franchir les fanions enfants dans l'ordre (de haut en bas dans la scene).
-## Le chrono part au premier et s'arrete au dernier ; le meilleur temps est garde (Partie.record_course).
+## Le chrono part au premier et s'arrete au dernier ; le meilleur temps est garde (Partie.records.course).
 ## Ajouter, deplacer ou reordonner des fanions dans l'editeur change le parcours.
 
 ## Etiquette du chrono (vide : aucune).
@@ -55,8 +55,8 @@ func _franchi(f: Fanion) -> void:
 
 func _arrivee() -> void:
 	en_course = false
-	var record: float = Partie.record_course
-	if Partie.battre_record(chrono):
+	var record: float = Partie.records["course"]
+	if Partie.battre_record("course", chrono):
 		Partie.annoncer("Nouveau record : %s !" % temps(chrono))
 	else:
 		Partie.annoncer("Arrivée en %s (record %s)" % [temps(chrono), temps(record)])
@@ -69,8 +69,8 @@ func _afficher() -> void:
 	if not l:
 		return
 	var t := "Course %s" % temps(chrono) if en_course else "Course : au fanion Départ"
-	if Partie.record_course > 0.0:
-		t += "   record %s" % temps(Partie.record_course)
+	if Partie.records["course"] > 0.0:
+		t += "   record %s" % temps(Partie.records["course"])
 	l.text = t
 
 
