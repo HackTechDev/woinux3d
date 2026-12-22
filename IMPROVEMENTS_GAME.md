@@ -91,7 +91,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 ## Personnage
 
 - [x] **52. Expressions** : joie, surprise, fatigue ou bouderie par les sourcils, les paupières et les oreilles, mélangées aux animations.
-- [ ] **53. Pelage mouillé** : pelage plus sombre et brillant sous la pluie ou en sortant de l'eau, qui sèche peu à peu.
+- [x] **53. Pelage mouillé** : pelage plus sombre et brillant sous la pluie ou en sortant de l'eau, qui sèche peu à peu.
 - [ ] **54. Couleurs du pelage** : choisir dans la garde-robe une teinte de pelage, de groin ou de défenses.
 - [ ] **55. Réactions** : Woinux sursaute quand un oiseau s'envole, rit quand un papillon se pose sur son groin, frissonne sous la neige.
 
