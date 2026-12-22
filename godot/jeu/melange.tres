@@ -1,0 +1,81 @@
+[gd_resource type="AnimationNodeBlendTree" format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cgqsv"]
+animation = &"Repos"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_lg04e"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_qhwdk"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pf5sn"]
+animation = &"Repos"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_l7bjs"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_5gelf"]
+sync = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x4kl2"]
+animation = &"Marcher"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = false
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pi1w3"]
+animation = &"Repos"
+use_custom_timeline = true
+timeline_length = 4.0
+stretch_time_scale = false
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_isla4"]
+animation = &"Saluer"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_4f6p8"]
+filter_enabled = true
+filters = ["Squelette/Skeleton3D:aileron_G", "Squelette/Skeleton3D:main_G"]
+fadein_time = 0.25
+fadeout_time = 0.35
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_6mg78"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_ulfd5"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_wmim6"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_76fyb"]
+
+[resource]
+nodes/output/position = Vector2(1100, 240)
+nodes/repos/node = SubResource("AnimationNodeAnimation_pi1w3")
+nodes/repos/position = Vector2(0, 0)
+nodes/marche/node = SubResource("AnimationNodeAnimation_x4kl2")
+nodes/marche/position = Vector2(0, 160)
+nodes/cadence/node = SubResource("AnimationNodeTimeScale_l7bjs")
+nodes/cadence/position = Vector2(220, 160)
+nodes/allure/node = SubResource("AnimationNodeBlend2_qhwdk")
+nodes/allure/position = Vector2(440, 60)
+nodes/saluer/node = SubResource("AnimationNodeAnimation_isla4")
+nodes/saluer/position = Vector2(440, 260)
+nodes/salut/node = SubResource("AnimationNodeOneShot_4f6p8")
+nodes/salut/position = Vector2(660, 80)
+nodes/a/node = SubResource("AnimationNodeAnimation_cgqsv")
+nodes/a/position = Vector2(0, 420)
+nodes/seek_a/node = SubResource("AnimationNodeTimeSeek_6mg78")
+nodes/seek_a/position = Vector2(220, 420)
+nodes/vitesse_a/node = SubResource("AnimationNodeTimeScale_wmim6")
+nodes/vitesse_a/position = Vector2(440, 420)
+nodes/b/node = SubResource("AnimationNodeAnimation_pf5sn")
+nodes/b/position = Vector2(0, 580)
+nodes/seek_b/node = SubResource("AnimationNodeTimeSeek_ulfd5")
+nodes/seek_b/position = Vector2(220, 580)
+nodes/vitesse_b/node = SubResource("AnimationNodeTimeScale_76fyb")
+nodes/vitesse_b/position = Vector2(440, 580)
+nodes/ab/node = SubResource("AnimationNodeBlend2_lg04e")
+nodes/ab/position = Vector2(660, 500)
+nodes/libre/node = SubResource("AnimationNodeBlend2_5gelf")
+nodes/libre/position = Vector2(880, 240)
+node_connections = [&"output", 0, &"libre", &"cadence", 0, &"marche", &"allure", 0, &"repos", &"allure", 1, &"cadence", &"salut", 0, &"allure", &"salut", 1, &"saluer", &"seek_a", 0, &"a", &"vitesse_a", 0, &"seek_a", &"seek_b", 0, &"b", &"vitesse_b", 0, &"seek_b", &"ab", 0, &"vitesse_a", &"ab", 1, &"vitesse_b", &"libre", 0, &"salut", &"libre", 1, &"ab"]

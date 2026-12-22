@@ -14,6 +14,7 @@ var _i := 0
 var _attente := 5.0
 var _t := 0.0
 var _sens := 1
+var _a_salue := false
 
 
 func _ready() -> void:
@@ -31,6 +32,7 @@ func _physics_process(delta: float) -> void:
 			var p := chemin[_i]
 			position = Vector3(p.x, sol(p.x, p.y), p.y)
 			visible = true
+			_a_salue = false
 		return
 	_t += delta
 	var j := _i + _sens
@@ -49,6 +51,11 @@ func _physics_process(delta: float) -> void:
 	position.y = sol(position.x, position.z, position.y)
 	var c := get_node_or_null("Corps3D") as Node3D
 	var ad := get_node_or_null("Corps3D/AileronD") as Node3D
+	if salue and not _a_salue:  # Woinux lui rend son salut
+		_a_salue = true
+		var m := get_tree().current_scene
+		if m and "anim" in m and m.anim is Melange:
+			m.anim.saluer_en_marchant()
 	if salue and _joueur:
 		tourner_vers(_joueur.global_position - global_position, 5.0 * delta)
 		if c:

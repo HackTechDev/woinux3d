@@ -23,6 +23,9 @@
 [ext_resource type="PackedScene" path="res://jeu/feuilles.tscn" id="21_feuilles"]
 [ext_resource type="Script" path="res://jeu/traces.gd" id="22_traces"]
 [ext_resource type="Script" path="res://jeu/regard.gd" id="23_regard"]
+[ext_resource type="Script" path="res://jeu/melange.gd" id="24_melange"]
+[ext_resource type="AnimationNodeBlendTree" path="res://jeu/melange.tres" id="25_arbre"]
+[ext_resource type="AnimationLibrary" path="res://personnage/animations/bibliotheque.tres" id="26_bib"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -222,6 +225,13 @@ scene = "res://lieux/village.tscn"
 [node name="Joueur" type="CharacterBody3D" parent="."]
 
 [node name="Woinux" parent="Joueur" instance=ExtResource("2_woinux")]
+
+[node name="Melange" type="AnimationTree" parent="Joueur/Woinux"]
+root_node = NodePath("..")
+libraries/ = ExtResource("26_bib")
+tree_root = ExtResource("25_arbre")
+callback_mode_process = 2
+script = ExtResource("24_melange")
 
 [node name="Regard" type="SkeletonModifier3D" parent="Joueur/Woinux/Squelette/Skeleton3D"]
 script = ExtResource("23_regard")

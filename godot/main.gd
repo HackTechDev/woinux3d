@@ -34,6 +34,8 @@ const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_mon
 @export var animation_arret := "Repos"
 ## Joue avec la bande-son (noeud BandeSon).
 @export var animation_musicale := "Spectacle"
+## En promenade, l'action de ce mouvement fait saluer Woinux de l'aileron sans qu'il s'arrete.
+@export var animation_salut := "Saluer"
 ## Jouee pour sauter : elan, vol puis reception, sur place.
 @export var animation_saut := "Sauter"
 ## Duree du fondu d'une animation a l'autre, en secondes.
@@ -123,7 +125,7 @@ const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_mon
 
 @onready var joueur: CharacterBody3D = $Joueur
 @onready var corps: Node3D = $Joueur/Woinux
-@onready var anim: AnimationPlayer = $Joueur/Woinux/AnimationPlayer
+@onready var anim: Melange = $Joueur/Woinux/Melange  # arbre d'animation (jeu/melange.gd)
 @onready var son: AudioStreamPlayer = $BandeSon
 @onready var titre: Label = $Interface/Titre
 @onready var aide: Label = $Interface/Aide
@@ -155,7 +157,7 @@ var commandes_bloquees := false
 
 
 func _ready() -> void:
-	anim.animation_finished.connect(_fini)
+	anim.fini.connect(_fini)
 	if aide_automatique:
 		aide.text = _aide()
 	_etape(0)
@@ -405,6 +407,11 @@ func _cadence(delta: float) -> void:
 		anim.speed_scale = (allure * _facteur_pente() if allure > 0.01 else vitesse) / vitesse_animation  # sur place : il pietine
 	else:
 		anim.speed_scale = 1.0
+	# part de marche dans le melange : suit la vitesse au demarrage ; pleine quand il pietine en tournant
+	if anim.current_animation == animation_marche:
+		anim.pas = clampf(allure / vitesse, 0.0, 1.0) if allure > 0.01 else 1.0
+	else:
+		anim.pas = 0.0
 	var penche := 0.0
 	if mode == Mode.LIBRE and sens > 0.0:
 		penche = inclinaison_course * clampf((allure - vitesse) / (vitesse_course - vitesse), 0.0, 1.0)
@@ -453,6 +460,8 @@ func _jouer(nom: String) -> void:
 	if anim.current_animation == nom or anim.assigned_animation == nom:
 		anim.stop()
 	var v := sens if nom == animation_marche and mode == Mode.LIBRE else 1.0  # cadence reglee par _cadence()
+	# en deplacement libre, repos et marche se melangent selon la vitesse (voir _cadence)
+	anim.libre = mode == Mode.LIBRE and saut == Saut.AUCUN and zone == null and geste == ""
 	anim.play(nom, fondu_sommeil if nom == animation_sommeil else fondu, v, v < 0.0)
 	if nom == animation_musicale:
 		son.play()
@@ -510,6 +519,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	for i in mini(mouvements.size(), ACTIONS_MOUVEMENTS.size()):
 		if event.is_action_pressed(ACTIONS_MOUVEMENTS[i]):
+			if mouvements[i] == animation_salut and mode == Mode.LIBRE and disponible():
+				anim.saluer_en_marchant()  # en se promenant, il salue sans s'arreter
+				return
 			_reprendre()
 			mode = Mode.SEUL
 			seul = mouvements[i]
