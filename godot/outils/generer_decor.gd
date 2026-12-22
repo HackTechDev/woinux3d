@@ -183,6 +183,29 @@ func _objet(nom: String, mesh: Mesh, forme: Shape3D = null, forme_xf := Transfor
 	return _enregistrer(o, D + "objets/%s.tscn" % nom.to_snake_case())
 
 
+# --- zones de l'action « interagir » (interaction.gd) ---------------------------------
+
+static func zone_souche() -> Interaction:
+	var z := Interaction.creer("Assis", "s'asseoir sur la souche", 1.35)
+	z.assise = true
+	z.en_boucle = true
+	return z
+
+
+static func zone_amanite() -> Interaction:
+	return Interaction.creer("Renifler", "renifler l'amanite", 0.9)
+
+
+static func zone_panneau() -> Interaction:
+	return Interaction.creer("Lire", "lire le panneau", 1.4)
+
+
+static func zone_mare(eau: ShaderMaterial, rayon: float) -> Interaction:
+	var z := Interaction.creer("Eclabousser", "faire des ronds dans l'eau", rayon + 0.9)
+	z.eau = eau
+	return z
+
+
 func _poteau_forme(rayon: float, h := 2.0) -> CylinderShape3D:
 	var f := CylinderShape3D.new()
 	f.radius = rayon
@@ -327,7 +350,7 @@ func _objets() -> Dictionary:
 	var s := ArrayMesh.new()
 	_surface(s, [[cyl, _xf(Vector3(0, 0.25, 0), Vector3(0.55, 0.5, 0.55)), Color(0.42, 0.31, 0.2)],
 		[cyl, _xf(Vector3(0, 0.505, 0), Vector3(0.5, 0.01, 0.5)), Color(0.8, 0.66, 0.46)]], mat_bois)
-	o["souche"] = _objet("Souche", s, _poteau_forme(0.6), Transform3D(Basis(), Vector3(0, 1, 0)))
+	o["souche"] = _objet("Souche", s, _poteau_forme(0.6), Transform3D(Basis(), Vector3(0, 1, 0)), [zone_souche()])
 	# amanite tue-mouches : rouge a points blancs, 20 cm
 	var pied := _cylindre(0.8, 1.0, 8)
 	var chapeau := SphereMesh.new()
@@ -344,7 +367,7 @@ func _objets() -> Dictionary:
 		morceaux.append([point, _xf(Vector3(0, 0.2, 0) + Vector3(cos(a) * rp * 0.13, hp * 0.09, sin(a) * rp * 0.13), Vector3.ONE * 0.013), Color(1, 1, 0.97)])
 	var am := ArrayMesh.new()
 	_surface(am, morceaux, mat_bois)
-	o["champignon"] = _objet("Amanite", am)
+	o["champignon"] = _objet("Amanite", am, null, Transform3D.IDENTITY, [zone_amanite()])
 	# nenuphar et sa fleur
 	var feuille := _cylindre(1.0, 1.0, 16)
 	var nm := ArrayMesh.new()
@@ -377,7 +400,7 @@ func _panneau() -> PackedScene:
 		l.transform = Transform3D(Basis(Vector3.UP, lacet), centre + Basis(Vector3.UP, lacet) * Vector3(0, 0, 0.03))
 		textes.append(l)
 	_surface(m, morceaux, mat_bois)
-	return _objet("Panneau", m, _poteau_forme(0.2), Transform3D(Basis(), Vector3(0, 1, 0)), textes)
+	return _objet("Panneau", m, _poteau_forme(0.2), Transform3D(Basis(), Vector3(0, 1, 0)), textes + [zone_panneau()])
 
 
 # --- placement ----------------------------------------------------------------
@@ -463,6 +486,7 @@ func _mare(racine: Node3D) -> void:
 	cs.position.y = 1.0
 	corps.add_child(cs)
 	mare.add_child(corps)
+	mare.add_child(zone_mare(m, MARE.z))
 
 
 func _bois_et_champignons(racine: Node3D, o: Dictionary) -> void:

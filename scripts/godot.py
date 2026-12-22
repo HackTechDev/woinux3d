@@ -1,13 +1,15 @@
 """Exporte godot/woinux.glb (le personnage articule et toutes ses animations) et copie la bande-son pour le projet Godot.
 
 Animations a 24 images/s : Repos, Saluer, Marcher (anime.py), Spectacle (spectacle.py)
-et celles du jeu, sur place (la physique de Godot deplace Woinux) : Sauter.
+et celles du jeu, sur place (la physique de Godot deplace Woinux) : Sauter, Renifler, Assis,
+Lire et Eclabousser.
 """
 import math,os,shutil,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import bpy
 import woinux,rig,anime,spectacle
-from spectacle import Pose
+from spectacle import Pose,fenetre
+from math import sin,pi
 # Saut du jeu : elan 0-6, vol 6-25 (0,79 s, que Godot fait durer autant), reception 25-32.
 # Il reprend le saut du Spectacle (elan 0-8, vol 8-21, reception 21-28), etire, et sans hauteur.
 SAUT=((0,0),(6,8),(25,21),(32,28))
@@ -24,10 +26,37 @@ def sauter(f):
     for (a,x),(b,y) in zip(SAUT,SAUT[1:]):
         if a<=t<=b:spectacle.saut(p,x+(y-x)*(t-a)/(b-a)-1e-6*(t==b==SAUT[-1][0]),0,0);break
     return p
+def renifler(f):
+    """2 s : il baisse le groin vers le sol, renifle par petites secousses et remue la queue."""
+    p=Pose();e=fenetre(f,1,49,10);r=sin(f*2*pi/5)*fenetre(f,12,40,4)
+    p.r('corps',x=12*e);p.r('tete',x=20*e+3*r,z=2*r);p.k*=1-.03*e
+    p.bras(-10*e,-10*e);p.r('queue',y=10*sin(f*2*pi/12)*e);p.r('queue_bout',y=22*sin(f*2*pi/12-.6)*e)
+    p.lid=.35*e;return p
+def assis(f):
+    """2 s en boucle : assis, les pieds pendants devant lui, il respire et balance les pieds."""
+    p=Pose();b=sin(f*2*pi/48)
+    p.l('corps',z=-.12);p.r('corps',x=-6);p.k*=1+.012*b
+    for c,k in(('G',1),('D',-1)):p.pied(c,-30+8*sin(f*2*pi/48+k*1.2),-.24,.05)
+    p.bras(-14+3*b,-14+3*b,8,8);p.r('tete',x=-3,z=4*sin(f*2*pi/48))
+    p.r('queue',y=6*b);p.lid=.15;return p
+def lire(f):
+    """3 s : il leve les yeux vers le panneau, se gratte le menton et hoche la tete."""
+    p=Pose();e=fenetre(f,1,73,10);h=sin(f*2*pi/24)*fenetre(f,40,70,6)
+    p.r('tete',x=-14*e+5*h,z=8*e);p.r('corps',x=-4*e)
+    p.bras(-8*e,46*e,0,30*e+10*sin(f*2*pi/10)*fenetre(f,12,38,4))
+    p.r('queue',y=8*e*sin(f*2*pi/36));return p
+def eclabousser(f):
+    """2 s : penche au-dessus de l'eau, il tape la surface de ses ailerons, l'un apres l'autre."""
+    p=Pose();e=fenetre(f,1,49,8);t=f*2*pi/12
+    p.r('corps',x=10*e);p.r('tete',x=8*e,z=4*sin(t)*e);p.k*=1-.04*e
+    p.bras(e*(10+30*sin(t)),e*(10-30*sin(t)),e*20*sin(t),-e*20*sin(t))
+    p.r('queue',y=16*sin(2*t)*e);p.lid=.25*e*(1+sin(t))/2;return p
 if __name__=='__main__':
     woinux.construire();arm,L=rig.creer();anime.animer(arm,L)
     spectacle.animer(arm,L).ranger(spectacle.FIN)
     animation(arm,L,'Sauter',SAUT[-1][0]+1,sauter)
+    for nom,fin,etat in(('Renifler',49,renifler),('Assis',49,assis),('Lire',73,lire),('Eclabousser',49,eclabousser)):
+        animation(arm,L,nom,fin,etat)
     for o in[arm]+L:o.animation_data.action=None
     for n in rig.OS:rig.poser(arm,n)
     rig.fermer(L,0);woinux.sc.render.fps=24

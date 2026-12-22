@@ -16,7 +16,7 @@ enum Saut { AUCUN, ELAN, VOL, RECEPTION }
 const ACTIONS_MOUVEMENTS := ["mouvement_1", "mouvement_2", "mouvement_3", "mouvement_4"]
 ## Libelles de l'aide, par action ; la touche est lue dans les Controles.
 const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "courir"],
-	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"],
+	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["interagir", "agir"],
 	["camera_gauche", ""], ["camera_droite", ""], ["camera_monter", ""], ["camera_baisser", "caméra"]]
 
 @export_group("Animations")
@@ -88,6 +88,7 @@ const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "couri
 @onready var son: AudioStreamPlayer = $BandeSon
 @onready var titre: Label = $Interface/Titre
 @onready var aide: Label = $Interface/Aide
+@onready var invite: Label = $Interface/Invite
 @onready var camera: Camera3D = $Camera3D
 # la camera part de sa place dans la scene : angle autour de Woinux, distance au sol, hauteur
 @onready var decalage: Vector3 = camera.position - joueur.position
@@ -103,6 +104,8 @@ var en_pause := false
 var saut := Saut.AUCUN
 var chrono_saut := 0.0
 var allure := 0.0  # vitesse au sol actuelle, qui suit la vitesse voulue en douceur
+var zone: Interaction = null  # ce que Woinux est en train de faire (renifler, lire...)
+var place_debout := Vector3.ZERO  # ou il se tenait avant de s'asseoir
 
 
 func _ready() -> void:
@@ -146,6 +149,18 @@ func _physics_process(delta: float) -> void:
 	var marche := Input.get_axis("reculer", "avancer")
 	var tourne := Input.get_axis("tourner_droite", "tourner_gauche")
 	var course := Input.is_action_pressed("courir") and marche > 0.0
+	var proche := _proche() if zone == null and saut == Saut.AUCUN else null
+	invite.text = "%s : %s" % [_touche("interagir"), proche.invite] if proche else ""
+	if zone:
+		if (marche != 0.0 or tourne != 0.0) and not en_pause:
+			_finir_interaction()  # il se releve et repart
+		else:
+			_cadence(delta)
+			if not zone.assise:  # assis, il reste pose sur la souche
+				joueur.velocity = Vector3(0, joueur.velocity.y - gravite * delta, 0)
+				joueur.move_and_slide()
+			_camera(delta)
+			return
 	var v := Vector3.ZERO
 	var voulue := 0.0
 	if (marche != 0.0 or tourne != 0.0) and not en_pause:
@@ -206,8 +221,48 @@ func _sauter(delta: float) -> void:
 					anim.seek(debut_vol + duree_vol, true)
 
 
+## La zone d'interaction la plus proche ou se trouve Woinux.
+func _proche() -> Interaction:
+	var meilleure: Interaction = null
+	var d := INF
+	for z: Interaction in get_tree().get_nodes_in_group("interactions"):
+		if z.monitoring and z.overlaps_body(joueur):
+			var dz := z.eloignement(joueur.global_position)
+			if dz < d:
+				d = dz
+				meilleure = z
+	return meilleure
+
+
+func _interagir() -> void:
+	var z := _proche()
+	if z == null or zone != null or saut != Saut.AUCUN or en_pause or not anim.has_animation(z.animation):
+		return
+	mode = Mode.LIBRE
+	zone = z
+	allure = 0.0
+	sens = 1.0
+	var vers := z.global_position - joueur.global_position
+	if z.assise:  # il monte sur la souche et s'assoit dos a l'endroit d'ou il vient
+		place_debout = joueur.position
+		joueur.velocity = Vector3.ZERO
+		joueur.rotation.y = atan2(-vers.x, -vers.z)
+		joueur.global_position = z.global_position + Vector3(0, z.hauteur_assise, 0)
+	else:  # il se tourne vers l'objet
+		var cap := joueur.rotation.y + wrapf(atan2(vers.x, vers.z) - joueur.rotation.y, -PI, PI)
+		create_tween().tween_property(joueur, "rotation:y", cap, 0.3)
+	z.declencher(joueur)
+	_jouer(z.animation)
+
+
+func _finir_interaction() -> void:
+	if zone and zone.assise:
+		joueur.position = place_debout
+	zone = null
+
+
 func _commencer_saut() -> void:
-	if saut != Saut.AUCUN or en_pause or not joueur.is_on_floor() or not anim.has_animation(animation_saut):
+	if zone != null or saut != Saut.AUCUN or en_pause or not joueur.is_on_floor() or not anim.has_animation(animation_saut):
 		return
 	if mode != Mode.LIBRE:
 		mode = Mode.LIBRE
@@ -277,6 +332,10 @@ func _jouer(nom: String) -> void:
 
 
 func _fini(nom: StringName) -> void:
+	if zone and nom == zone.animation and not zone.en_boucle:
+		zone = null
+		_jouer(animation_arret)
+		return
 	if nom == animation_saut and saut != Saut.AUCUN:
 		if saut == Saut.VOL:  # pas encore retombe : il reste sur la derniere pose
 			return
@@ -302,6 +361,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			seul = mouvements[i]
 			_jouer(seul)
 			return
+	if event.is_action_pressed("interagir"):
+		_interagir()
+		return
 	if event.is_action_pressed("sauter"):
 		_commencer_saut()
 		return
@@ -319,6 +381,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _reprendre() -> void:
+	_finir_interaction()
 	saut = Saut.AUCUN
 	en_pause = false
 	son.stream_paused = false

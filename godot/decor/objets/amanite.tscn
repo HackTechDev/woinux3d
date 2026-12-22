@@ -1,6 +1,20 @@
 [gd_scene format=3]
 
 [ext_resource type="ArrayMesh" path="res://decor/modeles/amanite.res" id="1_5v8gb"]
+[ext_resource type="Script" path="res://interaction.gd" id="2_4texq"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tc16r"]
+radius = 0.9
 
 [node name="Amanite" type="MeshInstance3D" unique_id=2115434793]
 mesh = ExtResource("1_5v8gb")
+
+[node name="Interaction" type="Area3D" parent="." unique_id=554543510]
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_4texq")
+invite = "renifler l'amanite"
+
+[node name="Portee" type="CollisionShape3D" parent="Interaction" unique_id=37673051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_tc16r")

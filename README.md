@@ -74,6 +74,7 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | Z / S | avancer / reculer |
 | Maj (maintenue en avançant) | courir |
 | Espace | sauter (en courant, Woinux franchit le tronc couché) |
+| E | agir, près d'un objet : renifler une amanite, s'asseoir sur la souche, lire le panneau, faire des ronds dans la mare |
 | Q / D | tourner à gauche / à droite |
 | ← / → | faire tourner la caméra autour de Woinux |
 | ↑ / ↓ | monter / baisser la caméra |
@@ -81,14 +82,14 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | 0 | ramener Woinux au centre et relancer l'enchaînement |
 | P | pause |
 
-Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `tourner_gauche`, `tourner_droite`, `camera_*`, `sauter`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief et bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux et ne passe pas sous les collines.
+Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `tourner_gauche`, `tourner_droite`, `camera_*`, `sauter`, `interagir`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief et bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux et ne passe pas sous les collines.
 
 **Tout se modifie dans l'éditeur Godot :**
 
 - `main.tscn` : la scène principale. Le ciel, le brouillard et les lumières sont dans `WorldEnvironment` et les nœuds `Cle`, `Appoint` et `Contre` ; la caméra part de la place du nœud `Camera3D`. L'inspecteur du nœud `Scene` règle l'enchaînement (liste des animations, dans l'ordre), les animations des touches 1 à 4, celles de la marche et de l'arrêt, celle qui joue la bande-son, les vitesses de Woinux et la caméra.
 - `personnage/woinux.tscn` : Woinux, en scène Godot native. Ses animations (`personnage/animations/`) s'ouvrent et se modifient dans le panneau *Animation* ; on peut aussi en ajouter. Ses matières (`personnage/materiaux/`) et ses pièces se modifient comme le reste.
 - `decor/clairiere.tscn` : la clairière. Chaque arbre, rocher, champignon ou galet est un nœud à déplacer, dupliquer ou supprimer, et chacun se teinte avec le paramètre *nuance* (section *Instance Shader Parameters* de l'inspecteur). L'herbe et les fleurs sont des `MultiMeshInstance3D` : le menu *MultiMesh > Populate Surface* de l'éditeur les redistribue.
-- `decor/objets/*.tscn` : un modèle par objet. Le modifier change toutes ses copies ; les textes du panneau sont dans `panneau.tscn`. Chaque objet qui arrête Woinux a sa forme de collision, visible et modifiable.
+- `decor/objets/*.tscn` : un modèle par objet. Le modifier change toutes ses copies ; les textes du panneau sont dans `panneau.tscn`. Chaque objet qui arrête Woinux a sa forme de collision, visible et modifiable. La souche, les amanites, le panneau et la mare ont un nœud `Interaction` (script [`interaction.gd`](godot/interaction.gd)) : sa forme `Portee` dit d'où Woinux peut agir, et l'inspecteur règle l'animation jouée, le texte affiché, l'assise et les rides de l'eau. Pour rendre un autre objet interactif, il suffit de lui ajouter un tel nœud.
 - `decor/materiaux/` et `shaders/` : matériaux et shaders (vent dans le feuillage et l'herbe, eau de la mare).
 
 Le décor a été créé par [`godot/outils/generer_decor.gd`](godot/outils/generer_decor.gd). Le relancer recrée tout le dossier `decor/` et **efface les modifications** faites dans l'éditeur ; il ouvre un instant une fenêtre, sans laquelle Godot enregistrerait l'herbe vide :
