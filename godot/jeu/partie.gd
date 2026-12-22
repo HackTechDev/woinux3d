@@ -25,6 +25,8 @@ var heure := -1.0
 var lucioles := 0
 ## Objets obtenus au troc du village (Offre.objet).
 var objets: PackedStringArray = []
+## Glands plantes (jeu/jardin.gd) : [x, y, z, age en heures de jeu].
+var plantations: Array = []
 ## Succes releves (noms des fichiers de jeu/succes/).
 var succes: PackedStringArray = []
 ## Especes photographiees pour le carnet de nature (noms des fichiers de jeu/carnet/).
@@ -56,6 +58,7 @@ func reinitialiser() -> void:
 	carnet = PackedStringArray()
 	objets = PackedStringArray()
 	succes = PackedStringArray()
+	plantations = []
 	change.emit()
 
 

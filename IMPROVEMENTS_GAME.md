@@ -74,7 +74,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 - [x] **42. Troc au village** : échanger glands, châtaignes et truffes contre de nouveaux chapeaux, des graines à planter ou des objets de décor.
 - [x] **43. Cache-cache** : les écureuils se cachent derrière les arbres ; il faut les retrouver avant la fin du temps.
 - [x] **44. Succès** : une liste de petits défis (tout ramasser, courir sous la pluie, dormir à la belle étoile…) visible dans le menu.
-- [ ] **45. Jardin** : planter les glands ramassés ; un chêne pousse au fil des jours de jeu, peint avec le même outil que le décor.
+- [x] **45. Jardin** : planter les glands ramassés ; un chêne pousse au fil des jours de jeu, peint avec le même outil que le décor.
 
 ## Monde
 

@@ -57,6 +57,7 @@
 [ext_resource type="Script" path="res://jeu/cache_cache.gd" id="53_cache_cache"]
 [ext_resource type="Script" path="res://interaction.gd" id="6_interaction_cc"]
 [ext_resource type="Script" path="res://jeu/succes.gd" id="54_succes"]
+[ext_resource type="Script" path="res://jeu/jardin.gd" id="56_jardin"]
 [ext_resource type="Script" path="res://jeu/succes_def.gd" id="55_succes_def"]
 [ext_resource type="Resource" path="res://jeu/succes/cueilleur.tres" id="s_cueilleur"]
 [ext_resource type="Resource" path="res://jeu/succes/trufficulteur.tres" id="s_trufficulteur"]
@@ -291,6 +292,9 @@ invite = "jouer à cache-cache avec l'écureuil"
 [node name="Portee" type="CollisionShape3D" parent="CacheCache/Interaction"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_cache_cache")
+
+[node name="Jardin" type="Node3D" parent="."]
+script = ExtResource("56_jardin")
 
 [node name="Bauges" type="Node3D" parent="."]
 

@@ -27,6 +27,7 @@ signal indice_trouve
 @onready var scene: Node3D = get_parent()
 var trous: Array[Vector3] = []
 var _rng := RandomNumberGenerator.new()
+var _en_cours := false  # le geste en cours est une fouille (pas une plantation)
 
 
 func _ready() -> void:
@@ -37,6 +38,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("fouiller") and not event.is_echo():
 		if scene.faire_geste(animation):
+			_en_cours = true
 			get_viewport().set_input_as_handled()
 
 
@@ -61,7 +63,10 @@ func chance(p: Vector3) -> float:
 
 
 func _fin(nom: String, fini: bool) -> void:
-	if nom != animation or not fini:
+	if nom != animation or not _en_cours:
+		return
+	_en_cours = false
+	if not fini:
 		return
 	var p := _devant()
 	var trouve := _rng.randf() < chance(p)
