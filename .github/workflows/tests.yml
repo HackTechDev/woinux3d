@@ -1,0 +1,33 @@
+# Tests automatiques du jeu Godot (godot/tests/), sans fenêtre, à chaque envoi et pull request.
+name: Tests
+
+on:
+  push:
+    paths: ["godot/**", "scripts/tester.sh", ".github/workflows/tests.yml"]
+  pull_request:
+    paths: ["godot/**", "scripts/tester.sh", ".github/workflows/tests.yml"]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot en cache
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}
+      - name: Télécharger Godot
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          curl -sSLo godot.zip "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip && rm godot.zip
+      - name: Lancer les tests
+        run: GODOT=$(ls ~/godot/Godot_v*_linux.x86_64) scripts/tester.sh

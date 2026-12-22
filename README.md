@@ -192,6 +192,15 @@ GODOT=/chemin/vers/godot scripts/exporter_web.sh --servir     # export/web/index
 
 Les deux scripts acceptent un autre dossier de sortie, et `--debug` pour une version de débogage. La version web n'utilise pas de fils d'exécution : elle tourne sur n'importe quel hébergement statique, sans en-têtes particuliers. Elle s'affiche avec le rendu Compatibilité (WebGL 2), un peu moins riche que celui du bureau. En WebGL, les nuances propres à chaque objet du décor sont limitées à 4096 : au-delà, certains objets gardent leur teinte de base. La page doit être servie par un serveur web : ouvrir `index.html` directement depuis le disque ne marche pas.
 
+#### Tests automatiques
+
+Des tests lancent le jeu sans fenêtre et vérifient le déplacement (avancer, reculer, tourner, sauter, rester sur le sol), les collisions (un mur arrête Woinux, il ne passe pas sous le sol), l'enchaînement des animations, la sauvegarde et le chargement de toutes les scènes. Ils sont dans [`godot/tests/`](godot/tests/) (un fichier `test_*.gd` par test, sur la base `tests/base.gd`) et écrivent leurs sauvegardes dans un dossier temporaire, jamais dans celles du joueur. GitHub Actions les lance à chaque envoi ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)).
+
+```sh
+GODOT=/chemin/vers/godot scripts/tester.sh                    # tous les tests
+GODOT=/chemin/vers/godot scripts/tester.sh test_collision     # un seul
+```
+
 ### Poses et accessoires
 
 Dans `woinux2_poses.blend`, les images 1, 2 et 3 de la frise correspondent aux trois poses, et chaque accessoire a sa collection.

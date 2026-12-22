@@ -46,7 +46,8 @@ func _main() -> Node:
 
 func _reagir(nom: String) -> bool:
 	var m := _main()
-	if m == null or _repos > 0.0 or not m.disponible() or m.endormi():
+	# seulement en promenade libre : pas pendant l'enchainement ni le Spectacle
+	if m == null or _repos > 0.0 or not m.disponible() or m.endormi() or m.mode != m.Mode.LIBRE:
 		return false
 	if m.faire_geste(nom):
 		_repos = repos

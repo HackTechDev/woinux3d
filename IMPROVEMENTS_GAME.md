@@ -54,7 +54,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 
 - [x] **31. Performances** : distance d'affichage par arbre (`visibility_range`), arbres lointains simplifiés et herbe qui s'estompe au loin, pour dépasser 60 images/s sur un processeur graphique intégré.
 - [ ] **32. Export** : versions Linux, Windows et web (HTML5) jouables, avec un lien dans le README et une publication sur itch.io.
-- [ ] **33. Tests automatiques** : les tests de déplacement, de collision et d'enchaînement lancés sans fenêtre à chaque commit (GitHub Actions).
+- [x] **33. Tests automatiques** : les tests de déplacement, de collision et d'enchaînement lancés sans fenêtre à chaque commit (GitHub Actions).
 - [x] **34. Chaîne Blender vers Godot** : une seule commande qui exporte Woinux de Blender, le convertit en scène Godot et garde les retouches faites dans l'éditeur, au lieu de les écraser.
 - [x] **35. Éditeur de décor** : un petit outil dans l'éditeur Godot pour peindre arbres, rochers et fleurs directement sur le sol.
 
