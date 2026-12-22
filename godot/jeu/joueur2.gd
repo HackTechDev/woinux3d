@@ -14,6 +14,10 @@ extends CharacterBody3D
 @export var action_sauter := "j2_sauter"
 
 var _t := 0.0
+## Un autre noeud (concours de danse) prend les touches : Tux ne bouge plus de lui-meme.
+var bloque := false
+## Elan d'un pas de danse (danser()), qui retombe peu a peu.
+var _danse := 0.0
 
 
 func _ready() -> void:
@@ -25,10 +29,17 @@ func _ready() -> void:
 		(m as Node3D).visible = true
 
 
+## Pas de danse (concours de danse) : Tux sautille et se dandine.
+func danser(force := 1.0) -> void:
+	_danse = maxf(_danse, force)
+	if is_on_floor():
+		velocity.y = saut * 0.45 * force
+
+
 func _physics_process(delta: float) -> void:
 	_t += delta
-	var marche := Input.get_axis(action_reculer, action_avancer)
-	var tourne := Input.get_axis(action_droite, action_gauche)
+	var marche := 0.0 if bloque else Input.get_axis(action_reculer, action_avancer)
+	var tourne := 0.0 if bloque else Input.get_axis(action_droite, action_gauche)
 	rotation.y += tourne * vitesse_rotation * delta
 	var avant := global_basis.z
 	var v := avant * marche * vitesse
@@ -36,7 +47,7 @@ func _physics_process(delta: float) -> void:
 	velocity.z = v.z
 	if is_on_floor():
 		velocity.y = -0.5
-		if Input.is_action_just_pressed(action_sauter):
+		if Input.is_action_just_pressed(action_sauter) and not bloque:
 			velocity.y = saut
 	else:
 		velocity.y -= gravite * delta
@@ -45,7 +56,11 @@ func _physics_process(delta: float) -> void:
 	var c := get_node_or_null("Tux/Corps3D") as Node3D
 	if c:
 		var bouge := absf(marche) > 0.05 or absf(tourne) > 0.05
-		c.rotation.z = sin(_t * 9.0) * 0.12 if bouge and is_on_floor() else lerpf(c.rotation.z, 0.0, 6.0 * delta)
+		_danse = move_toward(_danse, 0.0, delta * 2.0)
+		if _danse > 0.0:
+			c.rotation.z = sin(_t * 14.0) * 0.25 * _danse
+		else:
+			c.rotation.z = sin(_t * 9.0) * 0.12 if bouge and is_on_floor() else lerpf(c.rotation.z, 0.0, 6.0 * delta)
 	for n in ["Tux/Corps3D/AileronG", "Tux/Corps3D/AileronD"]:
 		var a := get_node_or_null(n) as Node3D
 		if a:

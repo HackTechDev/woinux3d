@@ -88,7 +88,7 @@ msgstr "belly slide"
 msgid "planter un gland"
 msgstr "plant an acorn"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:29 jeu/spectacle_rythme.gd:81 jeu/spectacle_rythme.gd:95
+#: interface/menu.tscn:21 jeu/menu_depart.gd:29 jeu/spectacle_rythme.gd:113 jeu/spectacle_rythme.gd:131
 msgid "Spectacle en rythme"
 msgstr "Rhythm show"
 
@@ -728,11 +728,11 @@ msgstr "%s m/s (A and W keys)"
 msgid ","
 msgstr "."
 
-#: jeu/deux_joueurs.gd:60
+#: jeu/deux_joueurs.gd:62
 msgid "Deux joueurs : Tux se mène avec I J K L et U (ou la manette)."
 msgstr "Two players: Tux is controlled with I J K L and U (or the gamepad)."
 
-#: jeu/deux_joueurs.gd:69
+#: jeu/deux_joueurs.gd:71
 msgid "Un seul joueur."
 msgstr "Single player."
 
@@ -1220,31 +1220,47 @@ msgstr "[mist rises]"
 msgid "[il neige sans bruit]"
 msgstr "[snow falls silently]"
 
-#: jeu/spectacle_rythme.gd:79
+#: jeu/spectacle_rythme.gd:111 jeu/spectacle_rythme.gd:111
 msgid "Prêt ?"
 msgstr "Ready?"
 
-#: jeu/spectacle_rythme.gd:120
+#: jeu/spectacle_rythme.gd:113 jeu/spectacle_rythme.gd:131
+msgid "Concours de danse"
+msgstr "Dance contest"
+
+#: jeu/spectacle_rythme.gd:161
 msgid "Raté"
 msgstr "Miss"
 
-#: jeu/spectacle_rythme.gd:127
+#: jeu/spectacle_rythme.gd:168
 msgid "Parfait !"
 msgstr "Perfect!"
 
-#: jeu/spectacle_rythme.gd:127
+#: jeu/spectacle_rythme.gd:168
 msgid "Bien"
 msgstr "Good"
 
-#: jeu/spectacle_rythme.gd:143
+#: jeu/spectacle_rythme.gd:194
+msgid "Concours de danse : Woinux gagne, %d points contre %d !"
+msgstr "Dance contest: Woinux wins, %d points to %d!"
+
+#: jeu/spectacle_rythme.gd:196
+msgid "Concours de danse : Tux gagne, %d points contre %d !"
+msgstr "Dance contest: Tux wins, %d points to %d!"
+
+#: jeu/spectacle_rythme.gd:198
+msgid "Concours de danse : égalité, %d points chacun !"
+msgstr "Dance contest: it's a tie, %d points each!"
+
+#: jeu/spectacle_rythme.gd:203
 msgid "Spectacle : %d points (%d/%d notes), nouveau record !"
 msgstr "Show: %d points (%d/%d notes), new record!"
 
-#: jeu/spectacle_rythme.gd:145
+#: jeu/spectacle_rythme.gd:205
 msgid "Spectacle : %d points (%d/%d notes), record %d"
 msgstr "Show: %d points (%d/%d notes), record %d"
 
-#: jeu/spectacle_rythme.gd:174 jeu/spectacle_rythme.gd:175
+#: jeu/spectacle_rythme.gd:243
 msgid "%d points   série %d"
 msgstr "%d points   streak %d"
 

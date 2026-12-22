@@ -17,6 +17,8 @@ extends Node
 @export var champ := 24.0
 
 var actif := false
+## La camera de Tux le filme de face (concours de danse), au lieu de le suivre de dos.
+var de_face := false
 var tux: CharacterBody3D
 var _ecran: Control
 
@@ -90,6 +92,6 @@ func _placer_camera2(k: float) -> void:
 	if c2 == null or tux == null:
 		return
 	var vise := tux.global_position + Vector3.UP * 0.8
-	var p := tux.global_position - tux.global_basis.z * distance + Vector3.UP * hauteur
+	var p := tux.global_position + tux.global_basis.z * distance * (1.0 if de_face else -1.0) + Vector3.UP * hauteur
 	c2.global_position = c2.global_position.lerp(p, k) if k < 1.0 else p
 	c2.look_at(vise)

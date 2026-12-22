@@ -88,7 +88,7 @@ msgstr ""
 msgid "planter un gland"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:29 jeu/spectacle_rythme.gd:81 jeu/spectacle_rythme.gd:95
+#: interface/menu.tscn:21 jeu/menu_depart.gd:29 jeu/spectacle_rythme.gd:113 jeu/spectacle_rythme.gd:131
 msgid "Spectacle en rythme"
 msgstr ""
 
@@ -728,11 +728,11 @@ msgstr ""
 msgid ","
 msgstr ""
 
-#: jeu/deux_joueurs.gd:60
+#: jeu/deux_joueurs.gd:62
 msgid "Deux joueurs : Tux se mène avec I J K L et U (ou la manette)."
 msgstr ""
 
-#: jeu/deux_joueurs.gd:69
+#: jeu/deux_joueurs.gd:71
 msgid "Un seul joueur."
 msgstr ""
 
@@ -1220,31 +1220,47 @@ msgstr ""
 msgid "[il neige sans bruit]"
 msgstr ""
 
-#: jeu/spectacle_rythme.gd:79
+#: jeu/spectacle_rythme.gd:111 jeu/spectacle_rythme.gd:111
 msgid "Prêt ?"
 msgstr ""
 
-#: jeu/spectacle_rythme.gd:120
+#: jeu/spectacle_rythme.gd:113 jeu/spectacle_rythme.gd:131
+msgid "Concours de danse"
+msgstr ""
+
+#: jeu/spectacle_rythme.gd:161
 msgid "Raté"
 msgstr ""
 
-#: jeu/spectacle_rythme.gd:127
+#: jeu/spectacle_rythme.gd:168
 msgid "Parfait !"
 msgstr ""
 
-#: jeu/spectacle_rythme.gd:127
+#: jeu/spectacle_rythme.gd:168
 msgid "Bien"
 msgstr ""
 
-#: jeu/spectacle_rythme.gd:143
+#: jeu/spectacle_rythme.gd:194
+msgid "Concours de danse : Woinux gagne, %d points contre %d !"
+msgstr ""
+
+#: jeu/spectacle_rythme.gd:196
+msgid "Concours de danse : Tux gagne, %d points contre %d !"
+msgstr ""
+
+#: jeu/spectacle_rythme.gd:198
+msgid "Concours de danse : égalité, %d points chacun !"
+msgstr ""
+
+#: jeu/spectacle_rythme.gd:203
 msgid "Spectacle : %d points (%d/%d notes), nouveau record !"
 msgstr ""
 
-#: jeu/spectacle_rythme.gd:145
+#: jeu/spectacle_rythme.gd:205
 msgid "Spectacle : %d points (%d/%d notes), record %d"
 msgstr ""
 
-#: jeu/spectacle_rythme.gd:174 jeu/spectacle_rythme.gd:175
+#: jeu/spectacle_rythme.gd:243
 msgid "%d points   série %d"
 msgstr ""
 
