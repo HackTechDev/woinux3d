@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Demande" format=3]
+
+[ext_resource type="Script" path="res://jeu/demande.gd" id="1_demande"]
+
+[resource]
+script = ExtResource("1_demande")
+texte = "Quatre châtaignes grillées, voilà ce qui me ferait plaisir."
+merci = "Ah, comme au bon vieux temps ! Une truffe pour toi."
+objet = "chataigne"
+nombre = 4
+recompense = "truffe"
+recompense_nombre = 1

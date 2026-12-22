@@ -140,6 +140,26 @@
 [ext_resource type="PackedScene" path="res://jeu/piste_luge.tscn" id="97_piste_luge"]
 [ext_resource type="Script" path="res://jeu/luge.gd" id="98_luge"]
 [ext_resource type="PackedScene" path="res://jeu/objets/stand_tir.tscn" id="99_stand_tir"]
+[ext_resource type="PackedScene" path="res://jeu/objets/habitant.tscn" id="100_habitant"]
+[ext_resource type="Script" path="res://jeu/dialogue.gd" id="101_dialogue"]
+[ext_resource type="Script" path="res://jeu/horaire.gd" id="102_horaire"]
+[ext_resource type="Script" path="res://jeu/demande.gd" id="103_demande"]
+[ext_resource type="Resource" path="res://jeu/habitants/gaston_matin.tres" id="h_gaston_matin"]
+[ext_resource type="Resource" path="res://jeu/habitants/gaston_apres_midi.tres" id="h_gaston_apres_midi"]
+[ext_resource type="Resource" path="res://jeu/habitants/gaston_nuit.tres" id="h_gaston_nuit"]
+[ext_resource type="Resource" path="res://jeu/habitants/gaston_glands.tres" id="h_gaston_glands"]
+[ext_resource type="Resource" path="res://jeu/habitants/gaston_chataignes.tres" id="h_gaston_chataignes"]
+[ext_resource type="Resource" path="res://jeu/habitants/mirabelle_matin.tres" id="h_mirabelle_matin"]
+[ext_resource type="Resource" path="res://jeu/habitants/mirabelle_midi.tres" id="h_mirabelle_midi"]
+[ext_resource type="Resource" path="res://jeu/habitants/mirabelle_soir.tres" id="h_mirabelle_soir"]
+[ext_resource type="Resource" path="res://jeu/habitants/mirabelle_nuit.tres" id="h_mirabelle_nuit"]
+[ext_resource type="Resource" path="res://jeu/habitants/mirabelle_truffes.tres" id="h_mirabelle_truffes"]
+[ext_resource type="Resource" path="res://jeu/habitants/mirabelle_glands.tres" id="h_mirabelle_glands"]
+[ext_resource type="Resource" path="res://jeu/habitants/barnabe_jour.tres" id="h_barnabe_jour"]
+[ext_resource type="Resource" path="res://jeu/habitants/barnabe_soir.tres" id="h_barnabe_soir"]
+[ext_resource type="Resource" path="res://jeu/habitants/barnabe_nuit.tres" id="h_barnabe_nuit"]
+[ext_resource type="Resource" path="res://jeu/habitants/barnabe_chataignes.tres" id="h_barnabe_chataignes"]
+[ext_resource type="Resource" path="res://jeu/habitants/barnabe_truffe.tres" id="h_barnabe_truffe"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -318,6 +338,18 @@ size = Vector3(0.05, 0.08, 1.45)
 [sub_resource type="BoxMesh" id="BoxMesh_luge_pointe"]
 material = SubResource("Mat_luge")
 size = Vector3(0.75, 0.05, 0.3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_dialogue"]
+bg_color = Color(0.12, 0.09, 0.06, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.75, 0.55, 0.3, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="Scene" type="Node3D" unique_id=1202316339]
 script = ExtResource("1_main")
@@ -792,6 +824,71 @@ transform = Transform3D(0.9662, 0, 0.2577, 0, 1, 0, -0.2577, 0, 0.9662, -50.83, 
 [node name="Tir" parent="." instance=ExtResource("99_stand_tir")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.88, -38.5)
 
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Lieux" type="Node3D" parent="Habitants"]
+
+[node name="Etal" type="Marker3D" parent="Habitants/Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 2.2, -46.2)
+
+[node name="Puits" type="Marker3D" parent="Habitants/Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 2.2, -45.4)
+
+[node name="PuitsOuest" type="Marker3D" parent="Habitants/Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.2, -48.3)
+
+[node name="Jardin" type="Marker3D" parent="Habitants/Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 2.2, -50.6)
+
+[node name="Entree" type="Marker3D" parent="Habitants/Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 2.2, -39.5)
+
+[node name="Banc" type="Marker3D" parent="Habitants/Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 2.2, -43.6)
+
+[node name="Stand" type="Marker3D" parent="Habitants/Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 2.2, -33.0)
+
+[node name="MaisonNO" type="Marker3D" parent="Habitants/Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 2.2, -44.8)
+
+[node name="MaisonNE" type="Marker3D" parent="Habitants/Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 2.2, -44.8)
+
+[node name="MaisonSO" type="Marker3D" parent="Habitants/Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 2.2, -49.9)
+
+[node name="MaisonSE" type="Marker3D" parent="Habitants/Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 2.2, -49.9)
+
+[node name="Gaston" parent="Habitants" instance=ExtResource("100_habitant")]
+nom = "Gaston"
+metier = "le boulanger"
+couleur = Color(0.45, 0.3, 0.2, 1)
+couleur_habit = Color(0.92, 0.9, 0.84, 1)
+horaires = Array[ExtResource("102_horaire")]([ExtResource("h_gaston_matin"), ExtResource("h_gaston_apres_midi"), ExtResource("h_gaston_nuit")])
+repliques = PackedStringArray("Le pain aux châtaignes, c'est ma spécialité.", "Tu as vu Tux ce matin ? Il cherchait des truffes.", "Le four est chaud dès six heures !")
+demandes = Array[ExtResource("103_demande")]([ExtResource("h_gaston_glands"), ExtResource("h_gaston_chataignes")])
+
+[node name="Mirabelle" parent="Habitants" instance=ExtResource("100_habitant")]
+nom = "Mirabelle"
+metier = "la jardinière"
+couleur = Color(0.62, 0.44, 0.32, 1)
+couleur_habit = Color(0.42, 0.62, 0.3, 1)
+horaires = Array[ExtResource("102_horaire")]([ExtResource("h_mirabelle_matin"), ExtResource("h_mirabelle_midi"), ExtResource("h_mirabelle_soir"), ExtResource("h_mirabelle_nuit")])
+repliques = PackedStringArray("Les lucioles sortent quand il fait nuit, tu le savais ?", "Mes salades poussent mieux quand il pleut.", "Il paraît qu'un trésor dort quelque part dans la forêt...")
+demandes = Array[ExtResource("103_demande")]([ExtResource("h_mirabelle_truffes"), ExtResource("h_mirabelle_glands")])
+
+[node name="Barnabe" parent="Habitants" instance=ExtResource("100_habitant")]
+nom = "Barnabé"
+metier = "l'ancien du village"
+couleur = Color(0.52, 0.49, 0.46, 1)
+couleur_habit = Color(0.3, 0.4, 0.62, 1)
+chapeau = true
+horaires = Array[ExtResource("102_horaire")]([ExtResource("h_barnabe_jour"), ExtResource("h_barnabe_soir"), ExtResource("h_barnabe_nuit")])
+repliques = PackedStringArray("De mon temps, on grimpait aux rochers sans prise !", "En hiver, toute la jeunesse fait de la luge à l'ouest.", "Le stand de tir ? J'ai le record depuis quarante ans.")
+demandes = Array[ExtResource("103_demande")]([ExtResource("h_barnabe_chataignes"), ExtResource("h_barnabe_truffe")])
+
 [node name="FiltrePhoto" type="CanvasLayer" parent="." unique_id=495743468]
 layer = 0
 
@@ -1079,6 +1176,44 @@ offset_bottom = 142.0
 grow_horizontal = 2
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 1
+
+[node name="Dialogue" type="PanelContainer" parent="Interface"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -300.0
+offset_right = 330.0
+offset_bottom = -180.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_dialogue")
+script = ExtResource("101_dialogue")
+
+[node name="Marge" type="MarginContainer" parent="Interface/Dialogue"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="Lignes" type="VBoxContainer" parent="Interface/Dialogue/Marge"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Nom" type="Label" parent="Interface/Dialogue/Marge/Lignes"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="Texte" type="Label" parent="Interface/Dialogue/Marge/Lignes"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
 
 [node name="Tactile" parent="Interface" unique_id=447027056 instance=ExtResource("71_tactile")]
 

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Demande" format=3]
+
+[ext_resource type="Script" path="res://jeu/demande.gd" id="1_demande"]
+
+[resource]
+script = ExtResource("1_demande")
+texte = "Une seule truffe, pour mon omelette du dimanche ?"
+merci = "Merci, petit. Quinze glands, c'est bien mérité."
+objet = "truffe"
+nombre = 1
+recompense = "gland"
+recompense_nombre = 15

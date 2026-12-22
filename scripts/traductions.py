@@ -94,7 +94,7 @@ def collecter():
     for f in sorted(glob.glob(os.path.join(RACINE,'jeu','**','*.tres'),recursive=True)):
         r=os.path.relpath(f,RACINE)
         for i,l in enumerate(open(f,encoding='utf-8')):
-            m=re.match(r'^(nom|description|fiche|prefixe|objet|titre|texte|libelle) = "(.*)"$',l.strip())
+            m=re.match(r'^(nom|description|fiche|prefixe|objet|titre|texte|libelle|merci|activite) = "(.*)"$',l.strip())
             if m and francais(m.group(2)):ajouter(d,m.group(2),'%s:%d'%(r,i+1))
     return d
 

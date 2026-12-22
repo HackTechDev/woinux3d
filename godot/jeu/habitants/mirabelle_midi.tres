@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Horaire" format=3]
+
+[ext_resource type="Script" path="res://jeu/horaire.gd" id="1_horaire"]
+
+[resource]
+script = ExtResource("1_horaire")
+debut = 11
+fin = 16
+lieu = "PuitsOuest"
+activite = "tire de l'eau du puits"
