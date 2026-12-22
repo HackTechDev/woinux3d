@@ -7,7 +7,7 @@ extends Control
 ## Ouvert au lancement du jeu.
 @export var au_demarrage := true
 ## Noeuds de l'interface caches tant que le menu est ouvert.
-@export var cacher: Array[NodePath] = [^"../Titre", ^"../Panier", ^"../Heure", ^"../Lucioles", ^"../Chrono", ^"../Invite", ^"../Aide", ^"../Annonce", ^"../Vitesse", ^"../CacheCache", ^"../Boussole", ^"../SousTitres", ^"../Bonus"]
+@export var cacher: Array[NodePath] = [^"../Titre", ^"../Panier", ^"../Heure", ^"../Lucioles", ^"../Chrono", ^"../Invite", ^"../Aide", ^"../Annonce", ^"../Vitesse", ^"../CacheCache", ^"../Boussole", ^"../SousTitres", ^"../Bonus", ^"../Construction"]
 ## Les autres menus, qui gardent la touche Echap pour eux quand ils sont ouverts.
 @export var autres_menus: Array[NodePath] = [^"../GardeRobe", ^"../Carnet", ^"../Troc", ^"../Carte", ^"../ModePhoto", ^"../Peche", ^"../Cuisine"]
 ## Noeud des succes (jeu/succes.gd), montres par le bouton Succes.
@@ -27,7 +27,7 @@ extends Control
 	["interagir", "renifler, lire, s'asseoir..."], ["fouiller", "fouiller la terre"],
 	["glisser", "glisser sur le ventre"], ["planter", "planter un gland"],
 	["danser", "Spectacle en rythme"], ["meteo", "changer le temps"], ["garde_robe", "garde-robe"],
-	["carnet", "carnet de nature"], ["carte", "carte de la forêt"],
+	["carnet", "carnet de nature"], ["carte", "carte de la forêt"], ["construire", "construire (objets du troc)"],
 	["mouvement_2", "saluer"], ["photo", "photo (sans l'interface)"], ["mode_photo", "mode photo"], ["deux_joueurs", "deux joueurs"],
 	["camera_gauche", "caméra à gauche"], ["camera_droite", "caméra à droite"],
 	["camera_monter", "caméra plus haut"], ["camera_baisser", "caméra plus bas"],

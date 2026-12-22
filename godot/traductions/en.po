@@ -352,6 +352,10 @@ msgstr "Village barter"
 msgid "Échangez ce que vous avez ramassé dans la forêt."
 msgstr "Trade what you have gathered in the forest."
 
+#: jeu/objets/banc.tscn:70
+msgid "s'asseoir sur le banc"
+msgstr "sit on the bench"
+
 #: jeu/objets/bauge.tscn:49
 msgid "se rouler dans la boue"
 msgstr "roll in the mud"
@@ -388,23 +392,23 @@ msgstr "the NetHack tunic"
 msgid "le casque nain NetHack"
 msgstr "the NetHack dwarvish helmet"
 
-#: main.tscn:340
+#: main.tscn:348
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:763
+#: main.tscn:775
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:780
+#: main.tscn:792
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:787
+#: main.tscn:799
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:803 main.gd:65
+#: main.tscn:815 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
@@ -564,6 +568,26 @@ msgstr "%d %s"
 msgid "Un trésor ! %s"
 msgstr "A treasure! %s"
 
+#: jeu/construction.gd:68
+msgid "Rien à construire : échangez d'abord un banc, un cabanon, une lanterne ou un nichoir au village."
+msgstr "Nothing to build: first trade for a bench, a shed, a lantern or a nest box at the village."
+
+#: jeu/construction.gd:146
+msgid "Impossible de construire ici."
+msgstr "Can't build here."
+
+#: jeu/construction.gd:157
+msgid "Posé : %s !"
+msgstr "Placed: %s!"
+
+#: jeu/construction.gd:178
+msgid "Objet rangé."
+msgstr "Object put away."
+
+#: jeu/construction.gd:220
+msgid "Construire : %s   %s poser   %s suivant   %s ranger   Échap finir"
+msgstr "Build: %s   %s place   %s next   %s put away   Esc done"
+
 #: jeu/course.gd:22
 msgid "Départ"
 msgstr "Start"
@@ -695,6 +719,10 @@ msgstr "Not photographed yet."
 #: jeu/menu_carnet.gd:60
 msgid "Carnet de nature (%d/%d)"
 msgstr "Nature notebook (%d/%d)"
+
+#: jeu/menu_depart.gd:30
+msgid "construire (objets du troc)"
+msgstr "build (traded objects)"
 
 #: jeu/menu_depart.gd:84
 msgid "Un joueur"
@@ -1160,6 +1188,10 @@ msgstr "photo"
 msgid "carnet"
 msgstr "notebook"
 
+#: main.gd:25 main.gd:25
+msgid "construire"
+msgstr "build"
+
 #: main.gd:27
 msgid "caméra"
 msgstr "camera"
@@ -1460,6 +1492,22 @@ msgstr "Tux the penguin"
 msgid "Manchot venu de loin, qui habite au village. Il salue tout le monde et a un flair étonnant pour les truffes."
 msgstr "A penguin from far away who lives in the village. He greets everyone and has an amazing nose for truffles."
 
+#: jeu/constructions/banc.tres:8
+msgid "Banc"
+msgstr "Bench"
+
+#: jeu/constructions/cabanon.tres:8 jeu/troc/cabanon.tres:7
+msgid "Cabanon"
+msgstr "Shed"
+
+#: jeu/constructions/nichoir_poteau.tres:8
+msgid "Nichoir sur poteau"
+msgstr "Nest box on a post"
+
+#: jeu/constructions/poteau_lanterne.tres:8
+msgid "Lanterne sur poteau"
+msgstr "Lantern on a post"
+
 #: jeu/recettes/chataignes_rotties.tres:9
 msgid "Châtaignes rôties"
 msgstr "Roast chestnuts"
@@ -1596,6 +1644,18 @@ msgstr "Keen nose"
 msgid "Avoir 5 truffes dans le panier."
 msgstr "Have 5 truffles in the basket."
 
+#: jeu/troc/banc.tres:7
+msgid "Banc de bois"
+msgstr "Wooden bench"
+
+#: jeu/troc/banc.tres:8
+msgid "Un banc à poser où l'on veut dans la clairière (B), pour s'y asseoir."
+msgstr "A bench to place anywhere in the clearing (B), to sit on."
+
+#: jeu/troc/cabanon.tres:8
+msgid "Une petite cabane de planches à construire dans la clairière (B)."
+msgstr "A little plank shed to build in the clearing (B)."
+
 #: jeu/troc/chapeau_paille.tres:8
 msgid "Un chapeau de paille au ruban rouge, pour les promenades au soleil. Il se porte depuis la garde-robe."
 msgstr "A straw hat with a red ribbon for sunny walks. Wear it from the wardrobe."
@@ -1605,13 +1665,13 @@ msgid "Lanterne"
 msgstr "Lantern"
 
 #: jeu/troc/lanterne.tres:8
-msgid "Une petite lanterne qui éclaire Woinux la nuit, de 20 h à l'aube."
-msgstr "A small lantern that lights Woinux's way at night, from 8 pm until dawn."
+msgid "Une petite lanterne qui éclaire Woinux la nuit, de 20 h à l'aube. Elle se pose aussi sur un poteau dans la clairière (B)."
+msgstr "A small lantern that lights Woinux's way at night, from 8 pm until dawn. It can also go on a post in the clearing (B)."
 
 #: jeu/troc/nichoir.tres:7
 msgid "Nichoir"
 msgstr "Nest box"
 
 #: jeu/troc/nichoir.tres:8
-msgid "Un nichoir à accrocher au chêne près de la mare : un couple de rouges-gorges viendra s'y installer."
-msgstr "A nest box to hang on the oak by the pond: a pair of robins will move in."
+msgid "Un nichoir à accrocher au chêne près de la mare : un couple de rouges-gorges viendra s'y installer. On peut aussi en poser sur un poteau dans la clairière (B)."
+msgstr "A nest box to hang on the oak near the pond: a pair of robins will move in. You can also put some on posts in the clearing (B)."

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_offre")
 nom = "Nichoir"
-description = "Un nichoir à accrocher au chêne près de la mare : un couple de rouges-gorges viendra s'y installer."
+description = "Un nichoir à accrocher au chêne près de la mare : un couple de rouges-gorges viendra s'y installer. On peut aussi en poser sur un poteau dans la clairière (B)."
 objet = "nichoir"
 glands = 8
 chataignes = 0

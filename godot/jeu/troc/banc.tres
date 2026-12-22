@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Offre" format=3]
+
+[ext_resource type="Script" path="res://jeu/offre.gd" id="1_offre"]
+
+[resource]
+script = ExtResource("1_offre")
+nom = "Banc de bois"
+description = "Un banc à poser où l'on veut dans la clairière (B), pour s'y asseoir."
+objet = "banc"
+glands = 6
+chataignes = 2
+truffes = 0

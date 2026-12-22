@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="Mat_planches"]
+albedo_color = Color(0.5, 0.34, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_toit"]
+albedo_color = Color(0.35, 0.2, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_porte"]
+albedo_color = Color(0.32, 0.2, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_mur_fond"]
+material = SubResource("Mat_planches")
+size = Vector3(2.2, 1.8, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_mur_cote"]
+material = SubResource("Mat_planches")
+size = Vector3(0.1, 1.8, 2.2)
+
+[sub_resource type="BoxMesh" id="Mesh_mur_avant"]
+material = SubResource("Mat_planches")
+size = Vector3(0.7, 1.8, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_linteau"]
+material = SubResource("Mat_planches")
+size = Vector3(0.8, 0.4, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_porte"]
+material = SubResource("Mat_porte")
+size = Vector3(0.05, 1.4, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_sol"]
+material = SubResource("Mat_porte")
+size = Vector3(2.2, 0.06, 2.2)
+
+[sub_resource type="PrismMesh" id="Mesh_toit"]
+material = SubResource("Mat_toit")
+size = Vector3(2.7, 1.0, 2.6)
+
+[sub_resource type="BoxShape3D" id="Forme_fond"]
+size = Vector3(2.2, 1.8, 0.1)
+
+[sub_resource type="BoxShape3D" id="Forme_cote"]
+size = Vector3(0.1, 1.8, 2.2)
+
+[sub_resource type="BoxShape3D" id="Forme_avant"]
+size = Vector3(0.7, 1.8, 0.1)
+
+
+[node name="Cabanon" type="Node3D"]
+
+[node name="Sol" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("Mesh_sol")
+
+[node name="Fond" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -1.05)
+mesh = SubResource("Mesh_mur_fond")
+
+[node name="CoteG" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.9, 0)
+mesh = SubResource("Mesh_mur_cote")
+
+[node name="CoteD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.9, 0)
+mesh = SubResource("Mesh_mur_cote")
+
+[node name="AvantG" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.9, 1.05)
+mesh = SubResource("Mesh_mur_avant")
+
+[node name="AvantD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.9, 1.05)
+mesh = SubResource("Mesh_mur_avant")
+
+[node name="Linteau" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 1.05)
+mesh = SubResource("Mesh_linteau")
+
+[node name="Porte" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3624, 0, -0.932, 0, 1, 0, 0.932, 0, 0.3624, 0.38, 0.7, 1.45)
+mesh = SubResource("Mesh_porte")
+
+[node name="Toit" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+mesh = SubResource("Mesh_toit")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="Fond" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -1.05)
+shape = SubResource("Forme_fond")
+
+[node name="CoteG" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.9, 0)
+shape = SubResource("Forme_cote")
+
+[node name="CoteD" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.9, 0)
+shape = SubResource("Forme_cote")
+
+[node name="AvantG" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.9, 1.05)
+shape = SubResource("Forme_avant")
+
+[node name="AvantD" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.9, 1.05)
+shape = SubResource("Forme_avant")
+

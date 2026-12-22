@@ -118,6 +118,14 @@
 [ext_resource type="PackedScene" path="res://jeu/objets/feu_camp.tscn" id="82_feu_camp"]
 [ext_resource type="PackedScene" path="res://interface/cuisine.tscn" id="83_cuisine"]
 [ext_resource type="Script" path="res://jeu/bonus.gd" id="84_bonus"]
+[ext_resource type="Script" path="res://jeu/construction.gd" id="85_construction"]
+[ext_resource type="Script" path="res://jeu/constructible.gd" id="86_constructible"]
+[ext_resource type="Resource" path="res://jeu/troc/banc.tres" id="o_banc"]
+[ext_resource type="Resource" path="res://jeu/troc/cabanon.tres" id="o_cabanon"]
+[ext_resource type="Resource" path="res://jeu/constructions/banc.tres" id="c_banc"]
+[ext_resource type="Resource" path="res://jeu/constructions/cabanon.tres" id="c_cabanon"]
+[ext_resource type="Resource" path="res://jeu/constructions/poteau_lanterne.tres" id="c_poteau_lanterne"]
+[ext_resource type="Resource" path="res://jeu/constructions/nichoir_poteau.tres" id="c_nichoir_poteau"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -322,7 +330,7 @@ script = ExtResource("22_traces")
 
 [node name="Etal" parent="." unique_id=823651285 instance=ExtResource("48_etal")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3, 2.07, -47.8)
-offres = Array[ExtResource("50_offre")]([ExtResource("o_chapeau_paille"), ExtResource("o_lanterne"), ExtResource("o_nichoir")])
+offres = Array[ExtResource("50_offre")]([ExtResource("o_chapeau_paille"), ExtResource("o_lanterne"), ExtResource("o_nichoir"), ExtResource("o_banc"), ExtResource("o_cabanon")])
 menu = NodePath("../Interface/Troc")
 
 [node name="Nichoir" parent="." unique_id=261409376 instance=ExtResource("51_nichoir")]
@@ -600,6 +608,10 @@ menu = NodePath("../Interface/Cuisine")
 [node name="Bonus" type="Node" parent="."]
 script = ExtResource("84_bonus")
 
+[node name="Construction" type="Node3D" parent="."]
+script = ExtResource("85_construction")
+constructibles = Array[ExtResource("86_constructible")]([ExtResource("c_banc"), ExtResource("c_cabanon"), ExtResource("c_poteau_lanterne"), ExtResource("c_nichoir_poteau")])
+
 [node name="FiltrePhoto" type="CanvasLayer" parent="." unique_id=495743468]
 layer = 0
 
@@ -810,6 +822,21 @@ offset_top = 100.0
 offset_right = 316.0
 offset_bottom = 200.0
 label_settings = SubResource("LabelSettings_texte")
+
+[node name="Construction" type="Label" parent="Interface"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -150.0
+offset_right = 460.0
+offset_bottom = -118.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_texte")
+horizontal_alignment = 1
 
 [node name="Tactile" parent="Interface" unique_id=447027056 instance=ExtResource("71_tactile")]
 

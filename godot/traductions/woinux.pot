@@ -352,6 +352,10 @@ msgstr ""
 msgid "Échangez ce que vous avez ramassé dans la forêt."
 msgstr ""
 
+#: jeu/objets/banc.tscn:70
+msgid "s'asseoir sur le banc"
+msgstr ""
+
 #: jeu/objets/bauge.tscn:49
 msgid "se rouler dans la boue"
 msgstr ""
@@ -388,23 +392,23 @@ msgstr ""
 msgid "le casque nain NetHack"
 msgstr ""
 
-#: main.tscn:340
+#: main.tscn:348
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:763
+#: main.tscn:775
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:780
+#: main.tscn:792
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:787
+#: main.tscn:799
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:803 main.gd:65
+#: main.tscn:815 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
@@ -564,6 +568,26 @@ msgstr ""
 msgid "Un trésor ! %s"
 msgstr ""
 
+#: jeu/construction.gd:68
+msgid "Rien à construire : échangez d'abord un banc, un cabanon, une lanterne ou un nichoir au village."
+msgstr ""
+
+#: jeu/construction.gd:146
+msgid "Impossible de construire ici."
+msgstr ""
+
+#: jeu/construction.gd:157
+msgid "Posé : %s !"
+msgstr ""
+
+#: jeu/construction.gd:178
+msgid "Objet rangé."
+msgstr ""
+
+#: jeu/construction.gd:220
+msgid "Construire : %s   %s poser   %s suivant   %s ranger   Échap finir"
+msgstr ""
+
 #: jeu/course.gd:22
 msgid "Départ"
 msgstr ""
@@ -694,6 +718,10 @@ msgstr ""
 
 #: jeu/menu_carnet.gd:60
 msgid "Carnet de nature (%d/%d)"
+msgstr ""
+
+#: jeu/menu_depart.gd:30
+msgid "construire (objets du troc)"
 msgstr ""
 
 #: jeu/menu_depart.gd:84
@@ -1160,6 +1188,10 @@ msgstr ""
 msgid "carnet"
 msgstr ""
 
+#: main.gd:25 main.gd:25
+msgid "construire"
+msgstr ""
+
 #: main.gd:27
 msgid "caméra"
 msgstr ""
@@ -1460,6 +1492,22 @@ msgstr ""
 msgid "Manchot venu de loin, qui habite au village. Il salue tout le monde et a un flair étonnant pour les truffes."
 msgstr ""
 
+#: jeu/constructions/banc.tres:8
+msgid "Banc"
+msgstr ""
+
+#: jeu/constructions/cabanon.tres:8 jeu/troc/cabanon.tres:7
+msgid "Cabanon"
+msgstr ""
+
+#: jeu/constructions/nichoir_poteau.tres:8
+msgid "Nichoir sur poteau"
+msgstr ""
+
+#: jeu/constructions/poteau_lanterne.tres:8
+msgid "Lanterne sur poteau"
+msgstr ""
+
 #: jeu/recettes/chataignes_rotties.tres:9
 msgid "Châtaignes rôties"
 msgstr ""
@@ -1596,6 +1644,18 @@ msgstr ""
 msgid "Avoir 5 truffes dans le panier."
 msgstr ""
 
+#: jeu/troc/banc.tres:7
+msgid "Banc de bois"
+msgstr ""
+
+#: jeu/troc/banc.tres:8
+msgid "Un banc à poser où l'on veut dans la clairière (B), pour s'y asseoir."
+msgstr ""
+
+#: jeu/troc/cabanon.tres:8
+msgid "Une petite cabane de planches à construire dans la clairière (B)."
+msgstr ""
+
 #: jeu/troc/chapeau_paille.tres:8
 msgid "Un chapeau de paille au ruban rouge, pour les promenades au soleil. Il se porte depuis la garde-robe."
 msgstr ""
@@ -1605,7 +1665,7 @@ msgid "Lanterne"
 msgstr ""
 
 #: jeu/troc/lanterne.tres:8
-msgid "Une petite lanterne qui éclaire Woinux la nuit, de 20 h à l'aube."
+msgid "Une petite lanterne qui éclaire Woinux la nuit, de 20 h à l'aube. Elle se pose aussi sur un poteau dans la clairière (B)."
 msgstr ""
 
 #: jeu/troc/nichoir.tres:7
@@ -1613,5 +1673,5 @@ msgid "Nichoir"
 msgstr ""
 
 #: jeu/troc/nichoir.tres:8
-msgid "Un nichoir à accrocher au chêne près de la mare : un couple de rouges-gorges viendra s'y installer."
+msgid "Un nichoir à accrocher au chêne près de la mare : un couple de rouges-gorges viendra s'y installer. On peut aussi en poser sur un poteau dans la clairière (B)."
 msgstr ""

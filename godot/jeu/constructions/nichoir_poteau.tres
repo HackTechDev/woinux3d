@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Constructible" format=3]
+
+[ext_resource type="Script" path="res://jeu/constructible.gd" id="1_c"]
+[ext_resource type="PackedScene" path="res://jeu/objets/nichoir_poteau.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_c")
+nom = "Nichoir sur poteau"
+objet = "nichoir"
+scene = ExtResource("2_scene")
+nombre_max = 2

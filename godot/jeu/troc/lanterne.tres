@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_offre")
 nom = "Lanterne"
-description = "Une petite lanterne qui éclaire Woinux la nuit, de 20 h à l'aube."
+description = "Une petite lanterne qui éclaire Woinux la nuit, de 20 h à l'aube. Elle se pose aussi sur un poteau dans la clairière (B)."
 objet = "lanterne"
 glands = 0
 chataignes = 6
