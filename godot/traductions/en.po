@@ -172,7 +172,7 @@ msgstr "New game"
 msgid "Deux joueurs"
 msgstr "Two players"
 
-#: interface/menu.tscn:72 jeu/mode_photo.gd:17 main.gd:31 main.gd:33
+#: interface/menu.tscn:72 jeu/mode_photo.gd:17 jeu/reve.gd:9 main.gd:31
 msgid "Spectacle"
 msgstr "Show"
 
@@ -400,31 +400,35 @@ msgstr "the NetHack tunic"
 msgid "le casque nain NetHack"
 msgstr "the NetHack dwarvish helmet"
 
-#: main.tscn:368
+#: main.tscn:373
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:836
+#: main.tscn:691
+msgid "dormir dans la cabane jusqu'au matin"
+msgstr "sleep in the cabin until morning"
+
+#: main.tscn:860
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:853
+#: main.tscn:877
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:860
+#: main.tscn:884
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:876 main.gd:65
+#: main.tscn:900 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:892
+#: main.tscn:916
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:906
+#: main.tscn:930
 msgid "Forces"
 msgstr "Stamina"
 
@@ -456,7 +460,7 @@ msgstr "Yum: %s!"
 msgid "%s %d:%02d"
 msgstr "%s %d:%02d"
 
-#: jeu/boue.gd:53 jeu/patauger.gd:16 jeu/pelage.gd:157 main.gd:49
+#: jeu/boue.gd:53 jeu/patauger.gd:16 jeu/pelage.gd:157 jeu/sommeil.gd:18
 msgid "Ebrouer"
 msgstr "Shake off"
 
@@ -888,7 +892,7 @@ msgstr "As he is"
 msgid "Salut"
 msgstr "Wave"
 
-#: jeu/mode_photo.gd:14 main.gd:31 main.gd:33 main.gd:41
+#: jeu/mode_photo.gd:14 jeu/reve.gd:9 main.gd:31 main.gd:33
 msgid "Saluer"
 msgstr "Wave"
 
@@ -896,7 +900,7 @@ msgstr "Wave"
 msgid "Saut"
 msgstr "Jump"
 
-#: jeu/mode_photo.gd:16 jeu/mode_photo.gd:16 jeu/reactions.gd:10 personnage/animations/rire.tres:4
+#: jeu/mode_photo.gd:16 jeu/mode_photo.gd:16 jeu/reactions.gd:10 jeu/reve.gd:9
 msgid "Rire"
 msgstr "Laugh"
 
@@ -1083,6 +1087,14 @@ msgstr "Autumn is here!"
 #: jeu/saisons.gd:9
 msgid "C'est l'hiver !"
 msgstr "Winter is here!"
+
+#: jeu/sommeil.gd:47
+msgid "Woinux n'a pas sommeil : il ira se coucher après %d h."
+msgstr "Woinux isn't sleepy: he'll go to bed after %d o'clock."
+
+#: jeu/sommeil.gd:84
+msgid "Bonjour ! Woinux a bien dormi : il est %s."
+msgstr "Good morning! Woinux slept well: it is %s."
 
 #: jeu/sous_titres.gd:14
 msgid "[Woinux grogne de plaisir]"

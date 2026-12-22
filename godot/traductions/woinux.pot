@@ -172,7 +172,7 @@ msgstr ""
 msgid "Deux joueurs"
 msgstr ""
 
-#: interface/menu.tscn:72 jeu/mode_photo.gd:17 main.gd:31 main.gd:33
+#: interface/menu.tscn:72 jeu/mode_photo.gd:17 jeu/reve.gd:9 main.gd:31
 msgid "Spectacle"
 msgstr ""
 
@@ -400,31 +400,35 @@ msgstr ""
 msgid "le casque nain NetHack"
 msgstr ""
 
-#: main.tscn:368
+#: main.tscn:373
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:836
-msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
-msgstr ""
-
-#: main.tscn:853
-msgid "Vitesse de marche de Woinux (touches A et W)"
+#: main.tscn:691
+msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
 #: main.tscn:860
+msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
+msgstr ""
+
+#: main.tscn:877
+msgid "Vitesse de marche de Woinux (touches A et W)"
+msgstr ""
+
+#: main.tscn:884
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:876 main.gd:65
+#: main.tscn:900 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:892
+#: main.tscn:916
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:906
+#: main.tscn:930
 msgid "Forces"
 msgstr ""
 
@@ -456,7 +460,7 @@ msgstr ""
 msgid "%s %d:%02d"
 msgstr ""
 
-#: jeu/boue.gd:53 jeu/patauger.gd:16 jeu/pelage.gd:157 main.gd:49
+#: jeu/boue.gd:53 jeu/patauger.gd:16 jeu/pelage.gd:157 jeu/sommeil.gd:18
 msgid "Ebrouer"
 msgstr ""
 
@@ -888,7 +892,7 @@ msgstr ""
 msgid "Salut"
 msgstr ""
 
-#: jeu/mode_photo.gd:14 main.gd:31 main.gd:33 main.gd:41
+#: jeu/mode_photo.gd:14 jeu/reve.gd:9 main.gd:31 main.gd:33
 msgid "Saluer"
 msgstr ""
 
@@ -896,7 +900,7 @@ msgstr ""
 msgid "Saut"
 msgstr ""
 
-#: jeu/mode_photo.gd:16 jeu/mode_photo.gd:16 jeu/reactions.gd:10 personnage/animations/rire.tres:4
+#: jeu/mode_photo.gd:16 jeu/mode_photo.gd:16 jeu/reactions.gd:10 jeu/reve.gd:9
 msgid "Rire"
 msgstr ""
 
@@ -1082,6 +1086,14 @@ msgstr ""
 
 #: jeu/saisons.gd:9
 msgid "C'est l'hiver !"
+msgstr ""
+
+#: jeu/sommeil.gd:47
+msgid "Woinux n'a pas sommeil : il ira se coucher après %d h."
+msgstr ""
+
+#: jeu/sommeil.gd:84
+msgid "Bonjour ! Woinux a bien dormi : il est %s."
 msgstr ""
 
 #: jeu/sous_titres.gd:14

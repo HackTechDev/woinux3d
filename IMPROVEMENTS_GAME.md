@@ -118,7 +118,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 - [x] **66. Construction** : poser des objets troqués (nichoir, lanterne, banc, cabane) n'importe où dans la clairière, gardés par la sauvegarde.
 - [x] **67. Escalade** : grimper sur les rochers de schiste et les souches pour atteindre des cachettes en hauteur.
 - [x] **68. Endurance** : la course fatigue Woinux ; il récupère en mangeant ou en dormant.
-- [ ] **69. Sommeil choisi** : dormir à la cabane fait passer la nuit en accéléré, avec un rêve en scène bonus.
+- [x] **69. Sommeil choisi** : dormir à la cabane fait passer la nuit en accéléré, avec un rêve en scène bonus.
 
 ## Mini-jeux
 

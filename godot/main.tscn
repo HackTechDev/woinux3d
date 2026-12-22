@@ -132,6 +132,7 @@
 [ext_resource type="PackedScene" path="res://jeu/objets/truffe.tscn" id="90_truffe"]
 [ext_resource type="PackedScene" path="res://jeu/objets/chataigne.tscn" id="91_chataigne"]
 [ext_resource type="Script" path="res://jeu/endurance.gd" id="92_endurance"]
+[ext_resource type="Script" path="res://jeu/sommeil.gd" id="93_sommeil"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -284,6 +285,10 @@ corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_porte_cabane"]
+height = 2.0
+radius = 1.2
 
 [node name="Scene" type="Node3D" unique_id=1202316339]
 script = ExtResource("1_main")
@@ -672,6 +677,25 @@ transform = Transform3D(-0.6663, 0, -0.7457, 0, 1, 0, 0.7457, 0, -0.6663, 26, 3.
 
 [node name="Truffe" parent="Escalade/Souche2" instance=ExtResource("90_truffe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="Sommeil" type="Node3D" parent="."]
+transform = Transform3D(0.501, 0, 0.8654, 0, 1, 0, -0.8654, 0, 0.501, -35.56, 2.1, -20.59)
+script = ExtResource("93_sommeil")
+
+[node name="Interaction" type="Area3D" parent="Sommeil"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+collision_layer = 0
+monitorable = false
+script = ExtResource("6_interaction_cc")
+animation = "Bailler"
+invite = "dormir dans la cabane jusqu'au matin"
+
+[node name="Portee" type="CollisionShape3D" parent="Sommeil/Interaction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.7)
+shape = SubResource("CylinderShape3D_porte_cabane")
+
+[node name="Reveil" type="Marker3D" parent="Sommeil"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.6)
 
 [node name="FiltrePhoto" type="CanvasLayer" parent="." unique_id=495743468]
 layer = 0
