@@ -559,10 +559,8 @@ func _herbe_et_fleurs(racine: Node3D) -> void:
 	_surface(fleur, [[_cylindre(1.0, 1.0, 4), _xf(Vector3(0, 0.5, 0), Vector3(0.03, 1.0, 0.03)), Color(0.3, 0.5, 0.18)],
 		[_sphere(8, 4), _xf(Vector3(0, 1.0, 0), Vector3(0.18, 0.12, 0.18)), Color.WHITE]], mat_bois)
 	var teintes := [Color(0.98, 0.85, 0.2), Color(0.97, 0.97, 0.94), Color(0.62, 0.45, 0.85), Color(0.95, 0.55, 0.7)]
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.vertex_color_is_srgb = true
-	mat.roughness = 0.7
+	var mat := ShaderMaterial.new()  # couleur, vent et passage de Woinux : shaders/fleur.gdshader
+	mat.shader = load("res://shaders/fleur.gdshader")
 	xfs = []
 	couleurs = []
 	while xfs.size() < 700:

@@ -1,6 +1,7 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fleur.gdshader" id="1_fleur"]
 
 [resource]
-vertex_color_use_as_albedo = true
-vertex_color_is_srgb = true
-roughness = 0.7
+render_priority = 0
+shader = ExtResource("1_fleur")

@@ -187,6 +187,7 @@ func _aide() -> String:
 
 
 func _physics_process(delta: float) -> void:
+	RenderingServer.global_shader_parameter_set("joueur", joueur.global_position)
 	var marche := 0.0 if commandes_bloquees else Input.get_axis("reculer", "avancer")
 	var tourne := 0.0 if commandes_bloquees else Input.get_axis("tourner_droite", "tourner_gauche")
 	var course := Input.is_action_pressed("courir") and marche > 0.0
