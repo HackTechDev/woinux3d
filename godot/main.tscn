@@ -115,6 +115,9 @@
 [ext_resource type="Resource" path="res://jeu/carnet/brochet.tres" id="e_brochet"]
 [ext_resource type="Resource" path="res://jeu/carnet/truite.tres" id="e_truite"]
 [ext_resource type="Resource" path="res://jeu/carnet/chabot.tres" id="e_chabot"]
+[ext_resource type="PackedScene" path="res://jeu/objets/feu_camp.tscn" id="82_feu_camp"]
+[ext_resource type="PackedScene" path="res://interface/cuisine.tscn" id="83_cuisine"]
+[ext_resource type="Script" path="res://jeu/bonus.gd" id="84_bonus"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -507,6 +510,14 @@ light_energy = 0.0
 omni_range = 7.0
 script = ExtResource("52_lanterne")
 
+[node name="VueNuit" type="OmniLight3D" parent="Joueur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+visible = false
+light_color = Color(0.75, 0.85, 1, 1)
+light_energy = 0.0
+omni_range = 16.0
+omni_attenuation = 0.6
+
 [node name="GardeRobe" type="Node" parent="Joueur" unique_id=154029800]
 script = ExtResource("9_garde_robe")
 
@@ -581,6 +592,13 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5, 0, -1)
 [node name="Ruisseau" parent="Peche" instance=ExtResource("80_coin_peche")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.06, 38.6)
 lieu = "ruisseau"
+
+[node name="FeuCamp" parent="." instance=ExtResource("82_feu_camp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 5)
+menu = NodePath("../Interface/Cuisine")
+
+[node name="Bonus" type="Node" parent="."]
+script = ExtResource("84_bonus")
 
 [node name="FiltrePhoto" type="CanvasLayer" parent="." unique_id=495743468]
 layer = 0
@@ -786,6 +804,13 @@ text = "Hérisson"
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 1
 
+[node name="Bonus" type="Label" parent="Interface"]
+offset_left = 16.0
+offset_top = 100.0
+offset_right = 316.0
+offset_bottom = 200.0
+label_settings = SubResource("LabelSettings_texte")
+
 [node name="Tactile" parent="Interface" unique_id=447027056 instance=ExtResource("71_tactile")]
 
 [node name="Carte" type="Control" parent="Interface" unique_id=1402621539]
@@ -813,6 +838,9 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Peche" parent="Interface" instance=ExtResource("81_menu_peche")]
+
+[node name="Cuisine" parent="Interface" instance=ExtResource("83_cuisine")]
+visible = false
 
 [node name="Menu" parent="Interface" unique_id=2063299814 instance=ExtResource("28_menu")]
 anchors_preset = 15

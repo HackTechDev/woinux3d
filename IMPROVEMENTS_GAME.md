@@ -114,7 +114,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 ## Jouabilité
 
 - [x] **64. Pêche** : une canne à la mare ou au ruisseau, un petit jeu de timing, et les poissons notés dans le carnet.
-- [ ] **65. Cuisine** : un feu de camp où préparer glands, châtaignes et truffes en recettes qui donnent un bonus (courir plus longtemps, voir dans le noir…).
+- [x] **65. Cuisine** : un feu de camp où préparer glands, châtaignes et truffes en recettes qui donnent un bonus (courir plus longtemps, voir dans le noir…).
 - [ ] **66. Construction** : poser des objets troqués (nichoir, lanterne, banc, cabane) n'importe où dans la clairière, gardés par la sauvegarde.
 - [ ] **67. Escalade** : grimper sur les rochers de schiste et les souches pour atteindre des cachettes en hauteur.
 - [ ] **68. Endurance** : la course fatigue Woinux ; il récupère en mangeant ou en dormant.

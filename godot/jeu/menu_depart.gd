@@ -7,9 +7,9 @@ extends Control
 ## Ouvert au lancement du jeu.
 @export var au_demarrage := true
 ## Noeuds de l'interface caches tant que le menu est ouvert.
-@export var cacher: Array[NodePath] = [^"../Titre", ^"../Panier", ^"../Heure", ^"../Lucioles", ^"../Chrono", ^"../Invite", ^"../Aide", ^"../Annonce", ^"../Vitesse", ^"../CacheCache", ^"../Boussole", ^"../SousTitres"]
+@export var cacher: Array[NodePath] = [^"../Titre", ^"../Panier", ^"../Heure", ^"../Lucioles", ^"../Chrono", ^"../Invite", ^"../Aide", ^"../Annonce", ^"../Vitesse", ^"../CacheCache", ^"../Boussole", ^"../SousTitres", ^"../Bonus"]
 ## Les autres menus, qui gardent la touche Echap pour eux quand ils sont ouverts.
-@export var autres_menus: Array[NodePath] = [^"../GardeRobe", ^"../Carnet", ^"../Troc", ^"../Carte", ^"../ModePhoto", ^"../Peche"]
+@export var autres_menus: Array[NodePath] = [^"../GardeRobe", ^"../Carnet", ^"../Troc", ^"../Carte", ^"../ModePhoto", ^"../Peche", ^"../Cuisine"]
 ## Noeud des succes (jeu/succes.gd), montres par le bouton Succes.
 @export var succes: NodePath = ^"../../Succes"
 ## Noeud du mode deux joueurs (bouton Deux joueurs / Un joueur).

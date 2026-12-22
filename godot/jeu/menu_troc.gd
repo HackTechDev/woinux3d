@@ -1,12 +1,16 @@
 extends Control
 ## Menu du troc (ouvert par un etal, jeu/etal.gd) : chaque offre, avec son prix ; « Échanger »
 ## paie avec le panier et donne l'objet (Partie.objets). Le jeu ne repond plus aux commandes
-## tant que le menu est ouvert.
+## tant que le menu est ouvert. Il sert aussi de menu de la cuisine (feu de camp) : une recette
+## (jeu/recette.gd) se mange tout de suite et donne ses bonus (noeud du groupe « bonus »).
 
 @export var main: NodePath = ^"../.."
 @export var deja := "Déjà à vous"
+## Texte du bouton d'une offre, et d'une recette.
+@export var bouton := "Échanger"
+@export var bouton_recette := "Cuisiner"
 
-@onready var _liste: VBoxContainer = $Panneau/Contenu/Liste
+@onready var _liste: VBoxContainer = find_child("Liste")
 var _offres: Array[Offre] = []
 
 
@@ -44,6 +48,15 @@ func _partie() -> Node:
 
 func echanger(o: Offre) -> bool:
 	var p := _partie()
+	if o is Recette:
+		if not p.payer(o.prix()):
+			return false
+		var b := get_tree().get_first_node_in_group("bonus")
+		if b:
+			b.manger(o)
+		if visible:
+			_remplir()
+		return true
 	if p.objets.has(o.objet) or not p.payer(o.prix()):
 		return false
 	p.objets.append(o.objet)
@@ -70,12 +83,12 @@ func _remplir() -> void:
 		d.custom_minimum_size.x = 380
 		_liste.add_child(d)
 		var b := Button.new()
-		var a: bool = p.objets.has(o.objet)
+		var a: bool = p.objets.has(o.objet) and not o is Recette
 		var assez := true
 		var prix := o.prix()
 		for k in prix:
 			assez = assez and p.panier.get(k, 0) >= prix[k]
-		b.text = deja if a else ("Échanger" if assez else "Pas assez dans le panier")
+		b.text = deja if a else ((bouton_recette if o is Recette else bouton) if assez else "Pas assez dans le panier")
 		b.disabled = a or not assez
 		b.pressed.connect(func(): echanger(o))
 		_liste.add_child(b)

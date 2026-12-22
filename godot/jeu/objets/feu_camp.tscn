@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/feu_camp.gd" id="1_feu"]
+[ext_resource type="Script" path="res://interaction.gd" id="2_interaction"]
+[ext_resource type="Script" path="res://jeu/recette.gd" id="3_recette"]
+[ext_resource type="Resource" path="res://jeu/recettes/glands_grilles.tres" id="r_glands"]
+[ext_resource type="Resource" path="res://jeu/recettes/chataignes_rotties.tres" id="r_chataignes"]
+[ext_resource type="Resource" path="res://jeu/recettes/truffe_braise.tres" id="r_truffe"]
+[ext_resource type="Resource" path="res://jeu/recettes/soupe_foret.tres" id="r_soupe"]
+
+[sub_resource type="CylinderShape3D" id="Forme_portee"]
+height = 2.0
+radius = 1.8
+
+[sub_resource type="CylinderShape3D" id="Forme_foyer"]
+height = 0.4
+radius = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_pierre"]
+albedo_color = Color(0.45, 0.45, 0.47, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="Mesh_pierre"]
+material = SubResource("Mat_pierre")
+radius = 0.14
+height = 0.22
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="Mat_buche"]
+albedo_color = Color(0.35, 0.22, 0.12, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="Mesh_buche"]
+material = SubResource("Mat_buche")
+top_radius = 0.045
+bottom_radius = 0.055
+height = 0.62
+radial_segments = 7
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_flamme"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.55, 0.12, 0.85)
+emission_enabled = true
+emission = Color(1, 0.45, 0.1, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_flamme"]
+material = SubResource("Mat_flamme")
+top_radius = 0.0
+bottom_radius = 0.12
+height = 0.45
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_coeur"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.9, 0.4, 0.9)
+
+[sub_resource type="CylinderMesh" id="Mesh_coeur"]
+material = SubResource("Mat_coeur")
+top_radius = 0.0
+bottom_radius = 0.07
+height = 0.28
+radial_segments = 8
+rings = 1
+
+[node name="FeuCamp" type="Node3D"]
+script = ExtResource("1_feu")
+recettes = Array[ExtResource("3_recette")]([ExtResource("r_glands"), ExtResource("r_chataignes"), ExtResource("r_truffe"), ExtResource("r_soupe")])
+
+[node name="Interaction" type="Area3D" parent="."]
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_interaction")
+animation = "Assis"
+invite = "cuisiner au feu de camp"
+en_boucle = true
+
+[node name="Portee" type="CollisionShape3D" parent="Interaction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Forme_portee")
+
+[node name="Foyer" type="StaticBody3D" parent="."]
+collision_layer = 1
+
+[node name="Forme" type="CollisionShape3D" parent="Foyer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("Forme_foyer")
+
+[node name="Pierres" type="Node3D" parent="."]
+
+[node name="Pierre1" type="MeshInstance3D" parent="Pierres"]
+transform = Transform3D(0.8, 0, 0, 0, 0.6, 0, -0, 0, 0.96, 0.58, 0.04, 0)
+mesh = SubResource("Mesh_pierre")
+
+[node name="Pierre2" type="MeshInstance3D" parent="Pierres"]
+transform = Transform3D(-0.47, 0, 0.9769, 0, 0.705, 0, -0.8141, 0, -0.564, 0.4443, 0.04, 0.3728)
+mesh = SubResource("Mesh_pierre")
+
+[node name="Pierre3" type="MeshInstance3D" parent="Pierres"]
+transform = Transform3D(-0.54, 0, -1.122, 0, 0.81, 0, 0.9353, 0, -0.648, 0.1007, 0.04, 0.5712)
+mesh = SubResource("Mesh_pierre")
+
+[node name="Pierre4" type="MeshInstance3D" parent="Pierres"]
+transform = Transform3D(0.87, 0, -2.557e-16, 0, 0.6525, 0, 2.131e-16, 0, 1.044, -0.29, 0.04, 0.5023)
+mesh = SubResource("Mesh_pierre")
+
+[node name="Pierre5" type="MeshInstance3D" parent="Pierres"]
+transform = Transform3D(-0.505, 0, 1.05, 0, 0.7575, 0, -0.8747, 0, -0.606, -0.545, 0.04, 0.1984)
+mesh = SubResource("Mesh_pierre")
+
+[node name="Pierre6" type="MeshInstance3D" parent="Pierres"]
+transform = Transform3D(-0.4, 0, -0.8314, 0, 0.6, 0, 0.6928, 0, -0.48, -0.545, 0.04, -0.1984)
+mesh = SubResource("Mesh_pierre")
+
+[node name="Pierre7" type="MeshInstance3D" parent="Pierres"]
+transform = Transform3D(0.94, 0, -5.526e-16, 0, 0.705, 0, 4.605e-16, 0, 1.128, -0.29, 0.04, -0.5023)
+mesh = SubResource("Mesh_pierre")
+
+[node name="Pierre8" type="MeshInstance3D" parent="Pierres"]
+transform = Transform3D(-0.54, 0, 1.122, 0, 0.81, 0, -0.9353, 0, -0.648, 0.1007, 0.04, -0.5712)
+mesh = SubResource("Mesh_pierre")
+
+[node name="Pierre9" type="MeshInstance3D" parent="Pierres"]
+transform = Transform3D(-0.435, 0, -0.9041, 0, 0.6525, 0, 0.7534, 0, -0.522, 0.4443, 0.04, -0.3728)
+mesh = SubResource("Mesh_pierre")
+
+[node name="Buches" type="Node3D" parent="."]
+
+[node name="Buche1" type="MeshInstance3D" parent="Buches"]
+transform = Transform3D(-0.3894, -0.5754, -0.7192, 0, 0.7809, -0.6247, 0.9211, -0.2433, -0.3041, 0.1474, 0.22, 0.06231)
+mesh = SubResource("Mesh_buche")
+
+[node name="Buche2" type="MeshInstance3D" parent="Buches"]
+transform = Transform3D(-0.9211, 0.2433, 0.3041, 0, 0.7809, -0.6247, -0.3894, -0.5754, -0.7192, -0.06231, 0.22, 0.1474)
+mesh = SubResource("Mesh_buche")
+
+[node name="Buche3" type="MeshInstance3D" parent="Buches"]
+transform = Transform3D(0.3894, 0.5754, 0.7192, 0, 0.7809, -0.6247, -0.9211, 0.2433, 0.3041, -0.1474, 0.22, -0.06231)
+mesh = SubResource("Mesh_buche")
+
+[node name="Buche4" type="MeshInstance3D" parent="Buches"]
+transform = Transform3D(0.9211, -0.2433, -0.3041, -0, 0.7809, -0.6247, 0.3894, 0.5754, 0.7192, 0.06231, 0.22, -0.1474)
+mesh = SubResource("Mesh_buche")
+
+[node name="Flammes" type="Node3D" parent="."]
+
+[node name="Flamme1" type="MeshInstance3D" parent="Flammes"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.275, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_flamme")
+
+[node name="Flamme2" type="MeshInstance3D" parent="Flammes"]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.08, 0.20750000000000002, 0.05)
+cast_shadow = 0
+mesh = SubResource("Mesh_flamme")
+
+[node name="Flamme3" type="MeshInstance3D" parent="Flammes"]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -0.07, 0.21875, 0.06)
+cast_shadow = 0
+mesh = SubResource("Mesh_flamme")
+
+[node name="Flamme4" type="MeshInstance3D" parent="Flammes"]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0.0, 0.19625000000000004, -0.08)
+cast_shadow = 0
+mesh = SubResource("Mesh_flamme")
+
+[node name="Coeur" type="MeshInstance3D" parent="Flammes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_coeur")
+
+[node name="Lumiere" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 1.6
+shadow_enabled = true
+omni_range = 7.0

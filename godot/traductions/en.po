@@ -12,9 +12,17 @@ msgstr "Nature notebook"
 msgid "Prenez en photo (F12) les animaux, les plantes et les champignons de la forêt pour remplir le carnet."
 msgstr "Take photos (F12) of the forest's animals, plants and mushrooms to fill in the notebook."
 
-#: interface/carnet.tscn:51 interface/garde_robe.tscn:96 interface/troc.tscn:44
+#: interface/carnet.tscn:51 interface/cuisine.tscn:51 interface/garde_robe.tscn:96 interface/troc.tscn:44
 msgid "Fermer"
 msgstr "Close"
+
+#: interface/cuisine.tscn:31
+msgid "Feu de camp"
+msgstr "Campfire"
+
+#: interface/cuisine.tscn:37
+msgid "Cuisinez ce que vous avez ramassé : chaque plat donne un bonus pour un moment."
+msgstr "Cook what you have gathered: each dish gives a bonus for a while."
 
 #: interface/garde_robe.tscn:34
 msgid "Garde-robe"
@@ -356,6 +364,10 @@ msgstr "open the chest"
 msgid "pêcher"
 msgstr "fish"
 
+#: jeu/objets/feu_camp.tscn:79
+msgid "cuisiner au feu de camp"
+msgstr "cook at the campfire"
+
 #: jeu/quetes.tscn:26
 msgid "la casquette Arch Linux"
 msgstr "the Arch Linux cap"
@@ -376,29 +388,49 @@ msgstr "the NetHack tunic"
 msgid "le casque nain NetHack"
 msgstr "the NetHack dwarvish helmet"
 
-#: main.tscn:337
+#: main.tscn:340
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:745
+#: main.tscn:763
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:762
+#: main.tscn:780
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:769
+#: main.tscn:787
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:785 main.gd:65
+#: main.tscn:803 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
 #: interaction.gd:10 personnage/animations/renifler.tres:4
 msgid "Renifler"
 msgstr "Sniff"
+
+#: jeu/bonus.gd:15
+msgid "course rapide"
+msgstr "fast running"
+
+#: jeu/bonus.gd:15
+msgid "grands sauts"
+msgstr "big jumps"
+
+#: jeu/bonus.gd:15
+msgid "vue de nuit"
+msgstr "night vision"
+
+#: jeu/bonus.gd:41
+msgid "Miam : %s !"
+msgstr "Yum: %s!"
+
+#: jeu/bonus.gd:75
+msgid "%s %d:%02d"
+msgstr "%s %d:%02d"
 
 #: jeu/boue.gd:53 jeu/patauger.gd:16 jeu/pelage.gd:157 main.gd:49
 msgid "Ebrouer"
@@ -744,23 +776,27 @@ msgstr "Woinux caught: %s, %d cm!"
 msgid "(nouveau dans le carnet)"
 msgstr "(new in the notebook)"
 
-#: jeu/menu_troc.gd:7
+#: jeu/menu_troc.gd:8
 msgid "Déjà à vous"
 msgstr "Already yours"
 
-#: jeu/menu_troc.gd:51
-msgid "Troc : %s !"
-msgstr "Barter: %s!"
-
-#: jeu/menu_troc.gd:64
-msgid "%s — %s"
-msgstr "%s — %s"
-
-#: jeu/menu_troc.gd:78
+#: jeu/menu_troc.gd:10
 msgid "Échanger"
 msgstr "Trade"
 
-#: jeu/menu_troc.gd:78
+#: jeu/menu_troc.gd:11
+msgid "Cuisiner"
+msgstr "Cook"
+
+#: jeu/menu_troc.gd:64
+msgid "Troc : %s !"
+msgstr "Barter: %s!"
+
+#: jeu/menu_troc.gd:77
+msgid "%s — %s"
+msgstr "%s — %s"
+
+#: jeu/menu_troc.gd:91
 msgid "Pas assez dans le panier"
 msgstr "Not enough in the basket"
 
@@ -1423,6 +1459,38 @@ msgstr "Tux the penguin"
 #: jeu/carnet/tux.tres:9
 msgid "Manchot venu de loin, qui habite au village. Il salue tout le monde et a un flair étonnant pour les truffes."
 msgstr "A penguin from far away who lives in the village. He greets everyone and has an amazing nose for truffles."
+
+#: jeu/recettes/chataignes_rotties.tres:9
+msgid "Châtaignes rôties"
+msgstr "Roast chestnuts"
+
+#: jeu/recettes/chataignes_rotties.tres:10
+msgid "Chaudes et sucrées, elles donnent des ressorts : Woinux saute plus haut pendant deux minutes."
+msgstr "Warm and sweet, they put a spring in his step: Woinux jumps higher for two minutes."
+
+#: jeu/recettes/glands_grilles.tres:9
+msgid "Glands grillés"
+msgstr "Toasted acorns"
+
+#: jeu/recettes/glands_grilles.tres:10
+msgid "Croquants et un peu amers : Woinux court plus vite pendant deux minutes."
+msgstr "Crunchy and a little bitter: Woinux runs faster for two minutes."
+
+#: jeu/recettes/soupe_foret.tres:9
+msgid "Soupe de la forêt"
+msgstr "Forest soup"
+
+#: jeu/recettes/soupe_foret.tres:10
+msgid "Glands, châtaignes et truffe mijotés : course rapide et grands sauts pendant trois minutes."
+msgstr "Acorns, chestnuts and truffle, simmered: fast running and big jumps for three minutes."
+
+#: jeu/recettes/truffe_braise.tres:9
+msgid "Truffe sous la braise"
+msgstr "Truffle in the embers"
+
+#: jeu/recettes/truffe_braise.tres:10
+msgid "Son parfum aiguise les sens : Woinux voit dans le noir pendant cinq minutes."
+msgstr "Its scent sharpens the senses: Woinux sees in the dark for five minutes."
 
 #: jeu/succes/ami_tux.tres:7
 msgid "Un ami fidèle"
