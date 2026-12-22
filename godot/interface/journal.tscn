@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://interface/theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://jeu/menu_journal.gd" id="2_journal"]
+
+[sub_resource type="StyleBoxFlat" id="Style_papier"]
+bg_color = Color(0.93, 0.87, 0.74, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.42, 0.26, 0.14, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxFlat" id="Style_cadre"]
+bg_color = Color(0.25, 0.2, 0.15, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 18
+border_color = Color(1, 1, 0.97, 1)
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 4
+shadow_offset = Vector2(2, 3)
+
+[node name="Journal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_theme")
+script = ExtResource("2_journal")
+
+[node name="Fond" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.45)
+
+[node name="Livre" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -250.0
+offset_right = 450.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_papier")
+
+[node name="Contenu" type="VBoxContainer" parent="Livre"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Pages" type="HBoxContainer" parent="Livre/Contenu"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 28
+
+[node name="Gauche" type="CenterContainer" parent="Livre/Contenu/Pages"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Cadre" type="PanelContainer" parent="Livre/Contenu/Pages/Gauche"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_cadre")
+
+[node name="Photo" type="TextureRect" parent="Livre/Contenu/Pages/Gauche/Cadre"]
+custom_minimum_size = Vector2(400, 225)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Droite" type="VBoxContainer" parent="Livre/Contenu/Pages"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="TitrePage" type="Label" parent="Livre/Contenu/Pages/Droite"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.18, 0.06, 1)
+theme_override_font_sizes/font_size = 30
+text = "Journal de Woinux"
+autowrap_mode = 3
+
+[node name="Date" type="Label" parent="Livre/Contenu/Pages/Droite"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.38, 0.25, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="Texte" type="Label" parent="Livre/Contenu/Pages/Droite"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.2, 0.14, 0.08, 1)
+theme_override_font_sizes/font_size = 21
+autowrap_mode = 3
+
+[node name="Bas" type="HBoxContainer" parent="Livre/Contenu"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="Precedente" type="Button" parent="Livre/Contenu/Bas"]
+layout_mode = 2
+text = "◀"
+
+[node name="Numero" type="Label" parent="Livre/Contenu/Bas"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.25, 0.15, 1)
+horizontal_alignment = 1
+
+[node name="Suivante" type="Button" parent="Livre/Contenu/Bas"]
+layout_mode = 2
+text = "▶"
+
+[node name="Fermer" type="Button" parent="Livre/Contenu/Bas"]
+layout_mode = 2
+text = "Fermer"

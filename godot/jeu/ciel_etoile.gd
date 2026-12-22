@@ -113,6 +113,7 @@ func choisir(k: int) -> void:
 			Partie.change.emit()
 			_message = tr("Constellation retrouvée : %s ! %s") % [tr(c.nom), tr(c.fiche)]
 			Partie.annoncer(tr("Constellation retrouvée : %s !") % tr(c.nom))
+			Partie.decouvrir("constellation_" + _id(c), c.nom, c.fiche)
 			_premier = -1
 	queue_redraw()
 

@@ -12,7 +12,7 @@ msgstr ""
 msgid "Prenez en photo (F12) les animaux, les plantes et les champignons de la forêt pour remplir le carnet."
 msgstr ""
 
-#: interface/carnet.tscn:51 interface/cuisine.tscn:51 interface/garde_robe.tscn:96 interface/troc.tscn:44
+#: interface/carnet.tscn:51 interface/cuisine.tscn:51 interface/garde_robe.tscn:96 interface/journal.tscn:132
 msgid "Fermer"
 msgstr ""
 
@@ -46,6 +46,10 @@ msgstr ""
 
 #: interface/garde_robe.tscn:92
 msgid "Mes tenues (dossier)"
+msgstr ""
+
+#: interface/journal.tscn:95 jeu/menu_journal.gd:53
+msgid "Journal de Woinux"
 msgstr ""
 
 #: interface/menu.tscn:21 main.gd:23 main.gd:23
@@ -472,123 +476,123 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:474
+#: main.tscn:476
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:838
+#: main.tscn:840
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:856
+#: main.tscn:858
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:861
+#: main.tscn:863
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:866
+#: main.tscn:868
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:871
+#: main.tscn:873
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:920 jeu/habitant.gd:8
+#: main.tscn:922 jeu/habitant.gd:8
 msgid "Gaston"
 msgstr ""
 
-#: main.tscn:921
+#: main.tscn:923
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:925
+#: main.tscn:927
 msgid "Le pain aux châtaignes, c'est ma spécialité."
 msgstr ""
 
-#: main.tscn:925
+#: main.tscn:927
 msgid "Tu as vu Tux ce matin ? Il cherchait des truffes."
 msgstr ""
 
-#: main.tscn:925
+#: main.tscn:927
 msgid "Le four est chaud dès six heures !"
 msgstr ""
 
-#: main.tscn:929
+#: main.tscn:931
 msgid "Mirabelle"
 msgstr ""
 
-#: main.tscn:930
+#: main.tscn:932
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:934
+#: main.tscn:936
 msgid "Les lucioles sortent quand il fait nuit, tu le savais ?"
 msgstr ""
 
-#: main.tscn:934
+#: main.tscn:936
 msgid "Mes salades poussent mieux quand il pleut."
 msgstr ""
 
-#: main.tscn:934
+#: main.tscn:936
 msgid "Il paraît qu'un trésor dort quelque part dans la forêt..."
 msgstr ""
 
-#: main.tscn:938
+#: main.tscn:940
 msgid "Barnabé"
 msgstr ""
 
-#: main.tscn:939
+#: main.tscn:941
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:944
+#: main.tscn:946
 msgid "De mon temps, on grimpait aux rochers sans prise !"
 msgstr ""
 
-#: main.tscn:944
+#: main.tscn:946
 msgid "En hiver, toute la jeunesse fait de la luge à l'ouest."
 msgstr ""
 
-#: main.tscn:944
+#: main.tscn:946
 msgid "Le stand de tir ? J'ai le record depuis quarante ans."
 msgstr ""
 
-#: main.tscn:958
+#: main.tscn:960
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:973
+#: main.tscn:975
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:974
+#: main.tscn:976
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1280
+#: main.tscn:1293
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1297
+#: main.tscn:1310
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1304
+#: main.tscn:1317
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1320 main.gd:65
+#: main.tscn:1333 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1336
+#: main.tscn:1349
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1350
+#: main.tscn:1363
 msgid "Forces"
 msgstr ""
 
@@ -708,7 +712,7 @@ msgstr ""
 msgid "Cascade"
 msgstr ""
 
-#: jeu/boussole.gd:11 jeu/carte.gd:11
+#: jeu/boussole.gd:11 jeu/carte.gd:11 jeu/journal.gd:22
 msgid "Tourbiere"
 msgstr ""
 
@@ -716,7 +720,7 @@ msgstr ""
 msgid "Tourbière"
 msgstr ""
 
-#: jeu/boussole.gd:11 jeu/carte.gd:11
+#: jeu/boussole.gd:11 jeu/carte.gd:11 jeu/journal.gd:23
 msgid "Tour"
 msgstr ""
 
@@ -788,15 +792,15 @@ msgstr ""
 msgid "Trouvé ! %d/%d"
 msgstr ""
 
-#: jeu/carnet.gd:46
+#: jeu/carnet.gd:47
 msgid " et "
 msgstr ""
 
-#: jeu/carnet.gd:46
+#: jeu/carnet.gd:47
 msgid "%d nouvelles espèces"
 msgstr ""
 
-#: jeu/carnet.gd:47
+#: jeu/carnet.gd:48
 msgid "Carnet de nature : %s (%d/%d)"
 msgstr ""
 
@@ -896,15 +900,15 @@ msgstr ""
 msgid "Constellation retrouvée : %s !"
 msgstr ""
 
-#: jeu/ciel_etoile.gd:221
+#: jeu/ciel_etoile.gd:222
 msgid "Ciel étoilé"
 msgstr ""
 
-#: jeu/ciel_etoile.gd:226
+#: jeu/ciel_etoile.gd:227
 msgid "%s   %d/%d"
 msgstr ""
 
-#: jeu/ciel_etoile.gd:230
+#: jeu/ciel_etoile.gd:231
 msgid "Clic ou flèches et E : relier deux étoiles   Échap : revenir"
 msgstr ""
 
@@ -1096,6 +1100,74 @@ msgstr ""
 msgid "Un gland planté : un chêne poussera ici."
 msgstr ""
 
+#: jeu/journal.gd:16
+msgid "Le ruisseau"
+msgstr ""
+
+#: jeu/journal.gd:16
+msgid "Woinux a suivi le chant de l'eau jusqu'au ruisseau et à son petit pont de bois."
+msgstr ""
+
+#: jeu/journal.gd:17
+msgid "La cabane"
+msgstr ""
+
+#: jeu/journal.gd:17
+msgid "La cabane de Woinux, à l'ouest de la clairière : on y dort bien, la porte toujours ouverte."
+msgstr ""
+
+#: jeu/journal.gd:18
+msgid "Les rochers"
+msgstr ""
+
+#: jeu/journal.gd:18
+msgid "De grands rochers dressés à l'est, comme des géants endormis."
+msgstr ""
+
+#: jeu/journal.gd:19
+msgid "La grotte"
+msgstr ""
+
+#: jeu/journal.gd:19
+msgid "Une grotte fraîche et sombre derrière les rochers. Woinux n'y est pas resté longtemps !"
+msgstr ""
+
+#: jeu/journal.gd:20
+msgid "Le village"
+msgstr ""
+
+#: jeu/journal.gd:20
+msgid "Le village au bout du sentier du sud : son puits, ses maisons, son étal et ses habitants."
+msgstr ""
+
+#: jeu/journal.gd:21
+msgid "La cascade"
+msgstr ""
+
+#: jeu/journal.gd:21
+msgid "L'eau tombe des rochers moussus dans un bassin, dans un grondement et un nuage de brume."
+msgstr ""
+
+#: jeu/journal.gd:22
+msgid "La tourbière"
+msgstr ""
+
+#: jeu/journal.gd:22
+msgid "Un sol spongieux et sombre, des touffes de coton blanc et un caillebotis pour traverser."
+msgstr ""
+
+#: jeu/journal.gd:23
+msgid "La tour de guet"
+msgstr ""
+
+#: jeu/journal.gd:23
+msgid "Une haute tour de bois au nord-est : d'en haut, on voit toute la forêt."
+msgstr ""
+
+#: jeu/journal.gd:25
+msgid "Nouvelle page dans le journal : %s"
+msgstr ""
+
 #: jeu/journee.gd:45
 msgid "%d h %02d"
 msgstr ""
@@ -1118,6 +1190,10 @@ msgstr ""
 
 #: jeu/menu_depart.gd:32
 msgid "lancer une pomme de pin (tir)"
+msgstr ""
+
+#: jeu/menu_depart.gd:32
+msgid "journal illustré"
 msgstr ""
 
 #: jeu/menu_depart.gd:86
@@ -1170,6 +1246,18 @@ msgstr ""
 
 #: jeu/menu_garde_robe.gd:94
 msgid "%s  (au troc)"
+msgstr ""
+
+#: jeu/menu_journal.gd:6
+msgid "Le journal est encore vide : pars à l'aventure, chaque découverte y ajoutera une page !"
+msgstr ""
+
+#: jeu/menu_journal.gd:62
+msgid "Jour %d, %d h %02d"
+msgstr ""
+
+#: jeu/menu_journal.gd:64
+msgid "Page %d / %d"
 msgstr ""
 
 #: jeu/menu_peche.gd:65
@@ -1308,31 +1396,31 @@ msgstr ""
 msgid "%d %s   "
 msgstr ""
 
-#: jeu/partie.gd:13 jeu/partie.gd:13
+#: jeu/partie.gd:16 jeu/partie.gd:16
 msgid "gland"
 msgstr ""
 
-#: jeu/partie.gd:13
+#: jeu/partie.gd:16
 msgid "glands"
 msgstr ""
 
-#: jeu/partie.gd:13
+#: jeu/partie.gd:16
 msgid "chataigne"
 msgstr ""
 
-#: jeu/partie.gd:13
+#: jeu/partie.gd:16
 msgid "châtaigne"
 msgstr ""
 
-#: jeu/partie.gd:13
+#: jeu/partie.gd:16
 msgid "châtaignes"
 msgstr ""
 
-#: jeu/partie.gd:13 jeu/partie.gd:13
+#: jeu/partie.gd:16 jeu/partie.gd:16
 msgid "truffe"
 msgstr ""
 
-#: jeu/partie.gd:13
+#: jeu/partie.gd:16
 msgid "truffes"
 msgstr ""
 
@@ -1646,6 +1734,10 @@ msgstr ""
 
 #: main.gd:25 main.gd:25
 msgid "manger"
+msgstr ""
+
+#: main.gd:25 main.gd:25
+msgid "journal"
 msgstr ""
 
 #: main.gd:27

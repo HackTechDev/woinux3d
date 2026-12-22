@@ -8,6 +8,9 @@ signal change
 signal annonce(texte: String)
 ## Une piece de tenue vient d'etre trouvee.
 signal piece_trouvee(tenue: String, piece: String, libelle: String)
+## Emis a chaque succes ou decouverte (espece, lieu, constellation...) : le journal en fait une page.
+## titre et texte sont en francais (traduits a l'affichage).
+signal decouverte(id: String, titre: String, texte: String)
 
 ## Noms affiches des sortes d'objets a ramasser, au singulier et au pluriel.
 const NOMS := {"gland": ["gland", "glands"], "chataigne": ["châtaigne", "châtaignes"], "truffe": ["truffe", "truffes"]}  # traduire
@@ -53,6 +56,8 @@ var evenements := {}
 var animaux := {}
 ## Constellations du ciel etoile (jeu/ciel_etoile.gd) : nom du fichier -> liens retrouves.
 var constellations := {}
+## Pages du journal illustre (jeu/journal.gd) : id, titre, texte, jour, heure, image.
+var journal: Array = []
 ## Records, gardes d'une partie a l'autre dans user://records.cfg : temps de la course aux fanions
 ## et de la course de luge (en secondes, le plus petit gagne), lancers du tir aux pommes de pin (le moins gagne), points du Spectacle en rythme (le plus grand gagne). 0 : aucun.
 var records := {"course": 0.0, "rythme": 0.0, "cache_cache": 0.0, "luge": 0.0, "tir": 0.0}
@@ -86,6 +91,7 @@ func reinitialiser() -> void:
 	evenements = {}
 	animaux = {}
 	constellations = {}
+	journal = []
 	objets = PackedStringArray()
 	succes = PackedStringArray()
 	plantations = []
@@ -149,6 +155,11 @@ func coiffer(nom_chapeau: String) -> void:
 func attraper_luciole() -> void:
 	lucioles += 1
 	change.emit()
+
+
+## Un succes ou une decouverte : le journal illustre y consacre une page (une seule par id).
+func decouvrir(id: String, titre: String, texte := "") -> void:
+	decouverte.emit(id, titre, texte)
 
 
 func annoncer(texte: String) -> void:

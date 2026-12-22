@@ -48,6 +48,7 @@ func _process(delta: float) -> void:
 			_partie().succes.append(i)
 			_partie().change.emit()
 			_partie().annoncer(tr("Succès : %s !") % tr(s.nom))
+			_partie().decouvrir("succes_" + i, s.nom, s.description)
 			break  # un a la fois, pour que chaque annonce se lise
 
 

@@ -142,6 +142,7 @@ func _prendre() -> void:
 	if not p.carnet.has(id):
 		p.carnet.append(id)
 		texte += " " + tr("(nouveau dans le carnet)")
+		p.decouvrir("espece_" + id, poisson.espece.nom, poisson.espece.fiche)
 	p.change.emit()
 	p.annoncer(texte)
 	_gerbe()

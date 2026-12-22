@@ -180,6 +180,8 @@
 [ext_resource type="Resource" path="res://jeu/constellations/chataigne.tres" id="k_chataigne"]
 [ext_resource type="Resource" path="res://jeu/constellations/chouette.tres" id="k_chouette"]
 [ext_resource type="PackedScene" path="res://jeu/ouverture.tscn" id="117_ouverture"]
+[ext_resource type="Script" path="res://jeu/journal.gd" id="118_journal"]
+[ext_resource type="PackedScene" path="res://interface/journal.tscn" id="119_menu_journal"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -1117,6 +1119,17 @@ script = ExtResource("113_nuee")
 
 [node name="Ouverture" parent="." instance=ExtResource("117_ouverture")]
 
+[node name="Journal" type="Node" parent="."]
+script = ExtResource("118_journal")
+
+[node name="Vue" type="SubViewport" parent="Journal"]
+size = Vector2i(480, 270)
+render_target_update_mode = 0
+
+[node name="Camera" type="Camera3D" parent="Journal/Vue"]
+current = true
+fov = 30.0
+
 [node name="FiltrePhoto" type="CanvasLayer" parent="." unique_id=495743468]
 layer = 0
 
@@ -1452,6 +1465,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("115_ciel_etoile")
 constellations = Array[ExtResource("116_constellation")]([ExtResource("k_grand_sanglier"), ExtResource("k_manchot"), ExtResource("k_chataigne"), ExtResource("k_chouette")])
+
+[node name="Journal" parent="Interface" instance=ExtResource("119_menu_journal")]
 
 [node name="Tactile" parent="Interface" unique_id=447027056 instance=ExtResource("71_tactile")]
 

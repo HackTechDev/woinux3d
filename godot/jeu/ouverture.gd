@@ -24,12 +24,17 @@ var _depart := Transform3D.IDENTITY
 
 
 func _ready() -> void:
-	var t := get_node_or_null("Texte") as CanvasItem
-	if t:
-		t.visible = false
+	_texte(false)
 	var a := get_node_or_null("Animation") as AnimationPlayer
 	if a:
 		a.animation_finished.connect(func(_n): _rejoindre())
+
+
+## Titres de l'enfant Texte (un CanvasLayer), montres pendant la cinematique seulement.
+func _texte(oui: bool) -> void:
+	var t := get_node_or_null("Texte") as CanvasLayer
+	if t:
+		t.visible = oui
 
 
 func _main() -> Node:
@@ -52,9 +57,7 @@ func jouer() -> void:
 		m.joueur.velocity = Vector3.ZERO
 	m.camera_angle = m.joueur.rotation.y + PI  # a la fin, la camera du jeu sera derriere lui
 	_lieux(true)
-	var t := get_node_or_null("Texte") as CanvasItem
-	if t:
-		t.visible = true
+	_texte(true)
 	(get_node("Camera") as Camera3D).make_current()
 	var a := get_node_or_null("Animation") as AnimationPlayer
 	if a and a.has_animation(animation):
@@ -107,9 +110,7 @@ func _process(delta: float) -> void:
 		m.camera.make_current()
 		m.commandes_bloquees = false
 		_lieux(false)
-		var t := get_node_or_null("Texte") as CanvasItem
-		if t:
-			t.visible = false
+		_texte(false)
 		finie.emit()
 
 
