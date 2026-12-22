@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/joueur2.gd" id="1_j2"]
+[ext_resource type="PackedScene" path="res://jeu/animaux/tux.tscn" id="2_tux"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.32
+height = 1.1
+
+[node name="Joueur2" type="CharacterBody3D"]
+script = ExtResource("1_j2")
+
+[node name="Forme" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("Capsule")
+
+[node name="Tux" parent="." instance=ExtResource("2_tux")]

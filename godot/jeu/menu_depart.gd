@@ -12,6 +12,8 @@ extends Control
 @export var autres_menus: Array[NodePath] = [^"../GardeRobe", ^"../Carnet", ^"../Troc", ^"../Carte"]
 ## Noeud des succes (jeu/succes.gd), montres par le bouton Succes.
 @export var succes: NodePath = ^"../../Succes"
+## Noeud du mode deux joueurs (bouton Deux joueurs / Un joueur).
+@export var deux_joueurs: NodePath = ^"../../DeuxJoueurs"
 ## Noeud de la sauvegarde (jeu/sauvegarde.gd) : enregistree en quittant ; Nouvelle partie l'efface.
 @export var sauvegarde: NodePath = ^"../../Sauvegarde"
 ## Noeud des reglages (jeu/reglages.gd), modifie par le panneau Reglages.
@@ -46,6 +48,7 @@ func _ready() -> void:
 	$Commandes/Contenu/Retablir.pressed.connect(retablir_touches)
 	$Choix/Reglages.pressed.connect(montrer_reglages)
 	$Choix/Succes.pressed.connect(montrer_succes)
+	$Choix/DeuxJoueurs.pressed.connect(_deux_joueurs)
 	$Succes/Contenu/Retour.pressed.connect(_retour)
 	$Reglages/Contenu/Retour.pressed.connect(_retour)
 	var g := $Reglages/Contenu/Grille
@@ -65,7 +68,16 @@ func _main() -> Node:
 	return get_node_or_null(main)
 
 
+func _deux_joueurs() -> void:
+	var d := get_node_or_null(deux_joueurs)
+	if d:
+		d.basculer()
+	jouer()
+
+
 func ouvrir() -> void:
+	var d := get_node_or_null(deux_joueurs)
+	$Choix/DeuxJoueurs.text = "Un joueur" if d and d.actif else "Deux joueurs"
 	visible = true
 	_choix.visible = true
 	$Commandes.visible = false

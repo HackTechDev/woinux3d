@@ -202,7 +202,7 @@ func _menu(theme: Theme) -> Control:
 	espace.name = "Espace"
 	espace.custom_minimum_size.y = 20
 	v.add_child(espace)
-	for b in [["Jouer", "Jouer"], ["Nouvelle", "Nouvelle partie"], ["Spectacle", "Spectacle"], ["Commandes", "Commandes"], ["Succes", "Succès"], ["Reglages", "Réglages"], ["Quitter", "Quitter"]]:
+	for b in [["Jouer", "Jouer"], ["Nouvelle", "Nouvelle partie"], ["DeuxJoueurs", "Deux joueurs"], ["Spectacle", "Spectacle"], ["Commandes", "Commandes"], ["Succes", "Succès"], ["Reglages", "Réglages"], ["Quitter", "Quitter"]]:
 		_bouton(v, b[0], b[1]).custom_minimum_size.x = 260
 	var p := PanelContainer.new()
 	p.name = "Commandes"

@@ -70,6 +70,7 @@
 [ext_resource type="Script" path="res://jeu/carte.gd" id="69_carte"]
 [ext_resource type="Script" path="res://jeu/sous_titres.gd" id="70_sous_titres"]
 [ext_resource type="PackedScene" path="res://interface/tactile.tscn" id="71_tactile"]
+[ext_resource type="Script" path="res://jeu/deux_joueurs.gd" id="72_deux_joueurs"]
 [ext_resource type="Shader" path="res://shaders/arc_en_ciel.gdshader" id="62_arc"]
 [ext_resource type="Shader" path="res://shaders/etoile_filante.gdshader" id="63_etoile"]
 [ext_resource type="PackedScene" path="res://jeu/animaux/libellule.tscn" id="59_libellule"]
@@ -362,6 +363,9 @@ cast_shadow = 0
 extra_cull_margin = 1000.0
 mesh = SubResource("QuadMesh_etoile")
 surface_material_override/0 = SubResource("ShaderMaterial_etoile")
+
+[node name="DeuxJoueurs" type="Node" parent="."]
+script = ExtResource("72_deux_joueurs")
 
 [node name="Saisons" type="Node" parent="."]
 script = ExtResource("57_saisons")
