@@ -1,0 +1,361 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://jeu/objets/gland.tscn" id="1_sgayn"]
+[ext_resource type="Script" path="res://jeu/ramassable.gd" id="2_t3nye"]
+[ext_resource type="PackedScene" path="res://jeu/objets/chataigne.tscn" id="3_k2w6m"]
+[ext_resource type="PackedScene" path="res://jeu/objets/truffe.tscn" id="4_7uro2"]
+
+[node name="Cueillette" type="Node3D" unique_id=588875981]
+
+[node name="Gland1" type="Area3D" parent="." unique_id=102496276 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.204521, 0.010116149, -2.1117523)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland2" type="Area3D" parent="." unique_id=1020162045 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.93871, 0.0072232448, -4.4400067)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Chataigne1" type="Area3D" parent="." unique_id=1420908478 instance=ExtResource("3_k2w6m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.344514, 0.16459641, -3.7563412)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "chataigne"
+
+[node name="Gland3" type="Area3D" parent="." unique_id=70357268 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.544099, 0.09537386, -7.671843)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland4" type="Area3D" parent="." unique_id=1026288865 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9518404, 0.3208885, 14.004406)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland5" type="Area3D" parent="." unique_id=1213473610 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4684231, 0.033786688, 11.183189)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Chataigne2" type="Area3D" parent="." unique_id=347206231 instance=ExtResource("3_k2w6m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4057865, 0.2852893, 12.957139)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "chataigne"
+
+[node name="Truffe1" type="Area3D" parent="." unique_id=1815680582 instance=ExtResource("4_7uro2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1126757, 0.37156025, 13.44654)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "truffe"
+
+[node name="Gland6" type="Area3D" parent="." unique_id=2081782073 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2504086, 0.58536124, -12.454017)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland7" type="Area3D" parent="." unique_id=1925934194 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3175135, 0.16818048, -11.99339)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland8" type="Area3D" parent="." unique_id=1754862716 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.524211, 0.10037875, 7.4834228)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Chataigne3" type="Area3D" parent="." unique_id=1942778112 instance=ExtResource("3_k2w6m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.048542, 0.08833525, 6.32689)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "chataigne"
+
+[node name="Gland9" type="Area3D" parent="." unique_id=574788561 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.316153, 0.7536134, 11.904651)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland10" type="Area3D" parent="." unique_id=1112537997 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.18546, 0.24115829, 9.581233)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland11" type="Area3D" parent="." unique_id=850528016 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.937378, 1.1020825, -14.869653)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Chataigne4" type="Area3D" parent="." unique_id=537885004 instance=ExtResource("3_k2w6m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5156064, 0.7872307, -14.693626)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "chataigne"
+
+[node name="Gland12" type="Area3D" parent="." unique_id=1661742554 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.565601, 0.20116742, -5.2978683)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland13" type="Area3D" parent="." unique_id=1225725855 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.252187, 0.24948479, -6.824736)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Truffe2" type="Area3D" parent="." unique_id=1799014813 instance=ExtResource("4_7uro2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.224711, 0.39141575, -7.673956)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "truffe"
+
+[node name="Gland14" type="Area3D" parent="." unique_id=1019565428 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.543641, 0.8299575, 0.8200981)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland15" type="Area3D" parent="." unique_id=1731148282 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.936605, 0.55966353, -0.32703662)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Chataigne5" type="Area3D" parent="." unique_id=129294797 instance=ExtResource("3_k2w6m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.858685, 1.0845748, 1.9218775)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "chataigne"
+
+[node name="Gland16" type="Area3D" parent="." unique_id=1307797354 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.281831, 1.1759044, -10.384824)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland17" type="Area3D" parent="." unique_id=1553978097 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.706783, 0.5480562, 14.484743)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Chataigne6" type="Area3D" parent="." unique_id=306258049 instance=ExtResource("3_k2w6m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3657484, 0.7565265, 17.196342)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "chataigne"
+
+[node name="Gland18" type="Area3D" parent="." unique_id=837702097 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2215502, 1.7850661, 18.886463)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland19" type="Area3D" parent="." unique_id=2040796368 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.87365, 2.384792, -22.048525)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland20" type="Area3D" parent="." unique_id=190270130 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2112646, 1.5556417, -19.059103)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Chataigne7" type="Area3D" parent="." unique_id=697127675 instance=ExtResource("3_k2w6m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.262241, 1.9359021, -19.076256)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "chataigne"
+
+[node name="Truffe3" type="Area3D" parent="." unique_id=1250365365 instance=ExtResource("4_7uro2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.559191, 2.1443799, -21.46965)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "truffe"
+
+[node name="Gland21" type="Area3D" parent="." unique_id=1864324333 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.305621, 2.9009662, -16.989159)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland22" type="Area3D" parent="." unique_id=824665755 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.51471, 3.7297122, 0.11561471)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Chataigne8" type="Area3D" parent="." unique_id=2141261997 instance=ExtResource("3_k2w6m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.93033, 3.6107702, -1.2532144)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "chataigne"
+
+[node name="Gland23" type="Area3D" parent="." unique_id=1257278969 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.87799, 0.883653, -8.289534)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland24" type="Area3D" parent="." unique_id=57360221 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.203611, 0.898948, -6.265895)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland25" type="Area3D" parent="." unique_id=1506448510 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9331064, 2.6015363, -22.865152)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland26" type="Area3D" parent="." unique_id=586735727 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.052437, 2.6575148, -23.511763)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Chataigne9" type="Area3D" parent="." unique_id=1599056097 instance=ExtResource("3_k2w6m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.773422, 2.6900384, -23.520775)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "chataigne"
+
+[node name="Gland27" type="Area3D" parent="." unique_id=2075940316 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.209337, 2.98725, 18.065626)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland28" type="Area3D" parent="." unique_id=387439652 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.62723, 3.3573918, 16.034437)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Truffe4" type="Area3D" parent="." unique_id=899191854 instance=ExtResource("4_7uro2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.810946, 3.1407592, 17.114634)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "truffe"
+
+[node name="Gland29" type="Area3D" parent="." unique_id=519740385 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.953783, 3.4285328, 20.215906)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland30" type="Area3D" parent="." unique_id=966804334 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.490851, 2.6715221, 21.264786)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Chataigne10" type="Area3D" parent="." unique_id=100960925 instance=ExtResource("3_k2w6m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.554483, 3.4252603, 20.926706)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "chataigne"
+
+[node name="Gland31" type="Area3D" parent="." unique_id=951502267 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.05487, 1.2721455, -20.200974)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland32" type="Area3D" parent="." unique_id=409135414 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6259918, 2.3983464, 31.853903)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland33" type="Area3D" parent="." unique_id=34782969 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9903498, 2.8092532, 30.483223)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Chataigne11" type="Area3D" parent="." unique_id=829473797 instance=ExtResource("3_k2w6m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4529763, 3.546967, 32.710888)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "chataigne"
+
+[node name="Gland34" type="Area3D" parent="." unique_id=1150048676 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.446173, 3.0856848, 21.377913)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland35" type="Area3D" parent="." unique_id=951523907 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.077168, 2.0202897, 23.66041)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland36" type="Area3D" parent="." unique_id=1735373172 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.446307, 2.4342022, -31.08372)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland37" type="Area3D" parent="." unique_id=1498493220 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.743089, 2.5126932, -29.058826)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Chataigne12" type="Area3D" parent="." unique_id=872025070 instance=ExtResource("3_k2w6m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.7631, 2.1853955, -29.639317)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "chataigne"
+
+[node name="Truffe5" type="Area3D" parent="." unique_id=311228018 instance=ExtResource("4_7uro2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.876501, 2.9418356, -30.123852)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+sorte = "truffe"
+
+[node name="Gland38" type="Area3D" parent="." unique_id=1781351124 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.990755, 3.7260315, -24.903414)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")
+
+[node name="Gland39" type="Area3D" parent="." unique_id=1879419074 instance=ExtResource("1_sgayn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.925097, 3.5729785, -27.365337)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_t3nye")

@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" path="res://personnage/woinux.tscn" id="2_woinux"]
 [ext_resource type="AudioStream" path="res://woinux_spectacle.ogg" id="3_son"]
 [ext_resource type="PackedScene" path="res://decor/clairiere.tscn" id="4_decor"]
+[ext_resource type="PackedScene" path="res://jeu/cueillette.tscn" id="5_cueillette"]
+[ext_resource type="Script" path="res://jeu/panier.gd" id="6_panier"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -53,6 +55,8 @@ environment = SubResource("Environment_clairiere")
 
 [node name="Clairiere" parent="." instance=ExtResource("4_decor")]
 
+[node name="Cueillette" parent="." instance=ExtResource("5_cueillette")]
+
 [node name="Joueur" type="CharacterBody3D" parent="."]
 
 [node name="Woinux" parent="Joueur" instance=ExtResource("2_woinux")]
@@ -94,6 +98,19 @@ offset_top = 12.0
 offset_right = 940.0
 offset_bottom = 44.0
 label_settings = SubResource("LabelSettings_texte")
+
+[node name="Panier" type="Label" parent="Interface"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -460.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 44.0
+grow_horizontal = 0
+label_settings = SubResource("LabelSettings_texte")
+horizontal_alignment = 2
+script = ExtResource("6_panier")
 
 [node name="Invite" type="Label" parent="Interface"]
 anchors_preset = 7

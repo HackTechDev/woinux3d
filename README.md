@@ -86,6 +86,10 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 
 Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `tourner_gauche`, `tourner_droite`, `camera_*` (dont `camera_souris`, `camera_approcher` et `camera_eloigner` pour la souris), `sauter`, `interagir`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief : il ralentit en montée, accélère en descente et se penche avec la pente (réglages du groupe *Relief* du nœud `Scene`). Il bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux, ne passe pas sous les collines et se glisse devant un arbre qui le cacherait (les arbres sont sur la couche de collision 3 ; le réglage *camera_obstacles* du nœud `Scene` choisit les couches à éviter).
 
+**Dans la partie :**
+
+- **Cueillette** : glands, châtaignes et truffes sont cachés dans l'herbe au pied des feuillus ; Woinux les ramasse en passant dessus, et le panier s'affiche en haut à droite.
+
 **Tout se modifie dans l'éditeur Godot :**
 
 - `main.tscn` : la scène principale. Le ciel, le brouillard et les lumières sont dans `WorldEnvironment` et les nœuds `Cle`, `Appoint` et `Contre` ; la caméra part de la place du nœud `Camera3D`. L'inspecteur du nœud `Scene` règle l'enchaînement (liste des animations, dans l'ordre), les animations des touches 1 à 4, celles de la marche et de l'arrêt, celle qui joue la bande-son, les vitesses de Woinux et la caméra.
@@ -93,6 +97,7 @@ Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme aill
 - `decor/clairiere.tscn` : la clairière. Chaque arbre, rocher, champignon ou galet est un nœud à déplacer, dupliquer ou supprimer, et chacun se teinte avec le paramètre *nuance* (section *Instance Shader Parameters* de l'inspecteur). L'herbe et les fleurs sont des `MultiMeshInstance3D` : le menu *MultiMesh > Populate Surface* de l'éditeur les redistribue.
 - `decor/objets/*.tscn` : un modèle par objet. Le modifier change toutes ses copies ; les textes du panneau sont dans `panneau.tscn`. Chaque objet qui arrête Woinux a sa forme de collision, visible et modifiable. La souche, les amanites, le panneau et la mare ont un nœud `Interaction` (script [`interaction.gd`](godot/interaction.gd)) : sa forme `Portee` dit d'où Woinux peut agir, et l'inspecteur règle l'animation jouée, le texte affiché, l'assise et les rides de l'eau. Pour rendre un autre objet interactif, il suffit de lui ajouter un tel nœud.
 - `decor/materiaux/` et `shaders/` : matériaux et shaders (vent dans le feuillage et l'herbe, eau de la mare).
+- `jeu/` : ce qui fait la partie. `jeu/partie.gd` garde l'état de la partie (chargement automatique `Partie`) ; `jeu/cueillette.tscn` place les objets à ramasser, chacun un nœud à déplacer ou dupliquer, et `jeu/objets/` contient leurs modèles (script [`ramassable.gd`](godot/jeu/ramassable.gd) : sorte, nombre, éclat). `outils/placer_cueillette.gd` les replace au pied des feuillus, en effaçant les retouches.
 
 Le décor a été créé par [`godot/outils/generer_decor.gd`](godot/outils/generer_decor.gd). Le relancer recrée tout le dossier `decor/` et **efface les modifications** faites dans l'éditeur ; il ouvre un instant une fenêtre, sans laquelle Godot enregistrerait l'herbe vide :
 
