@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_caillou"]
+friction = 0.9
+bounce = 0.1
+
+[sub_resource type="StandardMaterial3D" id="Material_caillou"]
+albedo_color = Color(0.55, 0.55, 0.52, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_caillou"]
+material = SubResource("Material_caillou")
+radius = 0.24
+height = 0.42
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_caillou"]
+radius = 0.21
+
+[node name="Caillou" type="RigidBody3D"]
+mass = 3.0
+physics_material_override = SubResource("PhysicsMaterial_caillou")
+can_sleep = true
+angular_damp = 0.8
+
+[node name="Modele" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_caillou")
+
+[node name="Forme" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_caillou")

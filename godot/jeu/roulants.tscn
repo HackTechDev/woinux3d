@@ -1,0 +1,603 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://jeu/objets/pomme_de_pin.tscn" id="1_jyyk7"]
+[ext_resource type="PackedScene" path="res://jeu/objets/caillou_roulant.tscn" id="2_7g0a1"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pomme"]
+friction = 0.8
+bounce = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Material_pomme"]
+albedo_color = Color(0.42, 0.27, 0.14, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pomme"]
+material = SubResource("Material_pomme")
+top_radius = 0.025
+bottom_radius = 0.065
+height = 0.2
+radial_segments = 8
+rings = 3
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pomme"]
+height = 0.2
+radius = 0.055
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_caillou"]
+friction = 0.9
+bounce = 0.1
+
+[sub_resource type="StandardMaterial3D" id="Material_caillou"]
+albedo_color = Color(0.55, 0.55, 0.52, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_caillou"]
+material = SubResource("Material_caillou")
+radius = 0.24
+height = 0.42
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_caillou"]
+radius = 0.21
+
+[node name="Roulants" type="Node3D" unique_id=1796475177]
+
+[node name="PommeDePin1" type="RigidBody3D" parent="." unique_id=2068484632 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(0.9509504, -0.30934346, 1.3521832e-08, 0, -4.371139e-08, -1, 0.30934346, 0.9509504, -4.156736e-08, 0.27667308, 0.68196887, -14.627672)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin1" unique_id=850734572]
+transform = Transform3D(0.8176713, 0, 0, 0, 0.8176713, 0, 0, 0, 0.8176713, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin1" unique_id=789383419]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin2" type="RigidBody3D" parent="." unique_id=969029600 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(0.5438912, 0.83915573, -3.6680664e-08, 0, -4.371139e-08, -1, -0.83915573, 0.5438912, -2.377424e-08, -1.2785028, 1.0180848, -17.414324)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin2" unique_id=1059868826]
+transform = Transform3D(0.8148868, 0, 0, 0, 0.8148868, 0, 0, 0, 0.8148868, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin2" unique_id=1203355476]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin3" type="RigidBody3D" parent="." unique_id=1384078187 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.276941, -0.96088696, 4.20017e-08, 0, -4.371139e-08, -1, 0.96088696, -0.276941, 1.2105476e-08, 13.487535, 1.5531929, 26.82288)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin3" unique_id=2062783154]
+transform = Transform3D(1.0368977, 0, 0, 0, 1.0368977, 0, 0, 0, 1.0368977, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin3" unique_id=1682110145]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin4" type="RigidBody3D" parent="." unique_id=726683301 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.054564826, 0.99851024, -4.364627e-08, 0, -4.371139e-08, -1, -0.99851024, -0.054564826, 2.3851043e-09, -9.860537, 2.563414, 19.579054)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin4" unique_id=332753102]
+transform = Transform3D(1.0996603, 0, 0, 0, 1.0996603, 0, 0, 0, 1.0996603, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin4" unique_id=359054399]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin5" type="RigidBody3D" parent="." unique_id=417798582 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.2661148, 0.96394134, -4.2135213e-08, 0, -4.371139e-08, -1, -0.96394134, -0.2661148, 1.1632247e-08, -10.15893, 1.9407529, 15.8372135)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin5" unique_id=340785112]
+transform = Transform3D(1.1686484, 0, 0, 0, 1.1686484, 0, 0, 0, 1.1686484, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin5" unique_id=1183832904]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin6" type="RigidBody3D" parent="." unique_id=2074617286 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.7128001, 0.70136726, -3.0657738e-08, 0, -4.371139e-08, -1, -0.70136726, -0.7128001, 3.115748e-08, -13.125004, 1.1885484, 8.513002)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin6" unique_id=1625565979]
+transform = Transform3D(1.035988, 0, 0, 0, 1.035988, 0, 0, 0, 1.035988, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin6" unique_id=279942256]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin7" type="RigidBody3D" parent="." unique_id=21198910 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(0.30962202, -0.9508597, 4.15634e-08, 0, -4.371139e-08, -1, 0.9508597, 0.30962202, -1.3534009e-08, -13.248744, 1.3886359, 9.454557)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin7" unique_id=1251490951]
+transform = Transform3D(1.2029406, 0, 0, 0, 1.2029406, 0, 0, 0, 1.2029406, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin7" unique_id=725126627]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin8" type="RigidBody3D" parent="." unique_id=1993892065 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.8461809, -0.5328957, 2.329361e-08, 0, -4.371139e-08, -1, 0.5328957, -0.8461809, 3.6987743e-08, -5.8749795, 2.5653574, -30.583988)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin8" unique_id=2029377264]
+transform = Transform3D(0.8172849, 0, 0, 0, 0.8172849, 0, 0, 0, 0.8172849, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin8" unique_id=705753987]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin9" type="RigidBody3D" parent="." unique_id=87407887 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.46413, -0.8857671, 3.871811e-08, 0, -4.371139e-08, -1, 0.8857671, -0.46413, 2.0287768e-08, -2.0606272, 0.48929638, -13.628117)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin9" unique_id=1584628297]
+transform = Transform3D(0.98894477, 0, 0, 0, 0.98894477, 0, 0, 0, 0.98894477, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin9" unique_id=22740229]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin10" type="RigidBody3D" parent="." unique_id=1885855553 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.7023854, -0.7117968, 3.1113625e-08, 0, -4.371139e-08, -1, 0.7117968, -0.7023854, 3.0702243e-08, -7.0742116, 1.1980357, -14.278545)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin10" unique_id=1763275839]
+transform = Transform3D(0.8951367, 0, 0, 0, 0.8951367, 0, 0, 0, 0.8951367, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin10" unique_id=1501699495]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin11" type="RigidBody3D" parent="." unique_id=846473619 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.18928416, 0.9819223, -4.2921187e-08, 0, -4.371139e-08, -1, -0.9819223, -0.18928416, 8.273873e-09, -7.2841473, 1.4715369, -14.927813)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin11" unique_id=1850954719]
+transform = Transform3D(1.096364, 0, 0, 0, 1.096364, 0, 0, 0, 1.096364, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin11" unique_id=812392594]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin12" type="RigidBody3D" parent="." unique_id=459713729 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.7768762, 0.6296534, -2.7523024e-08, 0, -4.371139e-08, -1, -0.6296534, -0.7768762, 3.3958337e-08, -20.09354, 1.6083374, -14.763789)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin12" unique_id=1656189296]
+transform = Transform3D(1.00842, 0, 0, 0, 1.00842, 0, 0, 0, 1.00842, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin12" unique_id=1379127243]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin13" type="RigidBody3D" parent="." unique_id=708943009 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.26465696, 0.9643426, -4.2152752e-08, 0, -4.371139e-08, -1, -0.9643426, -0.26465696, 1.1568523e-08, 15.857016, 1.0894114, 0.8397424)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin13" unique_id=1975346278]
+transform = Transform3D(1.0883759, 0, 0, 0, 1.0883759, 0, 0, 0, 1.0883759, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin13" unique_id=251420296]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin14" type="RigidBody3D" parent="." unique_id=678081855 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.16109861, -0.9869383, 4.3140442e-08, 0, -4.371139e-08, -1, 0.9869383, -0.16109861, 7.041844e-09, -3.0261846, 1.8147494, 18.357965)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin14" unique_id=203315274]
+transform = Transform3D(1.0510669, 0, 0, 0, 1.0510669, 0, 0, 0, 1.0510669, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin14" unique_id=524697618]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin15" type="RigidBody3D" parent="." unique_id=305520004 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.6594105, -0.7517831, 3.2861482e-08, 0, -4.371139e-08, -1, 0.7517831, -0.6594105, 2.8823747e-08, -5.615713, 2.065483, 19.620804)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin15" unique_id=2070276007]
+transform = Transform3D(1.1645932, 0, 0, 0, 1.1645932, 0, 0, 0, 1.1645932, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin15" unique_id=1834885307]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin16" type="RigidBody3D" parent="." unique_id=469769501 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.65497226, -0.75565296, 3.303064e-08, 0, -4.371139e-08, -1, 0.75565296, -0.65497226, 2.8629746e-08, -27.98073, 2.8924596, 3.0636916)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin16" unique_id=37385530]
+transform = Transform3D(0.9828973, 0, 0, 0, 0.9828973, 0, 0, 0, 0.9828973, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin16" unique_id=975378462]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin17" type="RigidBody3D" parent="." unique_id=1079418887 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(0.9990608, -0.04333075, 1.8940474e-09, 0, -4.371139e-08, -1, 0.04333075, 0.9990608, -4.3670337e-08, 13.273182, 0.35077363, -0.18358469)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin17" unique_id=1087445154]
+transform = Transform3D(0.95714045, 0, 0, 0, 0.95714045, 0, 0, 0, 0.95714045, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin17" unique_id=1412812511]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin18" type="RigidBody3D" parent="." unique_id=1894297664 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.78252006, 0.6226254, -2.721582e-08, 0, -4.371139e-08, -1, -0.6226254, -0.78252006, 3.4205037e-08, 16.73606, 1.1374309, -1.7265466)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin18" unique_id=1730993039]
+transform = Transform3D(1.0823878, 0, 0, 0, 1.0823878, 0, 0, 0, 1.0823878, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin18" unique_id=1108142347]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin19" type="RigidBody3D" parent="." unique_id=1500951254 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(0.24207863, 0.9702566, -4.2411266e-08, 0, -4.371139e-08, -1, -0.9702566, 0.24207863, -1.0581593e-08, 7.1593323, 0.37415937, 12.307456)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin19" unique_id=387314886]
+transform = Transform3D(0.968428, 0, 0, 0, 0.968428, 0, 0, 0, 0.968428, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin19" unique_id=1023057307]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin20" type="RigidBody3D" parent="." unique_id=132547210 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.5166151, 0.8562178, -3.7426467e-08, 0, -4.371139e-08, -1, -0.8562178, -0.5166151, 2.2581963e-08, 7.9378643, 0.1838426, 9.983788)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin20" unique_id=585753136]
+transform = Transform3D(1.2111903, 0, 0, 0, 1.2111903, 0, 0, 0, 1.2111903, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin20" unique_id=840181549]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin21" type="RigidBody3D" parent="." unique_id=1750977433 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(0.9912008, -0.13236693, 5.785942e-09, 0, -4.371139e-08, -1, 0.13236693, 0.9912008, -4.3326764e-08, -8.391466, 2.4169667, 28.50612)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin21" unique_id=604960239]
+transform = Transform3D(1.183063, 0, 0, 0, 1.183063, 0, 0, 0, 1.183063, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin21" unique_id=1682004248]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin22" type="RigidBody3D" parent="." unique_id=169655473 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.7187476, -0.6952711, 3.0391263e-08, 0, -4.371139e-08, -1, 0.6952711, -0.7187476, 3.1417457e-08, -25.72584, 2.0035257, -8.032381)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin22" unique_id=556351692]
+transform = Transform3D(0.91838956, 0, 0, 0, 0.91838956, 0, 0, 0, 0.91838956, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin22" unique_id=491512262]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin23" type="RigidBody3D" parent="." unique_id=1385837993 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.8868701, 0.4620189, -2.0195488e-08, 0, -4.371139e-08, -1, -0.4620189, -0.8868701, 3.8766323e-08, -25.231588, 1.7204115, -10.217192)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin23" unique_id=863628747]
+transform = Transform3D(0.9534503, 0, 0, 0, 0.9534503, 0, 0, 0, 0.9534503, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin23" unique_id=1009203705]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin24" type="RigidBody3D" parent="." unique_id=2136028558 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(0.7097155, 0.70448846, -3.079417e-08, 0, -4.371139e-08, -1, -0.70448846, 0.7097155, -3.1022648e-08, 14.60452, 1.0558728, 8.381363)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin24" unique_id=652839835]
+transform = Transform3D(0.8214059, 0, 0, 0, 0.8214059, 0, 0, 0, 0.8214059, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin24" unique_id=1145170894]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin25" type="RigidBody3D" parent="." unique_id=590980096 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.48423982, -0.8749353, 3.824464e-08, 0, -4.371139e-08, -1, 0.8749353, -0.48423982, 2.1166795e-08, 15.582635, 1.2937601, 5.387135)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin25" unique_id=1227207528]
+transform = Transform3D(0.8723028, 0, 0, 0, 0.8723028, 0, 0, 0, 0.8723028, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin25" unique_id=201494169]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin26" type="RigidBody3D" parent="." unique_id=1632138644 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.06828669, 0.99766576, -4.3609354e-08, 0, -4.371139e-08, -1, -0.99766576, -0.06828669, 2.9849059e-09, -12.419102, 3.3944087, 18.814241)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin26" unique_id=744953650]
+transform = Transform3D(0.93955976, 0, 0, 0, 0.93955976, 0, 0, 0, 0.93955976, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin26" unique_id=852484192]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin27" type="RigidBody3D" parent="." unique_id=1644271929 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(0.1941531, -0.9809712, 4.2879613e-08, 0, -4.371139e-08, -1, 0.9809712, 0.1941531, -8.486701e-09, -13.618881, 3.725461, 18.754175)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin27" unique_id=161308291]
+transform = Transform3D(1.1595167, 0, 0, 0, 1.1595167, 0, 0, 0, 1.1595167, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin27" unique_id=792868843]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin28" type="RigidBody3D" parent="." unique_id=1340308844 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.16263685, -0.986686, 4.3129415e-08, 0, -4.371139e-08, -1, 0.986686, -0.16263685, 7.109082e-09, 6.4060893, 1.5248762, -15.8056345)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin28" unique_id=935880950]
+transform = Transform3D(0.8655263, 0, 0, 0, 0.8655263, 0, 0, 0, 0.8655263, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin28" unique_id=369495832]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin29" type="RigidBody3D" parent="." unique_id=313198580 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(0.8297678, -0.5581087, 2.4395705e-08, 0, -4.371139e-08, -1, 0.5581087, 0.8297678, -3.6270304e-08, 22.72022, 4.504151, 5.6362324)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin29" unique_id=1830549889]
+transform = Transform3D(1.0571928, 0, 0, 0, 1.0571928, 0, 0, 0, 1.0571928, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin29" unique_id=1641288338]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin30" type="RigidBody3D" parent="." unique_id=299098491 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(0.4578641, -0.8890222, 3.8860392e-08, 0, -4.371139e-08, -1, 0.8890222, 0.4578641, -2.0013875e-08, 18.21178, 1.6267844, -16.86599)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin30" unique_id=904649205]
+transform = Transform3D(0.93967783, 0, 0, 0, 0.93967783, 0, 0, 0, 0.93967783, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin30" unique_id=152256572]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin31" type="RigidBody3D" parent="." unique_id=1368362615 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(0.97685844, -0.21388684, 9.349291e-09, 0, -4.371139e-08, -1, 0.21388684, 0.97685844, -4.269984e-08, 17.00972, 1.8737955, -19.969025)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin31" unique_id=1522979893]
+transform = Transform3D(1.171652, 0, 0, 0, 1.171652, 0, 0, 0, 1.171652, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin31" unique_id=545821403]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin32" type="RigidBody3D" parent="." unique_id=1041136127 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.82365865, -0.5670859, 2.4788113e-08, 0, -4.371139e-08, -1, 0.5670859, -0.82365865, 3.6003264e-08, 11.97275, 2.4392872, 19.88728)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin32" unique_id=427406149]
+transform = Transform3D(1.1832871, 0, 0, 0, 1.1832871, 0, 0, 0, 1.1832871, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin32" unique_id=2043505650]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="PommeDePin33" type="RigidBody3D" parent="." unique_id=203824626 instance=ExtResource("1_jyyk7")]
+transform = Transform3D(-0.25305977, 0.9674507, -4.228861e-08, 0, -4.371139e-08, -1, -0.9674507, -0.25305977, 1.1061594e-08, 10.330421, 1.3421932, 22.788513)
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_pomme")
+angular_damp = 1.5
+
+[node name="Modele" type="MeshInstance3D" parent="PommeDePin33" unique_id=1324261318]
+transform = Transform3D(0.90604335, 0, 0, 0, 0.90604335, 0, 0, 0, 0.90604335, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pomme")
+
+[node name="Forme" type="CollisionShape3D" parent="PommeDePin33" unique_id=892021627]
+shape = SubResource("CylinderShape3D_pomme")
+
+[node name="Caillou1" type="RigidBody3D" parent="." unique_id=1523103981 instance=ExtResource("2_7g0a1")]
+transform = Transform3D(0.74918175, 0, 0.6623645, 0, 1, 0, -0.6623645, 0, 0.74918175, -3, 0.3, 6)
+mass = 3.0
+physics_material_override = SubResource("PhysicsMaterial_caillou")
+angular_damp = 0.8
+
+[node name="Modele" type="MeshInstance3D" parent="Caillou1" unique_id=2033897281]
+transform = Transform3D(0.9052274, 0, 0, 0, 0.9052274, 0, 0, 0, 0.9052274, 0, 0, 0)
+mesh = SubResource("SphereMesh_caillou")
+
+[node name="Forme" type="CollisionShape3D" parent="Caillou1" unique_id=1527359001]
+shape = SubResource("SphereShape3D_caillou")
+
+[node name="Caillou2" type="RigidBody3D" parent="." unique_id=1116516295 instance=ExtResource("2_7g0a1")]
+transform = Transform3D(-0.90879315, 0, -0.4172469, 0, 1, 0, 0.4172469, 0, -0.90879315, 6, 0.2913727, 9)
+mass = 3.0
+physics_material_override = SubResource("PhysicsMaterial_caillou")
+angular_damp = 0.8
+
+[node name="Modele" type="MeshInstance3D" parent="Caillou2" unique_id=1803782730]
+transform = Transform3D(1.0622663, 0, 0, 0, 1.0622663, 0, 0, 0, 1.0622663, 0, 0, 0)
+mesh = SubResource("SphereMesh_caillou")
+
+[node name="Forme" type="CollisionShape3D" parent="Caillou2" unique_id=295447773]
+shape = SubResource("SphereShape3D_caillou")
+
+[node name="Caillou3" type="RigidBody3D" parent="." unique_id=1162555716 instance=ExtResource("2_7g0a1")]
+transform = Transform3D(0.9221975, 0, 0.38671923, 0, 1, 0, -0.38671923, 0, 0.9221975, -10, 0.36734957, -7)
+mass = 3.0
+physics_material_override = SubResource("PhysicsMaterial_caillou")
+angular_damp = 0.8
+
+[node name="Modele" type="MeshInstance3D" parent="Caillou3" unique_id=2145416863]
+transform = Transform3D(1.0328817, 0, 0, 0, 1.0328817, 0, 0, 0, 1.0328817, 0, 0, 0)
+mesh = SubResource("SphereMesh_caillou")
+
+[node name="Forme" type="CollisionShape3D" parent="Caillou3" unique_id=1608681181]
+shape = SubResource("SphereShape3D_caillou")
+
+[node name="Caillou4" type="RigidBody3D" parent="." unique_id=283280849 instance=ExtResource("2_7g0a1")]
+transform = Transform3D(-0.87314445, 0, -0.48746157, 0, 1, 0, 0.48746157, 0, -0.87314445, 11, 0.3126335, -2)
+mass = 3.0
+physics_material_override = SubResource("PhysicsMaterial_caillou")
+angular_damp = 0.8
+
+[node name="Modele" type="MeshInstance3D" parent="Caillou4" unique_id=1988549440]
+transform = Transform3D(0.81118166, 0, 0, 0, 0.81118166, 0, 0, 0, 0.81118166, 0, 0, 0)
+mesh = SubResource("SphereMesh_caillou")
+
+[node name="Forme" type="CollisionShape3D" parent="Caillou4" unique_id=1706302578]
+shape = SubResource("SphereShape3D_caillou")
+
+[node name="Caillou5" type="RigidBody3D" parent="." unique_id=62606865 instance=ExtResource("2_7g0a1")]
+transform = Transform3D(0.982347, 0, -0.18706785, 0, 1, 0, 0.18706785, 0, 0.982347, 2, 0.23355345, -11)
+mass = 3.0
+physics_material_override = SubResource("PhysicsMaterial_caillou")
+angular_damp = 0.8
+
+[node name="Modele" type="MeshInstance3D" parent="Caillou5" unique_id=187513812]
+transform = Transform3D(0.8162949, 0, 0, 0, 0.8162949, 0, 0, 0, 0.8162949, 0, 0, 0)
+mesh = SubResource("SphereMesh_caillou")
+
+[node name="Forme" type="CollisionShape3D" parent="Caillou5" unique_id=1486935771]
+shape = SubResource("SphereShape3D_caillou")
+
+[node name="Caillou6" type="RigidBody3D" parent="." unique_id=1036912280 instance=ExtResource("2_7g0a1")]
+transform = Transform3D(-0.82048756, 0, -0.5716644, 0, 1, 0, 0.5716644, 0, -0.82048756, -12, 2.378392, 37.960693)
+mass = 3.0
+physics_material_override = SubResource("PhysicsMaterial_caillou")
+angular_damp = 0.8
+
+[node name="Modele" type="MeshInstance3D" parent="Caillou6" unique_id=1038963060]
+transform = Transform3D(1.2435508, 0, 0, 0, 1.2435508, 0, 0, 0, 1.2435508, 0, 0, 0)
+mesh = SubResource("SphereMesh_caillou")
+
+[node name="Forme" type="CollisionShape3D" parent="Caillou6" unique_id=43901648]
+shape = SubResource("SphereShape3D_caillou")
+
+[node name="Caillou7" type="RigidBody3D" parent="." unique_id=421728807 instance=ExtResource("2_7g0a1")]
+transform = Transform3D(-0.9987962, 0, 0.049052246, 0, 1, 0, -0.049052246, 0, -0.9987962, -7, 3.6219885, 38.44168)
+mass = 3.0
+physics_material_override = SubResource("PhysicsMaterial_caillou")
+angular_damp = 0.8
+
+[node name="Modele" type="MeshInstance3D" parent="Caillou7" unique_id=2020109877]
+transform = Transform3D(0.9170655, 0, 0, 0, 0.9170655, 0, 0, 0, 0.9170655, 0, 0, 0)
+mesh = SubResource("SphereMesh_caillou")
+
+[node name="Forme" type="CollisionShape3D" parent="Caillou7" unique_id=1783596456]
+shape = SubResource("SphereShape3D_caillou")
+
+[node name="Caillou8" type="RigidBody3D" parent="." unique_id=1385879614 instance=ExtResource("2_7g0a1")]
+transform = Transform3D(0.59409416, 0, 0.8043955, 0, 1, 0, -0.8043955, 0, 0.59409416, 12, 3.7352235, 42.210716)
+mass = 3.0
+physics_material_override = SubResource("PhysicsMaterial_caillou")
+angular_damp = 0.8
+
+[node name="Modele" type="MeshInstance3D" parent="Caillou8" unique_id=1043385176]
+transform = Transform3D(1.082753, 0, 0, 0, 1.082753, 0, 0, 0, 1.082753, 0, 0, 0)
+mesh = SubResource("SphereMesh_caillou")
+
+[node name="Forme" type="CollisionShape3D" parent="Caillou8" unique_id=901420536]
+shape = SubResource("SphereShape3D_caillou")
+
+[node name="Caillou9" type="RigidBody3D" parent="." unique_id=2082900215 instance=ExtResource("2_7g0a1")]
+transform = Transform3D(-0.7716455, 0, 0.6360529, 0, 1, 0, -0.6360529, 0, -0.7716455, 17, 3.2841675, 42.780228)
+mass = 3.0
+physics_material_override = SubResource("PhysicsMaterial_caillou")
+angular_damp = 0.8
+
+[node name="Modele" type="MeshInstance3D" parent="Caillou9" unique_id=172036503]
+transform = Transform3D(0.97550046, 0, 0, 0, 0.97550046, 0, 0, 0, 0.97550046, 0, 0, 0)
+mesh = SubResource("SphereMesh_caillou")
+
+[node name="Forme" type="CollisionShape3D" parent="Caillou9" unique_id=1059187539]
+shape = SubResource("SphereShape3D_caillou")
+
+[node name="Caillou10" type="RigidBody3D" parent="." unique_id=181683894 instance=ExtResource("2_7g0a1")]
+transform = Transform3D(0.8781955, 0, -0.47830182, 0, 1, 0, 0.47830182, 0, 0.8781955, 24, 1.6885482, 42.773712)
+mass = 3.0
+physics_material_override = SubResource("PhysicsMaterial_caillou")
+angular_damp = 0.8
+
+[node name="Modele" type="MeshInstance3D" parent="Caillou10" unique_id=1964139883]
+transform = Transform3D(1.2300454, 0, 0, 0, 1.2300454, 0, 0, 0, 1.2300454, 0, 0, 0)
+mesh = SubResource("SphereMesh_caillou")
+
+[node name="Forme" type="CollisionShape3D" parent="Caillou10" unique_id=908893704]
+shape = SubResource("SphereShape3D_caillou")

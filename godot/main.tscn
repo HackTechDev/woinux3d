@@ -41,6 +41,8 @@
 [ext_resource type="PackedScene" path="res://jeu/objets/bauge.tscn" id="39_bauge"]
 [ext_resource type="Script" path="res://jeu/boue.gd" id="40_boue"]
 [ext_resource type="Material" path="res://jeu/materiaux/boue_pelage.tres" id="41_boue_pelage"]
+[ext_resource type="PackedScene" path="res://jeu/roulants.tscn" id="42_roulants"]
+[ext_resource type="Script" path="res://jeu/pousser.gd" id="43_pousser"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -218,6 +220,8 @@ script = ExtResource("22_traces")
 
 [node name="Sentiers" parent="." instance=ExtResource("19_sentiers")]
 
+[node name="Roulants" parent="." instance=ExtResource("42_roulants")]
+
 [node name="Bauges" type="Node3D" parent="."]
 
 [node name="Bauge1" parent="Bauges" instance=ExtResource("39_bauge")]
@@ -289,6 +293,11 @@ woinux = NodePath("../Woinux")
 patauger = NodePath("../Patauger")
 meteo = NodePath("../../Meteo")
 surimpression = ExtResource("41_boue_pelage")
+
+[node name="Pousser" type="Node" parent="Joueur" node_paths=PackedStringArray("corps", "scene")]
+script = ExtResource("43_pousser")
+corps = NodePath("..")
+scene = NodePath("../..")
 
 [node name="GardeRobe" type="Node" parent="Joueur"]
 script = ExtResource("9_garde_robe")
