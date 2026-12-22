@@ -11,6 +11,8 @@ extends Node3D
 
 ## Emis quand un geste (faire_geste) se termine, ou est interrompu (fini = false).
 signal geste_fini(nom: String, fini: bool)
+## Emis quand Woinux salue (action du mouvement « Saluer »).
+signal salut
 
 enum Mode { ENCHAINEMENT, SEUL, LIBRE }
 enum Saut { AUCUN, ELAN, VOL, RECEPTION }
@@ -583,6 +585,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	for i in mini(mouvements.size(), ACTIONS_MOUVEMENTS.size()):
 		if event.is_action_pressed(ACTIONS_MOUVEMENTS[i]):
+			if mouvements[i] == animation_salut:
+				salut.emit()
 			if mouvements[i] == animation_salut and mode == Mode.LIBRE and disponible():
 				anim.saluer_en_marchant()  # en se promenant, il salue sans s'arreter
 				return

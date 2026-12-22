@@ -14,6 +14,11 @@ extends Node
 @export var prefixe_chene := "Feuillu"
 ## Ecart minimal avec un trou deja creuse pour avoir une chance.
 @export var ecart_trous := 1.5
+## Endroit montre par un compagnon (Tux) : une truffe y est sure, a moins de rayon_indice.
+var indice := Vector3.INF
+@export var rayon_indice := 1.6
+## Emis quand Woinux fouille a l'endroit montre.
+signal indice_trouve
 ## Objet deterre, et motte de terre laissee sur place (disparait au bout de duree_motte secondes).
 @export var truffe: PackedScene = preload("res://jeu/objets/truffe.tscn")
 @export var motte_couleur := Color(0.27, 0.19, 0.12)
@@ -45,6 +50,8 @@ func chance(p: Vector3) -> float:
 	for t in trous:
 		if Vector2(t.x - p.x, t.z - p.z).length() < ecart_trous:
 			return 0.0
+	if indice != Vector3.INF and Vector2(indice.x - p.x, indice.z - p.z).length() < rayon_indice:
+		return 1.0
 	var a := get_node_or_null(arbres)
 	if a:
 		for c in a.get_children():
@@ -58,6 +65,9 @@ func _fin(nom: String, fini: bool) -> void:
 		return
 	var p := _devant()
 	var trouve := _rng.randf() < chance(p)
+	if indice != Vector3.INF and Vector2(indice.x - p.x, indice.z - p.z).length() < rayon_indice:
+		indice = Vector3.INF
+		indice_trouve.emit()
 	trous.append(p)
 	_motte(p)
 	scene.titre.text = "Woinux : une truffe !" if trouve else "Woinux : rien ici…"

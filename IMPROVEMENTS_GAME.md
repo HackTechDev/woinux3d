@@ -66,7 +66,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 - [x] **37. Bain de boue** : en vrai sanglier, il se roule dans la boue du chemin ; son pelage reste taché jusqu'à la prochaine pluie ou au prochain passage dans le ruisseau.
 - [x] **38. Pousser et faire rouler** : pommes de pin, châtaignes et petits rochers qui roulent quand il les pousse (physique Godot), pour par exemple combler un gué.
 - [x] **39. Glissades** : en hiver, glisser sur le ventre dans les pentes enneigées, comme un manchot, avec une vitesse qui dépend de la pente.
-- [ ] **40. Compagnon** : Tux suit Woinux s'il le salue, l'aide à chercher les truffes et rentre au village le soir.
+- [x] **40. Compagnon** : Tux suit Woinux s'il le salue, l'aide à chercher les truffes et rentre au village le soir.
 
 ## Objectifs
 
