@@ -54,6 +54,19 @@ const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_mon
 @export var virage := 103.0
 ## Woinux ne s'eloigne pas plus du centre de la clairiere.
 @export var limite := 40.0
+
+@export_group("Relief")
+## En montee, perte de vitesse par unite de pente (pente 0,3 : 30 cm de montee par metre).
+@export var frein_montee := 1.2
+## En descente, gain de vitesse par unite de pente.
+@export var elan_descente := 0.6
+## Vitesse en pente, en fraction de la vitesse a plat : minimum et maximum.
+@export var pente_vitesse_min := 0.45
+@export var pente_vitesse_max := 1.35
+## Part de la pente que suit le corps (0 : toujours droit, 1 : perpendiculaire au sol).
+@export_range(0.0, 1.0) var suivi_pente := 0.6
+## Inclinaison maximale due a la pente, en degres.
+@export var pente_inclinaison_max := 18.0
 @export var gravite := 9.8
 
 @export_group("Saut")
@@ -118,6 +131,8 @@ var chrono_saut := 0.0
 var allure := 0.0  # vitesse au sol actuelle, qui suit la vitesse voulue en douceur
 var zone: Interaction = null  # ce que Woinux est en train de faire (renifler, lire...)
 var place_debout := Vector3.ZERO  # ou il se tenait avant de s'asseoir
+var pente := 0.0  # montee par unite de distance, droit devant Woinux (negative en descente)
+var devers := 0.0  # montee par unite de distance, vers sa gauche
 
 
 func _ready() -> void:
@@ -203,7 +218,7 @@ func _physics_process(delta: float) -> void:
 	if saut == Saut.AUCUN or voulue > 0.0:
 		allure = move_toward(allure, voulue, (vitesse_course - vitesse) / maxf(acceleration, 0.01) * delta) if voulue > 0.0 else voulue
 	var devant := Vector3(sin(joueur.rotation.y), 0, cos(joueur.rotation.y))
-	v = devant * sens * allure
+	v = devant * sens * allure * _facteur_pente()
 	_cadence(delta)
 	# au-dela de la limite, il ne peut que revenir vers le centre
 	var p := Vector2(joueur.position.x, joueur.position.z)
@@ -214,7 +229,30 @@ func _physics_process(delta: float) -> void:
 		joueur.velocity.y = minf(joueur.velocity.y, 0.0)
 	_sauter(delta)
 	joueur.move_and_slide()
+	_mesurer_pente()
 	_camera(delta)
+
+
+## Pente du sol sous Woinux, devant lui et sur le cote, d'apres la normale du sol.
+func _mesurer_pente() -> void:
+	var p := 0.0
+	var d := 0.0
+	if joueur.is_on_floor() and zone == null:
+		var n := joueur.get_floor_normal()
+		if n.y > 0.1:
+			var devant := Vector3(sin(joueur.rotation.y), 0, cos(joueur.rotation.y))
+			var gauche := Vector3(devant.z, 0, -devant.x)
+			p = -n.dot(devant) / n.y
+			d = -n.dot(gauche) / n.y
+	pente = p
+	devers = d
+
+
+## Plus lent en montee, plus rapide en descente, dans le sens ou il marche.
+func _facteur_pente() -> float:
+	var p := pente * sens
+	var f := 1.0 - frein_montee * p if p > 0.0 else 1.0 - elan_descente * p
+	return clampf(f, pente_vitesse_min, pente_vitesse_max)
 
 
 ## Pesanteur du saut : calculee pour monter a hauteur_saut et retomber en duree_vol.
@@ -299,13 +337,19 @@ func _cadence(delta: float) -> void:
 	elif saut != Saut.AUCUN:
 		anim.speed_scale = 1.0
 	elif mode == Mode.LIBRE and anim.current_animation == animation_marche:
-		anim.speed_scale = (allure if allure > 0.01 else vitesse) / vitesse_animation  # sur place : il pietine
+		anim.speed_scale = (allure * _facteur_pente() if allure > 0.01 else vitesse) / vitesse_animation  # sur place : il pietine
 	else:
 		anim.speed_scale = 1.0
 	var penche := 0.0
 	if mode == Mode.LIBRE and sens > 0.0:
 		penche = inclinaison_course * clampf((allure - vitesse) / (vitesse_course - vitesse), 0.0, 1.0)
-	corps.rotation.x = lerp_angle(corps.rotation.x, deg_to_rad(penche), minf(1.0, 8.0 * delta))
+	# sur une pente, le corps suit en partie le sol : en arriere en montee, de cote en devers
+	var limite_pente := deg_to_rad(pente_inclinaison_max)
+	var tangage := clampf(-atan(pente) * suivi_pente, -limite_pente, limite_pente)
+	var roulis := clampf(atan(devers) * suivi_pente, -limite_pente, limite_pente)
+	var k := minf(1.0, 8.0 * delta)
+	corps.rotation.x = lerp_angle(corps.rotation.x, deg_to_rad(penche) + tangage, k)
+	corps.rotation.z = lerp_angle(corps.rotation.z, roulis, k)
 
 
 func _camera(delta: float) -> void:
