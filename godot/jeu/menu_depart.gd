@@ -54,6 +54,7 @@ func _ready() -> void:
 	$Reglages/Contenu/Retour.pressed.connect(_retour)
 	var g := $Reglages/Contenu/Grille
 	g.get_node("Volume").value_changed.connect(func(v): _regler("volume", v))
+	g.get_node("Ambiance").value_changed.connect(func(v): _regler("ambiance", v))
 	g.get_node("Qualite").item_selected.connect(func(i): _regler("qualite", i))
 	g.get_node("Sensibilite").value_changed.connect(func(v): _regler("sensibilite", v))
 	g.get_node("PleinEcran").toggled.connect(func(v): _regler("plein_ecran", v))
@@ -213,6 +214,7 @@ func montrer_reglages() -> void:
 	if r:
 		var g := $Reglages/Contenu/Grille
 		g.get_node("Volume").set_value_no_signal(r.volume)
+		g.get_node("Ambiance").set_value_no_signal(r.ambiance)
 		g.get_node("Qualite").select(r.qualite)
 		g.get_node("Sensibilite").set_value_no_signal(r.sensibilite)
 		g.get_node("PleinEcran").set_pressed_no_signal(r.plein_ecran)

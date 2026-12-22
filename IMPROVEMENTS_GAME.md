@@ -31,7 +31,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 
 ## Son
 
-- [ ] **19. Ambiance** : chants d'oiseaux, vent dans les arbres, coassements près de la mare, grillons la nuit, avec un son plus fort près de sa source (`AudioStreamPlayer3D`).
+- [x] **19. Ambiance** : chants d'oiseaux, vent dans les arbres, coassements près de la mare, grillons la nuit, avec un son plus fort près de sa source (`AudioStreamPlayer3D`).
 - [ ] **20. Bruitages de Woinux** : pas sur l'herbe, la terre ou l'eau, grognements quand il fouille, petit cri quand il salue ; `scripts/son.py` sait déjà les synthétiser. *(Pas sur l'herbe et sur le bois : faits.)*
 - [ ] **21. Musique** : un thème calme pour la promenade, qui laisse place à la musique du Spectacle quand il commence.
 
