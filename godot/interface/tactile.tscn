@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/tactile.gd" id="1_tactile"]
+[ext_resource type="Script" path="res://jeu/stick_tactile.gd" id="2_stick"]
+[ext_resource type="Theme" path="res://interface/theme.tres" id="3_theme"]
+
+[sub_resource type="Gradient" id="Gradient_bouton"]
+offsets = PackedFloat32Array(0, 0.85, 1)
+colors = PackedColorArray(1, 0.92, 0.75, 0.45, 1, 0.9, 0.7, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_bouton"]
+gradient = SubResource("Gradient_bouton")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_appui"]
+offsets = PackedFloat32Array(0, 0.85, 1)
+colors = PackedColorArray(1, 0.8, 0.4, 0.8, 1, 0.75, 0.35, 0.65, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_appui"]
+gradient = SubResource("Gradient_appui")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CircleShape2D" id="Cercle"]
+radius = 64.0
+
+[node name="Tactile" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_tactile")
+
+[node name="Gauche" type="Node2D" parent="."]
+position = Vector2(0, 720)
+
+[node name="Stick" type="Node2D" parent="Gauche"]
+position = Vector2(140, -150)
+script = ExtResource("2_stick")
+
+[node name="Droite" type="Node2D" parent="."]
+position = Vector2(960, 720)
+
+[node name="Sauter" type="TouchScreenButton" parent="Droite"]
+position = Vector2(-136, -156)
+scale = Vector2(0.7188, 0.7188)
+texture_normal = SubResource("Texture_bouton")
+texture_pressed = SubResource("Texture_appui")
+shape = SubResource("Cercle")
+action = "sauter"
+
+[node name="Texte" type="Label" parent="Droite/Sauter"]
+offset_right = 128.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 25
+text = "Sauter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Agir" type="TouchScreenButton" parent="Droite"]
+position = Vector2(-238, -108)
+scale = Vector2(0.5938, 0.5938)
+texture_normal = SubResource("Texture_bouton")
+texture_pressed = SubResource("Texture_appui")
+shape = SubResource("Cercle")
+action = "interagir"
+
+[node name="Texte" type="Label" parent="Droite/Agir"]
+offset_right = 128.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 30
+text = "Agir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fouiller" type="TouchScreenButton" parent="Droite"]
+position = Vector2(-238, -218)
+scale = Vector2(0.5938, 0.5938)
+texture_normal = SubResource("Texture_bouton")
+texture_pressed = SubResource("Texture_appui")
+shape = SubResource("Cercle")
+action = "fouiller"
+
+[node name="Texte" type="Label" parent="Droite/Fouiller"]
+offset_right = 128.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 30
+text = "Fouiller"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Courir" type="TouchScreenButton" parent="Droite"]
+position = Vector2(-128, -268)
+scale = Vector2(0.5938, 0.5938)
+texture_normal = SubResource("Texture_bouton")
+texture_pressed = SubResource("Texture_appui")
+shape = SubResource("Cercle")
+action = "courir"
+
+[node name="Texte" type="Label" parent="Droite/Courir"]
+offset_right = 128.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 30
+text = "Courir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Glisser" type="TouchScreenButton" parent="Droite"]
+position = Vector2(-334, -94)
+scale = Vector2(0.5312, 0.5312)
+texture_normal = SubResource("Texture_bouton")
+texture_pressed = SubResource("Texture_appui")
+shape = SubResource("Cercle")
+action = "glisser"
+
+[node name="Texte" type="Label" parent="Droite/Glisser"]
+offset_right = 128.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 34
+text = "Glisser"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Menu" type="TouchScreenButton" parent="Gauche"]
+position = Vector2(40, -360)
+scale = Vector2(0.4688, 0.4688)
+texture_normal = SubResource("Texture_bouton")
+texture_pressed = SubResource("Texture_appui")
+shape = SubResource("Cercle")
+action = "menu"
+
+[node name="Texte" type="Label" parent="Gauche/Menu"]
+offset_right = 128.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 38
+text = "Menu"
+horizontal_alignment = 1
+vertical_alignment = 1

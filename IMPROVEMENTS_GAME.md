@@ -100,7 +100,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 - [x] **56. Boussole et carte** : une petite boussole en haut de l'écran vers les lieux et les quêtes, et une carte de la forêt qui se dévoile en marchant.
 - [x] **57. Touches dans le jeu** : changer les touches depuis le menu Réglages, sans passer par l'éditeur, en gardant les Contrôles du projet comme base.
 - [x] **58. Accessibilité** : taille du texte, sous-titres des bruits importants, couleurs adaptées aux daltoniens pour les notes du Spectacle.
-- [ ] **59. Écran tactile** : un stick virtuel et des boutons à l'écran, pour jouer sur tablette avec la version web.
+- [x] **59. Écran tactile** : un stick virtuel et des boutons à l'écran, pour jouer sur tablette avec la version web.
 
 ## Technique
 

@@ -69,6 +69,7 @@
 [ext_resource type="Script" path="res://jeu/boussole.gd" id="68_boussole"]
 [ext_resource type="Script" path="res://jeu/carte.gd" id="69_carte"]
 [ext_resource type="Script" path="res://jeu/sous_titres.gd" id="70_sous_titres"]
+[ext_resource type="PackedScene" path="res://interface/tactile.tscn" id="71_tactile"]
 [ext_resource type="Shader" path="res://shaders/arc_en_ciel.gdshader" id="62_arc"]
 [ext_resource type="Shader" path="res://shaders/etoile_filante.gdshader" id="63_etoile"]
 [ext_resource type="PackedScene" path="res://jeu/animaux/libellule.tscn" id="59_libellule"]
@@ -735,6 +736,8 @@ layout_mode = 2
 text = "Hérisson"
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 1
+
+[node name="Tactile" parent="Interface" instance=ExtResource("71_tactile")]
 
 [node name="Carte" type="Control" parent="Interface"]
 anchors_preset = 15
