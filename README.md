@@ -93,6 +93,7 @@ Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme aill
 - **Fouiller** : avec F, Woinux fouille la terre ; il déterre parfois une truffe, une fois sur deux sous les chênes (les feuillus), rarement ailleurs. Un trou déjà creusé ne donne plus rien. Les chances se règlent dans le nœud `Fouille`.
 - **Quêtes des tenues** : chaque direction du panneau mène à un coin de la forêt où attendent deux pièces d'une tenue (Arch Linux, FreeBSD, NetHack), sous un rayon de lumière. Toutes les pièces trouvées, Woinux porte la tenue.
 - **Chasse aux lucioles** : l'heure tourne (affichée en haut à droite) ; il faut attraper dix lucioles avant 21 h. Elles s'écartent quand Woinux approche, et les plus hautes s'attrapent en sautant. Le nœud `Journee` règle l'heure de départ et la vitesse du temps, `ChasseLucioles` le nombre de lucioles, l'objectif et l'heure de la nuit.
+- **Course contre la montre** : neuf fanions font une boucle dans la forêt. Le chrono part au fanion *Départ* ; le prochain fanion à franchir est orange, sous un rayon de lumière. Le meilleur temps est gardé d'une partie à l'autre. Dans `jeu/course.tscn`, ajouter, déplacer ou réordonner les fanions change le parcours (`outils/placer_course.gd` le recrée).
 
 **Tout se modifie dans l'éditeur Godot :**
 

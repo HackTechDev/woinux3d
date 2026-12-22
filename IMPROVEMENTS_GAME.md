@@ -17,7 +17,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 - [x] **8. Fouiller** : une touche pour fouiller la terre avec le groin ; une truffe apparaît parfois, plus souvent sous les chênes.
 - [x] **9. Quêtes des tenues** : les trois directions du panneau mènent chacune à un coin de la forêt où trouver un morceau de la tenue Arch Linux, FreeBSD ou NetHack ; une fois complète, Woinux la porte dans le jeu.
 - [x] **10. Chasse aux lucioles** : attraper un nombre de lucioles avant la nuit.
-- [ ] **11. Course contre la montre** : un parcours de fanions dans la forêt, avec le meilleur temps enregistré.
+- [x] **11. Course contre la montre** : un parcours de fanions dans la forêt, avec le meilleur temps enregistré.
 - [ ] **12. Petit Spectacle interactif** : rejouer la danse du Spectacle en appuyant en rythme sur les touches indiquées, avec un score.
 
 ## Monde

@@ -23,6 +23,28 @@ var chapeau := ""
 ## Heure de la partie (0 a 24 ; negative : pas encore fixee par le noeud Journee).
 var heure := -1.0
 var lucioles := 0
+## Meilleur temps de la course aux fanions, en secondes (0 : pas encore couru), garde d'une partie
+## a l'autre dans user://records.cfg.
+var record_course := 0.0
+const RECORDS := "user://records.cfg"
+
+
+func _ready() -> void:
+	var c := ConfigFile.new()
+	if c.load(RECORDS) == OK:
+		record_course = c.get_value("course", "record", 0.0)
+
+
+func battre_record(temps: float) -> bool:
+	if record_course > 0.0 and temps >= record_course:
+		return false
+	record_course = temps
+	var c := ConfigFile.new()
+	c.load(RECORDS)
+	c.set_value("course", "record", temps)
+	c.save(RECORDS)
+	change.emit()
+	return true
 
 
 func ramasser(objet: Node, sorte: String, nombre := 1) -> void:

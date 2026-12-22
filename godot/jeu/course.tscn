@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/course.gd" id="1_0px0g"]
+[ext_resource type="PackedScene" path="res://jeu/objets/fanion.tscn" id="2_623wa"]
+[ext_resource type="Script" path="res://jeu/fanion.gd" id="3_chco7"]
+
+[node name="Course" type="Node3D" unique_id=1806080897]
+script = ExtResource("1_0px0g")
+
+[node name="Fanion1" type="Area3D" parent="." unique_id=738073077 instance=ExtResource("2_623wa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.965753, -1.2218557e-05, -0.7844017)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_chco7")
+
+[node name="Fanion2" type="Area3D" parent="." unique_id=1405251053 instance=ExtResource("2_623wa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.314794, 0.2658096, -4.3262386)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_chco7")
+
+[node name="Fanion3" type="Area3D" parent="." unique_id=1265045990 instance=ExtResource("2_623wa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6559591, 0.9505049, -18.9277)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_chco7")
+
+[node name="Fanion4" type="Area3D" parent="." unique_id=1386206792 instance=ExtResource("2_623wa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.256711, 0.90682083, -10.284602)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_chco7")
+
+[node name="Fanion5" type="Area3D" parent="." unique_id=1660875664 instance=ExtResource("2_623wa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.92009, 1.5283343, 1.8302706)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_chco7")
+
+[node name="Fanion6" type="Area3D" parent="." unique_id=628786278 instance=ExtResource("2_623wa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.809194, 1.5260861, 12.228777)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_chco7")
+
+[node name="Fanion7" type="Area3D" parent="." unique_id=956085948 instance=ExtResource("2_623wa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0045822, 1.3840284, 22.91248)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_chco7")
+
+[node name="Fanion8" type="Area3D" parent="." unique_id=1580070044 instance=ExtResource("2_623wa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.606602, 0.3394394, 10.606602)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_chco7")
+
+[node name="Fanion9" type="Area3D" parent="." unique_id=465010160 instance=ExtResource("2_623wa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.355674, -0.0020003365, 1.6496577)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_chco7")

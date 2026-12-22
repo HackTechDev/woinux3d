@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://jeu/annonce.gd" id="10_annonce"]
 [ext_resource type="Script" path="res://jeu/journee.gd" id="11_journee"]
 [ext_resource type="Script" path="res://jeu/chasse_lucioles.gd" id="12_lucioles"]
+[ext_resource type="PackedScene" path="res://jeu/course.tscn" id="13_course"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -75,6 +76,8 @@ script = ExtResource("11_journee")
 
 [node name="ChasseLucioles" type="Node3D" parent="."]
 script = ExtResource("12_lucioles")
+
+[node name="Course" parent="." instance=ExtResource("13_course")]
 
 [node name="Fouille" type="Node" parent="."]
 script = ExtResource("7_fouille")
@@ -157,6 +160,18 @@ offset_left = -460.0
 offset_top = 76.0
 offset_right = -16.0
 offset_bottom = 108.0
+grow_horizontal = 0
+label_settings = SubResource("LabelSettings_texte")
+horizontal_alignment = 2
+
+[node name="Chrono" type="Label" parent="Interface"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -460.0
+offset_top = 108.0
+offset_right = -16.0
+offset_bottom = 140.0
 grow_horizontal = 0
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 2
