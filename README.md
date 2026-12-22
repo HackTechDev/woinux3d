@@ -131,11 +131,14 @@ Le décor a été créé par [`godot/outils/generer_decor.gd`](godot/outils/gene
 godot --path godot -s outils/generer_decor.gd
 ```
 
-Woinux vient de Blender : `scripts/godot.py` exporte [`godot/woinux.glb`](godot/woinux.glb) (squelette, paupières, les quatre animations et celles du jeu, comme `Sauter`), puis [`godot/outils/importer_woinux.gd`](godot/outils/importer_woinux.gd) le convertit en `personnage/`. Comme pour le décor, relancer cette conversion **efface les modifications** faites sur Woinux dans l'éditeur :
+Woinux vient de Blender : `scripts/godot.py` exporte [`godot/woinux.glb`](godot/woinux.glb) (squelette, paupières, les animations et les tenues), puis [`godot/outils/importer_woinux.gd`](godot/outils/importer_woinux.gd) le convertit en `personnage/`. Une seule commande fait les deux, sans perdre les retouches faites dans l'éditeur :
 
 ```sh
-godot --path godot -s outils/importer_woinux.gd
+BLENDER=/chemin/vers/blender GODOT=/chemin/vers/godot scripts/vers_godot.sh            # garde les retouches
+BLENDER=/chemin/vers/blender GODOT=/chemin/vers/godot scripts/vers_godot.sh --forcer   # refait tout depuis Blender
 ```
+
+`personnage/woinux_genere.tscn` est refaite à chaque fois ; le jeu utilise `personnage/woinux.tscn`, une scène qui en hérite : c'est elle qu'on retouche (nœuds ajoutés, propriétés changées), et elle n'est jamais refaite. Une animation, une matière ou un maillage modifié dans l'éditeur depuis la dernière conversion est gardé tel quel (la commande dit lesquels ; empreintes dans `personnage/generation.cfg`), et les animations ajoutées à la bibliothèque y restent. Fermez l'éditeur Godot pendant la conversion, ou rechargez le projet ensuite.
 
 L'enchaînement et les commandes sont dans [`godot/main.gd`](godot/main.gd). Sur un processeur graphique intégré (Intel HD 630), la scène tourne à environ 30 images/s en 960 × 720.
 
@@ -200,7 +203,7 @@ blender -b --factory-startup --python-exit-code 1 --python scripts/tenue_freebsd
 blender -b --factory-startup --python-exit-code 1 --python scripts/tenue_nethack.py  # woinux2_nethack.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/poses.py          # woinux2_poses.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/poils.py          # woinux2_poils.blend
-blender -b --factory-startup --python-exit-code 1 --python scripts/godot.py          # godot/woinux.glb, puis outils/importer_woinux.gd (section Godot)
+scripts/vers_godot.sh                                                                 # godot/woinux.glb puis godot/personnage/ (section Godot)
 blender -b --factory-startup --python-exit-code 1 --python scripts/impression.py     # version à imprimer (.blend et .stl)
 blender -b --factory-startup --python-exit-code 1 --python scripts/multicolore.py    # version multicolore (.3mf)
 blender -b --factory-startup --python-exit-code 1 --python scripts/variantes.py      # variantes/*.stl

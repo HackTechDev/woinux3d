@@ -20,6 +20,10 @@ Blender is at `/home/util01/GRAPH3D/blender-5.2.1-linux-x64/blender` (not on `PA
 
 Both are generated: edit `scripts/`, not the `.blend` files, or the next build overwrites the edit. Commands are in the README. `scripts/woinux.py` holds the shared geometry (`construire(imp=True)` gives closed parts and thicker tips for printing), `svg.py` reads the SVG outlines, `modele.py` adds the studio scene, and `solide.py` holds what the printing scripts share (fusing, scaling to mm, checking; they exit with an error if a mesh is not printable). `studio.py` is the shared backdrop, lights and camera; `rig.py` builds the armature, weights and eyelids (each eyelid rotates inside a stretched `Orbite_*` empty, so keep that parent scale). Generation scripts take an output directory after `--`; use it to compare a build with the committed files. Only the brow outlines are read from the SVG at build time; every other shape uses dimensions measured from it and hardcoded in `woinux.py`, so editing the SVG does not change them.
 
+## Godot game
+
+`godot/` is a Godot 4 project (README, section Godot). `scripts/vers_godot.sh` (with `BLENDER` and `GODOT` set) exports Woinux from Blender and converts it into `godot/personnage/`: `woinux_genere.tscn` is regenerated, `woinux.tscn` inherits from it and holds editor edits, and resources edited since the last conversion are kept (hashes in `personnage/generation.cfg`; `--forcer` regenerates everything). Most other scenes come from tools in `godot/outils/`, which overwrite their output when rerun.
+
 ## SVG structure
 
 - Authored in Inkscape 0.47. The document is 113.38583 x 106.29921 px, with no `viewBox`, so changing `width`/`height` alone crops or pads the drawing instead of scaling it.
