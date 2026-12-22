@@ -73,6 +73,8 @@
 [ext_resource type="Script" uid="uid://b2dwcp0htbg58" path="res://jeu/deux_joueurs.gd" id="72_deux_joueurs"]
 [ext_resource type="PackedScene" path="res://interface/mode_photo.tscn" id="73_mode_photo"]
 [ext_resource type="PackedScene" path="res://jeu/ambiance.tscn" id="75_ambiance"]
+[ext_resource type="Script" path="res://jeu/musique.gd" id="76_musique"]
+[ext_resource type="AudioStream" path="res://sons/musique_promenade.ogg" id="77_promenade"]
 [ext_resource type="Shader" uid="uid://cr1e3t1s0jlua" path="res://shaders/filtre_photo.gdshader" id="74_filtre"]
 [ext_resource type="Resource" path="res://jeu/carnet/amanite.tres" id="e_amanite"]
 [ext_resource type="Resource" path="res://jeu/carnet/chataigne.tres" id="e_chataigne"]
@@ -541,6 +543,12 @@ light_energy = 0.25
 
 [node name="BandeSon" type="AudioStreamPlayer" parent="." unique_id=2066393364]
 stream = ExtResource("3_son")
+bus = &"Musique"
+
+[node name="Musique" type="AudioStreamPlayer" parent="."]
+script = ExtResource("76_musique")
+stream = ExtResource("77_promenade")
+bus = &"Musique"
 
 [node name="Reglages" type="Node" parent="." unique_id=100072248]
 script = ExtResource("29_reglages")

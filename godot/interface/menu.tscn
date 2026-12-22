@@ -195,6 +195,17 @@ size_flags_vertical = 4
 max_value = 1.0
 step = 0.05
 
+[node name="TexteMusique" type="Label" parent="Reglages/Contenu/Grille"]
+layout_mode = 2
+text = "Musique"
+
+[node name="Musique" type="HSlider" parent="Reglages/Contenu/Grille"]
+custom_minimum_size = Vector2(280, 28)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+
 [node name="TexteAmbiance" type="Label" parent="Reglages/Contenu/Grille"]
 layout_mode = 2
 text = "Bruits de la forêt"

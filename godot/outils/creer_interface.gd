@@ -288,6 +288,7 @@ func _reglages(r: Control) -> void:
 		s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		g.add_child(s)
 	curseur.call("Volume", "Volume", 0.0, 1.0, 0.05)
+	curseur.call("Musique", "Musique", 0.0, 1.0, 0.05)
 	curseur.call("Ambiance", "Bruits de la forêt", 0.0, 1.0, 0.05)
 	_label(g, "TexteQualite", "Qualité de l'image")
 	var o := OptionButton.new()

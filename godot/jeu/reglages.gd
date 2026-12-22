@@ -9,6 +9,8 @@ signal change
 @export_range(0.0, 1.0, 0.05) var volume := 0.8
 ## Volume des bruits de la foret (bus Ambiance), par rapport au volume general.
 @export_range(0.0, 1.0, 0.05) var ambiance := 1.0
+## Volume de la musique (bus Musique : promenade et Spectacle), par rapport au volume general.
+@export_range(0.0, 1.0, 0.05) var musique := 1.0
 ## Qualite de l'image ; a la premiere partie, Moyenne sur un processeur graphique integre.
 @export_enum("Basse", "Moyenne", "Haute") var qualite := 2
 @export_enum("Basse", "Moyenne", "Haute") var qualite_integre := 1
@@ -65,6 +67,7 @@ func charger() -> void:
 		return
 	volume = c.get_value("son", "volume", volume)
 	ambiance = c.get_value("son", "ambiance", ambiance)
+	musique = c.get_value("son", "musique", musique)
 	qualite = c.get_value("image", "qualite", qualite)
 	plein_ecran = c.get_value("image", "plein_ecran", plein_ecran)
 	sensibilite = c.get_value("camera", "sensibilite", sensibilite)
@@ -81,6 +84,7 @@ func enregistrer() -> void:
 	var c := ConfigFile.new()
 	c.set_value("son", "volume", volume)
 	c.set_value("son", "ambiance", ambiance)
+	c.set_value("son", "musique", musique)
 	c.set_value("image", "qualite", qualite)
 	c.set_value("image", "plein_ecran", plein_ecran)
 	c.set_value("camera", "sensibilite", sensibilite)
@@ -139,7 +143,7 @@ static func _code(e: InputEventKey) -> Key:
 	return e.keycode if e.keycode != KEY_NONE else e.physical_keycode
 
 
-## Change un reglage (volume, ambiance, qualite, sensibilite, plein_ecran, taille_texte, sous_titres,
+## Change un reglage (volume, musique, ambiance, qualite, sensibilite, plein_ecran, taille_texte, sous_titres,
 ## daltoniens), l'applique et l'enregistre.
 func regler(cle: String, valeur: Variant) -> void:
 	set(cle, valeur)
@@ -166,6 +170,7 @@ func appliquer() -> void:
 	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(volume, 0.0001)))
 	AudioServer.set_bus_mute(bus, volume <= 0.0)
 	_volume_bus("Ambiance", ambiance)
+	_volume_bus("Musique", musique)
 	var m := get_node_or_null(main)
 	if m and "sensibilite" in m:
 		m.sensibilite = sensibilite
