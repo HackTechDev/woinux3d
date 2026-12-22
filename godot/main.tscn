@@ -166,6 +166,7 @@
 [ext_resource type="Script" path="res://jeu/chasse_oeufs.gd" id="107_chasse_oeufs"]
 [ext_resource type="PackedScene" path="res://jeu/objets/bonhomme_neige.tscn" id="108_bonhomme"]
 [ext_resource type="PackedScene" path="res://jeu/objets/oeuf.tscn" id="109_oeuf"]
+[ext_resource type="PackedScene" path="res://jeu/animaux/herisson.tscn" id="110_herisson"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -964,6 +965,15 @@ couleur_motif = Color(0.9, 0.4, 0.5, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3, 36.5)
 couleur = Color(0.3, 0.75, 0.8, 1)
 couleur_motif = Color(1, 0.8, 0.3, 1)
+
+[node name="Apprivoisables" type="Node3D" parent="."]
+
+[node name="MaisonPiquant" type="Marker3D" parent="Apprivoisables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.7, -13.5)
+
+[node name="Piquant" parent="Apprivoisables" instance=ExtResource("110_herisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.7, -13.5)
+maison = NodePath("../MaisonPiquant")
 
 [node name="FiltrePhoto" type="CanvasLayer" parent="." unique_id=495743468]
 layer = 0

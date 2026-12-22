@@ -352,6 +352,10 @@ msgstr ""
 msgid "Échangez ce que vous avez ramassé dans la forêt."
 msgstr ""
 
+#: jeu/animaux/herisson.tscn:373
+msgid "offrir un gland"
+msgstr ""
+
 #: jeu/evenements/fete_chataignes.tscn:131 jeu/evenements/fete_chataignes.tscn:362
 msgid "Fête des châtaignes"
 msgstr ""
@@ -444,128 +448,168 @@ msgstr ""
 msgid "le casque nain NetHack"
 msgstr ""
 
-#: main.tscn:440
+#: main.tscn:441
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:789
+#: main.tscn:790
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:807
+#: main.tscn:808
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:812
+#: main.tscn:813
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:817
+#: main.tscn:818
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:822
+#: main.tscn:823
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:871 jeu/habitant.gd:8
+#: main.tscn:872 jeu/habitant.gd:8
 msgid "Gaston"
 msgstr ""
 
-#: main.tscn:872
+#: main.tscn:873
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:876
+#: main.tscn:877
 msgid "Le pain aux châtaignes, c'est ma spécialité."
 msgstr ""
 
-#: main.tscn:876
+#: main.tscn:877
 msgid "Tu as vu Tux ce matin ? Il cherchait des truffes."
 msgstr ""
 
-#: main.tscn:876
+#: main.tscn:877
 msgid "Le four est chaud dès six heures !"
 msgstr ""
 
-#: main.tscn:880
+#: main.tscn:881
 msgid "Mirabelle"
 msgstr ""
 
-#: main.tscn:881
+#: main.tscn:882
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:885
+#: main.tscn:886
 msgid "Les lucioles sortent quand il fait nuit, tu le savais ?"
 msgstr ""
 
-#: main.tscn:885
+#: main.tscn:886
 msgid "Mes salades poussent mieux quand il pleut."
 msgstr ""
 
-#: main.tscn:885
+#: main.tscn:886
 msgid "Il paraît qu'un trésor dort quelque part dans la forêt..."
 msgstr ""
 
-#: main.tscn:889
+#: main.tscn:890
 msgid "Barnabé"
 msgstr ""
 
-#: main.tscn:890
+#: main.tscn:891
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:895
+#: main.tscn:896
 msgid "De mon temps, on grimpait aux rochers sans prise !"
 msgstr ""
 
-#: main.tscn:895
+#: main.tscn:896
 msgid "En hiver, toute la jeunesse fait de la luge à l'ouest."
 msgstr ""
 
-#: main.tscn:895
+#: main.tscn:896
 msgid "Le stand de tir ? J'ai le record depuis quarante ans."
 msgstr ""
 
-#: main.tscn:909
+#: main.tscn:910
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:924
+#: main.tscn:925
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:925
+#: main.tscn:926
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1128
+#: main.tscn:1138
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1145
+#: main.tscn:1155
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1152
+#: main.tscn:1162
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1168 main.gd:65
+#: main.tscn:1178 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1184
+#: main.tscn:1194
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1198
+#: main.tscn:1208
 msgid "Forces"
 msgstr ""
 
 #: interaction.gd:10 jeu/endurance.gd:23 personnage/animations/renifler.tres:4
 msgid "Renifler"
+msgstr ""
+
+#: jeu/apprivoisable.gd:9
+msgid "Piquant"
+msgstr ""
+
+#: jeu/apprivoisable.gd:59
+msgid "offrir %d %s à %s"
+msgstr ""
+
+#: jeu/apprivoisable.gd:61
+msgid "dire à %s de suivre"
+msgstr ""
+
+#: jeu/apprivoisable.gd:61
+msgid "dire à %s d'attendre ici"
+msgstr ""
+
+#: jeu/apprivoisable.gd:68
+msgid "%s attend ici."
+msgstr ""
+
+#: jeu/apprivoisable.gd:68
+msgid "%s suit Woinux."
+msgstr ""
+
+#: jeu/apprivoisable.gd:72
+msgid "%s n'a plus faim pour l'instant."
+msgstr ""
+
+#: jeu/apprivoisable.gd:75
+msgid "Woinux n'a pas de %s à offrir."
+msgstr ""
+
+#: jeu/apprivoisable.gd:82
+msgid "%s fait confiance à Woinux : il le suit maintenant !"
+msgstr ""
+
+#: jeu/apprivoisable.gd:84
+msgid "%s croque le cadeau (%d/%d)."
 msgstr ""
 
 #: jeu/bonhomme_neige.gd:7 main.gd:49 personnage/animations/gratter.tres:4
