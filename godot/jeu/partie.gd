@@ -4,6 +4,10 @@ extends Node
 
 ## Emis a chaque changement (panier, quetes, tenue...) : l'interface se met a jour.
 signal change
+## Un message a montrer au milieu de l'ecran (noeud Interface/Annonce).
+signal annonce(texte: String)
+## Une piece de tenue vient d'etre trouvee.
+signal piece_trouvee(tenue: String, piece: String, libelle: String)
 
 ## Noms affiches des sortes d'objets a ramasser, au singulier et au pluriel.
 const NOMS := {"gland": ["gland", "glands"], "chataigne": ["châtaigne", "châtaignes"], "truffe": ["truffe", "truffes"]}
@@ -11,6 +15,11 @@ const NOMS := {"gland": ["gland", "glands"], "chataigne": ["châtaigne", "châta
 var panier := {"gland": 0, "chataigne": 0, "truffe": 0}
 ## Chemins des objets deja ramasses (/root/Scene/Cueillette/Gland1...) : ils ne reviennent pas.
 var ramasses: PackedStringArray = []
+## Pieces de tenue trouvees, par tenue ; tenues completes ; tenue et chapeau portes (vide : rien).
+var pieces := {}
+var tenues_gagnees: PackedStringArray = []
+var tenue := ""
+var chapeau := ""
 
 
 func ramasser(objet: Node, sorte: String, nombre := 1) -> void:
@@ -23,3 +32,28 @@ func ramasser(objet: Node, sorte: String, nombre := 1) -> void:
 func nom(sorte: String, nombre: int) -> String:
 	var n: Array = NOMS.get(sorte, [sorte, sorte + "s"])
 	return n[0] if nombre == 1 else n[1]
+
+
+func trouver_piece(objet: Node, nom_tenue: String, piece: String, libelle := "") -> void:
+	if not pieces.has(nom_tenue):
+		pieces[nom_tenue] = PackedStringArray()
+	if not piece in pieces[nom_tenue]:
+		pieces[nom_tenue].append(piece)
+	if objet and objet.is_inside_tree():
+		ramasses.append(String(objet.get_path()))
+	piece_trouvee.emit(nom_tenue, piece, libelle if libelle != "" else piece)
+	change.emit()
+
+
+func porter(nom_tenue: String) -> void:
+	tenue = nom_tenue
+	change.emit()
+
+
+func coiffer(nom_chapeau: String) -> void:
+	chapeau = nom_chapeau
+	change.emit()
+
+
+func annoncer(texte: String) -> void:
+	annonce.emit(texte)

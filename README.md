@@ -91,6 +91,7 @@ Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme aill
 
 - **Cueillette** : glands, châtaignes et truffes sont cachés dans l'herbe au pied des feuillus ; Woinux les ramasse en passant dessus, et le panier s'affiche en haut à droite.
 - **Fouiller** : avec F, Woinux fouille la terre ; il déterre parfois une truffe, une fois sur deux sous les chênes (les feuillus), rarement ailleurs. Un trou déjà creusé ne donne plus rien. Les chances se règlent dans le nœud `Fouille`.
+- **Quêtes des tenues** : chaque direction du panneau mène à un coin de la forêt où attendent deux pièces d'une tenue (Arch Linux, FreeBSD, NetHack), sous un rayon de lumière. Toutes les pièces trouvées, Woinux porte la tenue.
 
 **Tout se modifie dans l'éditeur Godot :**
 
@@ -99,7 +100,7 @@ Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme aill
 - `decor/clairiere.tscn` : la clairière. Chaque arbre, rocher, champignon ou galet est un nœud à déplacer, dupliquer ou supprimer, et chacun se teinte avec le paramètre *nuance* (section *Instance Shader Parameters* de l'inspecteur). L'herbe et les fleurs sont des `MultiMeshInstance3D` : le menu *MultiMesh > Populate Surface* de l'éditeur les redistribue.
 - `decor/objets/*.tscn` : un modèle par objet. Le modifier change toutes ses copies ; les textes du panneau sont dans `panneau.tscn`. Chaque objet qui arrête Woinux a sa forme de collision, visible et modifiable. La souche, les amanites, le panneau et la mare ont un nœud `Interaction` (script [`interaction.gd`](godot/interaction.gd)) : sa forme `Portee` dit d'où Woinux peut agir, et l'inspecteur règle l'animation jouée, le texte affiché, l'assise et les rides de l'eau. Pour rendre un autre objet interactif, il suffit de lui ajouter un tel nœud.
 - `decor/materiaux/` et `shaders/` : matériaux et shaders (vent dans le feuillage et l'herbe, eau de la mare).
-- `jeu/` : ce qui fait la partie. `jeu/partie.gd` garde l'état de la partie (chargement automatique `Partie`) ; `jeu/cueillette.tscn` place les objets à ramasser, chacun un nœud à déplacer ou dupliquer, et `jeu/objets/` contient leurs modèles (script [`ramassable.gd`](godot/jeu/ramassable.gd) : sorte, nombre, éclat). `outils/placer_cueillette.gd` les replace au pied des feuillus, en effaçant les retouches.
+- `jeu/` : ce qui fait la partie. `jeu/partie.gd` garde l'état de la partie (chargement automatique `Partie`) ; `jeu/cueillette.tscn` place les objets à ramasser, chacun un nœud à déplacer ou dupliquer, et `jeu/objets/` contient leurs modèles (script [`ramassable.gd`](godot/jeu/ramassable.gd) : sorte, nombre, éclat). `outils/placer_cueillette.gd` les replace au pied des feuillus, en effaçant les retouches. `jeu/quetes.tscn` range les pièces de chaque tenue dans un nœud au nom de la tenue : en ajouter ou en déplacer change la quête (`outils/placer_quetes.gd` les replace). Le nœud `Joueur/GardeRobe` dit quels maillages forment chaque tenue ; les tenues, le casque gaulois et le bonnet de Noël viennent de Blender avec Woinux (nœuds `Tenue_*`, cachés).
 
 Le décor a été créé par [`godot/outils/generer_decor.gd`](godot/outils/generer_decor.gd). Le relancer recrée tout le dossier `decor/` et **efface les modifications** faites dans l'éditeur ; il ouvre un instant une fenêtre, sans laquelle Godot enregistrerait l'herbe vide :
 

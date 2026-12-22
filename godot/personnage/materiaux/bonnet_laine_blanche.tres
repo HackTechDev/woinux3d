@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Bonnet Laine blanche"
+cull_mode = 2
+albedo_color = Color(0.9647059, 0.95686275, 0.9372549, 1)
+roughness = 0.95

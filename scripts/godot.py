@@ -3,6 +3,8 @@
 Animations a 24 images/s : Repos, Saluer, Marcher (anime.py), Spectacle (spectacle.py)
 et celles du jeu, sur place (la physique de Godot deplace Woinux) : Sauter, Renifler, Assis,
 Lire, Eclabousser et Fouiller.
+Les tenues (Arch Linux, FreeBSD, NetHack : vetement et coiffe), le casque gaulois et le bonnet de Noel
+sont exportes avec lui, chacun en un maillage Tenue_*, deforme par le squelette ; Godot les cache.
 """
 import math,os,shutil,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -26,6 +28,27 @@ def sauter(f):
     for (a,x),(b,y) in zip(SAUT,SAUT[1:]):
         if a<=t<=b:spectacle.saut(p,x+(y-x)*(t-a)/(b-a)-1e-6*(t==b==SAUT[-1][0]),0,0);break
     return p
+def tenues(forme,arm):
+    """Habille Woinux de chaque tenue, puis regroupe les pieces : Tenue_<nom>_Vetement, Tenue_<nom>_Coiffe..."""
+    import tenue,accessoires,tenue_arch,tenue_freebsd,tenue_nethack
+    def regrouper(nom,objets):
+        bpy.ops.object.select_all(action='DESELECT')
+        for o in objets:o.select_set(True)
+        bpy.context.view_layer.objects.active=objets[0];bpy.ops.object.join();o=bpy.context.view_layer.objects.active
+        o.name=o.data.name='Tenue_'+nom;o.parent=arm;return o
+    def prefixer(nom,avant):
+        for m in set(bpy.data.materials)-avant:m.name=nom+' '+m.name.split('.')[0]
+    for nom,court,tissu,ourlet,logo,coiffe in(('Arch Linux','Arch','#1793d1','#0f6fa3',tenue_arch.logo,lambda hw,dep:tenue.casquette(hw,dep,tenue_arch.logo)),
+            ('FreeBSD','FreeBSD','#ab2b28','#7d1d1b',tenue_freebsd.logo,tenue_freebsd.coiffe),('NetHack','NetHack','#e3d3a6','#7a5a2e',tenue_nethack.logo,tenue_nethack.casque)):
+        avant=set(woinux.col.objects)|{o for c in bpy.data.collections for o in c.objects};mats=set(bpy.data.materials)
+        tenue.habiller(*forme,arm,nom,tissu,ourlet,logo,coiffe)
+        O=[o for c in bpy.data.collections for o in c.objects if o not in avant and o.type=='MESH']
+        V=[o for o in O if o.name.startswith(('Tshirt','Manche','Logo_devant','Logo_dos'))]
+        regrouper(court+'_Vetement',V);regrouper(court+'_Coiffe',[o for o in O if o not in V]);prefixer(court,mats)
+    for nom,fn in(('Casque_gaulois',accessoires.casque),('Bonnet_Noel',accessoires.bonnet)):
+        mats=set(bpy.data.materials);O=fn(*forme)
+        for o in O:rig.attacher(o,arm,lambda n,v:{'tete':1})
+        regrouper(nom,O);prefixer(nom.split('_')[0],mats)
 def renifler(f):
     """2 s : il baisse le groin vers le sol, renifle par petites secousses et remue la queue."""
     p=Pose();e=fenetre(f,1,49,10);r=sin(f*2*pi/5)*fenetre(f,12,40,4)
@@ -58,7 +81,7 @@ def fouiller(f):
     p.bras(-18*e+6*r*sin(t),-18*e-6*r*sin(t));p.r('queue',y=22*e+8*r*sin(2*t));p.r('queue_bout',y=18*r*sin(2*t-.7))
     p.lid=.4*r*(.5+.5*sin(t));return p
 if __name__=='__main__':
-    woinux.construire();arm,L=rig.creer();anime.animer(arm,L)
+    forme=woinux.construire();arm,L=rig.creer();tenues(forme,arm);anime.animer(arm,L)
     spectacle.animer(arm,L).ranger(spectacle.FIN)
     animation(arm,L,'Sauter',SAUT[-1][0]+1,sauter)
     for nom,fin,etat in(('Renifler',49,renifler),('Assis',49,assis),('Lire',73,lire),('Eclabousser',49,eclabousser),('Fouiller',49,fouiller)):

@@ -4,6 +4,7 @@ extends SceneTree
 ##   personnage/animations/*.tres  les animations (Repos, Saluer, Marcher, Spectacle) et leur bibliotheque,
 ##   personnage/materiaux/*.tres   les matieres (brun, ventre, groin, yeux...),
 ##   personnage/maillages/*.res    les maillages, deformes par le squelette.
+## Les tenues (noeuds Tenue_*) sont cachees : le noeud GardeRobe de la scene principale les montre.
 ##
 ##   godot --headless --path godot -s outils/importer_woinux.gd
 ##
@@ -45,6 +46,8 @@ func _localiser(n: Node, racine: Node) -> void:
 		c.owner = racine
 		c.scene_file_path = ""
 		if c is MeshInstance3D:
+			if String(c.name).begins_with("Tenue_"):
+				c.visible = false
 			var m: Mesh = c.mesh
 			for i in m.get_surface_count():
 				var mat := m.surface_get_material(i)

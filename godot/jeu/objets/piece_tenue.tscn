@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/piece_tenue.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="paquet"]
+albedo_color = Color(0.09, 0.58, 0.82, 1)
+roughness = 0.6
+emission_enabled = true
+emission_energy_multiplier = 0.25
+
+[sub_resource type="BoxMesh" id="boite"]
+size = Vector3(0.34, 0.24, 0.34)
+material = SubResource("paquet")
+
+[sub_resource type="StandardMaterial3D" id="ruban"]
+albedo_color = Color(1, 0.93, 0.6, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="ruban_x"]
+size = Vector3(0.36, 0.26, 0.06)
+material = SubResource("ruban")
+
+[sub_resource type="BoxMesh" id="ruban_z"]
+size = Vector3(0.06, 0.26, 0.36)
+material = SubResource("ruban")
+
+[sub_resource type="StandardMaterial3D" id="lumiere"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.09, 0.58, 0.82, 0.18)
+cull_mode = 2
+
+[sub_resource type="CylinderMesh" id="rayon"]
+top_radius = 0.05
+bottom_radius = 0.3
+height = 9.0
+radial_segments = 12
+cap_top = false
+cap_bottom = false
+material = SubResource("lumiere")
+
+[sub_resource type="SphereShape3D" id="portee"]
+radius = 0.6
+
+[node name="PieceTenue" type="Area3D"]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_script")
+sorte = "Vetement"
+eclat_periode = 1.5
+
+[node name="Paquet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("boite")
+
+[node name="RubanX" type="MeshInstance3D" parent="Paquet"]
+mesh = SubResource("ruban_x")
+
+[node name="RubanZ" type="MeshInstance3D" parent="Paquet"]
+mesh = SubResource("ruban_z")
+
+[node name="Rayon" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+cast_shadow = 0
+mesh = SubResource("rayon")
+
+[node name="Portee" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("portee")

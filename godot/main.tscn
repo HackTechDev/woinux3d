@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" path="res://jeu/cueillette.tscn" id="5_cueillette"]
 [ext_resource type="Script" path="res://jeu/panier.gd" id="6_panier"]
 [ext_resource type="Script" path="res://jeu/fouille.gd" id="7_fouille"]
+[ext_resource type="PackedScene" path="res://jeu/quetes.tscn" id="8_quetes"]
+[ext_resource type="Script" path="res://jeu/garde_robe.gd" id="9_garde_robe"]
+[ext_resource type="Script" path="res://jeu/annonce.gd" id="10_annonce"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -48,6 +51,11 @@ font_color = Color(0.2, 0.13, 0.08, 1)
 outline_size = 6
 outline_color = Color(1, 1, 1, 0.8)
 
+[sub_resource type="LabelSettings" id="LabelSettings_annonce"]
+font_size = 30
+outline_size = 8
+outline_color = Color(0.1, 0.08, 0.05, 0.85)
+
 [node name="Scene" type="Node3D"]
 script = ExtResource("1_main")
 
@@ -58,12 +66,17 @@ environment = SubResource("Environment_clairiere")
 
 [node name="Cueillette" parent="." instance=ExtResource("5_cueillette")]
 
+[node name="Quetes" parent="." instance=ExtResource("8_quetes")]
+
 [node name="Fouille" type="Node" parent="."]
 script = ExtResource("7_fouille")
 
 [node name="Joueur" type="CharacterBody3D" parent="."]
 
 [node name="Woinux" parent="Joueur" instance=ExtResource("2_woinux")]
+
+[node name="GardeRobe" type="Node" parent="Joueur"]
+script = ExtResource("9_garde_robe")
 
 [node name="Collision" type="CollisionShape3D" parent="Joueur"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
@@ -115,6 +128,19 @@ grow_horizontal = 0
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 2
 script = ExtResource("6_panier")
+
+[node name="Annonce" type="Label" parent="Interface"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 70.0
+offset_right = 400.0
+offset_bottom = 110.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_annonce")
+horizontal_alignment = 1
+script = ExtResource("10_annonce")
 
 [node name="Invite" type="Label" parent="Interface"]
 anchors_preset = 7

@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/quetes.gd" id="1_tnhpp"]
+[ext_resource type="PackedScene" path="res://jeu/objets/piece_tenue.tscn" id="2_xo6yp"]
+[ext_resource type="Script" path="res://jeu/piece_tenue.gd" id="3_mtqu6"]
+
+[node name="Quetes" type="Node3D" unique_id=1767771904]
+script = ExtResource("1_tnhpp")
+
+[node name="Arch Linux" type="Node3D" parent="." unique_id=1478604750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.219908, 0, 6.208836)
+
+[node name="Vetement" type="Area3D" parent="Arch Linux" unique_id=1163400756 instance=ExtResource("2_xo6yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0168419, 2.8297985, 2.2838635)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_mtqu6")
+sorte = "Vetement"
+eclat_periode = 1.5
+
+[node name="Coiffe" type="Area3D" parent="Arch Linux" unique_id=1383741873 instance=ExtResource("2_xo6yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3871593, 1.7878952, -1.6737585)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_mtqu6")
+libelle = "la casquette Arch Linux"
+sorte = "Coiffe"
+eclat_periode = 1.5
+
+[node name="FreeBSD" type="Node3D" parent="." unique_id=204954818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.68064, 0, 2.5614934)
+
+[node name="Vetement" type="Area3D" parent="FreeBSD" unique_id=1425231825 instance=ExtResource("2_xo6yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77254295, 2.133621, -2.3776414)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_mtqu6")
+tenue = "FreeBSD"
+libelle = "le t-shirt FreeBSD"
+couleur = Color(0.67, 0.17, 0.16, 1)
+sorte = "Vetement"
+eclat_periode = 1.5
+
+[node name="Coiffe" type="Area3D" parent="FreeBSD" unique_id=1253796098 instance=ExtResource("2_xo6yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6540413, 1.7713875, 2.8411665)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_mtqu6")
+tenue = "FreeBSD"
+libelle = "les cornes FreeBSD"
+couleur = Color(0.67, 0.17, 0.16, 1)
+sorte = "Coiffe"
+eclat_periode = 1.5
+
+[node name="NetHack" type="Node3D" parent="." unique_id=1855525205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.580961, 0, -2.7533884)
+
+[node name="Vetement" type="Area3D" parent="NetHack" unique_id=267599891 instance=ExtResource("2_xo6yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43412018, 3.5684493, 2.4620194)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_mtqu6")
+tenue = "NetHack"
+libelle = "la tunique NetHack"
+couleur = Color(0.89, 0.83, 0.65, 1)
+sorte = "Vetement"
+eclat_periode = 1.5
+
+[node name="Coiffe" type="Area3D" parent="NetHack" unique_id=145151601 instance=ExtResource("2_xo6yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9113312, 2.6725075, -2.2015471)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_mtqu6")
+tenue = "NetHack"
+libelle = "le casque nain NetHack"
+couleur = Color(0.89, 0.83, 0.65, 1)
+sorte = "Coiffe"
+eclat_periode = 1.5

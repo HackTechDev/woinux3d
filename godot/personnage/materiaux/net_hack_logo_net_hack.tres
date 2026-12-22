@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://woinux_nethack.png" id="1_uwqlv"]
+
+[resource]
+resource_name = "NetHack Logo NetHack"
+transparency = 4
+cull_mode = 2
+albedo_color = Color(0.10980393, 0.07843138, 0.039215688, 1)
+albedo_texture = ExtResource("1_uwqlv")
+roughness = 0.7
+texture_repeat = false
