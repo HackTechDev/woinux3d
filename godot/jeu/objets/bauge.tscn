@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interaction.gd" id="1_interaction"]
+
+[sub_resource type="StandardMaterial3D" id="Material_boue"]
+albedo_color = Color(0.2, 0.14, 0.08, 1)
+metallic_specular = 0.4
+roughness = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_boue"]
+material = SubResource("Material_boue")
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="Material_bord"]
+albedo_color = Color(0.33, 0.25, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_bord"]
+material = SubResource("Material_bord")
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 6
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_portee"]
+height = 2.0
+radius = 1.7
+
+[node name="Bauge" type="Node3D"]
+
+[node name="Bord" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.1, 0, 0, 0, 0.05, 0, 0, 0, 1.65, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_bord")
+
+[node name="Boue" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.75, 0, 0, 0, 0.05, 0, 0, 0, 1.35, 0.1, 0.012, -0.05)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_boue")
+
+[node name="Interaction" type="Area3D" parent="." groups=["bauge"]]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_interaction")
+animation = "Rouler"
+invite = "se rouler dans la boue"
+en_boucle = true
+
+[node name="Portee" type="CollisionShape3D" parent="Interaction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_portee")

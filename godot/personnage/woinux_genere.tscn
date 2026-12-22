@@ -70,11 +70,11 @@ bind/9/name = &"pied_G"
 bind/9/bone = -1
 bind/9/pose = Transform3D(-1, 0, 0, 0, 0, 1, 0, 1, 0, -0.372, 0, -0.06)
 
-[node name="Woinux" type="Node3D" unique_id=2104591887]
+[node name="Woinux" type="Node3D" unique_id=465487781]
 
-[node name="Squelette" type="Node3D" parent="." unique_id=953224228]
+[node name="Squelette" type="Node3D" parent="." unique_id=81104681]
 
-[node name="Skeleton3D" type="Skeleton3D" parent="Squelette" unique_id=441119710]
+[node name="Skeleton3D" type="Skeleton3D" parent="Squelette" unique_id=724071906]
 bones/0/name = "corps"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
@@ -146,190 +146,190 @@ bones/9/position = Vector3(-0.372, 0.06, 0)
 bones/9/rotation = Quaternion(0, 0.70710677, 0.70710677, 0)
 bones/9/scale = Vector3(1, 1, 1)
 
-[node name="tete" type="BoneAttachment3D" parent="Squelette/Skeleton3D" unique_id=1846036748]
+[node name="tete" type="BoneAttachment3D" parent="Squelette/Skeleton3D" unique_id=1462332269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 bone_name = "tete"
 bone_idx = 7
 
-[node name="Orbite_D" type="Node3D" parent="Squelette/Skeleton3D/tete" unique_id=908663150]
+[node name="Orbite_D" type="Node3D" parent="Squelette/Skeleton3D/tete" unique_id=1358145811]
 transform = Transform3D(0.24747749, 0, 0, 0, 0.17962804, -1.2221601e-08, 0, 1.356154e-08, 0.16188, 0.242, 0.45799994, 0.44174492)
 
-[node name="Paupiere_D" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Orbite_D" unique_id=318959673]
+[node name="Paupiere_D" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Orbite_D" unique_id=541464841]
 mesh = ExtResource("1_t42uh")
 
-[node name="Orbite_G" type="Node3D" parent="Squelette/Skeleton3D/tete" unique_id=12046625]
+[node name="Orbite_G" type="Node3D" parent="Squelette/Skeleton3D/tete" unique_id=1979721079]
 transform = Transform3D(0.24548191, 0, 0, 0, 0.25545976, -1.22216015e-08, 0, 1.9286674e-08, 0.16188003, -0.234, 0.45200002, 0.44604212)
 
-[node name="Paupiere_G" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Orbite_G" unique_id=1596553249]
+[node name="Paupiere_G" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Orbite_G" unique_id=700753430]
 mesh = ExtResource("2_b7jwt")
 
-[node name="Aileron_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1161819415]
+[node name="Aileron_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=427057587]
 mesh = ExtResource("3_xuplh")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Aileron_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1845662476]
+[node name="Aileron_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1662714249]
 mesh = ExtResource("4_wgich")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Arcade_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=814163605]
+[node name="Arcade_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=595059225]
 mesh = ExtResource("5_ot5ju")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Arcade_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=2091675655]
+[node name="Arcade_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1915072878]
 mesh = ExtResource("6_yn36y")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Corps" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=195417628]
+[node name="Corps" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1004700810]
 mesh = ExtResource("7_ov1yp")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Defense_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1332782722]
+[node name="Defense_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1191378762]
 mesh = ExtResource("8_tegnk")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Defense_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1123063759]
+[node name="Defense_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1357434569]
 mesh = ExtResource("9_yf4xs")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Groin" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=85067089]
+[node name="Groin" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=253990870]
 mesh = ExtResource("10_qwyma")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Groin_bord" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1435427838]
+[node name="Groin_bord" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1192386842]
 mesh = ExtResource("11_fv0yi")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Narine_bord_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=941485499]
+[node name="Narine_bord_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1535697637]
 mesh = ExtResource("12_k8oom")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Narine_bord_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1274216707]
+[node name="Narine_bord_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1525572630]
 mesh = ExtResource("13_xfx5n")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Narine_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=700966917]
+[node name="Narine_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1791608546]
 mesh = ExtResource("14_ht4oi")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Narine_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1381179659]
+[node name="Narine_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1264939548]
 mesh = ExtResource("15_8hfgx")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Oeil_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1099325891]
+[node name="Oeil_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1447821600]
 mesh = ExtResource("16_6ppkw")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Oeil_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=998160452]
+[node name="Oeil_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=570705211]
 mesh = ExtResource("17_f5sg0")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Pupille_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1708881180]
+[node name="Pupille_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1323433819]
 mesh = ExtResource("18_1m6eq")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Pupille_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1174624066]
+[node name="Pupille_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1803178043]
 mesh = ExtResource("19_bcitt")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Queue_1" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=447023970]
+[node name="Queue_1" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=250335821]
 mesh = ExtResource("20_077uq")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Queue_2" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=463010891]
+[node name="Queue_2" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1909885111]
 mesh = ExtResource("21_dqit3")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Reflet_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=690268993]
+[node name="Reflet_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1451503829]
 mesh = ExtResource("22_yjfnj")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Reflet_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=885339978]
+[node name="Reflet_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=302879545]
 mesh = ExtResource("23_87xwp")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Sabot_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=331814910]
+[node name="Sabot_D" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1462247847]
 mesh = ExtResource("24_n7uj5")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Sabot_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=864723746]
+[node name="Sabot_G" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=133133042]
 mesh = ExtResource("25_igdcn")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Tenue_Arch_Coiffe" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=615946980]
+[node name="Tenue_Arch_Coiffe" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1227521394]
 visible = false
 mesh = ExtResource("26_ds614")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Tenue_Arch_Vetement" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1446156034]
+[node name="Tenue_Arch_Vetement" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=631668363]
 visible = false
 mesh = ExtResource("27_7sqij")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Tenue_Bonnet_Noel" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=453162123]
+[node name="Tenue_Bonnet_Noel" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=866184285]
 visible = false
 mesh = ExtResource("28_ladpm")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Tenue_Casque_gaulois" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=813841946]
+[node name="Tenue_Casque_gaulois" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1225244731]
 visible = false
 mesh = ExtResource("29_ywbjn")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Tenue_FreeBSD_Coiffe" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=907636995]
+[node name="Tenue_FreeBSD_Coiffe" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1958412295]
 visible = false
 mesh = ExtResource("30_coj0c")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Tenue_FreeBSD_Vetement" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=761724416]
+[node name="Tenue_FreeBSD_Vetement" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1605126175]
 visible = false
 mesh = ExtResource("31_kyn12")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Tenue_NetHack_Coiffe" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1210380452]
+[node name="Tenue_NetHack_Coiffe" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=849333672]
 visible = false
 mesh = ExtResource("32_cw1ov")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Tenue_NetHack_Vetement" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=974987928]
+[node name="Tenue_NetHack_Vetement" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1911647815]
 visible = false
 mesh = ExtResource("33_uroof")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="Ventre" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=1007158509]
+[node name="Ventre" type="MeshInstance3D" parent="Squelette/Skeleton3D" unique_id=2122074025]
 mesh = ExtResource("34_hifqt")
 skin = SubResource("Skin_ev7og")
 skeleton = NodePath("..")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1662304351]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1881634118]
 libraries/ = ExtResource("35_7vby2")

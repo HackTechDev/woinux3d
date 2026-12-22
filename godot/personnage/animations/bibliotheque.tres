@@ -7,6 +7,8 @@
 [ext_resource type="Animation" path="res://personnage/animations/eclabousser.tres" id="5_smc3h"]
 [ext_resource type="Animation" path="res://personnage/animations/fouiller.tres" id="6_icnd3"]
 [ext_resource type="Animation" path="res://personnage/animations/gratter.tres" id="7_hdr3f"]
+[ext_resource type="Animation" path="res://personnage/animations/frissonner.tres" id="7_icnd3"]
+[ext_resource type="Animation" path="res://personnage/animations/glisser.tres" id="8_hdr3f"]
 [ext_resource type="Animation" path="res://personnage/animations/lire.tres" id="8_ym73f"]
 [ext_resource type="Animation" path="res://personnage/animations/marcher.tres" id="9_cclll"]
 [ext_resource type="Animation" path="res://personnage/animations/renifler.tres" id="10_bhhga"]
@@ -14,6 +16,9 @@
 [ext_resource type="Animation" path="res://personnage/animations/saluer.tres" id="12_p0s0q"]
 [ext_resource type="Animation" path="res://personnage/animations/sauter.tres" id="13_o0kee"]
 [ext_resource type="Animation" path="res://personnage/animations/spectacle.tres" id="14_np3hm"]
+[ext_resource type="Animation" path="res://personnage/animations/rire.tres" id="14_ym73f"]
+[ext_resource type="Animation" path="res://personnage/animations/rouler.tres" id="15_cclll"]
+[ext_resource type="Animation" path="res://personnage/animations/sursauter.tres" id="19_bhhga"]
 
 [resource]
 _data = {
@@ -23,12 +28,17 @@ _data = {
 &"Ebrouer": ExtResource("4_iqg5s"),
 &"Eclabousser": ExtResource("5_smc3h"),
 &"Fouiller": ExtResource("6_icnd3"),
+&"Frissonner": ExtResource("7_icnd3"),
+&"Glisser": ExtResource("8_hdr3f"),
 &"Gratter": ExtResource("7_hdr3f"),
 &"Lire": ExtResource("8_ym73f"),
 &"Marcher": ExtResource("9_cclll"),
 &"Renifler": ExtResource("10_bhhga"),
 &"Repos": ExtResource("11_r2xn8"),
+&"Rire": ExtResource("14_ym73f"),
+&"Rouler": ExtResource("15_cclll"),
 &"Saluer": ExtResource("12_p0s0q"),
 &"Sauter": ExtResource("13_o0kee"),
-&"Spectacle": ExtResource("14_np3hm")
+&"Spectacle": ExtResource("14_np3hm"),
+&"Sursauter": ExtResource("19_bhhga")
 }

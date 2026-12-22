@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/boue_pelage.gdshader" id="1_boue"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_boue")
+shader_parameter/quantite = 0.0

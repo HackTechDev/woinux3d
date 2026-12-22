@@ -38,6 +38,9 @@
 [ext_resource type="Script" path="res://jeu/patauger.gd" id="36_patauger"]
 [ext_resource type="AudioStream" path="res://sons/pas_eau.tres" id="37_pas_eau"]
 [ext_resource type="PackedScene" path="res://jeu/objets/eclaboussure.tscn" id="38_eclaboussure"]
+[ext_resource type="PackedScene" path="res://jeu/objets/bauge.tscn" id="39_bauge"]
+[ext_resource type="Script" path="res://jeu/boue.gd" id="40_boue"]
+[ext_resource type="Material" path="res://jeu/materiaux/boue_pelage.tres" id="41_boue_pelage"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -215,6 +218,11 @@ script = ExtResource("22_traces")
 
 [node name="Sentiers" parent="." instance=ExtResource("19_sentiers")]
 
+[node name="Bauges" type="Node3D" parent="."]
+
+[node name="Bauge1" parent="Bauges" instance=ExtResource("39_bauge")]
+transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, -7, 0, 4)
+
 [node name="Lieux" type="Node3D" parent="."]
 
 [node name="Ruisseau" type="Node3D" parent="Lieux"]
@@ -273,6 +281,14 @@ corps = NodePath("..")
 pas = NodePath("../Pas")
 son_eau = ExtResource("37_pas_eau")
 eclaboussure = ExtResource("38_eclaboussure")
+
+[node name="Boue" type="Node" parent="Joueur" node_paths=PackedStringArray("scene", "woinux", "patauger", "meteo")]
+script = ExtResource("40_boue")
+scene = NodePath("../..")
+woinux = NodePath("../Woinux")
+patauger = NodePath("../Patauger")
+meteo = NodePath("../../Meteo")
+surimpression = ExtResource("41_boue_pelage")
 
 [node name="GardeRobe" type="Node" parent="Joueur"]
 script = ExtResource("9_garde_robe")

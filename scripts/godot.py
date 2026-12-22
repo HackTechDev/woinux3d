@@ -2,7 +2,8 @@
 
 Animations a 24 images/s : Repos, Saluer, Marcher (anime.py), Spectacle (spectacle.py)
 et celles du jeu, sur place (la physique de Godot deplace Woinux) : Sauter, Renifler, Assis,
-Lire, Eclabousser et Fouiller, et quand on le laisse : Gratter, Ebrouer, Bailler et Dormir.
+Lire, Eclabousser et Fouiller, et quand on le laisse : Gratter, Ebrouer, Bailler et Dormir ;
+Rouler (bain de boue), Glisser (sur le ventre, dans la neige), et les reactions Sursauter, Rire et Frissonner.
 Les tenues (Arch Linux, FreeBSD, NetHack : vetement et coiffe), le casque gaulois et le bonnet de Noel
 sont exportes avec lui, chacun en un maillage Tenue_*, deforme par le squelette ; Godot les cache.
 """
@@ -106,12 +107,43 @@ def dormir(f):
     for c in 'GD':p.pied(c,-30,-.24,.05)
     p.bras(-20,-20,4,4);p.r('tete',x=24+3*b,y=6);p.r('queue',y=-4+2*b)
     p.lid=.985+.015*b;return p  # une piste constante serait retiree de l'export : les paupieres resteraient ouvertes
+def rouler(f):
+    """3 s en boucle : assis puis renverse en arriere dans la boue, il se roule d'un flanc a l'autre
+    en battant des pieds et des ailerons, les yeux mi-clos de plaisir."""
+    p=Pose();t=f*2*pi/36;s=sin(t)
+    p.l('corps',z=-.16);p.r('corps',x=-28,y=34*s);p.k*=1+.02*sin(2*t)
+    for c,k in(('G',1),('D',-1)):p.pied(c,-42+18*sin(2*t+k),-.22,.12+.06*sin(2*t+k))
+    p.bras(34+22*s,34-22*s,18*s,-18*s);p.r('tete',x=-10,z=-14*s,y=8*s)
+    p.r('queue',y=20*sin(2*t));p.r('queue_bout',y=24*sin(2*t-.7));p.lid=.55+.02*s;return p
+def glisser(f):
+    """2 s en boucle : a plat ventre comme un manchot sur la banquise, ailerons colles en arriere,
+    pieds leves derriere lui, la tete relevee pour voir devant."""
+    p=Pose();t=f*2*pi/48;s=sin(t)
+    p.l('corps',z=-.34,y=.18);p.r('corps',x=68+2*s,z=3*s)
+    for c,k in(('G',1),('D',-1)):p.pied(c,55+6*sin(t+k),.36,.42)
+    p.bras(-34,-34,-10,-10);p.r('tete',x=-62+3*s);p.r('queue',y=8*s);p.lid=.1+.02*s;return p
+def sursauter(f):
+    """1 s : surpris, il bondit sur place, les ailerons en l'air et la tete en arriere, puis se reprend."""
+    p=Pose();e=fenetre(f,1,25,3);h=fenetre(f,2,12,3)
+    p.l('corps',z=.14*h);p.k*=1+.06*h-.05*fenetre(f,12,20,3);p.r('tete',x=-14*e);p.r('corps',x=-5*e)
+    p.bras(70*h+20*e,70*h+20*e,20*e,20*e);p.r('queue',y=30*e);p.r('queue_bout',y=-20*e);p.lid=.02*(1-e);return p
+def rire(f):
+    """2 s : il rit, la tete en arriere, le ventre secoue, les ailerons sur le ventre, les yeux plisses."""
+    p=Pose();e=fenetre(f,1,49,8);t=f*2*pi/6
+    p.r('tete',x=-16*e+4*e*sin(t));p.r('corps',x=-6*e);p.k*=1+.035*e*sin(t)
+    p.bras(-4*e,-4*e,34*e,34*e);p.r('queue',y=18*e*sin(t/2));p.lid=.7*e;return p
+def frissonner(f):
+    """2 s en boucle : il grelotte, recroqueville, les ailerons serres contre le ventre, la tete basse."""
+    p=Pose();g=sin(f*2*pi/3)
+    p.r('corps',z=3*g,x=6);p.k*=1-.03+.008*g;p.r('tete',x=10,z=-4*g)
+    p.bras(-26,-26,40+4*g,40-4*g);p.r('queue',y=-10+4*g);p.lid=.3+.02*g;return p
 if __name__=='__main__':
     forme=woinux.construire();arm,L=rig.creer();tenues(forme,arm);anime.animer(arm,L)
     spectacle.animer(arm,L).ranger(spectacle.FIN)
     animation(arm,L,'Sauter',SAUT[-1][0]+1,sauter)
     for nom,fin,etat in(('Renifler',49,renifler),('Assis',49,assis),('Lire',73,lire),('Eclabousser',49,eclabousser),('Fouiller',49,fouiller),
-            ('Gratter',49,gratter),('Ebrouer',37,ebrouer),('Bailler',61,bailler),('Dormir',73,dormir)):
+            ('Gratter',49,gratter),('Ebrouer',37,ebrouer),('Bailler',61,bailler),('Dormir',73,dormir),
+            ('Rouler',73,rouler),('Glisser',49,glisser),('Sursauter',25,sursauter),('Rire',49,rire),('Frissonner',49,frissonner)):
         animation(arm,L,nom,fin,etat)
     for o in[arm]+L:o.animation_data.action=None
     for n in rig.OS:rig.poser(arm,n)
