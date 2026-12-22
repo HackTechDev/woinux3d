@@ -7,7 +7,7 @@ import woinux,solide
 # de l'interieur vers l'exterieur : chaque couche est creusee par toutes les suivantes
 COUCHES=[('Pelage','#7A5333',('Corps','Aileron_')),('Beige','#CDBBA7',('Ventre','Arcade_','Defense_')),
  ('Yeux','#FFFFFF',('Oeil_',)),('Pupilles','#101010',('Pupille_',)),('Reflets','#FFFFFF',('Reflet_',)),
- ('Bouche','#4A0F12',('Bouche',)),('Langue','#D4606A',('Langue',)),('Dents','#FFFFFF',('Dent_',)),
+ ('Bouche','#4A0F12',('Bouche',)),('Langue','#D4606A',('Langue',)),('Dents','#FFFFFF',('Dent_',)),('Levres','#8C5A48',('Levres',)),
  ('Groin','#B08A3C',('Groin','Narine_bord_')),('Brun fonce','#5D351D',('Groin_bord','Narine_','Sabot_','Queue_'))]
 f=os.path.join(woinux.sortie(),'woinux2_multicolore.3mf')
 woinux.construire(imp=True);k=solide.echelle();P={o.name:o for o in solide.pieces()}
@@ -26,11 +26,23 @@ for i in reversed(range(len(G))):
     if total:
         solide.booleen(G[i],total,'DIFFERENCE',garder=True);solide.booleen(total,c,'UNION')
     else:total=c
+def nettoyer(o):  # sommets confondus et faces degenerees laisses par les decoupes
+    bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-6)
+    bmesh.ops.dissolve_degenerate(bm,edges=bm.edges,dist=1e-6)
+    bmesh.ops.delete(bm,geom=[e for e in bm.edges if not e.link_faces],context='EDGES')
+    bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_edges],context='VERTS');bm.to_mesh(o.data);bm.free()
+for o in G:nettoyer(o)
+nettoyer(total)
+def reparer(o):  # apres en_mm : une arete a 4 faces est separee en deux, une arete seule supprimee
+    bm=bmesh.new();bm.from_mesh(o.data)
+    bmesh.ops.delete(bm,geom=[e for e in bm.edges if not e.link_faces],context='EDGES')
+    bmesh.ops.split_edges(bm,edges=[e for e in bm.edges if len(e.link_faces)>2])
+    bm.to_mesh(o.data);bm.free()
 def volume(o):
     bm=bmesh.new();bm.from_mesh(o.data);v=bm.calc_volume(signed=True);nm=sum(not e.is_manifold for e in bm.edges);bm.free();return v,nm
 X=[];ids=[]
 for i,((n,h,_),o) in enumerate(zip(COUCHES,G)):
-    solide.en_mm(o,n,k);v,nm=volume(o);vol+=v
+    solide.en_mm(o,n,k);reparer(o);v,nm=volume(o);vol+=v
     print(f'COULEUR {n} {h} : {v/1000:.2f} cm3, aretes non-manifold {nm}')
     if nm or v<=0:sys.exit(f'ERREUR : {n} n\'est pas ferme')
     vs=''.join('<vertex x="%.5f" y="%.5f" z="%.5f"/>'%tuple(a.co) for a in o.data.vertices)

@@ -20,9 +20,9 @@ def habiller(hw,dep,arm,nom,tissu,ourlet,logo,coiffe):
     """logo(nom,cx,cy,h,miroir,f) pose l'embleme sur la surface f ; coiffe(hw,dep) cree le couvre-chef."""
     avant=set(woinux.col.objects);M=woinux.M;mat=woinux.mat
     M['tissu']=mat('Tissu '+nom,tissu,.75,0);M['ourlet']=mat('Ourlet',ourlet,.75,0);M['logo']=mat('Logo','#ffffff',.5,0)
-    # t-shirt : encolure basse devant, sous le groin, et plus haute sur les cotes et derriere
+    # t-shirt : encolure basse devant, sous la bouche, et plus haute sur les cotes et derriere
     E=2.1;n=96;A=np.linspace(0,TAU,n,endpoint=False)+TAU/4
-    def col(a):return 56.5-9.5*(1 if math.sin(a)>0 else rampe(.6,.95,abs(math.cos(a))))
+    def col(a):return 67-20*(1 if math.sin(a)>0 else rampe(.45,.95,abs(math.cos(a))))
     def point(a,Y,e):w=hw(Y);return ((w+e)*math.cos(a),(dep*w+e)*math.sin(a),GY-Y)
     B=83.5;R=[[point(a,col(a)+(B-col(a))*t,E) for a in A] for t in np.linspace(0,1,44)]
     loft('Tshirt',R,'tissu')
@@ -34,7 +34,7 @@ def habiller(hw,dep,arm,nom,tissu,ourlet,logo,coiffe):
             if 29<abs(c.x)<40.5:R2.append([tuple(p+(p-c).normalized()*1.15) for p in r])
         loft('Manche_'+s,R2,'tissu');woinux.tube('Manche_bord_'+s,R2[-1],[.85]*32,'ourlet',True)
     def devant(X,Y):w=hw(Y);return -(dep*w+E)*math.sqrt(max(0,1-((X-CX)/(w+E))**2))
-    logo('Logo_devant',CX,69.5,20,False,devant);logo('Logo_dos',CX,65,24,True,lambda X,Y:-devant(X,Y))
+    logo('Logo_devant',CX,75.5,13,False,devant);logo('Logo_dos',CX,65,24,True,lambda X,Y:-devant(X,Y))
     coiffe(hw,dep)
     O=accessoires.ranger('Tenue '+nom,avant)
     def poids(nom,v):

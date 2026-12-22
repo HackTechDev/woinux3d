@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Langue"
+cull_mode = 2
+albedo_color = Color(0.83137256, 0.37647057, 0.41568628, 1)
+roughness = 0.4
