@@ -31,6 +31,9 @@
 [ext_resource type="Script" path="res://jeu/reglages.gd" id="29_reglages"]
 [ext_resource type="Script" path="res://jeu/photo.gd" id="30_photo"]
 [ext_resource type="Script" path="res://jeu/sauvegarde.gd" id="31_sauvegarde"]
+[ext_resource type="Script" path="res://jeu/bruit_pas.gd" id="32_bruit_pas"]
+[ext_resource type="AudioStream" path="res://sons/pas_herbe.tres" id="33_pas_herbe"]
+[ext_resource type="AudioStream" path="res://sons/pas_bois.tres" id="34_pas_bois"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -243,6 +246,20 @@ script = ExtResource("24_melange")
 
 [node name="Regard" type="SkeletonModifier3D" parent="Joueur/Woinux/Squelette/Skeleton3D"]
 script = ExtResource("23_regard")
+
+[node name="Pas" type="AudioStreamPlayer3D" parent="Joueur" node_paths=PackedStringArray("squelette", "corps", "muet_pendant")]
+stream = ExtResource("33_pas_herbe")
+volume_db = -6.0
+unit_size = 4.0
+max_polyphony = 3
+script = ExtResource("32_bruit_pas")
+squelette = NodePath("../Woinux/Squelette/Skeleton3D")
+corps = NodePath("..")
+sons_sol = Dictionary[String, AudioStream]({
+"Pont": ExtResource("34_pas_bois"),
+"CabaneSocle": ExtResource("34_pas_bois")
+})
+muet_pendant = NodePath("../../BandeSon")
 
 [node name="GardeRobe" type="Node" parent="Joueur"]
 script = ExtResource("9_garde_robe")

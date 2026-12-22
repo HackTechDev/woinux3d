@@ -18,7 +18,7 @@ enum Saut { AUCUN, ELAN, VOL, RECEPTION }
 ## Noms des actions des touches 1 a 4 (Controles), dans l'ordre de « mouvements ».
 const ACTIONS_MOUVEMENTS := ["mouvement_1", "mouvement_2", "mouvement_3", "mouvement_4"]
 ## Libelles de l'aide, par action ; la touche est lue dans les Controles.
-const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "courir"],
+const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "courir"], ["vitesse_moins", ""], ["vitesse_plus", "allure"],
 	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["interagir", "agir"], ["fouiller", "fouiller"], ["danser", "danser"],
 	["garde_robe", "garde-robe"], ["photo", "photo"]]
 const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_monter", ""], ["camera_baisser", ""],
@@ -54,8 +54,14 @@ const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_mon
 @export var fondu_sommeil := 1.2
 
 @export_group("Woinux")
-## Unites par seconde. L'animation de marche est acceleree d'autant, pour que les pieds ne glissent pas.
-@export var vitesse := 0.9
+## Allures de marche, de la plus lente a la plus rapide, en unites par seconde ; les actions
+## vitesse_moins et vitesse_plus passent de l'une a l'autre. L'animation de marche est acceleree
+## d'autant, pour que les pieds ne glissent pas.
+@export var allures := PackedFloat32Array([0.6, 0.9, 1.25, 1.6])
+## Nom de chaque allure, annonce quand on en change.
+@export var noms_allures := PackedStringArray(["Allure lente", "Allure normale", "Allure rapide", "Allure très rapide"])
+## Allure d'une nouvelle partie (rang dans « allures », 0 pour la premiere).
+@export var allure_depart := 1
 ## A reculons, il marche plus lentement.
 @export var vitesse_recul := 0.55
 ## Vitesse a laquelle l'animation de marche, jouee normalement, avance sans glisser :
@@ -146,6 +152,13 @@ var en_pause := false
 var saut := Saut.AUCUN
 var chrono_saut := 0.0
 var allure := 0.0  # vitesse au sol actuelle, qui suit la vitesse voulue en douceur
+## Rang de l'allure de marche choisie dans « allures » (enregistre avec la partie).
+var rang_allure := -1:
+	set(r):
+		rang_allure = clampi(r, 0, maxi(allures.size() - 1, 0))
+		vitesse = allures[rang_allure] if allures.size() else 0.9
+## Vitesse de marche de l'allure choisie.
+var vitesse := 0.9
 var zone: Interaction = null  # ce que Woinux est en train de faire (renifler, lire...)
 var place_debout := Vector3.ZERO  # ou il se tenait avant de s'asseoir
 var pente := 0.0  # montee par unite de distance, droit devant Woinux (negative en descente)
@@ -160,6 +173,8 @@ var commandes_bloquees := false
 
 
 func _ready() -> void:
+	if rang_allure < 0:  # sinon deja reprise de la sauvegarde
+		rang_allure = allure_depart
 	anim.fini.connect(_fini)
 	if aide_automatique:
 		aide.text = _aide()
@@ -242,7 +257,7 @@ func _physics_process(delta: float) -> void:
 		_jouer(animation_arret)
 	# l'allure monte et descend en douceur ; a l'arret ou en tournant sur place, Woinux pietine
 	if saut == Saut.AUCUN or voulue > 0.0:
-		allure = move_toward(allure, voulue, (vitesse_course - vitesse) / maxf(acceleration, 0.01) * delta) if voulue > 0.0 else voulue
+		allure = move_toward(allure, voulue, maxf(vitesse_course - vitesse, 0.5) / maxf(acceleration, 0.01) * delta) if voulue > 0.0 else voulue
 	var devant := Vector3(sin(joueur.rotation.y), 0, cos(joueur.rotation.y))
 	v = devant * sens * allure * _facteur_pente()
 	_cadence(delta)
@@ -400,6 +415,17 @@ func _commencer_saut() -> void:
 	_jouer(animation_saut)
 
 
+## Passe a l'allure de marche plus rapide (1) ou plus lente (-1), et l'annonce.
+func changer_allure(sens_allure: int) -> void:
+	var r := rang_allure
+	rang_allure += sens_allure
+	if rang_allure != r:
+		var p := get_tree().root.get_node("Partie")
+		if rang_allure < noms_allures.size():
+			p.annoncer(noms_allures[rang_allure])
+		p.change.emit()  # pour que la sauvegarde la garde
+
+
 ## Cadence des pas et inclinaison du corps, d'apres l'allure.
 func _cadence(delta: float) -> void:
 	if en_pause:
@@ -417,7 +443,7 @@ func _cadence(delta: float) -> void:
 		anim.pas = 0.0
 	var penche := 0.0
 	if mode == Mode.LIBRE and sens > 0.0:
-		penche = inclinaison_course * clampf((allure - vitesse) / (vitesse_course - vitesse), 0.0, 1.0)
+		penche = inclinaison_course * clampf((allure - vitesse) / maxf(vitesse_course - vitesse, 0.01), 0.0, 1.0)
 	# sur une pente, le corps suit en partie le sol : en arriere en montee, de cote en devers
 	var limite_pente := deg_to_rad(pente_inclinaison_max)
 	var tangage := clampf(-atan(pente) * suivi_pente, -limite_pente, limite_pente)
@@ -530,6 +556,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			seul = mouvements[i]
 			_jouer(seul)
 			return
+	if event.is_action_pressed("vitesse_plus") or event.is_action_pressed("vitesse_moins"):
+		changer_allure(1 if event.is_action_pressed("vitesse_plus") else -1)
+		return
 	if event.is_action_pressed("interagir"):
 		_interagir()
 		return
