@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/tir.gd" id="1_tir"]
+[ext_resource type="PackedScene" path="res://jeu/objets/cible_bois.tscn" id="2_cible"]
+[ext_resource type="Script" path="res://interaction.gd" id="3_interaction"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_planche"]
+albedo_color = Color(0.5, 0.34, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_etagere"]
+material = SubResource("Mat_planche")
+size = Vector3(3.2, 0.08, 0.5)
+
+[sub_resource type="BoxShape3D" id="Forme_etagere"]
+size = Vector3(3.2, 0.08, 0.5)
+
+[sub_resource type="BoxMesh" id="Mesh_pied"]
+material = SubResource("Mat_planche")
+size = Vector3(0.1, 0.9, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_fond"]
+material = SubResource("Mat_planche")
+size = Vector3(3.4, 1.0, 0.06)
+
+[sub_resource type="BoxShape3D" id="Forme_fond"]
+size = Vector3(3.4, 1.0, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_ligne"]
+material = SubResource("Mat_planche")
+size = Vector3(1.6, 0.04, 0.1)
+
+[sub_resource type="CylinderShape3D" id="Forme_stand"]
+height = 2.0
+radius = 1.3
+
+[node name="Tir" type="Node3D"]
+script = ExtResource("1_tir")
+main = NodePath("..")
+affichage = NodePath("../Interface/Tir")
+
+[node name="Etagere" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("Mesh_etagere")
+
+[node name="Collision" type="StaticBody3D" parent="Etagere"]
+
+[node name="Forme" type="CollisionShape3D" parent="Etagere/Collision"]
+shape = SubResource("Forme_etagere")
+
+[node name="Fond" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -0.45)
+mesh = SubResource("Mesh_fond")
+
+[node name="Collision" type="StaticBody3D" parent="Fond"]
+
+[node name="Forme" type="CollisionShape3D" parent="Fond/Collision"]
+shape = SubResource("Forme_fond")
+
+[node name="Pied1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.45, -0.2)
+mesh = SubResource("Mesh_pied")
+
+[node name="Pied2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.45, -0.2)
+mesh = SubResource("Mesh_pied")
+
+[node name="Pied3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.45, 0.2)
+mesh = SubResource("Mesh_pied")
+
+[node name="Pied4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.45, 0.2)
+mesh = SubResource("Mesh_pied")
+
+[node name="Montant1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 2.2, 0, 0, 0, 1, -1.7, 1.0, -0.45)
+mesh = SubResource("Mesh_pied")
+
+[node name="Montant2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 2.2, 0, 0, 0, 1, 1.7, 1.0, -0.45)
+mesh = SubResource("Mesh_pied")
+
+[node name="Cibles" type="Node3D" parent="."]
+
+[node name="Cible1" parent="Cibles" instance=ExtResource("2_cible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.94, 0)
+
+[node name="Cible2" parent="Cibles" instance=ExtResource("2_cible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.94, 0)
+
+[node name="Cible3" parent="Cibles" instance=ExtResource("2_cible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.94, 0)
+
+[node name="Cible4" parent="Cibles" instance=ExtResource("2_cible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.94, 0)
+
+[node name="Cible5" parent="Cibles" instance=ExtResource("2_cible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.94, 0)
+
+[node name="PasDeTir" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.3, 6.0)
+
+[node name="LigneDeTir" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 5.5)
+mesh = SubResource("Mesh_ligne")
+
+[node name="Stand" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 6.0)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_interaction")
+animation = "Repos"
+invite = "jouer au tir aux pommes de pin"
+
+[node name="Portee" type="CollisionShape3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Forme_stand")

@@ -384,6 +384,10 @@ msgstr ""
 msgid "grimper sur le rocher"
 msgstr ""
 
+#: jeu/objets/stand_tir.tscn:114
+msgid "jouer au tir aux pommes de pin"
+msgstr ""
+
 #: jeu/piste_luge.tscn:104
 msgid "descendre en luge"
 msgstr ""
@@ -416,51 +420,51 @@ msgstr ""
 msgid "le casque nain NetHack"
 msgstr ""
 
-#: main.tscn:401
+#: main.tscn:402
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:750
+#: main.tscn:751
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:768
+#: main.tscn:769
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:773
+#: main.tscn:774
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:778
+#: main.tscn:779
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:783
+#: main.tscn:784
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:951
+#: main.tscn:955
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:968
+#: main.tscn:972
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:975
+#: main.tscn:979
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:991 main.gd:65
+#: main.tscn:995 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1007
+#: main.tscn:1011
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1021
+#: main.tscn:1025
 msgid "Forces"
 msgstr ""
 
@@ -836,6 +840,10 @@ msgstr ""
 msgid "manger (reprendre des forces)"
 msgstr ""
 
+#: jeu/menu_depart.gd:30
+msgid "lancer une pomme de pin (tir)"
+msgstr ""
+
 #: jeu/menu_depart.gd:84
 msgid "Un joueur"
 msgstr ""
@@ -964,7 +972,7 @@ msgstr ""
 msgid "Salut"
 msgstr ""
 
-#: jeu/mode_photo.gd:14 jeu/reve.gd:9 main.gd:31 main.gd:33
+#: jeu/mode_photo.gd:14 jeu/reve.gd:9 jeu/tir.gd:25 main.gd:31
 msgid "Saluer"
 msgstr ""
 
@@ -1266,6 +1274,26 @@ msgstr ""
 
 #: jeu/succes.gd:50
 msgid "Succès : %s !"
+msgstr ""
+
+#: jeu/tir.gd:92
+msgid "Renverse les %d cibles avec %d pommes de pin (%s) !"
+msgstr ""
+
+#: jeu/tir.gd:162
+msgid "Toutes les cibles à terre en %d lancers : nouveau record !"
+msgstr ""
+
+#: jeu/tir.gd:164
+msgid "Toutes les cibles à terre en %d lancers (record : %d)."
+msgstr ""
+
+#: jeu/tir.gd:166
+msgid "Tir terminé : %d cibles sur %d."
+msgstr ""
+
+#: jeu/tir.gd:177
+msgid "Tir : %d/%d cibles   %d pommes   %d s"
 msgstr ""
 
 #: jeu/tux.gd:63

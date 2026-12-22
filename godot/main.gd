@@ -244,7 +244,7 @@ func _physics_process(delta: float) -> void:
 	var tourne := 0.0 if commandes_bloquees else Input.get_axis("tourner_droite", "tourner_gauche")
 	var course := Input.is_action_pressed("courir") and marche > 0.0 and course_permise
 	_attendre(delta, marche != 0.0 or tourne != 0.0)
-	var proche := _proche() if zone == null and geste == "" and saut == Saut.AUCUN else null
+	var proche := _proche() if zone == null and geste == "" and saut == Saut.AUCUN and not commandes_bloquees else null
 	invite.text = "%s : %s" % [_touche("interagir"), tr(proche.invite)] if proche else ""
 	if zone or geste != "":
 		if (marche != 0.0 or tourne != 0.0) and not en_pause:

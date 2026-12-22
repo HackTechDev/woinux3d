@@ -139,6 +139,7 @@
 [ext_resource type="Resource" path="res://jeu/succes/chasseur_tresor.tres" id="s_chasseur_tresor"]
 [ext_resource type="PackedScene" path="res://jeu/piste_luge.tscn" id="97_piste_luge"]
 [ext_resource type="Script" path="res://jeu/luge.gd" id="98_luge"]
+[ext_resource type="PackedScene" path="res://jeu/objets/stand_tir.tscn" id="99_stand_tir"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -788,6 +789,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.9, 0, 16.7)
 [node name="PisteLuge" parent="." instance=ExtResource("97_piste_luge")]
 transform = Transform3D(0.9662, 0, 0.2577, 0, 1, 0, -0.2577, 0, 0.9662, -50.83, 0, 4.242)
 
+[node name="Tir" parent="." instance=ExtResource("99_stand_tir")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.88, -38.5)
+
 [node name="FiltrePhoto" type="CanvasLayer" parent="." unique_id=495743468]
 layer = 0
 
@@ -1063,6 +1067,18 @@ offset_bottom = 172.0
 grow_horizontal = 0
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 2
+
+[node name="Tir" type="Label" parent="Interface"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 110.0
+offset_right = 260.0
+offset_bottom = 142.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_texte")
+horizontal_alignment = 1
 
 [node name="Tactile" parent="Interface" unique_id=447027056 instance=ExtResource("71_tactile")]
 

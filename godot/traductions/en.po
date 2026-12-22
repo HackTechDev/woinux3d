@@ -384,6 +384,10 @@ msgstr "climb the stump"
 msgid "grimper sur le rocher"
 msgstr "climb the rock"
 
+#: jeu/objets/stand_tir.tscn:114
+msgid "jouer au tir aux pommes de pin"
+msgstr "play pine cone shooting"
+
 #: jeu/piste_luge.tscn:104
 msgid "descendre en luge"
 msgstr "go down on the sled"
@@ -416,51 +420,51 @@ msgstr "the NetHack tunic"
 msgid "le casque nain NetHack"
 msgstr "the NetHack dwarvish helmet"
 
-#: main.tscn:401
+#: main.tscn:402
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:750
+#: main.tscn:751
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:768
+#: main.tscn:769
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:773
+#: main.tscn:774
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:778
+#: main.tscn:779
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:783
+#: main.tscn:784
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:951
+#: main.tscn:955
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:968
+#: main.tscn:972
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:975
+#: main.tscn:979
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:991 main.gd:65
+#: main.tscn:995 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1007
+#: main.tscn:1011
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1021
+#: main.tscn:1025
 msgid "Forces"
 msgstr "Stamina"
 
@@ -836,6 +840,10 @@ msgstr "build (traded objects)"
 msgid "manger (reprendre des forces)"
 msgstr "eat (regain stamina)"
 
+#: jeu/menu_depart.gd:30
+msgid "lancer une pomme de pin (tir)"
+msgstr "throw a pine cone (shooting)"
+
 #: jeu/menu_depart.gd:84
 msgid "Un joueur"
 msgstr "One player"
@@ -964,7 +972,7 @@ msgstr "As he is"
 msgid "Salut"
 msgstr "Wave"
 
-#: jeu/mode_photo.gd:14 jeu/reve.gd:9 main.gd:31 main.gd:33
+#: jeu/mode_photo.gd:14 jeu/reve.gd:9 jeu/tir.gd:25 main.gd:31
 msgid "Saluer"
 msgstr "Wave"
 
@@ -1267,6 +1275,26 @@ msgstr "%d points   streak %d"
 #: jeu/succes.gd:50
 msgid "Succès : %s !"
 msgstr "Achievement: %s!"
+
+#: jeu/tir.gd:92
+msgid "Renverse les %d cibles avec %d pommes de pin (%s) !"
+msgstr "Knock down the %d targets with %d pine cones (%s)!"
+
+#: jeu/tir.gd:162
+msgid "Toutes les cibles à terre en %d lancers : nouveau record !"
+msgstr "All targets down in %d throws: new record!"
+
+#: jeu/tir.gd:164
+msgid "Toutes les cibles à terre en %d lancers (record : %d)."
+msgstr "All targets down in %d throws (record: %d)."
+
+#: jeu/tir.gd:166
+msgid "Tir terminé : %d cibles sur %d."
+msgstr "Shooting over: %d targets out of %d."
+
+#: jeu/tir.gd:177
+msgid "Tir : %d/%d cibles   %d pommes   %d s"
+msgstr "Shooting: %d/%d targets   %d cones   %d s"
 
 #: jeu/tux.gd:63
 msgid "Tux vous accompagne !"
