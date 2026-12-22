@@ -66,6 +66,8 @@
 [ext_resource type="Script" path="res://jeu/expressions.gd" id="65_expressions"]
 [ext_resource type="Script" path="res://jeu/pelage.gd" id="66_pelage"]
 [ext_resource type="Script" path="res://jeu/reactions.gd" id="67_reactions"]
+[ext_resource type="Script" path="res://jeu/boussole.gd" id="68_boussole"]
+[ext_resource type="Script" path="res://jeu/carte.gd" id="69_carte"]
 [ext_resource type="Shader" path="res://shaders/arc_en_ciel.gdshader" id="62_arc"]
 [ext_resource type="Shader" path="res://shaders/etoile_filante.gdshader" id="63_etoile"]
 [ext_resource type="PackedScene" path="res://jeu/animaux/libellule.tscn" id="59_libellule"]
@@ -602,6 +604,18 @@ grow_horizontal = 0
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 2
 
+[node name="Boussole" type="Control" parent="Interface"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = 10.0
+offset_right = 160.0
+offset_bottom = 38.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("68_boussole")
+
 [node name="CacheCache" type="Label" parent="Interface"]
 anchors_preset = 1
 anchor_left = 1.0
@@ -706,6 +720,14 @@ layout_mode = 2
 text = "Hérisson"
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 1
+
+[node name="Carte" type="Control" parent="Interface"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("69_carte")
 
 [node name="GardeRobe" parent="Interface" instance=ExtResource("27_garde_robe")]
 

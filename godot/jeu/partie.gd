@@ -27,6 +27,8 @@ var lucioles := 0
 var objets: PackedStringArray = []
 ## Couleurs choisies dans la garde-robe : partie du corps (pelage, groin, defenses) -> nom.
 var couleurs := {}
+## Cases de la carte deja vues (jeu/carte.gd).
+var carte := PackedByteArray()
 ## Jours de jeu passes (jeu/saisons.gd ; -1 : nouvelle partie).
 var jour := -1
 ## Glands plantes (jeu/jardin.gd) : [x, y, z, age en heures de jeu].
@@ -65,6 +67,7 @@ func reinitialiser() -> void:
 	plantations = []
 	jour = -1
 	couleurs = {}
+	carte = PackedByteArray()
 	change.emit()
 
 

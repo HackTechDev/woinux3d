@@ -21,7 +21,7 @@ enum Saut { AUCUN, ELAN, VOL, RECEPTION }
 const ACTIONS_MOUVEMENTS := ["mouvement_1", "mouvement_2", "mouvement_3", "mouvement_4"]
 ## Libelles de l'aide, par action ; la touche est lue dans les Controles.
 const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "courir"], ["vitesse_moins", ""], ["vitesse_plus", "allure"],
-	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["glisser", "glisser"], ["interagir", "agir"], ["fouiller", "fouiller"], ["planter", "planter"], ["danser", "danser"],
+	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["glisser", "glisser"], ["interagir", "agir"], ["fouiller", "fouiller"], ["planter", "planter"], ["carte", "carte"], ["danser", "danser"],
 	["garde_robe", "garde-robe"], ["photo", "photo"], ["carnet", "carnet"]]
 const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_monter", ""], ["camera_baisser", ""],
 	["camera_souris", ""], ["camera_approcher", "caméra"]]

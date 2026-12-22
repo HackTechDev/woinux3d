@@ -1,7 +1,7 @@
 extends Node
 ## Sauvegarde de la partie dans « fichier » : position de Woinux, panier et objets ramasses,
 ## pieces et tenues gagnees, tenue et chapeau portes, heure, temps qu'il fait, lucioles, allure,
-## carnet de nature, objets du troc, succes, jardin, jour (saison), couleurs du pelage.
+## carnet de nature, objets du troc, succes, jardin, jour (saison), couleurs du pelage, carte.
 ## Elle est rechargee au lancement ; elle s'enregistre peu apres chaque changement, toutes les
 ## « intervalle » secondes et en quittant. « nouvelle_partie » efface tout et recommence.
 
@@ -38,6 +38,7 @@ func _enter_tree() -> void:
 	p.plantations = c.get_value("partie", "plantations", p.plantations)
 	p.jour = c.get_value("partie", "jour", p.jour)
 	p.couleurs = c.get_value("partie", "couleurs", p.couleurs)
+	p.carte = c.get_value("partie", "carte", p.carte)
 	p.heure = c.get_value("monde", "heure", p.heure)
 	for k in ["position", "lacet", "temps", "vitesse"]:
 		if c.has_section_key("monde", k):
@@ -91,6 +92,7 @@ func enregistrer() -> void:
 	c.set_value("partie", "plantations", p.plantations)
 	c.set_value("partie", "jour", p.jour)
 	c.set_value("partie", "couleurs", p.couleurs)
+	c.set_value("partie", "carte", p.carte)
 	c.set_value("monde", "heure", p.heure)
 	var j := get_node_or_null(joueur) as Node3D
 	if j:

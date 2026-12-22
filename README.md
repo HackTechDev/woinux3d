@@ -76,6 +76,7 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | C | glisser sur le ventre (C ou S pour se relever) |
 | N | carnet de nature |
 | T | planter un gland du panier devant Woinux |
+| Tab | carte de la forêt |
 | A / W | allure de marche plus rapide / plus lente (Tortue, Hérisson, Sanglier, Lièvre) ; le curseur *Vitesse*, à droite de l'écran, la règle aussi à la souris |
 | Espace | sauter (en courant, Woinux franchit le tronc couché) |
 | F | fouiller la terre avec le groin |
@@ -94,7 +95,7 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | 0 | ramener Woinux au centre et relancer l'enchaînement |
 | P | pause |
 
-Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `vitesse_plus`, `vitesse_moins`, `glisser`, `carnet`, `planter`, `tourner_gauche`, `tourner_droite`, `camera_*` (dont `camera_souris`, `camera_approcher` et `camera_eloigner` pour la souris), `sauter`, `interagir`, `fouiller`, `danser`, `rythme_*`, `meteo`, `garde_robe`, `menu`, `photo`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief : il ralentit en montée, accélère en descente et se penche avec la pente (réglages du groupe *Relief* du nœud `Scene`). Il bute sur les arbres, les rochers, le tronc et le panneau, et patauge dans la mare et le ruisseau. La caméra vise toujours Woinux, ne passe pas sous les collines et se glisse devant un arbre qui le cacherait (les arbres sont sur la couche de collision 3 ; le réglage *camera_obstacles* du nœud `Scene` choisit les couches à éviter).
+Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `vitesse_plus`, `vitesse_moins`, `glisser`, `carnet`, `planter`, `carte`, `tourner_gauche`, `tourner_droite`, `camera_*` (dont `camera_souris`, `camera_approcher` et `camera_eloigner` pour la souris), `sauter`, `interagir`, `fouiller`, `danser`, `rythme_*`, `meteo`, `garde_robe`, `menu`, `photo`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief : il ralentit en montée, accélère en descente et se penche avec la pente (réglages du groupe *Relief* du nœud `Scene`). Il bute sur les arbres, les rochers, le tronc et le panneau, et patauge dans la mare et le ruisseau. La caméra vise toujours Woinux, ne passe pas sous les collines et se glisse devant un arbre qui le cacherait (les arbres sont sur la couche de collision 3 ; le réglage *camera_obstacles* du nœud `Scene` choisit les couches à éviter).
 
 **Dans la partie :**
 
@@ -141,6 +142,7 @@ Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme aill
 - **Pelage mouillé** : sous la pluie, ou en sortant de la mare ou du ruisseau, le pelage de Woinux devient plus sombre et brillant, puis sèche peu à peu, plus vite au soleil ; s'ébrouer en chasse une partie. Le nœud `Joueur/Pelage` travaille sur des copies des matériaux du pelage (les fichiers de `personnage/materiaux/` ne changent pas) et règle l'assombrissement, la brillance et les durées.
 - **Couleurs du pelage** : dans la garde-robe (G), des pastilles changent la couleur du pelage (brun, roux, sanglier noir, gris cendré, blond), du groin (or, rose, brun, gris) et des défenses (ivoire, blanc, or) ; le choix est sauvegardé. Les palettes, et les matériaux teints par chacune, se règlent sur le nœud `Joueur/Pelage` ; le panneau de la garde-robe défile s'il ne tient pas à l'écran.
 - **Réactions** : Woinux sursaute quand un oiseau s'envole tout près de lui ; quand il reste immobile, un papillon vient parfois se poser sur son groin et le fait rire ; sous la neige, il frissonne de temps en temps. Animations, distances, délais et point du groin se règlent sur le nœud `Joueur/Reactions`.
+- **Boussole et carte** : une boussole en haut de l'écran donne les points cardinaux (le nord vers le ruisseau), la direction et la distance des lieux et de la pièce de tenue la plus proche (★). Tab ouvre la carte de la forêt, vue de dessus, qui se dévoile au fil des promenades : mare, ruisseau, chemins, arbres, lieux, et Woinux en flèche rouge ; ce qui a été vu est sauvegardé. Les nœuds `Interface/Boussole` et `Interface/Carte` règlent les noms des lieux, l'étendue de la carte, le rayon dévoilé et les couleurs.
 
 **Tout se modifie dans l'éditeur Godot :**
 
