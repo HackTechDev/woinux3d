@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/feuillage.gdshader" id="1_fw806"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_fw806")
+shader_parameter/vent = 0.05
+shader_parameter/rugosite = 0.85
+shader_parameter/caduc = 1.0

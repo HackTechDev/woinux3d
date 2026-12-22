@@ -47,6 +47,10 @@ func _initialize() -> void:
 			l.visibility_range_end_margin = MARGE
 			o.add_child(l)
 			l.owner = o
+		if nom.begins_with("feuillu"):  # feuilles caduques : jaunissent et tombent (noeud Saisons)
+			o.material_override = load("res://decor/materiaux/feuillage_caduc.tres")
+			if o.has_node("Lointain"):
+				(o.get_node("Lointain") as MeshInstance3D).material_override = o.material_override
 		var n := PackedScene.new()
 		n.pack(o)
 		print("%-12s jusqu'a %3.0f m%s -> %s" % [nom, DISTANCES[nom], " (simplifie au-dela de %.0f m)" % PROCHE if o.has_node("Lointain") else "", ResourceSaver.save(n, chemin)])

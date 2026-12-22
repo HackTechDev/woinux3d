@@ -8,6 +8,8 @@ global uniform float humidite;
 global uniform float neige;
 // Position de Woinux (reglee par main.gd) : l'herbe se couche sous ses pas.
 global uniform vec3 joueur;
+// Saisons (noeud Saisons) : teinte de l'herbe (jaunie a l'automne, terne l'hiver).
+global uniform vec3 teinte_herbe;
 // Rayon autour de Woinux ou l'herbe se couche, et de combien elle s'ecarte (en metres).
 uniform float rayon_pas = 0.75;
 uniform float ecart = 0.35;
@@ -38,7 +40,7 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = lineaire(COLOR.rgb) * mix(0.45, 1.1, h) * mix(1.0, 0.8, humidite);
+	ALBEDO = lineaire(COLOR.rgb) * mix(0.45, 1.1, h) * mix(1.0, 0.8, humidite) * teinte_herbe;
 	ALBEDO = mix(ALBEDO, vec3(0.9, 0.92, 0.96), neige * smoothstep(0.2, 0.9, h));
 	ROUGHNESS = mix(0.9, 0.4, humidite);
 	BACKLIGHT = vec3(0.25, 0.35, 0.1);

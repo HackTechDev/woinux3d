@@ -13,6 +13,8 @@ signal heure_changee(heure: float)
 @export var arretee := false
 ## Etiquette ou afficher l'heure (vide : aucune).
 @export var affichage: NodePath = ^"../Interface/Heure"
+## Noeud des saisons, dont le nom s'affiche avec l'heure (vide : aucun).
+@export var saisons: NodePath = ^"../Saisons"
 
 
 func _ready() -> void:
@@ -24,7 +26,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if arretee or get_tree().paused:
 		return
-	Partie.heure = fmod(Partie.heure + delta * minutes_par_seconde / 60.0, 24.0)
+	var h: float = Partie.heure + delta * minutes_par_seconde / 60.0
+	if h >= 24.0:  # minuit : un jour de plus (saisons)
+		Partie.jour = maxi(Partie.jour, 0) + 1
+	Partie.heure = fmod(h, 24.0)
 	_afficher()
 
 
@@ -32,7 +37,8 @@ func _afficher() -> void:
 	heure_changee.emit(Partie.heure)
 	var l := get_node_or_null(affichage) as Label
 	if l:
-		l.text = texte(Partie.heure)
+		var s := get_node_or_null(saisons)
+		l.text = (s.nom().capitalize() + " · " if s else "") + texte(Partie.heure)
 
 
 static func texte(h: float) -> String:

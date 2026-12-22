@@ -6,6 +6,8 @@ render_mode cull_disabled;
 global uniform float humidite;
 global uniform float neige;
 global uniform vec3 joueur;
+// Saisons (noeud Saisons) : part des fleurs ouvertes (1 au printemps et l'ete, 0 l'hiver).
+global uniform float floraison;
 // Rayon autour de Woinux ou les fleurs s'ecartent, et de combien (en metres).
 uniform float rayon_pas = 0.8;
 uniform float ecart = 0.3;
@@ -30,6 +32,8 @@ void vertex() {
 	VERTEX += inverse(mat3(MODEL_MATRIX)) * vec3(n.x, 0.0, n.y) * ecart * k * h * h;
 	VERTEX.y *= 1.0 - 0.35 * k * h;
 	VERTEX *= 1.0 - smoothstep(fondu_debut, fondu_fin, distance(pied, CAMERA_POSITION_WORLD));
+	// hors saison, une partie des fleurs disparait (chacune a son seuil, d'apres sa position)
+	VERTEX *= step(fract(sin(dot(pied.xz, vec2(12.9898, 78.233))) * 43758.5453), floraison);
 }
 
 void fragment() {

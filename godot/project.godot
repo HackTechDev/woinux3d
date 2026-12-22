@@ -233,3 +233,23 @@ pluie={
 "type": "float",
 "value": 0.0
 }
+printemps={
+"type": "float",
+"value": 0.0
+}
+automne={
+"type": "float",
+"value": 0.0
+}
+hiver={
+"type": "float",
+"value": 0.0
+}
+teinte_herbe={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
+floraison={
+"type": "float",
+"value": 1.0
+}

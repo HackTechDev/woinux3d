@@ -25,6 +25,8 @@ var heure := -1.0
 var lucioles := 0
 ## Objets obtenus au troc du village (Offre.objet).
 var objets: PackedStringArray = []
+## Jours de jeu passes (jeu/saisons.gd ; -1 : nouvelle partie).
+var jour := -1
 ## Glands plantes (jeu/jardin.gd) : [x, y, z, age en heures de jeu].
 var plantations: Array = []
 ## Succes releves (noms des fichiers de jeu/succes/).
@@ -59,6 +61,7 @@ func reinitialiser() -> void:
 	objets = PackedStringArray()
 	succes = PackedStringArray()
 	plantations = []
+	jour = -1
 	change.emit()
 
 
