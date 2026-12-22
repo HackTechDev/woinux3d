@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cr61ur2a54j8h"]
 
 [resource]
 resource_name = "FreeBSD Ourlet"

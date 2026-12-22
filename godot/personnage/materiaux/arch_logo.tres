@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bv4srjbhylena"]
 
 [resource]
 resource_name = "Arch Logo"

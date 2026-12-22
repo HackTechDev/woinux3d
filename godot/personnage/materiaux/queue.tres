@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://chl1jthd5t6m"]
 
 [resource]
 resource_name = "Queue"

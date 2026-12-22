@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bs1pks04o55yv"]
 
 [resource]
 resource_name = "Ventre"

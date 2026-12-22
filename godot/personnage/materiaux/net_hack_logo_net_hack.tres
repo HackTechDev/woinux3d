@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d1qftqrh33g13"]
 
-[ext_resource type="Texture2D" path="res://woinux_nethack.png" id="1_uwqlv"]
+[ext_resource type="Texture2D" uid="uid://d0g1v8uxax6f2" path="res://woinux_nethack.png" id="1_uwqlv"]
 
 [resource]
 resource_name = "NetHack Logo NetHack"
