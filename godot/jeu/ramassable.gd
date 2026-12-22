@@ -14,6 +14,7 @@ var _pris := false
 
 
 func _ready() -> void:
+	add_to_group("regardable")  # Woinux tourne la tete vers lui (jeu/regard.gd)
 	body_entered.connect(_touche)
 
 

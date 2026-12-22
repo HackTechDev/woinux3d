@@ -22,6 +22,7 @@
 [ext_resource type="Script" path="res://jeu/lieu.gd" id="20_lieu"]
 [ext_resource type="PackedScene" path="res://jeu/feuilles.tscn" id="21_feuilles"]
 [ext_resource type="Script" path="res://jeu/traces.gd" id="22_traces"]
+[ext_resource type="Script" path="res://jeu/regard.gd" id="23_regard"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -221,6 +222,9 @@ scene = "res://lieux/village.tscn"
 [node name="Joueur" type="CharacterBody3D" parent="."]
 
 [node name="Woinux" parent="Joueur" instance=ExtResource("2_woinux")]
+
+[node name="Regard" type="SkeletonModifier3D" parent="Joueur/Woinux/Squelette/Skeleton3D"]
+script = ExtResource("23_regard")
 
 [node name="GardeRobe" type="Node" parent="Joueur"]
 script = ExtResource("9_garde_robe")

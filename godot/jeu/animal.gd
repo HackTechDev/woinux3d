@@ -9,6 +9,7 @@ var _joueur: Node3D
 
 
 func _ready() -> void:
+	add_to_group("regardable")
 	_joueur = get_node_or_null(joueur)
 	if not _joueur:
 		_joueur = get_tree().current_scene.get_node_or_null("Joueur") if get_tree().current_scene else null

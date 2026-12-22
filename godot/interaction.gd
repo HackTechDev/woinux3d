@@ -31,6 +31,7 @@ var _age := INF
 
 func _ready() -> void:
 	add_to_group("interactions")
+	add_to_group("regardable")  # Woinux tourne la tete vers lui (jeu/regard.gd)
 	set_process(false)
 
 

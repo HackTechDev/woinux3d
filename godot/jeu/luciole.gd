@@ -21,6 +21,7 @@ var joueur: Node3D
 
 
 func _ready() -> void:
+	add_to_group("regardable")
 	body_entered.connect(_touche)
 	place = position
 	_nouveau_but()
