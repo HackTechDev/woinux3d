@@ -7,6 +7,11 @@ uniform float vent = 0.0;
 uniform float rugosite = 0.85;
 instance uniform vec3 nuance : source_color = vec3(1.0);
 
+// Les couleurs des sommets et des copies sont donnees en sRGB, comme dans un selecteur de couleur.
+vec3 lineaire(vec3 c) {
+	return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
+}
+
 void vertex() {
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float h = max(VERTEX.y, 0.0);
@@ -15,7 +20,7 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = COLOR.rgb * nuance;
+	ALBEDO = lineaire(COLOR.rgb) * nuance;
 	ROUGHNESS = rugosite;
 	BACKLIGHT = ALBEDO * 0.25 * step(0.001, vent);
 }

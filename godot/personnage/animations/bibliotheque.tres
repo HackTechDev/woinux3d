@@ -1,0 +1,14 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Animation" path="res://personnage/animations/marcher.tres" id="1_vim8g"]
+[ext_resource type="Animation" path="res://personnage/animations/repos.tres" id="2_wdy0g"]
+[ext_resource type="Animation" path="res://personnage/animations/saluer.tres" id="3_lxe2l"]
+[ext_resource type="Animation" path="res://personnage/animations/spectacle.tres" id="4_bjtdj"]
+
+[resource]
+_data = {
+&"Marcher": ExtResource("1_vim8g"),
+&"Repos": ExtResource("2_wdy0g"),
+&"Saluer": ExtResource("3_lxe2l"),
+&"Spectacle": ExtResource("4_bjtdj")
+}

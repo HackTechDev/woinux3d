@@ -242,6 +242,7 @@ func _sol(racine: Node3D) -> void:
 	st.generate_normals()
 	var m := StandardMaterial3D.new()
 	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = true
 	m.roughness = 1.0
 	var mesh := st.commit()
 	mesh.surface_set_material(0, _sauver(m, "materiaux/sol.tres"))
@@ -536,6 +537,7 @@ func _herbe_et_fleurs(racine: Node3D) -> void:
 	var teintes := [Color(0.98, 0.85, 0.2), Color(0.97, 0.97, 0.94), Color(0.62, 0.45, 0.85), Color(0.95, 0.55, 0.7)]
 	var mat := StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo = true
+	mat.vertex_color_is_srgb = true
 	mat.roughness = 0.7
 	xfs = []
 	couleurs = []

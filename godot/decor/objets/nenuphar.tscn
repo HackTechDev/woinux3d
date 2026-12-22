@@ -2,5 +2,5 @@
 
 [ext_resource type="ArrayMesh" path="res://decor/modeles/nenuphar.res" id="1_y82w5"]
 
-[node name="Nenuphar" type="MeshInstance3D" unique_id=50645271]
+[node name="Nenuphar" type="MeshInstance3D" unique_id=293535046]
 mesh = ExtResource("1_y82w5")

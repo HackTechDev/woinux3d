@@ -5,11 +5,11 @@
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_bqb53"]
 radius = 0.45
 
-[node name="Feuillu1" type="MeshInstance3D" unique_id=450113258]
+[node name="Feuillu1" type="MeshInstance3D" unique_id=1777278168]
 mesh = ExtResource("1_1i0mk")
 
-[node name="Collision" type="StaticBody3D" parent="." unique_id=1284371653]
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1266434070]
 
-[node name="Forme" type="CollisionShape3D" parent="Collision" unique_id=1493941694]
+[node name="Forme" type="CollisionShape3D" parent="Collision" unique_id=110736095]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_bqb53")

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Sabots"
+cull_mode = 2
+albedo_color = Color(0.3647059, 0.20784315, 0.1137255, 1)
+roughness = 0.3

@@ -79,11 +79,12 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | 0 | ramener Woinux au centre et relancer l'enchaînement |
 | Espace | pause |
 
-Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Woinux suit le relief et bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux et ne passe pas sous les collines.
+Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `tourner_gauche`, `tourner_droite`, `camera_*`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief et bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux et ne passe pas sous les collines.
 
 **Tout se modifie dans l'éditeur Godot :**
 
-- `main.tscn` : la scène principale. Le ciel, le brouillard et les lumières sont dans `WorldEnvironment` et les nœuds `Cle`, `Appoint` et `Contre`. Les réglages de la marche et de la caméra (vitesses, hauteurs, souplesse) sont dans l'inspecteur du nœud `Scene`.
+- `main.tscn` : la scène principale. Le ciel, le brouillard et les lumières sont dans `WorldEnvironment` et les nœuds `Cle`, `Appoint` et `Contre` ; la caméra part de la place du nœud `Camera3D`. L'inspecteur du nœud `Scene` règle l'enchaînement (liste des animations, dans l'ordre), les animations des touches 1 à 4, celles de la marche et de l'arrêt, celle qui joue la bande-son, les vitesses de Woinux et la caméra.
+- `personnage/woinux.tscn` : Woinux, en scène Godot native. Ses animations (`personnage/animations/`) s'ouvrent et se modifient dans le panneau *Animation* ; on peut aussi en ajouter. Ses matières (`personnage/materiaux/`) et ses pièces se modifient comme le reste.
 - `decor/clairiere.tscn` : la clairière. Chaque arbre, rocher, champignon ou galet est un nœud à déplacer, dupliquer ou supprimer, et chacun se teinte avec le paramètre *nuance* (section *Instance Shader Parameters* de l'inspecteur). L'herbe et les fleurs sont des `MultiMeshInstance3D` : le menu *MultiMesh > Populate Surface* de l'éditeur les redistribue.
 - `decor/objets/*.tscn` : un modèle par objet. Le modifier change toutes ses copies ; les textes du panneau sont dans `panneau.tscn`. Chaque objet qui arrête Woinux a sa forme de collision, visible et modifiable.
 - `decor/materiaux/` et `shaders/` : matériaux et shaders (vent dans le feuillage et l'herbe, eau de la mare).
@@ -94,7 +95,13 @@ Le décor a été créé par [`godot/outils/generer_decor.gd`](godot/outils/gene
 godot --path godot -s outils/generer_decor.gd
 ```
 
-Le personnage arrive par [`godot/woinux.glb`](godot/woinux.glb), avec son squelette, ses paupières et les quatre animations ; l'enchaînement et les commandes sont dans [`godot/main.gd`](godot/main.gd). Sur un processeur graphique intégré (Intel HD 630), la scène tourne à environ 30 images/s en 960 × 720.
+Woinux vient de Blender : `scripts/godot.py` exporte [`godot/woinux.glb`](godot/woinux.glb) (squelette, paupières et quatre animations), puis [`godot/outils/importer_woinux.gd`](godot/outils/importer_woinux.gd) le convertit en `personnage/`. Comme pour le décor, relancer cette conversion **efface les modifications** faites sur Woinux dans l'éditeur :
+
+```sh
+godot --path godot -s outils/importer_woinux.gd
+```
+
+L'enchaînement et les commandes sont dans [`godot/main.gd`](godot/main.gd). Sur un processeur graphique intégré (Intel HD 630), la scène tourne à environ 30 images/s en 960 × 720.
 
 ### Poses et accessoires
 
@@ -157,7 +164,7 @@ blender -b --factory-startup --python-exit-code 1 --python scripts/tenue_freebsd
 blender -b --factory-startup --python-exit-code 1 --python scripts/tenue_nethack.py  # woinux2_nethack.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/poses.py          # woinux2_poses.blend
 blender -b --factory-startup --python-exit-code 1 --python scripts/poils.py          # woinux2_poils.blend
-blender -b --factory-startup --python-exit-code 1 --python scripts/godot.py          # godot/woinux.glb
+blender -b --factory-startup --python-exit-code 1 --python scripts/godot.py          # godot/woinux.glb, puis outils/importer_woinux.gd (section Godot)
 blender -b --factory-startup --python-exit-code 1 --python scripts/impression.py     # version à imprimer (.blend et .stl)
 blender -b --factory-startup --python-exit-code 1 --python scripts/multicolore.py    # version multicolore (.3mf)
 blender -b --factory-startup --python-exit-code 1 --python scripts/variantes.py      # variantes/*.stl

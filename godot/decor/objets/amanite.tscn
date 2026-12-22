@@ -2,5 +2,5 @@
 
 [ext_resource type="ArrayMesh" path="res://decor/modeles/amanite.res" id="1_5v8gb"]
 
-[node name="Amanite" type="MeshInstance3D" unique_id=1940510703]
+[node name="Amanite" type="MeshInstance3D" unique_id=2115434793]
 mesh = ExtResource("1_5v8gb")

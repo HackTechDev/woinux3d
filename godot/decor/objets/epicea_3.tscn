@@ -5,11 +5,11 @@
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_4rmki"]
 radius = 0.4
 
-[node name="Epicea3" type="MeshInstance3D" unique_id=1467741515]
+[node name="Epicea3" type="MeshInstance3D" unique_id=1918584951]
 mesh = ExtResource("1_lgo1r")
 
-[node name="Collision" type="StaticBody3D" parent="." unique_id=1122707676]
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1566300702]
 
-[node name="Forme" type="CollisionShape3D" parent="Collision" unique_id=1089499497]
+[node name="Forme" type="CollisionShape3D" parent="Collision" unique_id=2103582478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_4rmki")

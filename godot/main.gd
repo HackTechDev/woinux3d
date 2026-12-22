@@ -1,24 +1,45 @@
 extends Node3D
-## Woinux enchaine tous ses mouvements, en boucle : Repos, Saluer, Marcher, puis
-## le Spectacle (marche, salut, sauts, pirouette, danse, clin d'oeil) avec sa bande-son.
-## Z avance, S recule, Q tourne a gauche et D a droite ; il se repose a l'arret.
-## Ces lettres sont lues d'apres le clavier (AZERTY ou non), pas d'apres leur position.
-## Les fleches gauche et droite tournent la camera autour de Woinux, haut et bas la montent
-## et la baissent ; elle vise toujours Woinux et le suit quand il se deplace.
-## Les touches 1 a 4 jouent un seul mouvement, 0 revient a l'enchainement.
-## Les chiffres sont lus par position (physical_keycode) : ils marchent sans Maj sur un
-## clavier AZERTY, comme sur le pave numerique.
+## Woinux enchaine ses mouvements en boucle, puis se promene dans la clairiere quand on le dirige.
+##
+## Tout se regle dans l'editeur :
+## - les touches dans Projet > Parametres du projet > Controles (actions avancer, reculer,
+##   tourner_gauche, tourner_droite, camera_*, mouvement_1 a 4, enchainement, pause) ;
+## - l'enchainement, les vitesses et la camera dans l'inspecteur du noeud Scene ;
+## - les animations dans personnage/animations/, ouvertes dans le panneau Animation.
 ## Woinux est un CharacterBody3D (noeud Joueur) : il suit le relief et bute sur les formes de
-## collision du decor. Les reglages ci-dessous se modifient dans l'inspecteur, sur le noeud Scene.
+## collision du decor.
 
-const PROGRAMME := [["Repos", 1], ["Saluer", 1], ["Marcher", 4], ["Spectacle", 1]]
-const FONDU := 0.3
+enum Mode { ENCHAINEMENT, SEUL, LIBRE }
+
+## Noms des actions des touches 1 a 4 (Controles), dans l'ordre de « mouvements ».
+const ACTIONS_MOUVEMENTS := ["mouvement_1", "mouvement_2", "mouvement_3", "mouvement_4"]
+## Libelles de l'aide, par action ; la touche est lue dans les Controles.
+const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["tourner_gauche", "tourner à gauche"],
+	["tourner_droite", "tourner à droite"], ["camera_gauche", ""], ["camera_droite", ""],
+	["camera_monter", ""], ["camera_baisser", "caméra"]]
+
+@export_group("Animations")
+## Animations jouees en boucle au lancement, dans l'ordre ; repeter un nom le rejoue.
+@export var enchainement: PackedStringArray = ["Repos", "Saluer", "Marcher", "Marcher", "Marcher", "Marcher", "Spectacle"]
+## Animations des actions mouvement_1 a mouvement_4.
+@export var mouvements: PackedStringArray = ["Repos", "Saluer", "Marcher", "Spectacle"]
+## Jouee quand Woinux avance ou recule, a l'envers a reculons.
+@export var animation_marche := "Marcher"
+## Jouee quand il s'arrete.
+@export var animation_arret := "Repos"
+## Joue avec la bande-son (noeud BandeSon).
+@export var animation_musicale := "Spectacle"
+## Duree du fondu d'une animation a l'autre, en secondes.
+@export var fondu := 0.3
 
 @export_group("Woinux")
-## Unites par seconde : le pied au sol recule de 0,26 par demi-pas de 0,5 s.
-@export var vitesse := 0.52
+## Unites par seconde. L'animation de marche est acceleree d'autant, pour que les pieds ne glissent pas.
+@export var vitesse := 0.9
 ## A reculons, il marche plus lentement.
-@export var vitesse_recul := 0.35
+@export var vitesse_recul := 0.55
+## Vitesse a laquelle l'animation de marche, jouee normalement, avance sans glisser :
+## le pied au sol recule de 0,26 par demi-pas de 0,5 s.
+@export var vitesse_animation := 0.52
 ## Degres par seconde.
 @export var virage := 103.0
 ## Woinux ne s'eloigne pas plus du centre de la clairiere.
@@ -26,9 +47,9 @@ const FONDU := 0.3
 @export var gravite := 9.8
 
 @export_group("Camera")
-## Degres par seconde, fleches gauche et droite.
+## Degres par seconde.
 @export var camera_rotation := 70.0
-## Unites par seconde, fleches haut et bas.
+## Unites par seconde.
 @export var camera_montee := 2.0
 ## Hauteur au-dessus de Woinux : minimum et maximum.
 @export var camera_hauteur_min := 0.3
@@ -40,38 +61,69 @@ const FONDU := 0.3
 ## La camera rattrape sa place plus ou moins vite.
 @export var camera_souplesse := 4.0
 
-const CHIFFRES := {KEY_0: 0, KEY_1: 1, KEY_2: 2, KEY_3: 3, KEY_4: 4,
-	KEY_KP_0: 0, KEY_KP_1: 1, KEY_KP_2: 2, KEY_KP_3: 3, KEY_KP_4: 4}
-
-enum Mode { ENCHAINEMENT, SEUL, LIBRE }
+@export_group("Interface")
+## Ecrit l'aide d'apres les touches des Controles ; decocher pour garder le texte du noeud Aide.
+@export var aide_automatique := true
 
 @onready var joueur: CharacterBody3D = $Joueur
-@onready var anim: AnimationPlayer = $Joueur/Woinux.find_child("AnimationPlayer") as AnimationPlayer
+@onready var anim: AnimationPlayer = $Joueur/Woinux/AnimationPlayer
 @onready var son: AudioStreamPlayer = $BandeSon
 @onready var titre: Label = $Interface/Titre
+@onready var aide: Label = $Interface/Aide
 @onready var camera: Camera3D = $Camera3D
+# la camera part de sa place dans la scene : angle autour de Woinux, distance au sol, hauteur
 @onready var decalage: Vector3 = camera.position - joueur.position
-# position de la camera autour de Woinux : angle autour de lui, distance au sol, hauteur
 @onready var camera_angle := atan2(decalage.x, decalage.z)
 @onready var camera_distance := Vector2(decalage.x, decalage.z).length()
 @onready var camera_hauteur := decalage.y
 
 var mode := Mode.ENCHAINEMENT
 var etape := 0
-var reste := 0
 var seul := ""
-var sens := 1.0  # 1 en avant, -1 a reculons : sens de lecture de Marcher
+var sens := 1.0  # 1 en avant, -1 a reculons : sens de lecture de la marche
 
 
 func _ready() -> void:
 	anim.animation_finished.connect(_fini)
+	if aide_automatique:
+		aide.text = _aide()
 	_etape(0)
+
+
+func _touche(action: String) -> String:
+	var e := InputMap.action_get_events(action)
+	if e.is_empty():
+		return "?"
+	var k := e[0] as InputEventKey
+	if not k:
+		return e[0].as_text()
+	# chiffres lus par position : on montre le chiffre, pas le signe qu'il donne sans Maj en AZERTY
+	var code := k.keycode if k.keycode != KEY_NONE else k.physical_keycode
+	var noms := {KEY_LEFT: "←", KEY_RIGHT: "→", KEY_UP: "↑", KEY_DOWN: "↓", KEY_SPACE: "Espace",
+		KEY_ENTER: "Entrée", KEY_ESCAPE: "Échap", KEY_SHIFT: "Maj", KEY_CTRL: "Ctrl"}
+	return noms.get(code, OS.get_keycode_string(code))
+
+
+func _aide() -> String:
+	var l1 := ""
+	var cam := ""
+	for a in AIDE:
+		if a[0].begins_with("camera"):
+			cam += _touche(a[0]) + " "
+		else:
+			l1 += "%s %s   " % [_touche(a[0]), a[1]]
+	l1 += "%s: caméra" % cam
+	var l2 := ""
+	for i in mouvements.size():
+		l2 += "%s %s   " % [_touche(ACTIONS_MOUVEMENTS[i]), mouvements[i]]
+	l2 += "%s Tout   %s : pause" % [_touche("enchainement"), _touche("pause")]
+	return l1 + "\n" + l2
 
 
 func _physics_process(delta: float) -> void:
 	var pause := anim.speed_scale == 0.0
-	var marche := float(Input.is_key_label_pressed(KEY_Z)) - float(Input.is_key_label_pressed(KEY_S))
-	var tourne := float(Input.is_key_label_pressed(KEY_Q)) - float(Input.is_key_label_pressed(KEY_D))
+	var marche := Input.get_axis("reculer", "avancer")
+	var tourne := Input.get_axis("tourner_droite", "tourner_gauche")
 	var v := Vector3.ZERO
 	if (marche != 0.0 or tourne != 0.0) and not pause:
 		mode = Mode.LIBRE
@@ -80,12 +132,12 @@ func _physics_process(delta: float) -> void:
 		var devant := Vector3(sin(joueur.rotation.y), 0, cos(joueur.rotation.y))
 		v = devant * marche * (vitesse if marche > 0.0 else vitesse_recul)
 		var s := -1.0 if marche < 0.0 else 1.0
-		if anim.current_animation != "Marcher" or s != sens:
+		if anim.current_animation != animation_marche or s != sens:
 			sens = s
-			_jouer("Marcher")
-	elif mode == Mode.LIBRE and anim.current_animation != "Repos" and not pause:
+			_jouer(animation_marche)
+	elif mode == Mode.LIBRE and anim.current_animation != animation_arret and not pause:
 		sens = 1.0
-		_jouer("Repos")
+		_jouer(animation_arret)
 	# au-dela de la limite, il ne peut que revenir vers le centre
 	var p := Vector2(joueur.position.x, joueur.position.z)
 	if p.length() > limite and Vector2(v.x, v.z).dot(p) > 0.0:
@@ -98,8 +150,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _camera(delta: float) -> void:
-	camera_angle += Input.get_axis("ui_left", "ui_right") * deg_to_rad(camera_rotation) * delta
-	camera_hauteur = clampf(camera_hauteur + Input.get_axis("ui_down", "ui_up") * camera_montee * delta,
+	camera_angle += Input.get_axis("camera_gauche", "camera_droite") * deg_to_rad(camera_rotation) * delta
+	camera_hauteur = clampf(camera_hauteur + Input.get_axis("camera_baisser", "camera_monter") * camera_montee * delta,
 		camera_hauteur_min, camera_hauteur_max)
 	var cible := joueur.position + Vector3(sin(camera_angle) * camera_distance, camera_hauteur,
 		cos(camera_angle) * camera_distance)
@@ -113,27 +165,33 @@ func _camera(delta: float) -> void:
 
 
 func _etape(i: int) -> void:
-	etape = i % PROGRAMME.size()
-	reste = PROGRAMME[etape][1]
-	_jouer(PROGRAMME[etape][0])
+	if enchainement.is_empty():
+		return
+	etape = i % enchainement.size()
+	_jouer(enchainement[etape])
 
 
 func _jouer(nom: String) -> void:
+	if not anim.has_animation(nom):
+		push_warning("Animation inconnue : %s" % nom)
+		return
 	if anim.current_animation == nom or anim.assigned_animation == nom:
 		anim.stop()
-	var v := sens if nom == "Marcher" and mode == Mode.LIBRE else 1.0
-	anim.play(nom, FONDU, v, v < 0.0)
-	if nom == "Spectacle":
+	var v := 1.0
+	if nom == animation_marche and mode == Mode.LIBRE:
+		v = sens * (vitesse if sens > 0.0 else vitesse_recul) / vitesse_animation
+	anim.play(nom, fondu, v, v < 0.0)
+	if nom == animation_musicale:
 		son.play()
 	else:
 		son.stop()
 	match mode:
 		Mode.ENCHAINEMENT:
-			titre.text = "Woinux : %s   (%d/%d)" % [nom, etape + 1, PROGRAMME.size()]
+			titre.text = "Woinux : %s   (%d/%d)" % [nom, etape + 1, enchainement.size()]
 		Mode.SEUL:
 			titre.text = "Woinux : %s" % nom
 		Mode.LIBRE:
-			titre.text = "Woinux : %s" % ("Reculer" if nom == "Marcher" and sens < 0.0 else nom)
+			titre.text = "Woinux : %s" % ("Reculer" if nom == animation_marche and sens < 0.0 else nom)
 
 
 func _fini(nom: StringName) -> void:
@@ -143,32 +201,32 @@ func _fini(nom: StringName) -> void:
 		Mode.SEUL:
 			_jouer(seul)
 		Mode.ENCHAINEMENT:
-			reste -= 1
-			if reste > 0:
-				_jouer(PROGRAMME[etape][0])
-			else:
-				_etape(etape + 1)
+			_etape(etape + 1)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not (event is InputEventKey and event.pressed and not event.echo):
+	if event.is_echo():
 		return
-	var touche: Key = event.physical_keycode
-	if touche in CHIFFRES:
-		var n: int = CHIFFRES[touche]
-		anim.speed_scale = 1.0
-		son.stream_paused = false
-		if n == 0:  # Woinux revient au centre, face a la camera, ou se joue le Spectacle
-			mode = Mode.ENCHAINEMENT
-			sens = 1.0
-			joueur.position = Vector3.ZERO
-			joueur.velocity = Vector3.ZERO
-			joueur.rotation.y = 0.0
-			_etape(0)
-		else:
+	for i in mini(mouvements.size(), ACTIONS_MOUVEMENTS.size()):
+		if event.is_action_pressed(ACTIONS_MOUVEMENTS[i]):
+			_reprendre()
 			mode = Mode.SEUL
-			seul = PROGRAMME[n - 1][0]
+			seul = mouvements[i]
 			_jouer(seul)
-	elif touche == KEY_SPACE:
+			return
+	if event.is_action_pressed("enchainement"):  # retour au centre, face a la camera, ou se joue le Spectacle
+		_reprendre()
+		mode = Mode.ENCHAINEMENT
+		sens = 1.0
+		joueur.position = Vector3.ZERO
+		joueur.velocity = Vector3.ZERO
+		joueur.rotation.y = 0.0
+		_etape(0)
+	elif event.is_action_pressed("pause"):
 		anim.speed_scale = 1.0 - anim.speed_scale
 		son.stream_paused = anim.speed_scale == 0.0
+
+
+func _reprendre() -> void:
+	anim.speed_scale = 1.0
+	son.stream_paused = false

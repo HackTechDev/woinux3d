@@ -2,5 +2,5 @@
 
 [ext_resource type="ArrayMesh" path="res://decor/modeles/galet.res" id="1_2wndx"]
 
-[node name="Galet" type="MeshInstance3D" unique_id=2091536527]
+[node name="Galet" type="MeshInstance3D" unique_id=2124569800]
 mesh = ExtResource("1_2wndx")

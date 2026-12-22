@@ -4,6 +4,11 @@ render_mode cull_disabled;
 
 varying float h;
 
+// Les couleurs des sommets et des copies sont donnees en sRGB, comme dans un selecteur de couleur.
+vec3 lineaire(vec3 c) {
+	return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
+}
+
 void vertex() {
 	h = UV.y;
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -14,7 +19,7 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = COLOR.rgb * mix(0.45, 1.1, h);
+	ALBEDO = lineaire(COLOR.rgb) * mix(0.45, 1.1, h);
 	ROUGHNESS = 0.9;
 	BACKLIGHT = vec3(0.25, 0.35, 0.1);
 }
