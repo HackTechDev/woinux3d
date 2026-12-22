@@ -60,6 +60,7 @@
 [ext_resource type="Script" path="res://jeu/jardin.gd" id="56_jardin"]
 [ext_resource type="Script" path="res://jeu/saisons.gd" id="57_saisons"]
 [ext_resource type="PackedScene" path="res://jeu/animaux/poisson.tscn" id="58_poisson"]
+[ext_resource type="Script" path="res://jeu/lucioles_joueur.gd" id="60_lucioles_joueur"]
 [ext_resource type="PackedScene" path="res://jeu/animaux/libellule.tscn" id="59_libellule"]
 [ext_resource type="Resource" path="res://jeu/carnet/poisson.tres" id="e_poisson"]
 [ext_resource type="Resource" path="res://jeu/carnet/libellule.tres" id="e_libellule"]
@@ -344,6 +345,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -23)
 script = ExtResource("20_lieu")
 scene = "res://lieux/rochers.tscn"
 
+[node name="Grotte" type="Node3D" parent="Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, -28)
+script = ExtResource("20_lieu")
+scene = "res://lieux/grotte.tscn"
+
 [node name="Village" type="Node3D" parent="Lieux"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.01, 0, -47)
 script = ExtResource("20_lieu")
@@ -404,6 +410,15 @@ script = ExtResource("44_glissade")
 scene = NodePath("../..")
 corps = NodePath("..")
 meteo = NodePath("../../Meteo")
+
+[node name="Lucioles" type="Node3D" parent="Joueur"]
+script = ExtResource("60_lucioles_joueur")
+
+[node name="Lumiere" type="OmniLight3D" parent="Joueur/Lucioles"]
+visible = false
+light_color = Color(0.85, 1, 0.45, 1)
+shadow_enabled = true
+omni_range = 3.0
 
 [node name="Lanterne" type="OmniLight3D" parent="Joueur"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.1, 0.35)

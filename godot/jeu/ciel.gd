@@ -32,6 +32,8 @@ extends Node
 ## Nombre d'etoiles.
 @export var etoiles := 900
 
+## Noir d'une grotte (0 : rien, 1 : noir), regle par jeu/grotte.gd.
+var obscurite := 0.0
 var jour := 1.0  # 1 en plein jour, 0 la nuit
 ## Ombres du soleil permises (reglage de qualite, noeud Reglages).
 var ombres := true
@@ -94,7 +96,7 @@ func appliquer(h: float) -> void:
 			n.light_energy = n.get_meta("energie") * lerpf(0.25, 1.0, jour)
 	var env := _env()
 	if env:
-		env.ambient_light_energy = lerpf(ambiance_nuit, ambiance_jour, jour)
+		env.ambient_light_energy = lerpf(ambiance_nuit, ambiance_jour, jour) * (1.0 - obscurite)
 		env.tonemap_exposure = lerpf(exposition_nuit, exposition_jour, jour)
 		if env.sky and env.sky.sky_material is ProceduralSkyMaterial:
 			var m: ProceduralSkyMaterial = env.sky.sky_material
