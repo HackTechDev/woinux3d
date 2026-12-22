@@ -85,7 +85,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 
 ## Son
 
-- [ ] **50. Pas selon le sol, suite** : terre du sentier, feuilles mortes, neige, flaques et cailloux, en reprenant le nœud `Joueur/Pas`.
+- [x] **50. Pas selon le sol, suite** : terre du sentier, feuilles mortes, neige, flaques et cailloux, en reprenant le nœud `Joueur/Pas`.
 - [ ] **51. Voix de Woinux** : petits grognements selon l'humeur (content en trouvant une truffe, surpris par un oiseau, ronflements en dormant).
 
 ## Personnage

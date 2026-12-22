@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://sons/pas_terre_1.wav" id="1_s"]
+[ext_resource type="AudioStream" path="res://sons/pas_terre_2.wav" id="2_s"]
+[ext_resource type="AudioStream" path="res://sons/pas_terre_3.wav" id="3_s"]
+
+[resource]
+random_pitch = 1.12
+random_volume_offset_db = 2.0
+streams_count = 3
+stream_0/stream = ExtResource("1_s")
+stream_1/stream = ExtResource("2_s")
+stream_2/stream = ExtResource("3_s")
