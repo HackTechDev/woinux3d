@@ -15,11 +15,13 @@ script = ExtResource("2_r1pw2")
 [node name="Panneau" type="PanelContainer" parent="." unique_id=1226102333]
 layout_mode = 0
 anchor_left = 1.0
-anchor_top = 0.5
+anchor_top = 0.0
 anchor_right = 1.0
-anchor_bottom = 0.5
+anchor_bottom = 1.0
 offset_left = -24.0
+offset_top = 16.0
 offset_right = -24.0
+offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 2
 
@@ -31,30 +33,51 @@ layout_mode = 2
 theme_type_variation = &"Titre"
 text = "Garde-robe"
 
-[node name="Colonnes" type="VBoxContainer" parent="Panneau/Contenu" unique_id=832397636]
+[node name="Defilement" type="ScrollContainer" parent="Panneau/Contenu"]
 layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
 
-[node name="Tenues" type="VBoxContainer" parent="Panneau/Contenu/Colonnes" unique_id=759358962]
+[node name="Colonnes" type="VBoxContainer" parent="Panneau/Contenu/Defilement" unique_id=832397636]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Tenues" type="VBoxContainer" parent="Panneau/Contenu/Defilement/Colonnes" unique_id=759358962]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 
-[node name="Entete" type="Label" parent="Panneau/Contenu/Colonnes/Tenues" unique_id=1808402905]
+[node name="Entete" type="Label" parent="Panneau/Contenu/Defilement/Colonnes/Tenues" unique_id=1808402905]
 layout_mode = 2
 text = "Tenue"
 
-[node name="Liste" type="VBoxContainer" parent="Panneau/Contenu/Colonnes/Tenues" unique_id=396472929]
+[node name="Liste" type="VBoxContainer" parent="Panneau/Contenu/Defilement/Colonnes/Tenues" unique_id=396472929]
 layout_mode = 2
 
-[node name="Chapeaux" type="VBoxContainer" parent="Panneau/Contenu/Colonnes" unique_id=1106991533]
+[node name="Chapeaux" type="VBoxContainer" parent="Panneau/Contenu/Defilement/Colonnes" unique_id=1106991533]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 
-[node name="Entete" type="Label" parent="Panneau/Contenu/Colonnes/Chapeaux" unique_id=1616543044]
+[node name="Entete" type="Label" parent="Panneau/Contenu/Defilement/Colonnes/Chapeaux" unique_id=1616543044]
 layout_mode = 2
 text = "Chapeau"
 
-[node name="Liste" type="VBoxContainer" parent="Panneau/Contenu/Colonnes/Chapeaux" unique_id=1749849]
+[node name="Liste" type="VBoxContainer" parent="Panneau/Contenu/Defilement/Colonnes/Chapeaux" unique_id=1749849]
 layout_mode = 2
+
+[node name="Couleurs" type="VBoxContainer" parent="Panneau/Contenu/Defilement/Colonnes"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="Entete" type="Label" parent="Panneau/Contenu/Defilement/Colonnes/Couleurs"]
+layout_mode = 2
+text = "Couleurs"
+
+[node name="Grille" type="GridContainer" parent="Panneau/Contenu/Defilement/Colonnes/Couleurs"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 6
+columns = 2
 
 [node name="Indice" type="Label" parent="Panneau/Contenu" unique_id=1837880632]
 custom_minimum_size = Vector2(300, 0)

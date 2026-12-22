@@ -106,18 +106,27 @@ func _garde_robe(theme: Theme) -> Control:
 	var p := PanelContainer.new()
 	p.name = "Panneau"
 	r.add_child(p)
-	p.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	p.set_anchors_preset(Control.PRESET_RIGHT_WIDE)  # toute la hauteur, a droite
 	p.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	p.grow_vertical = Control.GROW_DIRECTION_BOTH
 	p.offset_left = -24.0
 	p.offset_right = -24.0
+	p.offset_top = 16.0
+	p.offset_bottom = -16.0
 	var v := VBoxContainer.new()
 	v.name = "Contenu"
 	p.add_child(v)
 	_label(v, "Titre", "Garde-robe", "Titre")
-	var h := VBoxContainer.new()  # les deux listes l'une sous l'autre : panneau etroit, Woinux reste visible
+	var defil := ScrollContainer.new()  # les listes defilent si l'ecran est trop bas
+	defil.name = "Defilement"
+	defil.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	defil.follow_focus = true
+	defil.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(defil)
+	var h := VBoxContainer.new()  # les listes l'une sous l'autre : panneau etroit, Woinux reste visible
 	h.name = "Colonnes"
-	v.add_child(h)
+	h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	defil.add_child(h)
 	for c in [["Tenues", "Tenue"], ["Chapeaux", "Chapeau"]]:
 		var col := VBoxContainer.new()
 		col.name = c[0]
@@ -127,6 +136,17 @@ func _garde_robe(theme: Theme) -> Control:
 		var liste := VBoxContainer.new()
 		liste.name = "Liste"
 		col.add_child(liste)
+	var cc := VBoxContainer.new()  # pastilles de couleur (pelage, groin, defenses), remplies par le menu
+	cc.name = "Couleurs"
+	cc.custom_minimum_size.x = 300
+	h.add_child(cc)
+	_label(cc, "Entete", "Couleurs", "")
+	var g := GridContainer.new()
+	g.name = "Grille"
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 12)
+	g.add_theme_constant_override("v_separation", 6)
+	cc.add_child(g)
 	_label(v, "Indice", "Les tenues se gagnent en trouvant leurs pièces dans la forêt.", "Discret").autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	(v.get_node("Indice") as Label).custom_minimum_size.x = 300
 	var f := Button.new()

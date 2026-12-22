@@ -25,6 +25,8 @@ var heure := -1.0
 var lucioles := 0
 ## Objets obtenus au troc du village (Offre.objet).
 var objets: PackedStringArray = []
+## Couleurs choisies dans la garde-robe : partie du corps (pelage, groin, defenses) -> nom.
+var couleurs := {}
 ## Jours de jeu passes (jeu/saisons.gd ; -1 : nouvelle partie).
 var jour := -1
 ## Glands plantes (jeu/jardin.gd) : [x, y, z, age en heures de jeu].
@@ -62,6 +64,7 @@ func reinitialiser() -> void:
 	succes = PackedStringArray()
 	plantations = []
 	jour = -1
+	couleurs = {}
 	change.emit()
 
 
@@ -103,6 +106,11 @@ func trouver_piece(objet: Node, nom_tenue: String, piece: String, libelle := "")
 
 func porter(nom_tenue: String) -> void:
 	tenue = nom_tenue
+	change.emit()
+
+
+func teindre(partie_corps: String, nom_couleur: String) -> void:
+	couleurs[partie_corps] = nom_couleur
 	change.emit()
 
 

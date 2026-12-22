@@ -7,9 +7,13 @@ extends Control
 @export var main: NodePath = ^"../.."
 @export var sans_tenue := "Sans tenue"
 @export var sans_chapeau := "Sans chapeau"
+## Noeud du pelage (palettes de couleurs), et parties du corps a teindre, avec leur nom affiche.
+@export var pelage: NodePath = ^"../../Joueur/Pelage"
+@export var parties_teintes: Dictionary[String, String] = {"pelage": "Pelage", "groin": "Groin", "defenses": "Défenses"}
 
-@onready var _tenues: VBoxContainer = $Panneau/Contenu/Colonnes/Tenues/Liste
-@onready var _chapeaux: VBoxContainer = $Panneau/Contenu/Colonnes/Chapeaux/Liste
+@onready var _tenues: VBoxContainer = $Panneau/Contenu/Defilement/Colonnes/Tenues/Liste
+@onready var _chapeaux: VBoxContainer = $Panneau/Contenu/Defilement/Colonnes/Chapeaux/Liste
+@onready var _couleurs: GridContainer = $Panneau/Contenu/Defilement/Colonnes/Couleurs/Grille
 
 
 func _ready() -> void:
@@ -62,7 +66,7 @@ func _remplir() -> void:
 		return
 	var focus := get_viewport().gui_get_focus_owner()
 	var garder := focus.name if focus and is_ancestor_of(focus) else &""
-	for l in [_tenues, _chapeaux]:
+	for l in [_tenues, _chapeaux, _couleurs]:
 		for c in l.get_children():
 			l.remove_child(c)
 			c.queue_free()
@@ -75,10 +79,43 @@ func _remplir() -> void:
 	for c in g.chapeaux:
 		var permis: bool = g.chapeau_permis(c) if g.has_method("chapeau_permis") else true
 		_bouton(_chapeaux, c, c if permis else "%s  (au troc)" % c, Partie.chapeau == c, permis, func(): Partie.coiffer(c))
+	var pe := get_node_or_null(pelage)
+	if pe:
+		for pc in parties_teintes:
+			var titre := Label.new()
+			titre.text = parties_teintes[pc]
+			_couleurs.add_child(titre)
+			var ligne := HBoxContainer.new()
+			ligne.add_theme_constant_override("separation", 6)
+			_couleurs.add_child(ligne)
+			var choisie: String = pe.couleur_choisie(pc)
+			var pal: Dictionary = pe.palette(pc)
+			for nom in pal:
+				ligne.add_child(_pastille(pc, nom, pal[nom], nom == choisie))
 	if garder != &"":
 		var b := find_child(garder, true, false) as Control
 		if b:
 			b.grab_focus()
+
+
+## Bouton rond de couleur ; la couleur portee est entouree.
+func _pastille(pc: String, nom: String, c: Color, choisie: bool) -> Button:
+	var b := Button.new()
+	b.name = "Couleur_%s_%s" % [pc, nom.validate_node_name()]
+	b.tooltip_text = nom
+	b.custom_minimum_size = Vector2(30, 30)
+	b.toggle_mode = true
+	b.button_pressed = choisie
+	for etat in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+		var s := StyleBoxFlat.new()
+		s.bg_color = c
+		s.set_corner_radius_all(15)
+		var bord := 3 if choisie or etat in ["hover", "focus", "hover_pressed"] else 1
+		s.set_border_width_all(bord)
+		s.border_color = Color(1, 0.85, 0.4) if choisie else (Color.WHITE if bord > 1 else Color(0, 0, 0, 0.5))
+		b.add_theme_stylebox_override(etat, s)
+	b.pressed.connect(func(): Partie.teindre(pc, nom))
+	return b
 
 
 func _bouton(liste: Node, cle: String, texte: String, porte: bool, permis: bool, choisir: Callable) -> void:
