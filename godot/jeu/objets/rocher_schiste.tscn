@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/grimpable.gd" id="1_grimpable"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_schiste"]
+albedo_color = Color(0.3, 0.32, 0.36, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_schiste_clair"]
+albedo_color = Color(0.4, 0.42, 0.46, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_mousse"]
+albedo_color = Color(0.28, 0.42, 0.16, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="Mesh_dalle"]
+material = SubResource("Mat_schiste")
+size = Vector3(1.6, 0.45, 1.8)
+
+[sub_resource type="BoxMesh" id="Mesh_dalle_claire"]
+material = SubResource("Mat_schiste_clair")
+size = Vector3(1.5, 0.4, 1.7)
+
+[sub_resource type="BoxMesh" id="Mesh_mousse"]
+material = SubResource("Mat_mousse")
+size = Vector3(1.1, 0.04, 1.0)
+
+[sub_resource type="BoxShape3D" id="Forme_rocher"]
+size = Vector3(1.6, 2.1, 1.8)
+
+[sub_resource type="CylinderShape3D" id="Forme_prise"]
+height = 2.0
+radius = 0.9
+
+[node name="RocherSchiste" type="Node3D"]
+
+[node name="Dalle1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9928, 0, -0.1197, 0, 1, 0, 0.1197, 0, 0.9928, 0, 0.2, 0)
+mesh = SubResource("Mesh_dalle")
+
+[node name="Dalle2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.995, 0, 0.09983, 0, 1, 0, -0.09983, 0, 0.995, 0.06, 0.62, -0.05)
+mesh = SubResource("Mesh_dalle_claire")
+
+[node name="Dalle3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9988, 0, -0.04998, 0, 1, 0, 0.04998, 0, 0.9988, -0.05, 1.04, 0.06)
+mesh = SubResource("Mesh_dalle")
+
+[node name="Dalle4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9902, 0, 0.1395, 0, 1, 0, -0.1395, 0, 0.9902, 0.04, 1.46, 0)
+mesh = SubResource("Mesh_dalle_claire")
+
+[node name="Dalle5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9968, 0, -0.07991, 0, 1, 0, 0.07991, 0, 0.9968, 0, 1.88, 0.03)
+mesh = SubResource("Mesh_dalle")
+
+[node name="Mousse" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 2.12, -0.1)
+mesh = SubResource("Mesh_mousse")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="Forme" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("Forme_rocher")
+
+[node name="Prise" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0)
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_grimpable")
+animation = "Repos"
+invite = "grimper sur le rocher"
+
+[node name="Portee" type="CollisionShape3D" parent="Prise"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.5)
+shape = SubResource("Forme_prise")
+
+[node name="Sommet" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.12, 0.1)

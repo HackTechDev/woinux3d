@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/grimpable.gd" id="1_grimpable"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ecorce"]
+albedo_color = Color(0.33, 0.23, 0.15, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_cernes"]
+albedo_color = Color(0.72, 0.56, 0.36, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="Mesh_tronc"]
+material = SubResource("Mat_ecorce")
+top_radius = 0.62
+bottom_radius = 0.75
+height = 1.5
+radial_segments = 14
+rings = 2
+
+[sub_resource type="CylinderMesh" id="Mesh_cernes"]
+material = SubResource("Mat_cernes")
+top_radius = 0.6
+bottom_radius = 0.6
+height = 0.02
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_racine"]
+material = SubResource("Mat_ecorce")
+top_radius = 0.05
+bottom_radius = 0.16
+height = 0.7
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="Forme_tronc"]
+height = 1.5
+radius = 0.7
+
+[sub_resource type="CylinderShape3D" id="Forme_prise"]
+height = 2.0
+radius = 0.8
+
+[node name="GrandeSouche" type="Node3D"]
+
+[node name="Tronc" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("Mesh_tronc")
+
+[node name="Cernes" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("Mesh_cernes")
+
+[node name="Racine1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2955, 0.7101, -0.6391, 0, -0.669, -0.7433, -0.9553, 0.2197, -0.1977, 0.7643, 0.225, 0.2364)
+mesh = SubResource("Mesh_racine")
+
+[node name="Racine2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9999, 0.01052, -0.009472, 0, -0.669, -0.7433, -0.01416, 0.7432, -0.6689, 0.01133, 0.225, 0.7999)
+mesh = SubResource("Mesh_racine")
+
+[node name="Racine3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3225, -0.7036, 0.6332, -0, -0.669, -0.7433, 0.9466, 0.2397, -0.2157, -0.7573, 0.225, 0.258)
+mesh = SubResource("Mesh_racine")
+
+[node name="Racine4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.8006, -0.4454, 0.4008, 0, -0.669, -0.7433, 0.5992, -0.5951, 0.5356, -0.4793, 0.225, -0.6405)
+mesh = SubResource("Mesh_racine")
+
+[node name="Racine5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.8173, 0.4283, -0.3855, 0, -0.669, -0.7433, -0.5763, -0.6075, 0.5467, 0.461, 0.225, -0.6538)
+mesh = SubResource("Mesh_racine")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="Forme" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Forme_tronc")
+
+[node name="Prise" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.1)
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_grimpable")
+animation = "Repos"
+invite = "grimper sur la souche"
+
+[node name="Portee" type="CollisionShape3D" parent="Prise"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.3)
+shape = SubResource("Forme_prise")
+
+[node name="Sommet" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, 0)

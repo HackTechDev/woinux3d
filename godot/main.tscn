@@ -126,6 +126,11 @@
 [ext_resource type="Resource" path="res://jeu/constructions/cabanon.tres" id="c_cabanon"]
 [ext_resource type="Resource" path="res://jeu/constructions/poteau_lanterne.tres" id="c_poteau_lanterne"]
 [ext_resource type="Resource" path="res://jeu/constructions/nichoir_poteau.tres" id="c_nichoir_poteau"]
+[ext_resource type="Script" path="res://jeu/escalade.gd" id="87_escalade"]
+[ext_resource type="PackedScene" path="res://jeu/objets/rocher_schiste.tscn" id="88_rocher_schiste"]
+[ext_resource type="PackedScene" path="res://jeu/objets/grande_souche.tscn" id="89_grande_souche"]
+[ext_resource type="PackedScene" path="res://jeu/objets/truffe.tscn" id="90_truffe"]
+[ext_resource type="PackedScene" path="res://jeu/objets/chataigne.tscn" id="91_chataigne"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -526,6 +531,9 @@ light_energy = 0.0
 omni_range = 16.0
 omni_attenuation = 0.6
 
+[node name="Escalade" type="Node" parent="Joueur"]
+script = ExtResource("87_escalade")
+
 [node name="GardeRobe" type="Node" parent="Joueur" unique_id=154029800]
 script = ExtResource("9_garde_robe")
 
@@ -611,6 +619,41 @@ script = ExtResource("84_bonus")
 [node name="Construction" type="Node3D" parent="."]
 script = ExtResource("85_construction")
 constructibles = Array[ExtResource("86_constructible")]([ExtResource("c_banc"), ExtResource("c_cabanon"), ExtResource("c_poteau_lanterne"), ExtResource("c_nichoir_poteau")])
+
+[node name="Escalade" type="Node3D" parent="."]
+
+[node name="Rocher1" parent="Escalade" instance=ExtResource("88_rocher_schiste")]
+transform = Transform3D(-0.8569, 0, 0.5155, 0, 1, 0, -0.5155, 0, -0.8569, 24.4, 2.76, -8.9)
+
+[node name="Truffe" parent="Escalade/Rocher1" instance=ExtResource("90_truffe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0.0)
+
+[node name="Rocher2" parent="Escalade" instance=ExtResource("88_rocher_schiste")]
+transform = Transform3D(0.17, 0, -0.9854, 0, 1, 0, 0.9854, 0, 0.17, 32, 1.57, 0)
+
+[node name="Chataigne1" parent="Escalade/Rocher2" instance=ExtResource("91_chataigne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 2.15, 0.1)
+
+[node name="Chataigne2" parent="Escalade/Rocher2" instance=ExtResource("91_chataigne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 2.15, -0.2)
+
+[node name="Rocher3" parent="Escalade" instance=ExtResource("88_rocher_schiste")]
+transform = Transform3D(0.8253, 0, 0.5646, 0, 1, 0, -0.5646, 0, 0.8253, -13, 2.48, -22.5)
+
+[node name="Truffe" parent="Escalade/Rocher3" instance=ExtResource("90_truffe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 2.15, -0.1)
+
+[node name="Souche1" parent="Escalade" instance=ExtResource("89_grande_souche")]
+transform = Transform3D(0.17, 0, 0.9854, 0, 1, 0, -0.9854, 0, 0.17, -31.5, 2.82, -5.6)
+
+[node name="Chataigne" parent="Escalade/Souche1" instance=ExtResource("91_chataigne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="Souche2" parent="Escalade" instance=ExtResource("89_grande_souche")]
+transform = Transform3D(-0.6663, 0, -0.7457, 0, 1, 0, 0.7457, 0, -0.6663, 26, 3.2, 15)
+
+[node name="Truffe" parent="Escalade/Souche2" instance=ExtResource("90_truffe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 
 [node name="FiltrePhoto" type="CanvasLayer" parent="." unique_id=495743468]
 layer = 0

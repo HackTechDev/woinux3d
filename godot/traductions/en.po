@@ -372,6 +372,14 @@ msgstr "fish"
 msgid "cuisiner au feu de camp"
 msgstr "cook at the campfire"
 
+#: jeu/objets/grande_souche.tscn:87
+msgid "grimper sur la souche"
+msgstr "climb the stump"
+
+#: jeu/objets/rocher_schiste.tscn:74
+msgid "grimper sur le rocher"
+msgstr "climb the rock"
+
 #: jeu/quetes.tscn:26
 msgid "la casquette Arch Linux"
 msgstr "the Arch Linux cap"
@@ -392,23 +400,23 @@ msgstr "the NetHack tunic"
 msgid "le casque nain NetHack"
 msgstr "the NetHack dwarvish helmet"
 
-#: main.tscn:348
+#: main.tscn:353
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:775
+#: main.tscn:818
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:792
+#: main.tscn:835
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:799
+#: main.tscn:842
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:815 main.gd:65
+#: main.tscn:858 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
@@ -644,7 +652,7 @@ msgstr "Single player."
 msgid "Marcher"
 msgstr "Walk"
 
-#: jeu/fantome.gd:118 jeu/melange.gd:14 jeu/mode_photo.gd:114 main.gd:31
+#: jeu/fantome.gd:118 jeu/grimpable.gd:11 jeu/melange.gd:14 jeu/mode_photo.gd:114
 msgid "Repos"
 msgstr "Idle"
 
