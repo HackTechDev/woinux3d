@@ -1,26 +1,34 @@
 [gd_resource type="AnimationLibrary" format=3]
 
-[ext_resource type="Animation" path="res://personnage/animations/assis.tres" id="1_raiel"]
-[ext_resource type="Animation" path="res://personnage/animations/eclabousser.tres" id="2_2v5ow"]
-[ext_resource type="Animation" path="res://personnage/animations/fouiller.tres" id="3_ks3nq"]
-[ext_resource type="Animation" path="res://personnage/animations/lire.tres" id="4_0iwvj"]
-[ext_resource type="Animation" path="res://personnage/animations/marcher.tres" id="5_mtsta"]
-[ext_resource type="Animation" path="res://personnage/animations/renifler.tres" id="6_85h3t"]
-[ext_resource type="Animation" path="res://personnage/animations/repos.tres" id="7_1minb"]
-[ext_resource type="Animation" path="res://personnage/animations/saluer.tres" id="8_iqg5s"]
-[ext_resource type="Animation" path="res://personnage/animations/sauter.tres" id="9_smc3h"]
-[ext_resource type="Animation" path="res://personnage/animations/spectacle.tres" id="10_icnd3"]
+[ext_resource type="Animation" path="res://personnage/animations/assis.tres" id="1_mtsta"]
+[ext_resource type="Animation" path="res://personnage/animations/bailler.tres" id="2_85h3t"]
+[ext_resource type="Animation" path="res://personnage/animations/dormir.tres" id="3_1minb"]
+[ext_resource type="Animation" path="res://personnage/animations/ebrouer.tres" id="4_iqg5s"]
+[ext_resource type="Animation" path="res://personnage/animations/eclabousser.tres" id="5_smc3h"]
+[ext_resource type="Animation" path="res://personnage/animations/fouiller.tres" id="6_icnd3"]
+[ext_resource type="Animation" path="res://personnage/animations/gratter.tres" id="7_hdr3f"]
+[ext_resource type="Animation" path="res://personnage/animations/lire.tres" id="8_ym73f"]
+[ext_resource type="Animation" path="res://personnage/animations/marcher.tres" id="9_cclll"]
+[ext_resource type="Animation" path="res://personnage/animations/renifler.tres" id="10_bhhga"]
+[ext_resource type="Animation" path="res://personnage/animations/repos.tres" id="11_r2xn8"]
+[ext_resource type="Animation" path="res://personnage/animations/saluer.tres" id="12_p0s0q"]
+[ext_resource type="Animation" path="res://personnage/animations/sauter.tres" id="13_o0kee"]
+[ext_resource type="Animation" path="res://personnage/animations/spectacle.tres" id="14_np3hm"]
 
 [resource]
 _data = {
-&"Assis": ExtResource("1_raiel"),
-&"Eclabousser": ExtResource("2_2v5ow"),
-&"Fouiller": ExtResource("3_ks3nq"),
-&"Lire": ExtResource("4_0iwvj"),
-&"Marcher": ExtResource("5_mtsta"),
-&"Renifler": ExtResource("6_85h3t"),
-&"Repos": ExtResource("7_1minb"),
-&"Saluer": ExtResource("8_iqg5s"),
-&"Sauter": ExtResource("9_smc3h"),
-&"Spectacle": ExtResource("10_icnd3")
+&"Assis": ExtResource("1_mtsta"),
+&"Bailler": ExtResource("2_85h3t"),
+&"Dormir": ExtResource("3_1minb"),
+&"Ebrouer": ExtResource("4_iqg5s"),
+&"Eclabousser": ExtResource("5_smc3h"),
+&"Fouiller": ExtResource("6_icnd3"),
+&"Gratter": ExtResource("7_hdr3f"),
+&"Lire": ExtResource("8_ym73f"),
+&"Marcher": ExtResource("9_cclll"),
+&"Renifler": ExtResource("10_bhhga"),
+&"Repos": ExtResource("11_r2xn8"),
+&"Saluer": ExtResource("12_p0s0q"),
+&"Sauter": ExtResource("13_o0kee"),
+&"Spectacle": ExtResource("14_np3hm")
 }

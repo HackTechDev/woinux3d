@@ -2,7 +2,7 @@
 
 Animations a 24 images/s : Repos, Saluer, Marcher (anime.py), Spectacle (spectacle.py)
 et celles du jeu, sur place (la physique de Godot deplace Woinux) : Sauter, Renifler, Assis,
-Lire, Eclabousser et Fouiller.
+Lire, Eclabousser et Fouiller, et quand on le laisse : Gratter, Ebrouer, Bailler et Dormir.
 Les tenues (Arch Linux, FreeBSD, NetHack : vetement et coiffe), le casque gaulois et le bonnet de Noel
 sont exportes avec lui, chacun en un maillage Tenue_*, deforme par le squelette ; Godot les cache.
 """
@@ -80,11 +80,38 @@ def fouiller(f):
     p.r('corps',x=24*e);p.r('tete',x=22*e+5*r*sin(2*t),z=12*r*sin(t));p.l('corps',z=-.04*e);p.k*=1-.05*e
     p.bras(-18*e+6*r*sin(t),-18*e-6*r*sin(t));p.r('queue',y=22*e+8*r*sin(2*t));p.r('queue_bout',y=18*r*sin(2*t-.7))
     p.lid=.4*r*(.5+.5*sin(t));return p
+def gratter(f):
+    """2 s : penche de cote, il se gratte le ventre du bout de l'aileron, une patte levee, l'air ravi
+    (les ailerons, courts, n'atteignent pas la tete)."""
+    p=Pose();e=fenetre(f,1,49,9);r=fenetre(f,10,41,4);t=f*2*pi/5
+    p.r('corps',y=7*e);p.r('tete',y=12*e,x=10*e,z=-10*e)
+    p.bras(-6*e,22*e+8*r*sin(t),0,30*e+18*r*sin(t));p.r('aileron_D',z=-58*e+10*r*sin(t))
+    p.pied('D',14*r*(.6+.4*sin(t)),0,.03*r)
+    p.r('queue',y=14*r*sin(t/2));p.r('queue_bout',y=16*r*sin(t/2-.6));p.lid=.65*r;return p
+def ebrouer(f):
+    """1,5 s : il se secoue de la tete a la queue comme un chien mouille."""
+    p=Pose();e=fenetre(f,1,37,6);s=sin(f*2*pi/4.5)
+    p.r('corps',z=11*s*e);p.r('tete',z=-20*s*e,y=7*s*e);p.k*=1+.03*e*sin(f*2*pi/2.25)
+    p.bras(22*e+16*s*e,22*e-16*s*e,10*s*e,-10*s*e)
+    p.r('queue',y=26*s*e);p.r('queue_bout',y=30*sin(f*2*pi/4.5-.8)*e);p.lid=.75*e;return p
+def bailler(f):
+    """2,5 s : il s'etire, la tete en arriere et les ailerons en l'air, les yeux fermes, puis se tasse."""
+    p=Pose();w=fenetre(f,10,50,12)
+    p.r('tete',x=-22*w,y=4*sin(f*2*pi/30)*w);p.r('corps',x=-6*w);p.k*=1+.06*w-.03*fenetre(f,46,61,6)
+    p.bras(72*w,72*w,24*w,24*w);p.r('queue',y=14*w);p.r('queue_bout',y=-10*w);p.lid=min(1,1.3*w);return p
+def dormir(f):
+    """3 s en boucle : assis, la tete tombee sur le ventre, il dort et respire lentement."""
+    p=Pose();b=sin(f*2*pi/72)
+    p.l('corps',z=-.12);p.r('corps',x=4);p.k*=1+.022*b
+    for c in 'GD':p.pied(c,-30,-.24,.05)
+    p.bras(-20,-20,4,4);p.r('tete',x=24+3*b,y=6);p.r('queue',y=-4+2*b)
+    p.lid=.985+.015*b;return p  # une piste constante serait retiree de l'export : les paupieres resteraient ouvertes
 if __name__=='__main__':
     forme=woinux.construire();arm,L=rig.creer();tenues(forme,arm);anime.animer(arm,L)
     spectacle.animer(arm,L).ranger(spectacle.FIN)
     animation(arm,L,'Sauter',SAUT[-1][0]+1,sauter)
-    for nom,fin,etat in(('Renifler',49,renifler),('Assis',49,assis),('Lire',73,lire),('Eclabousser',49,eclabousser),('Fouiller',49,fouiller)):
+    for nom,fin,etat in(('Renifler',49,renifler),('Assis',49,assis),('Lire',73,lire),('Eclabousser',49,eclabousser),('Fouiller',49,fouiller),
+            ('Gratter',49,gratter),('Ebrouer',37,ebrouer),('Bailler',61,bailler),('Dormir',73,dormir)):
         animation(arm,L,nom,fin,etat)
     for o in[arm]+L:o.animation_data.action=None
     for n in rig.OS:rig.poser(arm,n)

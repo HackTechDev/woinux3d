@@ -37,7 +37,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 
 ## Personnage
 
-- [ ] **22. Nouvelles animations** : s'asseoir, se gratter, s'ébrouer, bâiller et s'endormir quand on ne le dirige plus pendant un moment.
+- [x] **22. Nouvelles animations** : s'asseoir, se gratter, s'ébrouer, bâiller et s'endormir quand on ne le dirige plus pendant un moment.
 - [ ] **23. Regard vivant** : Woinux tourne la tête vers l'objet le plus proche ou vers la caméra, et cligne des yeux de lui-même, pas seulement pendant les animations.
 - [ ] **24. Mélange des animations** : un `AnimationTree` pour passer en douceur du repos à la marche et à la course selon la vitesse, et saluer en marchant.
 - [ ] **25. Garde-robe** : choisir dans un menu la tenue Arch Linux, FreeBSD ou NetHack, le casque gaulois ou le bonnet de Noël ; tous existent déjà dans les scripts Blender.

@@ -39,6 +39,17 @@ const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_mon
 ## Duree du fondu d'une animation a l'autre, en secondes.
 @export var fondu := 0.3
 
+@export_group("Inactivite")
+## Quand on ne le dirige plus, Woinux joue de temps en temps l'un de ces gestes...
+@export var animations_attente: PackedStringArray = ["Gratter", "Ebrouer", "Bailler"]
+## ... toutes les « attente_geste » secondes, puis il s'endort apres « attente_sommeil » secondes.
+@export var attente_geste := 12.0
+@export var attente_sommeil := 50.0
+## Jouee en boucle pendant qu'il dort ; une touche ou un deplacement le reveille.
+@export var animation_sommeil := "Dormir"
+## Fondu plus lent pour s'endormir.
+@export var fondu_sommeil := 1.2
+
 @export_group("Woinux")
 ## Unites par seconde. L'animation de marche est acceleree d'autant, pour que les pieds ne glissent pas.
 @export var vitesse := 0.9
@@ -137,6 +148,8 @@ var place_debout := Vector3.ZERO  # ou il se tenait avant de s'asseoir
 var pente := 0.0  # montee par unite de distance, droit devant Woinux (negative en descente)
 var devers := 0.0  # montee par unite de distance, vers sa gauche
 var geste := ""  # animation jouee sur place a la demande d'un autre noeud (fouiller...)
+var inactif := 0.0  # secondes sans commande, en mode libre
+var _prochain_geste := 0.0
 ## Un autre noeud (Spectacle en rythme, menu...) prend les touches : Woinux et la camera n'y obeissent plus.
 var commandes_bloquees := false
 
@@ -191,6 +204,7 @@ func _physics_process(delta: float) -> void:
 	var marche := 0.0 if commandes_bloquees else Input.get_axis("reculer", "avancer")
 	var tourne := 0.0 if commandes_bloquees else Input.get_axis("tourner_droite", "tourner_gauche")
 	var course := Input.is_action_pressed("courir") and marche > 0.0
+	_attendre(delta, marche != 0.0 or tourne != 0.0)
 	var proche := _proche() if zone == null and geste == "" and saut == Saut.AUCUN else null
 	invite.text = "%s : %s" % [_touche("interagir"), proche.invite] if proche else ""
 	if zone or geste != "":
@@ -238,6 +252,28 @@ func _physics_process(delta: float) -> void:
 	joueur.move_and_slide()
 	_mesurer_pente()
 	_camera(delta)
+
+
+## Quand on le laisse, Woinux se gratte, s'ebroue, baille, puis s'endort.
+func _attendre(delta: float, bouge: bool) -> void:
+	var attente := geste == animation_sommeil or animations_attente.has(geste)
+	if bouge or mode != Mode.LIBRE or not (disponible() or attente) or allure > 0.0:
+		inactif = 0.0
+		_prochain_geste = attente_geste
+		return
+	inactif += delta
+	if geste != "":
+		return
+	if inactif >= attente_sommeil:
+		faire_geste(animation_sommeil)
+	elif inactif >= _prochain_geste and not animations_attente.is_empty():
+		_prochain_geste = inactif + attente_geste
+		faire_geste(animations_attente[randi() % animations_attente.size()])
+
+
+## Woinux dort-il ?
+func endormi() -> bool:
+	return geste != "" and geste == animation_sommeil
 
 
 ## Pente du sol sous Woinux, devant lui et sur le cote, d'apres la normale du sol.
@@ -417,7 +453,7 @@ func _jouer(nom: String) -> void:
 	if anim.current_animation == nom or anim.assigned_animation == nom:
 		anim.stop()
 	var v := sens if nom == animation_marche and mode == Mode.LIBRE else 1.0  # cadence reglee par _cadence()
-	anim.play(nom, fondu, v, v < 0.0)
+	anim.play(nom, fondu_sommeil if nom == animation_sommeil else fondu, v, v < 0.0)
 	if nom == animation_musicale:
 		son.play()
 	else:
@@ -432,6 +468,9 @@ func _jouer(nom: String) -> void:
 
 
 func _fini(nom: StringName) -> void:
+	if endormi() and nom == geste:  # il dort jusqu'a ce qu'on le reveille
+		anim.play(nom, 0.0)
+		return
 	if geste != "" and nom == geste:
 		geste = ""
 		_jouer(animation_arret)
@@ -461,6 +500,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _souris(event):
 		return
+	if event.is_pressed() and (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton):
+		inactif = 0.0
+		_prochain_geste = attente_geste
+		if endormi():  # une touche le reveille
+			_finir_interaction()
+			_jouer(animation_arret)
+			get_viewport().set_input_as_handled()
+			return
 	for i in mini(mouvements.size(), ACTIONS_MOUVEMENTS.size()):
 		if event.is_action_pressed(ACTIONS_MOUVEMENTS[i]):
 			_reprendre()
