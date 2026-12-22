@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Constellation" format=3]
+
+[ext_resource type="Script" path="res://jeu/constellation.gd" id="1_constellation"]
+
+[resource]
+script = ExtResource("1_constellation")
+nom = "Le Grand Sanglier"
+fiche = "Le plus grand dessin du ciel : un sanglier qui trotte vers l'ouest, le groin en avant. Les anciens disent que c'est l'ancêtre de Woinux."
+etoiles = PackedVector2Array(0.1, 0.3, 0.17, 0.24, 0.26, 0.2, 0.35, 0.22, 0.41, 0.16, 0.36, 0.38, 0.2, 0.38)
+liens = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 4, 3, 5, 1, 6, 5, 6)
+couleur = Color(1, 0.75, 0.45, 1)
+recompense = "truffe"
+recompense_nombre = 2

@@ -408,6 +408,10 @@ msgstr "cook at the campfire"
 msgid "grimper sur la souche"
 msgstr "climb the stump"
 
+#: jeu/objets/pierre_plate.tscn:44
+msgid "regarder les étoiles"
+msgstr "look at the stars"
+
 #: jeu/objets/rocher_schiste.tscn:74
 msgid "grimper sur le rocher"
 msgstr "climb the rock"
@@ -460,123 +464,123 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:443
+#: main.tscn:473
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:807
+#: main.tscn:837
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:825
+#: main.tscn:855
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:830
+#: main.tscn:860
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:835
+#: main.tscn:865
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:840
+#: main.tscn:870
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:889 jeu/habitant.gd:8
+#: main.tscn:919 jeu/habitant.gd:8
 msgid "Gaston"
 msgstr "Gaston"
 
-#: main.tscn:890
+#: main.tscn:920
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:894
+#: main.tscn:924
 msgid "Le pain aux châtaignes, c'est ma spécialité."
 msgstr "Chestnut bread is my speciality."
 
-#: main.tscn:894
+#: main.tscn:924
 msgid "Tu as vu Tux ce matin ? Il cherchait des truffes."
 msgstr "Did you see Tux this morning? He was looking for truffles."
 
-#: main.tscn:894
+#: main.tscn:924
 msgid "Le four est chaud dès six heures !"
 msgstr "The oven is hot from six o'clock!"
 
-#: main.tscn:898
+#: main.tscn:928
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: main.tscn:899
+#: main.tscn:929
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:903
+#: main.tscn:933
 msgid "Les lucioles sortent quand il fait nuit, tu le savais ?"
 msgstr "Fireflies come out at night, did you know?"
 
-#: main.tscn:903
+#: main.tscn:933
 msgid "Mes salades poussent mieux quand il pleut."
 msgstr "My lettuces grow better when it rains."
 
-#: main.tscn:903
+#: main.tscn:933
 msgid "Il paraît qu'un trésor dort quelque part dans la forêt..."
 msgstr "They say a treasure sleeps somewhere in the forest..."
 
-#: main.tscn:907
+#: main.tscn:937
 msgid "Barnabé"
 msgstr "Barnabé"
 
-#: main.tscn:908
+#: main.tscn:938
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:913
+#: main.tscn:943
 msgid "De mon temps, on grimpait aux rochers sans prise !"
 msgstr "In my day, we climbed rocks without holds!"
 
-#: main.tscn:913
+#: main.tscn:943
 msgid "En hiver, toute la jeunesse fait de la luge à l'ouest."
 msgstr "In winter, all the youngsters go sledding in the west."
 
-#: main.tscn:913
+#: main.tscn:943
 msgid "Le stand de tir ? J'ai le record depuis quarante ans."
 msgstr "The shooting stand? I've held the record for forty years."
 
-#: main.tscn:927
+#: main.tscn:957
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:942
+#: main.tscn:972
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:943
+#: main.tscn:973
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1155
+#: main.tscn:1277
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1172
+#: main.tscn:1294
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1179
+#: main.tscn:1301
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1195 main.gd:65
+#: main.tscn:1317 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1211
+#: main.tscn:1333
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1225
+#: main.tscn:1347
 msgid "Forces"
 msgstr "Stamina"
 
@@ -855,6 +859,46 @@ msgstr "Riddle %d/%d:"
 #: jeu/chasse_tresor.gd:113
 msgid "Carte au trésor complète : la croix est sur la carte (Tab)."
 msgstr "Treasure map complete: the cross is on the map (Tab)."
+
+#: jeu/ciel_etoile.gd:55
+msgid "Relie les étoiles pour retrouver les constellations."
+msgstr "Link the stars to find the constellations."
+
+#: jeu/ciel_etoile.gd:97
+msgid "Ces deux étoiles ne font pas partie de la même constellation."
+msgstr "These two stars are not in the same constellation."
+
+#: jeu/ciel_etoile.gd:104
+msgid "Ces deux étoiles ne sont pas reliées."
+msgstr "These two stars are not linked."
+
+#: jeu/ciel_etoile.gd:106
+msgid "Ce lien est déjà tracé."
+msgstr "This link is already drawn."
+
+#: jeu/ciel_etoile.gd:110
+msgid "Un lien de plus !"
+msgstr "One more link!"
+
+#: jeu/ciel_etoile.gd:114
+msgid "Constellation retrouvée : %s ! %s"
+msgstr "Constellation found: %s! %s"
+
+#: jeu/ciel_etoile.gd:115
+msgid "Constellation retrouvée : %s !"
+msgstr "Constellation found: %s!"
+
+#: jeu/ciel_etoile.gd:221
+msgid "Ciel étoilé"
+msgstr "Starry sky"
+
+#: jeu/ciel_etoile.gd:226
+msgid "%s   %d/%d"
+msgstr "%s   %d/%d"
+
+#: jeu/ciel_etoile.gd:230
+msgid "Clic ou flèches et E : relier deux étoiles   Échap : revenir"
+msgstr "Click, or arrows and E: link two stars   Esc: back"
 
 #: jeu/coffre.gd:5
 msgid "coffre de la grotte"
@@ -1339,6 +1383,10 @@ msgstr "Photo saved: %s"
 #: jeu/piece_tenue.gd:8
 msgid "le t-shirt Arch Linux"
 msgstr "the Arch Linux t-shirt"
+
+#: jeu/pierre_etoiles.gd:19
+msgid "Les étoiles ne se montrent que la nuit, après %d h."
+msgstr "The stars only come out at night, after %d:00."
 
 #: jeu/piste_luge.gd:31
 msgid "La piste de luge attend la neige de l'hiver."
@@ -1907,6 +1955,38 @@ msgstr "Tux the penguin"
 #: jeu/carnet/tux.tres:9
 msgid "Manchot venu de loin, qui habite au village. Il salue tout le monde et a un flair étonnant pour les truffes."
 msgstr "A penguin from far away who lives in the village. He greets everyone and has an amazing nose for truffles."
+
+#: jeu/constellations/chataigne.tres:7
+msgid "La Châtaigne"
+msgstr "The Chestnut"
+
+#: jeu/constellations/chataigne.tres:8
+msgid "Une châtaigne bien ronde, la pointe en haut : elle brille surtout en automne."
+msgstr "A nice round chestnut, point upwards: it shines brightest in autumn."
+
+#: jeu/constellations/chouette.tres:7
+msgid "La Chouette"
+msgstr "The Owl"
+
+#: jeu/constellations/chouette.tres:8
+msgid "Deux aigrettes, deux grands yeux : la chouette du ciel veille sur la forêt endormie."
+msgstr "Two ear tufts, two big eyes: the sky owl watches over the sleeping forest."
+
+#: jeu/constellations/grand_sanglier.tres:7
+msgid "Le Grand Sanglier"
+msgstr "The Great Boar"
+
+#: jeu/constellations/grand_sanglier.tres:8
+msgid "Le plus grand dessin du ciel : un sanglier qui trotte vers l'ouest, le groin en avant. Les anciens disent que c'est l'ancêtre de Woinux."
+msgstr "The biggest figure in the sky: a boar trotting west, snout first. The elders say it is Woinux's ancestor."
+
+#: jeu/constellations/manchot.tres:7
+msgid "Le Manchot"
+msgstr "The Penguin"
+
+#: jeu/constellations/manchot.tres:8
+msgid "Un manchot dressé, le bec tourné vers l'est : Tux dit que c'est lui, en plus grand."
+msgstr "A penguin standing tall, beak turned east: Tux says it's him, only bigger."
 
 #: jeu/constructions/banc.tres:8
 msgid "Banc"

@@ -51,6 +51,8 @@ var habitants := {}
 var evenements := {}
 ## Animaux apprivoisables (jeu/apprivoisable.gd) : nom -> cadeaux recus (negatif : il attend sur place).
 var animaux := {}
+## Constellations du ciel etoile (jeu/ciel_etoile.gd) : nom du fichier -> liens retrouves.
+var constellations := {}
 ## Records, gardes d'une partie a l'autre dans user://records.cfg : temps de la course aux fanions
 ## et de la course de luge (en secondes, le plus petit gagne), lancers du tir aux pommes de pin (le moins gagne), points du Spectacle en rythme (le plus grand gagne). 0 : aucun.
 var records := {"course": 0.0, "rythme": 0.0, "cache_cache": 0.0, "luge": 0.0, "tir": 0.0}
@@ -83,6 +85,7 @@ func reinitialiser() -> void:
 	habitants = {}
 	evenements = {}
 	animaux = {}
+	constellations = {}
 	objets = PackedStringArray()
 	succes = PackedStringArray()
 	plantations = []

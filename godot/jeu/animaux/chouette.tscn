@@ -1,0 +1,162 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/chouette.gd" id="1_chouette"]
+[ext_resource type="AudioStream" path="res://sons/ambiance_chouettes.tres" id="2_cri"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_plume"]
+albedo_color = Color(0.45, 0.36, 0.27, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_plume_claire"]
+albedo_color = Color(0.72, 0.62, 0.48, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_oeil"]
+albedo_color = Color(0.08, 0.06, 0.05, 1)
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_bec"]
+albedo_color = Color(0.85, 0.7, 0.35, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="Mesh_corps"]
+material = SubResource("Mat_plume")
+radius = 0.16
+height = 0.4
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="Mesh_ventre"]
+material = SubResource("Mat_plume_claire")
+radius = 0.12
+height = 0.3
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="Mesh_tete"]
+material = SubResource("Mat_plume")
+radius = 0.14
+height = 0.26
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="Mesh_disque"]
+material = SubResource("Mat_plume_claire")
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.02
+radial_segments = 14
+rings = 1
+
+[sub_resource type="SphereMesh" id="Mesh_oeil"]
+material = SubResource("Mat_oeil")
+radius = 0.035
+height = 0.07
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="Mesh_paupiere"]
+material = SubResource("Mat_plume")
+radius = 0.045
+height = 0.09
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="Mesh_bec"]
+material = SubResource("Mat_bec")
+top_radius = 0.0
+bottom_radius = 0.022
+height = 0.05
+radial_segments = 6
+rings = 1
+
+[sub_resource type="PrismMesh" id="Mesh_aigrette"]
+material = SubResource("Mat_plume")
+size = Vector3(0.05, 0.07, 0.03)
+
+[sub_resource type="SphereMesh" id="Mesh_aile"]
+material = SubResource("Mat_plume")
+radius = 0.11
+height = 0.3
+radial_segments = 10
+rings = 5
+
+[node name="Chouette" type="Node3D"]
+script = ExtResource("1_chouette")
+
+[node name="Corps" type="Node3D" parent="."]
+
+[node name="Dos" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("Mesh_corps")
+
+[node name="Ventre" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0.06)
+mesh = SubResource("Mesh_ventre")
+
+[node name="Tete" type="Node3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+
+[node name="Crane" type="MeshInstance3D" parent="Corps/Tete"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_tete")
+
+[node name="Disque0" type="MeshInstance3D" parent="Corps/Tete"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.055, 0.0, 0.105)
+mesh = SubResource("Mesh_disque")
+
+[node name="Oeil0" type="MeshInstance3D" parent="Corps/Tete"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055, 0.005, 0.115)
+mesh = SubResource("Mesh_oeil")
+
+[node name="Aigrette0" type="MeshInstance3D" parent="Corps/Tete"]
+transform = Transform3D(1.000, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, -0.077, 0.13, 0.0)
+mesh = SubResource("Mesh_aigrette")
+
+[node name="Disque1" type="MeshInstance3D" parent="Corps/Tete"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.055, 0.0, 0.105)
+mesh = SubResource("Mesh_disque")
+
+[node name="Oeil1" type="MeshInstance3D" parent="Corps/Tete"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.055, 0.005, 0.115)
+mesh = SubResource("Mesh_oeil")
+
+[node name="Aigrette1" type="MeshInstance3D" parent="Corps/Tete"]
+transform = Transform3D(1.000, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, 0.077, 0.13, 0.0)
+mesh = SubResource("Mesh_aigrette")
+
+[node name="Bec" type="MeshInstance3D" parent="Corps/Tete"]
+transform = Transform3D(1, 0, 0, 0, -0.5, -0.866, 0, 0.866, -0.5, 0, -0.04, 0.125)
+mesh = SubResource("Mesh_bec")
+
+[node name="Paupieres" type="Node3D" parent="Corps/Tete"]
+visible = false
+
+[node name="Paupiere0" type="MeshInstance3D" parent="Corps/Tete/Paupieres"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055, 0.005, 0.11)
+mesh = SubResource("Mesh_paupiere")
+
+[node name="Paupiere1" type="MeshInstance3D" parent="Corps/Tete/Paupieres"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.055, 0.005, 0.11)
+mesh = SubResource("Mesh_paupiere")
+
+[node name="AileG" type="Node3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.24, -0.02)
+
+[node name="Plumes" type="MeshInstance3D" parent="Corps/AileG"]
+transform = Transform3D(0.35, 0, 0, 0, 1, 0, 0, 0, 0.9, 0.02, -0.04, 0)
+mesh = SubResource("Mesh_aile")
+
+[node name="AileD" type="Node3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.24, -0.02)
+
+[node name="Plumes" type="MeshInstance3D" parent="Corps/AileD"]
+transform = Transform3D(0.35, 0, 0, 0, 1, 0, 0, 0, 0.9, -0.02, -0.04, 0)
+mesh = SubResource("Mesh_aile")
+
+[node name="Cri" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+stream = ExtResource("2_cri")
+unit_size = 8.0
+max_distance = 50.0
+bus = &"Ambiance"

@@ -1,6 +1,6 @@
 """Synthetise les sons d'ambiance de la foret pour le jeu Godot, dans godot/sons/ :
 ambiance_oiseau_<n>.wav (chants courts : merle, mesange, pinson, coucou), ambiance_grenouille_<n>.wav
-(coassements), et trois boucles sans raccord audible : ambiance_vent.wav (vent dans les arbres),
+(coassements), ambiance_chouette_<n>.wav (hululements de hulotte, la nuit), et trois boucles sans raccord audible : ambiance_vent.wav (vent dans les arbres),
 ambiance_grillons.wav (grillons la nuit) et ambiance_ruisseau.wav (eau qui coule).
 Ecrit aussi ambiance_oiseaux.tres et ambiance_grenouilles.tres (AudioStreamRandomizer).
 Mono, 44,1 kHz.
@@ -98,6 +98,15 @@ def ruisseau(d=10.0):
         x[idx]+=b
     return x
 
+# --- chouette hulotte : « hou... hou-hou-houuu », grave et souffle ---
+def hulotte():
+    g=rng.uniform(.93,1.07);m=[]
+    def hou(d,f0,f1):
+        t=temps(d);x=note(d,f0*g,f1*g,(1,.18,.05),vib=6,courbe=1.5)*np.sin(math.pi*np.clip(t/d,0,1))**.6
+        return x+.06*bande(rng.normal(0,1,len(t)),f0*g*.8,f0*g*2.5)*env(t,d,.05,.1)
+    m+=[hou(.55,470,430),silence(.9),hou(.16,500,480),silence(.12),hou(.18,520,490),silence(.15),hou(1.1,510,420)]
+    return suite(*m)
+
 def randomizer(chemin,fichiers,hauteur,volume):
     lignes=['[gd_resource type="AudioStreamRandomizer" format=3]','']
     for i,f in enumerate(fichiers):lignes.append('[ext_resource type="AudioStream" path="res://sons/%s" id="%d_son"]'%(f,i+1))
@@ -117,4 +126,8 @@ randomizer(os.path.join(sortie,'ambiance_oiseaux.tres'),oiseaux,1.06,2.0)
 randomizer(os.path.join(sortie,'ambiance_grenouilles.tres'),grenouilles,1.1,3.0)
 for n,f in [('vent',vent),('grillons',grillons),('ruisseau',ruisseau)]:
     ecrire(f(),os.path.join(sortie,'ambiance_%s.wav'%n),.6,fondu=False)
+chouettes=[]
+for k in range(2):
+    n='ambiance_chouette_%d.wav'%(k+1);ecrire(hulotte(),os.path.join(sortie,n),.55);chouettes.append(n)
+randomizer(os.path.join(sortie,'ambiance_chouettes.tres'),chouettes,1.05,2.0)
 print('ambiance dans',os.path.normpath(sortie))

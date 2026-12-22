@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Constellation" format=3]
+
+[ext_resource type="Script" path="res://jeu/constellation.gd" id="1_constellation"]
+
+[resource]
+script = ExtResource("1_constellation")
+nom = "La Chouette"
+fiche = "Deux aigrettes, deux grands yeux : la chouette du ciel veille sur la forêt endormie."
+etoiles = PackedVector2Array(0.66, 0.48, 0.8, 0.48, 0.69, 0.56, 0.77, 0.56, 0.73, 0.73)
+liens = PackedInt32Array(0, 2, 1, 3, 2, 3, 2, 4, 3, 4)
+couleur = Color(0.85, 1, 0.7, 1)
+recompense = "truffe"
+recompense_nombre = 1

@@ -408,6 +408,10 @@ msgstr ""
 msgid "grimper sur la souche"
 msgstr ""
 
+#: jeu/objets/pierre_plate.tscn:44
+msgid "regarder les étoiles"
+msgstr ""
+
 #: jeu/objets/rocher_schiste.tscn:74
 msgid "grimper sur le rocher"
 msgstr ""
@@ -460,123 +464,123 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:443
+#: main.tscn:473
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:807
+#: main.tscn:837
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:825
+#: main.tscn:855
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:830
+#: main.tscn:860
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:835
+#: main.tscn:865
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:840
+#: main.tscn:870
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:889 jeu/habitant.gd:8
+#: main.tscn:919 jeu/habitant.gd:8
 msgid "Gaston"
 msgstr ""
 
-#: main.tscn:890
+#: main.tscn:920
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:894
+#: main.tscn:924
 msgid "Le pain aux châtaignes, c'est ma spécialité."
 msgstr ""
 
-#: main.tscn:894
+#: main.tscn:924
 msgid "Tu as vu Tux ce matin ? Il cherchait des truffes."
 msgstr ""
 
-#: main.tscn:894
+#: main.tscn:924
 msgid "Le four est chaud dès six heures !"
 msgstr ""
 
-#: main.tscn:898
+#: main.tscn:928
 msgid "Mirabelle"
 msgstr ""
 
-#: main.tscn:899
+#: main.tscn:929
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:903
+#: main.tscn:933
 msgid "Les lucioles sortent quand il fait nuit, tu le savais ?"
 msgstr ""
 
-#: main.tscn:903
+#: main.tscn:933
 msgid "Mes salades poussent mieux quand il pleut."
 msgstr ""
 
-#: main.tscn:903
+#: main.tscn:933
 msgid "Il paraît qu'un trésor dort quelque part dans la forêt..."
 msgstr ""
 
-#: main.tscn:907
+#: main.tscn:937
 msgid "Barnabé"
 msgstr ""
 
-#: main.tscn:908
+#: main.tscn:938
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:913
+#: main.tscn:943
 msgid "De mon temps, on grimpait aux rochers sans prise !"
 msgstr ""
 
-#: main.tscn:913
+#: main.tscn:943
 msgid "En hiver, toute la jeunesse fait de la luge à l'ouest."
 msgstr ""
 
-#: main.tscn:913
+#: main.tscn:943
 msgid "Le stand de tir ? J'ai le record depuis quarante ans."
 msgstr ""
 
-#: main.tscn:927
+#: main.tscn:957
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:942
+#: main.tscn:972
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:943
+#: main.tscn:973
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1155
+#: main.tscn:1277
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1172
+#: main.tscn:1294
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1179
+#: main.tscn:1301
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1195 main.gd:65
+#: main.tscn:1317 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1211
+#: main.tscn:1333
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1225
+#: main.tscn:1347
 msgid "Forces"
 msgstr ""
 
@@ -854,6 +858,46 @@ msgstr ""
 
 #: jeu/chasse_tresor.gd:113
 msgid "Carte au trésor complète : la croix est sur la carte (Tab)."
+msgstr ""
+
+#: jeu/ciel_etoile.gd:55
+msgid "Relie les étoiles pour retrouver les constellations."
+msgstr ""
+
+#: jeu/ciel_etoile.gd:97
+msgid "Ces deux étoiles ne font pas partie de la même constellation."
+msgstr ""
+
+#: jeu/ciel_etoile.gd:104
+msgid "Ces deux étoiles ne sont pas reliées."
+msgstr ""
+
+#: jeu/ciel_etoile.gd:106
+msgid "Ce lien est déjà tracé."
+msgstr ""
+
+#: jeu/ciel_etoile.gd:110
+msgid "Un lien de plus !"
+msgstr ""
+
+#: jeu/ciel_etoile.gd:114
+msgid "Constellation retrouvée : %s ! %s"
+msgstr ""
+
+#: jeu/ciel_etoile.gd:115
+msgid "Constellation retrouvée : %s !"
+msgstr ""
+
+#: jeu/ciel_etoile.gd:221
+msgid "Ciel étoilé"
+msgstr ""
+
+#: jeu/ciel_etoile.gd:226
+msgid "%s   %d/%d"
+msgstr ""
+
+#: jeu/ciel_etoile.gd:230
+msgid "Clic ou flèches et E : relier deux étoiles   Échap : revenir"
 msgstr ""
 
 #: jeu/coffre.gd:5
@@ -1338,6 +1382,10 @@ msgstr ""
 
 #: jeu/piece_tenue.gd:8
 msgid "le t-shirt Arch Linux"
+msgstr ""
+
+#: jeu/pierre_etoiles.gd:19
+msgid "Les étoiles ne se montrent que la nuit, après %d h."
 msgstr ""
 
 #: jeu/piste_luge.gd:31
@@ -1906,6 +1954,38 @@ msgstr ""
 
 #: jeu/carnet/tux.tres:9
 msgid "Manchot venu de loin, qui habite au village. Il salue tout le monde et a un flair étonnant pour les truffes."
+msgstr ""
+
+#: jeu/constellations/chataigne.tres:7
+msgid "La Châtaigne"
+msgstr ""
+
+#: jeu/constellations/chataigne.tres:8
+msgid "Une châtaigne bien ronde, la pointe en haut : elle brille surtout en automne."
+msgstr ""
+
+#: jeu/constellations/chouette.tres:7
+msgid "La Chouette"
+msgstr ""
+
+#: jeu/constellations/chouette.tres:8
+msgid "Deux aigrettes, deux grands yeux : la chouette du ciel veille sur la forêt endormie."
+msgstr ""
+
+#: jeu/constellations/grand_sanglier.tres:7
+msgid "Le Grand Sanglier"
+msgstr ""
+
+#: jeu/constellations/grand_sanglier.tres:8
+msgid "Le plus grand dessin du ciel : un sanglier qui trotte vers l'ouest, le groin en avant. Les anciens disent que c'est l'ancêtre de Woinux."
+msgstr ""
+
+#: jeu/constellations/manchot.tres:7
+msgid "Le Manchot"
+msgstr ""
+
+#: jeu/constellations/manchot.tres:8
+msgid "Un manchot dressé, le bec tourné vers l'est : Tux dit que c'est lui, en plus grand."
 msgstr ""
 
 #: jeu/constructions/banc.tres:8

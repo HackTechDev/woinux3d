@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://jeu/animaux/chouette.tscn" id="1_chouette"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_bois_mort"]
+albedo_color = Color(0.4, 0.35, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="Mesh_tronc"]
+material = SubResource("Mat_bois_mort")
+top_radius = 0.12
+bottom_radius = 0.25
+height = 3.4
+radial_segments = 8
+rings = 2
+
+[sub_resource type="CylinderMesh" id="Mesh_branche"]
+material = SubResource("Mat_bois_mort")
+top_radius = 0.03
+bottom_radius = 0.07
+height = 1.2
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="Forme_tronc"]
+height = 3.4
+radius = 0.25
+
+[node name="Chicot" type="Node3D"]
+
+[node name="Tronc" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("Mesh_tronc")
+
+[node name="Branche1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.342, -0.94, 0, 0.94, 0.342, 0, 0, 0, 1, 0.42, 2.9, 0)
+mesh = SubResource("Mesh_branche")
+
+[node name="Branche2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0.866, 0, -0.866, 0.5, 0, 0, 0, 1, -0.3, 2.3, 0.1)
+mesh = SubResource("Mesh_branche")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="Forme" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("Forme_tronc")
+
+[node name="Chouette" parent="." instance=ExtResource("1_chouette")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.38, 0)

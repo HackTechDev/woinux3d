@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Constellation" format=3]
+
+[ext_resource type="Script" path="res://jeu/constellation.gd" id="1_constellation"]
+
+[resource]
+script = ExtResource("1_constellation")
+nom = "Le Manchot"
+fiche = "Un manchot dressé, le bec tourné vers l'est : Tux dit que c'est lui, en plus grand."
+etoiles = PackedVector2Array(0.74, 0.14, 0.8, 0.17, 0.68, 0.25, 0.8, 0.26, 0.7, 0.42, 0.79, 0.42)
+liens = PackedInt32Array(0, 1, 0, 2, 0, 3, 2, 4, 3, 5, 4, 5)
+couleur = Color(0.6, 0.8, 1, 1)
+recompense = "gland"
+recompense_nombre = 8

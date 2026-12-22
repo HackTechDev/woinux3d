@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_corps"]
+albedo_color = Color(0.15, 0.12, 0.11, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_aile"]
+albedo_color = Color(0.2, 0.16, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="Mesh_corps"]
+material = SubResource("Mat_corps")
+radius = 0.05
+height = 0.14
+radial_segments = 12
+rings = 6
+
+[sub_resource type="PrismMesh" id="Mesh_aile"]
+material = SubResource("Mat_aile")
+left_to_right = 0.0
+size = Vector3(0.18, 0.01, 0.12)
+
+[sub_resource type="PrismMesh" id="Mesh_oreille"]
+material = SubResource("Mat_corps")
+size = Vector3(0.025, 0.04, 0.01)
+
+[node name="ChauveSouris" type="Node3D"]
+
+[node name="Corps" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("Mesh_corps")
+
+[node name="Oreille0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015, 0.04, 0.05)
+mesh = SubResource("Mesh_oreille")
+
+[node name="Oreille1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 0.04, 0.05)
+mesh = SubResource("Mesh_oreille")
+
+[node name="AileG" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0, 0)
+
+[node name="Membrane" type="MeshInstance3D" parent="AileG"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.09, 0, 0)
+mesh = SubResource("Mesh_aile")
+
+[node name="AileD" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0, 0)
+
+[node name="Membrane" type="MeshInstance3D" parent="AileD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0, 0)
+mesh = SubResource("Mesh_aile")
+
