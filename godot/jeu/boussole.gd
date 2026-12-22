@@ -1,5 +1,5 @@
 extends Control
-## Boussole en haut de l'ecran : les points cardinaux (le nord vers le ruisseau, +Z) et des reperes
+## Boussole en haut a gauche de l'ecran, sous le titre : les points cardinaux (le nord vers le ruisseau, +Z) et des reperes
 ## vers les lieux de la foret et la piece de tenue la plus proche, selon la direction de la camera.
 
 @export var camera: NodePath = ^"../../Camera3D"

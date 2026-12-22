@@ -7,7 +7,7 @@ extends Control
 ## Ouvert au lancement du jeu.
 @export var au_demarrage := true
 ## Noeuds de l'interface caches tant que le menu est ouvert.
-@export var cacher: Array[NodePath] = [^"../Titre", ^"../Panier", ^"../Heure", ^"../Lucioles", ^"../Chrono", ^"../Invite", ^"../Aide", ^"../Annonce", ^"../Vitesse", ^"../CacheCache", ^"../Boussole"]
+@export var cacher: Array[NodePath] = [^"../Titre", ^"../Panier", ^"../Heure", ^"../Lucioles", ^"../Chrono", ^"../Invite", ^"../Aide", ^"../Annonce", ^"../Vitesse", ^"../CacheCache", ^"../Boussole", ^"../SousTitres"]
 ## Les autres menus, qui gardent la touche Echap pour eux quand ils sont ouverts.
 @export var autres_menus: Array[NodePath] = [^"../GardeRobe", ^"../Carnet", ^"../Troc", ^"../Carte"]
 ## Noeud des succes (jeu/succes.gd), montres par le bouton Succes.
@@ -53,6 +53,9 @@ func _ready() -> void:
 	g.get_node("Qualite").item_selected.connect(func(i): _regler("qualite", i))
 	g.get_node("Sensibilite").value_changed.connect(func(v): _regler("sensibilite", v))
 	g.get_node("PleinEcran").toggled.connect(func(v): _regler("plein_ecran", v))
+	g.get_node("TailleTexte").item_selected.connect(func(i): _regler("taille_texte", i))
+	g.get_node("SousTitres").toggled.connect(func(v): _regler("sous_titres", v))
+	g.get_node("Daltoniens").toggled.connect(func(v): _regler("daltoniens", v))
 	visible = false
 	if au_demarrage:
 		ouvrir.call_deferred()
@@ -200,6 +203,9 @@ func montrer_reglages() -> void:
 		g.get_node("Qualite").select(r.qualite)
 		g.get_node("Sensibilite").set_value_no_signal(r.sensibilite)
 		g.get_node("PleinEcran").set_pressed_no_signal(r.plein_ecran)
+		g.get_node("TailleTexte").select(r.taille_texte)
+		g.get_node("SousTitres").set_pressed_no_signal(r.sous_titres)
+		g.get_node("Daltoniens").set_pressed_no_signal(r.daltoniens)
 	_choix.visible = false
 	$Reglages.visible = true
 	$Reglages/Contenu/Grille/Volume.grab_focus()

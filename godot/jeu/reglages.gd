@@ -12,6 +12,14 @@ signal change
 @export_enum("Basse", "Moyenne", "Haute") var qualite_integre := 1
 @export_range(0.25, 3.0, 0.05) var sensibilite := 1.0
 @export var plein_ecran := false
+@export_group("Accessibilite")
+## Taille du texte et des menus : Normale, Grande, Tres grande (facteurs ci-dessous).
+@export_enum("Normale", "Grande", "Très grande") var taille_texte := 0
+@export var facteurs_texte := PackedFloat32Array([1.0, 1.2, 1.4])
+@export var sous_titres := false
+@export var daltoniens := false
+@export var noeud_sous_titres: NodePath = ^"../Interface/SousTitres"
+@export var rythme: NodePath = ^"../Interface/Rythme"
 
 @export_group("Qualite")
 ## Par niveau de qualite (Basse, Moyenne, Haute) : anticrenelage (0 sans, 1 2x, 2 4x)...
@@ -57,6 +65,9 @@ func charger() -> void:
 	qualite = c.get_value("image", "qualite", qualite)
 	plein_ecran = c.get_value("image", "plein_ecran", plein_ecran)
 	sensibilite = c.get_value("camera", "sensibilite", sensibilite)
+	taille_texte = c.get_value("accessibilite", "taille_texte", taille_texte)
+	sous_titres = c.get_value("accessibilite", "sous_titres", sous_titres)
+	daltoniens = c.get_value("accessibilite", "daltoniens", daltoniens)
 	touches = {}
 	if c.has_section("touches"):
 		for a in c.get_section_keys("touches"):
@@ -69,6 +80,9 @@ func enregistrer() -> void:
 	c.set_value("image", "qualite", qualite)
 	c.set_value("image", "plein_ecran", plein_ecran)
 	c.set_value("camera", "sensibilite", sensibilite)
+	c.set_value("accessibilite", "taille_texte", taille_texte)
+	c.set_value("accessibilite", "sous_titres", sous_titres)
+	c.set_value("accessibilite", "daltoniens", daltoniens)
 	for a in touches:
 		c.set_value("touches", a, touches[a])
 	c.save(fichier)
@@ -121,7 +135,8 @@ static func _code(e: InputEventKey) -> Key:
 	return e.keycode if e.keycode != KEY_NONE else e.physical_keycode
 
 
-## Change un reglage (volume, qualite, sensibilite, plein_ecran), l'applique et l'enregistre.
+## Change un reglage (volume, qualite, sensibilite, plein_ecran, taille_texte, sous_titres,
+## daltoniens), l'applique et l'enregistre.
 func regler(cle: String, valeur: Variant) -> void:
 	set(cle, valeur)
 	appliquer()
@@ -129,6 +144,13 @@ func regler(cle: String, valeur: Variant) -> void:
 
 
 func appliquer() -> void:
+	get_window().content_scale_factor = facteurs_texte[clampi(taille_texte, 0, facteurs_texte.size() - 1)]
+	var st := get_node_or_null(noeud_sous_titres)
+	if st and "actifs" in st:
+		st.actifs = sous_titres
+	var ry := get_node_or_null(rythme)
+	if ry and "daltoniens" in ry:
+		ry.daltoniens = daltoniens
 	var bus := AudioServer.get_bus_index("Master")
 	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(volume, 0.0001)))
 	AudioServer.set_bus_mute(bus, volume <= 0.0)

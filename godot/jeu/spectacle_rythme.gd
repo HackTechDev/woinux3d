@@ -17,6 +17,12 @@ extends Control
 @export var points_parfait := 100
 @export var points_bien := 50
 @export var couleur_note := Color(1.0, 0.8, 0.3)
+## Couleur de chaque couloir (dans l'ordre de « couloirs ») ; et celles pour les daltoniens
+## (palette d'Okabe et Ito : orange, bleu ciel, vert bleute, jaune), choisies par le reglage.
+@export var couleurs_couloirs: Array[Color] = [Color(0.95, 0.35, 0.3), Color(0.4, 0.8, 0.35), Color(0.35, 0.6, 1.0), Color(1.0, 0.8, 0.3)]
+@export var couleurs_daltoniens: Array[Color] = [Color(0.9, 0.62, 0.0), Color(0.34, 0.71, 0.91), Color(0.0, 0.62, 0.45), Color(0.94, 0.89, 0.26)]
+## Couleurs pour les daltoniens (regle par le noeud Reglages).
+@export var daltoniens := false
 @export var couleur_ligne := Color(1, 1, 1, 0.5)
 ## Place des couloirs, en fraction de la largeur de l'ecran : a droite, pour laisser voir Woinux.
 @export_range(0.0, 1.0) var position_couloirs := 0.8
@@ -161,7 +167,8 @@ func _draw() -> void:
 		if c < 0:
 			continue
 		var p := Vector2(x0 + c * esp, ligne - (ligne - haut) * d / avance)
-		draw_circle(p, 26.0, couleur_note)
+		var pal := couleurs_daltoniens if daltoniens else couleurs_couloirs
+		draw_circle(p, 26.0, pal[c % pal.size()] if pal.size() else couleur_note)
 		_symbole(police, p, couloirs[c][1], Color(0.2, 0.1, 0.0))
 	var xc := size.x * position_couloirs
 	draw_string_outline(police, Vector2(xc - 150, haut - 40), "%d points   série %d" % [score, serie], HORIZONTAL_ALIGNMENT_CENTER, 300, 24, 6, Color(0, 0, 0, 0.6))

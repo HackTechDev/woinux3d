@@ -294,5 +294,16 @@ func _reglages(r: Control) -> void:
 	var b := CheckButton.new()
 	b.name = "PleinEcran"
 	g.add_child(b)
+	_label(g, "TexteTailleTexte", "Taille du texte")
+	var t := OptionButton.new()
+	t.name = "TailleTexte"
+	for q in ["Normale", "Grande", "Très grande"]:
+		t.add_item(q)
+	g.add_child(t)
+	for c2 in [["SousTitres", "Sous-titres des bruits"], ["Daltoniens", "Couleurs pour daltoniens"]]:
+		_label(g, "Texte" + c2[0], c2[1])
+		var cb := CheckButton.new()
+		cb.name = c2[0]
+		g.add_child(cb)
 	_label(c, "Note", "Les réglages sont gardés pour les prochaines parties.", "Discret")
 	_bouton(c, "Retour", "Retour")
