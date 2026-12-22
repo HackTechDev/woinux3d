@@ -1,0 +1,97 @@
+extends Node
+## Reglages du joueur, appliques au lancement et enregistres dans « fichier » :
+## volume general, qualite graphique, sensibilite de la camera et plein ecran.
+## Le panneau Reglages du menu les modifie ; les valeurs ci-dessous sont celles d'une premiere partie.
+
+signal change
+
+@export var fichier := "user://reglages.cfg"
+@export_range(0.0, 1.0, 0.05) var volume := 0.8
+@export_enum("Basse", "Moyenne", "Haute") var qualite := 2
+@export_range(0.25, 3.0, 0.05) var sensibilite := 1.0
+@export var plein_ecran := false
+
+@export_group("Qualite")
+## Par niveau de qualite (Basse, Moyenne, Haute) : anticrenelage (0 sans, 1 2x, 2 4x)...
+@export var msaa := PackedInt32Array([0, 1, 2])
+## ... echelle du rendu 3D...
+@export var echelle := PackedFloat32Array([0.7, 0.85, 1.0])
+## ... part des touffes d'herbe et des fleurs dessinees...
+@export var densite_herbe := PackedFloat32Array([0.35, 0.7, 1.0])
+## ... ombres et halo lumineux.
+@export var ombres := [false, true, true]
+@export var halo := [false, true, true]
+@export var lumieres_ombre: Array[NodePath] = [^"../Cle", ^"../Lune"]
+@export var vegetation: Array[NodePath] = [^"../Clairiere/Herbe", ^"../Clairiere/Fleurs"]
+@export var environnement: NodePath = ^"../WorldEnvironment"
+## Le ciel allume et eteint l'ombre du soleil selon l'heure : il garde le reglage.
+@export var ciel: NodePath = ^"../Ciel"
+@export var main: NodePath = ^".."
+
+const NOMS_QUALITE := ["Basse", "Moyenne", "Haute"]
+var _instances := {}  # nombre d'origine des touffes de chaque MultiMesh
+
+
+func _ready() -> void:
+	charger()
+	appliquer.call_deferred()
+
+
+func charger() -> void:
+	var c := ConfigFile.new()
+	if c.load(fichier) != OK:
+		return
+	volume = c.get_value("son", "volume", volume)
+	qualite = c.get_value("image", "qualite", qualite)
+	plein_ecran = c.get_value("image", "plein_ecran", plein_ecran)
+	sensibilite = c.get_value("camera", "sensibilite", sensibilite)
+
+
+func enregistrer() -> void:
+	var c := ConfigFile.new()
+	c.set_value("son", "volume", volume)
+	c.set_value("image", "qualite", qualite)
+	c.set_value("image", "plein_ecran", plein_ecran)
+	c.set_value("camera", "sensibilite", sensibilite)
+	c.save(fichier)
+
+
+## Change un reglage (volume, qualite, sensibilite, plein_ecran), l'applique et l'enregistre.
+func regler(cle: String, valeur: Variant) -> void:
+	set(cle, valeur)
+	appliquer()
+	enregistrer()
+
+
+func appliquer() -> void:
+	var bus := AudioServer.get_bus_index("Master")
+	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(volume, 0.0001)))
+	AudioServer.set_bus_mute(bus, volume <= 0.0)
+	var m := get_node_or_null(main)
+	if m and "sensibilite" in m:
+		m.sensibilite = sensibilite
+	var q := clampi(qualite, 0, 2)
+	var vp := get_viewport()
+	vp.msaa_3d = msaa[q] as Viewport.MSAA
+	vp.scaling_3d_scale = echelle[q]
+	for l in lumieres_ombre:
+		var n := get_node_or_null(l) as Light3D
+		if n:
+			n.shadow_enabled = ombres[q]
+	var c := get_node_or_null(ciel)
+	if c and "ombres" in c:
+		c.ombres = ombres[q]
+	var e := get_node_or_null(environnement) as WorldEnvironment
+	if e and e.environment:
+		e.environment.glow_enabled = halo[q]
+	for v in vegetation:
+		var mm := get_node_or_null(v) as MultiMeshInstance3D
+		if mm and mm.multimesh:
+			if not _instances.has(mm):
+				_instances[mm] = mm.multimesh.instance_count
+			mm.multimesh.visible_instance_count = int(_instances[mm] * densite_herbe[q])
+	if not Engine.is_editor_hint() and DisplayServer.get_name() != "headless":
+		var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if plein_ecran else DisplayServer.WINDOW_MODE_WINDOWED
+		if DisplayServer.window_get_mode() != mode:
+			DisplayServer.window_set_mode(mode)
+	change.emit()

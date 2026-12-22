@@ -76,7 +76,7 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | Espace | sauter (en courant, Woinux franchit le tronc couché) |
 | F | fouiller la terre avec le groin |
 | G | garde-robe : choisir une tenue gagnée et un chapeau (Échap pour fermer) |
-| Échap | menu : Jouer, Spectacle, Commandes, Quitter |
+| Échap | menu : Jouer, Spectacle, Commandes, Réglages, Quitter |
 | M | changer le temps : pluie, brume, neige, beau temps |
 | R | Spectacle en rythme (← ↓ ↑ → en mesure ; R de nouveau pour arrêter) |
 | E | agir, près d'un objet : renifler une amanite, s'asseoir sur la souche, lire le panneau, faire des ronds dans la mare |
@@ -110,6 +110,7 @@ Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme aill
 - **Mélange des animations** : un `AnimationTree` (nœud `Melange`, arbre `jeu/melange.tres` créé par `outils/creer_melange.gd`) fond le repos dans la marche selon la vitesse, accélère la cadence des pas jusqu'à la course, fait saluer Woinux de l'aileron en marchant (touche 2, ou quand Tux le salue) et passe en fondu aux autres animations.
 - **Garde-robe** : la touche G ouvre un menu, sur le côté pour laisser voir Woinux, où il met l'une des tenues déjà gagnées (les autres sont grisées) ou aucune, et un chapeau ou aucun. La mise en page est `interface/garde_robe.tscn`, le style commun des menus `interface/theme.tres` (créés par `outils/creer_interface.gd`) ; les listes viennent du nœud `Joueur/GardeRobe`.
 - **Menu de départ** : au lancement, un menu propose de jouer, de regarder le Spectacle, de voir les commandes (lues dans les Contrôles, donc à jour si on les change) ou de quitter, pendant que Woinux enchaîne ses mouvements derrière ; Échap le rouvre en cours de jeu. Mise en page : `interface/menu.tscn` ; le nœud `Interface/Menu` règle s'il s'ouvre au lancement et la liste des commandes montrées.
+- **Réglages** : depuis le menu, le volume, la qualité de l'image (basse, moyenne, haute : anticrénelage, résolution 3D, ombres, halo et densité de l'herbe), la sensibilité de la caméra et le plein écran ; ils sont gardés dans `user://reglages.cfg`. Le nœud `Reglages` donne les valeurs de départ et ce que change chaque niveau de qualité.
 
 **Tout se modifie dans l'éditeur Godot :**
 

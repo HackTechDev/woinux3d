@@ -33,6 +33,8 @@ extends Node
 @export var etoiles := 900
 
 var jour := 1.0  # 1 en plein jour, 0 la nuit
+## Ombres du soleil permises (reglage de qualite, noeud Reglages).
+var ombres := true
 ## Regles par le noeud Meteo : part du soleil qui passe les nuages, et ciel grise (0 a 1).
 var attenuation := 1.0
 var voile := 0.0
@@ -76,7 +78,7 @@ func appliquer(h: float) -> void:
 	if s:
 		_orienter(s, p.x, p.y)
 		s.light_energy = energie_soleil * smoothstep(-0.02, 0.12, p.x) * attenuation
-		s.shadow_enabled = s.light_energy > 0.05
+		s.shadow_enabled = ombres and s.light_energy > 0.05
 		if couleur_soleil:
 			s.light_color = couleur_soleil.sample(f)
 	var l := get_node_or_null(lune) as DirectionalLight3D

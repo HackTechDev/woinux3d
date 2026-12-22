@@ -151,6 +151,8 @@ var place_debout := Vector3.ZERO  # ou il se tenait avant de s'asseoir
 var pente := 0.0  # montee par unite de distance, droit devant Woinux (negative en descente)
 var devers := 0.0  # montee par unite de distance, vers sa gauche
 var geste := ""  # animation jouee sur place a la demande d'un autre noeud (fouiller...)
+## Multiplie la vitesse de la camera, au clavier et a la souris (reglage du joueur, noeud Reglages).
+var sensibilite := 1.0
 var inactif := 0.0  # secondes sans commande, en mode libre
 var _prochain_geste := 0.0
 ## Un autre noeud (Spectacle en rythme, menu...) prend les touches : Woinux et la camera n'y obeissent plus.
@@ -427,8 +429,8 @@ func _cadence(delta: float) -> void:
 
 func _camera(delta: float) -> void:
 	if not commandes_bloquees:
-		camera_angle += Input.get_axis("camera_gauche", "camera_droite") * deg_to_rad(camera_rotation) * delta
-		camera_hauteur = clampf(camera_hauteur + Input.get_axis("camera_baisser", "camera_monter") * camera_montee * delta,
+		camera_angle += Input.get_axis("camera_gauche", "camera_droite") * deg_to_rad(camera_rotation) * sensibilite * delta
+		camera_hauteur = clampf(camera_hauteur + Input.get_axis("camera_baisser", "camera_monter") * camera_montee * sensibilite * delta,
 			camera_hauteur_min, camera_hauteur_max)
 	var cible := joueur.position + Vector3(sin(camera_angle) * camera_distance, camera_hauteur,
 		cos(camera_angle) * camera_distance)
@@ -553,8 +555,8 @@ func _souris(event: InputEvent) -> bool:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if event.is_pressed() else Input.MOUSE_MODE_VISIBLE
 		return true
 	if event is InputEventMouseMotion and Input.is_action_pressed("camera_souris"):
-		camera_angle -= deg_to_rad(event.relative.x * souris_rotation)
-		camera_hauteur = clampf(camera_hauteur + event.relative.y * souris_montee, camera_hauteur_min, camera_hauteur_max)
+		camera_angle -= deg_to_rad(event.relative.x * souris_rotation * sensibilite)
+		camera_hauteur = clampf(camera_hauteur + event.relative.y * souris_montee * sensibilite, camera_hauteur_min, camera_hauteur_max)
 		return true
 	var zoom := 0.0
 	if event.is_action_pressed("camera_approcher"):

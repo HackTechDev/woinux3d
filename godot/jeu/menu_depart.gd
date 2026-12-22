@@ -10,6 +10,8 @@ extends Control
 @export var cacher: Array[NodePath] = [^"../Titre", ^"../Panier", ^"../Heure", ^"../Lucioles", ^"../Chrono", ^"../Invite", ^"../Aide", ^"../Annonce"]
 ## Les autres menus, qui gardent la touche Echap pour eux quand ils sont ouverts.
 @export var autres_menus: Array[NodePath] = [^"../GardeRobe"]
+## Noeud des reglages (jeu/reglages.gd), modifie par le panneau Reglages.
+@export var reglages: NodePath = ^"../../Reglages"
 ## Jeux en cours (propriete « actif ») pendant lesquels Echap ne fait rien.
 @export var jeux: Array[NodePath] = [^"../Rythme"]
 ## Commandes affichees : action des Controles, puis ce qu'elle fait.
@@ -34,6 +36,13 @@ func _ready() -> void:
 	$Choix/Commandes.pressed.connect(montrer_commandes)
 	$Choix/Quitter.pressed.connect(func(): get_tree().quit())
 	$Commandes/Contenu/Retour.pressed.connect(_retour)
+	$Choix/Reglages.pressed.connect(montrer_reglages)
+	$Reglages/Contenu/Retour.pressed.connect(_retour)
+	var g := $Reglages/Contenu/Grille
+	g.get_node("Volume").value_changed.connect(func(v): _regler("volume", v))
+	g.get_node("Qualite").item_selected.connect(func(i): _regler("qualite", i))
+	g.get_node("Sensibilite").value_changed.connect(func(v): _regler("sensibilite", v))
+	g.get_node("PleinEcran").toggled.connect(func(v): _regler("plein_ecran", v))
 	visible = false
 	if au_demarrage:
 		ouvrir.call_deferred()
@@ -47,6 +56,7 @@ func ouvrir() -> void:
 	visible = true
 	_choix.visible = true
 	$Commandes.visible = false
+	$Reglages.visible = false
 	_cacher(true)
 	var m := _main()
 	if m:
@@ -107,10 +117,31 @@ func montrer_commandes() -> void:
 	$Commandes/Contenu/Retour.grab_focus()
 
 
+func montrer_reglages() -> void:
+	var r := get_node_or_null(reglages)
+	if r:
+		var g := $Reglages/Contenu/Grille
+		g.get_node("Volume").set_value_no_signal(r.volume)
+		g.get_node("Qualite").select(r.qualite)
+		g.get_node("Sensibilite").set_value_no_signal(r.sensibilite)
+		g.get_node("PleinEcran").set_pressed_no_signal(r.plein_ecran)
+	_choix.visible = false
+	$Reglages.visible = true
+	$Reglages/Contenu/Grille/Volume.grab_focus()
+
+
+func _regler(cle: String, valeur: Variant) -> void:
+	var r := get_node_or_null(reglages)
+	if r:
+		r.regler(cle, valeur)
+
+
 func _retour() -> void:
+	var depuis := $Choix/Reglages if $Reglages.visible else $Choix/Commandes
 	$Commandes.visible = false
+	$Reglages.visible = false
 	_choix.visible = true
-	$Choix/Commandes.grab_focus()
+	depuis.grab_focus()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -131,7 +162,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if m and m.has_method("arreter_spectacle") and m.spectacle_en_cours():
 			m.arreter_spectacle()
 		ouvrir()
-	elif $Commandes.visible:
+	elif $Commandes.visible or $Reglages.visible:
 		_retour()
 	else:
 		jouer()

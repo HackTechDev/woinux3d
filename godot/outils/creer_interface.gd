@@ -2,7 +2,7 @@ extends SceneTree
 ## Cree les menus du jeu, a retoucher ensuite dans l'editeur :
 ##   interface/theme.tres       le theme commun (panneaux, boutons, textes) ;
 ##   interface/garde_robe.tscn  la garde-robe (touche G) : tenues gagnees et chapeaux ;
-##   interface/menu.tscn        le menu de depart (Jouer, Spectacle, Commandes, Quitter ; Echap).
+##   interface/menu.tscn        le menu de depart (Jouer, Spectacle, Commandes, Reglages, Quitter ; Echap).
 ##
 ##   godot --headless --path godot -s outils/creer_interface.gd
 ##
@@ -181,7 +181,7 @@ func _menu(theme: Theme) -> Control:
 	espace.name = "Espace"
 	espace.custom_minimum_size.y = 20
 	v.add_child(espace)
-	for b in [["Jouer", "Jouer"], ["Spectacle", "Spectacle"], ["Commandes", "Commandes"], ["Quitter", "Quitter"]]:
+	for b in [["Jouer", "Jouer"], ["Spectacle", "Spectacle"], ["Commandes", "Commandes"], ["Reglages", "Réglages"], ["Quitter", "Quitter"]]:
 		_bouton(v, b[0], b[1]).custom_minimum_size.x = 260
 	var p := PanelContainer.new()
 	p.name = "Commandes"
@@ -202,4 +202,49 @@ func _menu(theme: Theme) -> Control:
 	c.add_child(grille)
 	_label(c, "Note", "Toutes les touches se changent dans Projet > Paramètres du projet > Contrôles.", "Discret")
 	_bouton(c, "Retour", "Retour")
+	_reglages(r)
 	return r
+
+
+func _reglages(r: Control) -> void:
+	var p := PanelContainer.new()
+	p.name = "Reglages"
+	p.visible = false
+	r.add_child(p)
+	p.set_anchors_preset(Control.PRESET_CENTER)
+	p.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	p.grow_vertical = Control.GROW_DIRECTION_BOTH
+	var c := VBoxContainer.new()
+	c.name = "Contenu"
+	p.add_child(c)
+	_label(c, "Titre", "Réglages", "Titre")
+	var g := GridContainer.new()
+	g.name = "Grille"
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 24)
+	g.add_theme_constant_override("v_separation", 14)
+	c.add_child(g)
+	var curseur := func(nom: String, texte: String, mini: float, maxi: float, pas: float) -> void:
+		_label(g, "Texte" + nom, texte)
+		var s := HSlider.new()
+		s.name = nom
+		s.min_value = mini
+		s.max_value = maxi
+		s.step = pas
+		s.custom_minimum_size = Vector2(280, 28)
+		s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		g.add_child(s)
+	curseur.call("Volume", "Volume", 0.0, 1.0, 0.05)
+	_label(g, "TexteQualite", "Qualité de l'image")
+	var o := OptionButton.new()
+	o.name = "Qualite"
+	for q in ["Basse", "Moyenne", "Haute"]:
+		o.add_item(q)
+	g.add_child(o)
+	curseur.call("Sensibilite", "Sensibilité de la caméra", 0.25, 3.0, 0.05)
+	_label(g, "TextePleinEcran", "Plein écran")
+	var b := CheckButton.new()
+	b.name = "PleinEcran"
+	g.add_child(b)
+	_label(c, "Note", "Les réglages sont gardés pour les prochaines parties.", "Discret")
+	_bouton(c, "Retour", "Retour")

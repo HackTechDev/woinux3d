@@ -28,6 +28,7 @@
 [ext_resource type="AnimationLibrary" path="res://personnage/animations/bibliotheque.tres" id="26_bib"]
 [ext_resource type="PackedScene" path="res://interface/garde_robe.tscn" id="27_garde_robe"]
 [ext_resource type="PackedScene" path="res://interface/menu.tscn" id="28_menu"]
+[ext_resource type="Script" path="res://jeu/reglages.gd" id="29_reglages"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -281,6 +282,9 @@ light_energy = 0.25
 
 [node name="BandeSon" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_son")
+
+[node name="Reglages" type="Node" parent="."]
+script = ExtResource("29_reglages")
 
 [node name="Interface" type="CanvasLayer" parent="."]
 
