@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" path="res://jeu/quetes.tscn" id="8_quetes"]
 [ext_resource type="Script" path="res://jeu/garde_robe.gd" id="9_garde_robe"]
 [ext_resource type="Script" path="res://jeu/annonce.gd" id="10_annonce"]
+[ext_resource type="Script" path="res://jeu/journee.gd" id="11_journee"]
+[ext_resource type="Script" path="res://jeu/chasse_lucioles.gd" id="12_lucioles"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -67,6 +69,12 @@ environment = SubResource("Environment_clairiere")
 [node name="Cueillette" parent="." instance=ExtResource("5_cueillette")]
 
 [node name="Quetes" parent="." instance=ExtResource("8_quetes")]
+
+[node name="Journee" type="Node" parent="."]
+script = ExtResource("11_journee")
+
+[node name="ChasseLucioles" type="Node3D" parent="."]
+script = ExtResource("12_lucioles")
 
 [node name="Fouille" type="Node" parent="."]
 script = ExtResource("7_fouille")
@@ -128,6 +136,30 @@ grow_horizontal = 0
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 2
 script = ExtResource("6_panier")
+
+[node name="Heure" type="Label" parent="Interface"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -460.0
+offset_top = 44.0
+offset_right = -16.0
+offset_bottom = 76.0
+grow_horizontal = 0
+label_settings = SubResource("LabelSettings_texte")
+horizontal_alignment = 2
+
+[node name="Lucioles" type="Label" parent="Interface"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -460.0
+offset_top = 76.0
+offset_right = -16.0
+offset_bottom = 108.0
+grow_horizontal = 0
+label_settings = SubResource("LabelSettings_texte")
+horizontal_alignment = 2
 
 [node name="Annonce" type="Label" parent="Interface"]
 anchors_preset = 5

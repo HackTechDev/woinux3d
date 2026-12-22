@@ -92,6 +92,7 @@ Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme aill
 - **Cueillette** : glands, châtaignes et truffes sont cachés dans l'herbe au pied des feuillus ; Woinux les ramasse en passant dessus, et le panier s'affiche en haut à droite.
 - **Fouiller** : avec F, Woinux fouille la terre ; il déterre parfois une truffe, une fois sur deux sous les chênes (les feuillus), rarement ailleurs. Un trou déjà creusé ne donne plus rien. Les chances se règlent dans le nœud `Fouille`.
 - **Quêtes des tenues** : chaque direction du panneau mène à un coin de la forêt où attendent deux pièces d'une tenue (Arch Linux, FreeBSD, NetHack), sous un rayon de lumière. Toutes les pièces trouvées, Woinux porte la tenue.
+- **Chasse aux lucioles** : l'heure tourne (affichée en haut à droite) ; il faut attraper dix lucioles avant 21 h. Elles s'écartent quand Woinux approche, et les plus hautes s'attrapent en sautant. Le nœud `Journee` règle l'heure de départ et la vitesse du temps, `ChasseLucioles` le nombre de lucioles, l'objectif et l'heure de la nuit.
 
 **Tout se modifie dans l'éditeur Godot :**
 

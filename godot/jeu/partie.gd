@@ -20,6 +20,9 @@ var pieces := {}
 var tenues_gagnees: PackedStringArray = []
 var tenue := ""
 var chapeau := ""
+## Heure de la partie (0 a 24 ; negative : pas encore fixee par le noeud Journee).
+var heure := -1.0
+var lucioles := 0
 
 
 func ramasser(objet: Node, sorte: String, nombre := 1) -> void:
@@ -52,6 +55,11 @@ func porter(nom_tenue: String) -> void:
 
 func coiffer(nom_chapeau: String) -> void:
 	chapeau = nom_chapeau
+	change.emit()
+
+
+func attraper_luciole() -> void:
+	lucioles += 1
 	change.emit()
 
 
