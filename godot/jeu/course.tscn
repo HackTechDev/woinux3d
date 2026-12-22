@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://jeu/course.gd" id="1_0px0g"]
 [ext_resource type="PackedScene" path="res://jeu/objets/fanion.tscn" id="2_623wa"]
 [ext_resource type="Script" path="res://jeu/fanion.gd" id="3_chco7"]
+[ext_resource type="Script" path="res://jeu/fantome.gd" id="4_fantome"]
 
 [node name="Course" type="Node3D" unique_id=1806080897]
 script = ExtResource("1_0px0g")
@@ -60,3 +61,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.355674, -0.0020003365, 1.64
 collision_layer = 0
 monitorable = false
 script = ExtResource("3_chco7")
+
+[node name="Fantome" type="Node3D" parent="."]
+script = ExtResource("4_fantome")
+main = NodePath("../..")

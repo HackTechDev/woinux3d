@@ -2,6 +2,7 @@ extends Node3D
 ## Course contre la montre : franchir les fanions enfants dans l'ordre (de haut en bas dans la scene).
 ## Le chrono part au premier et s'arrete au dernier ; le meilleur temps est garde (Partie.records.course).
 ## Ajouter, deplacer ou reordonner des fanions dans l'editeur change le parcours.
+## Le noeud enfant Fantome (jeu/fantome.gd) rejoue le meilleur trajet avec un Woinux transparent.
 
 ## Etiquette du chrono (vide : aucune).
 @export var affichage: NodePath = ^"../Interface/Chrono"
@@ -10,6 +11,7 @@ var fanions: Array[Fanion] = []
 var prochain := 0
 var chrono := 0.0
 var en_course := false
+var fantome: Fantome
 
 
 func _ready() -> void:
@@ -18,6 +20,8 @@ func _ready() -> void:
 			fanions.append(c)
 			c.franchi.connect(_franchi)
 			c.get_node("Numero").text = str(fanions.size()) if fanions.size() > 1 else "Départ"
+		elif c is Fantome:
+			fantome = c
 	if fanions.size() > 1:
 		fanions[-1].get_node("Numero").text = "Arrivée"
 	_reinitialiser()
@@ -26,6 +30,8 @@ func _ready() -> void:
 func _reinitialiser() -> void:
 	prochain = 0
 	en_course = false
+	if fantome:
+		fantome.arreter()
 	for i in fanions.size():
 		fanions[i].marquer(1 if i == 0 else 0)
 	_afficher()
@@ -43,6 +49,10 @@ func _franchi(f: Fanion) -> void:
 		en_course = true
 		chrono = 0.0
 		Partie.annoncer("Partez ! Fanion suivant : 2")
+		if fantome:
+			if fantome.a_un_fantome():
+				Partie.annoncer("Le fantôme du record court avec toi !")
+			fantome.depart()
 	elif not en_course or i != prochain:
 		return
 	f.marquer(2)
@@ -56,7 +66,10 @@ func _franchi(f: Fanion) -> void:
 func _arrivee() -> void:
 	en_course = false
 	var record: float = Partie.records["course"]
-	if Partie.battre_record("course", chrono):
+	var bat := Partie.battre_record("course", chrono)
+	if fantome:
+		fantome.arrivee(bat)
+	if bat:
 		Partie.annoncer("Nouveau record : %s !" % temps(chrono))
 	else:
 		Partie.annoncer("Arrivée en %s (record %s)" % [temps(chrono), temps(record)])
