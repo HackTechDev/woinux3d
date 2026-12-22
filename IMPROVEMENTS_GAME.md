@@ -32,7 +32,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 ## Son
 
 - [ ] **19. Ambiance** : chants d'oiseaux, vent dans les arbres, coassements près de la mare, grillons la nuit, avec un son plus fort près de sa source (`AudioStreamPlayer3D`).
-- [ ] **20. Bruitages de Woinux** : pas sur l'herbe, la terre ou l'eau, grognements quand il fouille, petit cri quand il salue ; `scripts/son.py` sait déjà les synthétiser.
+- [ ] **20. Bruitages de Woinux** : pas sur l'herbe, la terre ou l'eau, grognements quand il fouille, petit cri quand il salue ; `scripts/son.py` sait déjà les synthétiser. *(Pas sur l'herbe et sur le bois : faits.)*
 - [ ] **21. Musique** : un thème calme pour la promenade, qui laisse place à la musique du Spectacle quand il commence.
 
 ## Personnage
@@ -57,3 +57,54 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 - [ ] **33. Tests automatiques** : les tests de déplacement, de collision et d'enchaînement lancés sans fenêtre à chaque commit (GitHub Actions).
 - [x] **34. Chaîne Blender vers Godot** : une seule commande qui exporte Woinux de Blender, le convertit en scène Godot et garde les retouches faites dans l'éditeur, au lieu de les écraser.
 - [x] **35. Éditeur de décor** : un petit outil dans l'éditeur Godot pour peindre arbres, rochers et fleurs directement sur le sol.
+
+# Nouvelles idées
+
+## Jouabilité
+
+- [ ] **36. Patauger et nager** : Woinux entre dans le ruisseau et la mare, avec éclaboussures, ronds dans l'eau et bruit de pas mouillés ; en ressortant, il s'ébroue tout seul.
+- [ ] **37. Bain de boue** : en vrai sanglier, il se roule dans la boue du chemin ; son pelage reste taché jusqu'à la prochaine pluie ou au prochain passage dans le ruisseau.
+- [ ] **38. Pousser et faire rouler** : pommes de pin, châtaignes et petits rochers qui roulent quand il les pousse (physique Godot), pour par exemple combler un gué.
+- [ ] **39. Glissades** : en hiver, glisser sur le ventre dans les pentes enneigées, comme un manchot, avec une vitesse qui dépend de la pente.
+- [ ] **40. Compagnon** : Tux suit Woinux s'il le salue, l'aide à chercher les truffes et rentre au village le soir.
+
+## Objectifs
+
+- [ ] **41. Carnet de nature** : chaque animal, fleur ou champignon photographié s'ajoute à un album à compléter, avec une courte fiche.
+- [ ] **42. Troc au village** : échanger glands, châtaignes et truffes contre de nouveaux chapeaux, des graines à planter ou des objets de décor.
+- [ ] **43. Cache-cache** : les écureuils se cachent derrière les arbres ; il faut les retrouver avant la fin du temps.
+- [ ] **44. Succès** : une liste de petits défis (tout ramasser, courir sous la pluie, dormir à la belle étoile…) visible dans le menu.
+- [ ] **45. Jardin** : planter les glands ramassés ; un chêne pousse au fil des jours de jeu, peint avec le même outil que le décor.
+
+## Monde
+
+- [ ] **46. Saisons** : printemps fleuri, été, automne aux feuilles rousses et hiver enneigé, qui se suivent au fil des jours de jeu ou selon la date réelle.
+- [ ] **47. Vie de la mare** : poissons qui fuient, nénuphars qui tanguent quand Woinux passe, libellules au-dessus de l'eau.
+- [ ] **48. Grotte** : sous les rochers des Ardennes, une grotte sombre à explorer, éclairée par les lucioles attrapées.
+- [ ] **49. Ciel animé** : arc-en-ciel après la pluie, étoiles filantes la nuit, nuages qui projettent leur ombre sur la clairière.
+
+## Son
+
+- [ ] **50. Pas selon le sol, suite** : terre du sentier, feuilles mortes, neige, flaques et cailloux, en reprenant le nœud `Joueur/Pas`.
+- [ ] **51. Voix de Woinux** : petits grognements selon l'humeur (content en trouvant une truffe, surpris par un oiseau, ronflements en dormant).
+
+## Personnage
+
+- [ ] **52. Expressions** : joie, surprise, fatigue ou bouderie par les sourcils, les paupières et les oreilles, mélangées aux animations.
+- [ ] **53. Pelage mouillé** : pelage plus sombre et brillant sous la pluie ou en sortant de l'eau, qui sèche peu à peu.
+- [ ] **54. Couleurs du pelage** : choisir dans la garde-robe une teinte de pelage, de groin ou de défenses.
+- [ ] **55. Réactions** : Woinux sursaute quand un oiseau s'envole, rit quand un papillon se pose sur son groin, frissonne sous la neige.
+
+## Interface
+
+- [ ] **56. Boussole et carte** : une petite boussole en haut de l'écran vers les lieux et les quêtes, et une carte de la forêt qui se dévoile en marchant.
+- [ ] **57. Touches dans le jeu** : changer les touches depuis le menu Réglages, sans passer par l'éditeur, en gardant les Contrôles du projet comme base.
+- [ ] **58. Accessibilité** : taille du texte, sous-titres des bruits importants, couleurs adaptées aux daltoniens pour les notes du Spectacle.
+- [ ] **59. Écran tactile** : un stick virtuel et des boutons à l'écran, pour jouer sur tablette avec la version web.
+
+## Technique
+
+- [ ] **60. Deux joueurs** : un deuxième Woinux (ou Tux) en écran partagé sur le même clavier ou à la manette.
+- [ ] **61. Mode photo avancé** : caméra libre, poses de Woinux, filtres et flou de profondeur avant la capture.
+- [ ] **62. Fantôme de la course** : rejouer le meilleur parcours de la course contre la montre sous la forme d'un Woinux transparent.
+- [ ] **63. Tenues ajoutées par les joueurs** : charger des tenues et chapeaux depuis un dossier `user://tenues`, en `.glb` ou en scène Godot.
