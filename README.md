@@ -78,11 +78,13 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | Q / D | tourner à gauche / à droite |
 | ← / → | faire tourner la caméra autour de Woinux |
 | ↑ / ↓ | monter / baisser la caméra |
+| clic droit maintenu + souris | tourner autour de Woinux, monter ou baisser la caméra |
+| molette | approcher / éloigner la caméra |
 | 1 à 4 | jouer un seul mouvement (Repos, Saluer, Marcher, Spectacle) |
 | 0 | ramener Woinux au centre et relancer l'enchaînement |
 | P | pause |
 
-Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `tourner_gauche`, `tourner_droite`, `camera_*`, `sauter`, `interagir`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief et bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux et ne passe pas sous les collines.
+Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `tourner_gauche`, `tourner_droite`, `camera_*` (dont `camera_souris`, `camera_approcher` et `camera_eloigner` pour la souris), `sauter`, `interagir`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief et bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux, ne passe pas sous les collines et se glisse devant un arbre qui le cacherait (les arbres sont sur la couche de collision 3 ; le réglage *camera_obstacles* du nœud `Scene` choisit les couches à éviter).
 
 **Tout se modifie dans l'éditeur Godot :**
 

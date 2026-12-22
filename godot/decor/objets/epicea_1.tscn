@@ -9,6 +9,7 @@ radius = 0.4
 mesh = ExtResource("1_xlrxo")
 
 [node name="Collision" type="StaticBody3D" parent="." unique_id=1867455047]
+collision_layer = 5
 
 [node name="Forme" type="CollisionShape3D" parent="Collision" unique_id=329825655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

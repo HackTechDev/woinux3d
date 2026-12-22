@@ -165,13 +165,15 @@ func _sphere(segments := 14, anneaux := 8) -> SphereMesh:
 
 
 ## Scene d'objet : maillage a la racine (pour sa nuance d'instance) et, s'il bloque Woinux, un corps statique.
-func _objet(nom: String, mesh: Mesh, forme: Shape3D = null, forme_xf := Transform3D.IDENTITY, enfants: Array = []) -> PackedScene:
+## couches : couches de collision ; les arbres sont aussi sur la couche 3, que la camera evite.
+func _objet(nom: String, mesh: Mesh, forme: Shape3D = null, forme_xf := Transform3D.IDENTITY, enfants: Array = [], couches := 1) -> PackedScene:
 	var o := MeshInstance3D.new()
 	o.name = nom
 	o.mesh = _sauver(mesh, "modeles/%s.res" % nom.to_snake_case())
 	if forme:
 		var corps := StaticBody3D.new()
 		corps.name = "Collision"
+		corps.collision_layer = couches
 		var cs := CollisionShape3D.new()
 		cs.name = "Forme"
 		cs.shape = forme
@@ -310,7 +312,7 @@ func _objets() -> Dictionary:
 			var rayon := h * (0.3 - 0.055 * e) * (1.0 + 0.08 * k)
 			etages.append([cone, _xf(Vector3(0, h * (0.36 + 0.17 * e), 0), Vector3(rayon, h * 0.32, rayon), e), vert.lightened(e * 0.04), 0.03])
 		_surface(m, etages, mat_feuillage)
-		o["epicea_%d" % (k + 1)] = _objet("Epicea%d" % (k + 1), m, _poteau_forme(0.4), Transform3D(Basis(), Vector3(0, 1, 0)))
+		o["epicea_%d" % (k + 1)] = _objet("Epicea%d" % (k + 1), m, _poteau_forme(0.4), Transform3D(Basis(), Vector3(0, 1, 0)), [], 5)
 	# feuillus : 5 m de haut
 	for k in 2:
 		var h := 5.0
@@ -323,7 +325,7 @@ func _objets() -> Dictionary:
 			var s := h * rng.randf_range(0.24, 0.33)
 			touffes.append([boule, _xf(Vector3(0, h * 0.78, 0) + d, Vector3(s, s * 0.85, s)), vert.lightened(rng.randf() * 0.12), 0.08])
 		_surface(m, touffes, mat_feuillage)
-		o["feuillu_%d" % (k + 1)] = _objet("Feuillu%d" % (k + 1), m, _poteau_forme(0.45), Transform3D(Basis(), Vector3(0, 1, 0)))
+		o["feuillu_%d" % (k + 1)] = _objet("Feuillu%d" % (k + 1), m, _poteau_forme(0.45), Transform3D(Basis(), Vector3(0, 1, 0)), [], 5)
 	# rochers : 1 m de large
 	var caillou := _sphere(12, 7)
 	for k in 3:

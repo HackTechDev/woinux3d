@@ -16,8 +16,9 @@ enum Saut { AUCUN, ELAN, VOL, RECEPTION }
 const ACTIONS_MOUVEMENTS := ["mouvement_1", "mouvement_2", "mouvement_3", "mouvement_4"]
 ## Libelles de l'aide, par action ; la touche est lue dans les Controles.
 const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "courir"],
-	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["interagir", "agir"],
-	["camera_gauche", ""], ["camera_droite", ""], ["camera_monter", ""], ["camera_baisser", "caméra"]]
+	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["interagir", "agir"]]
+const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_monter", ""], ["camera_baisser", ""],
+	["camera_souris", ""], ["camera_approcher", "caméra"]]
 
 @export_group("Animations")
 ## Animations jouees en boucle au lancement, dans l'ordre ; repeter un nom le rejoue.
@@ -73,6 +74,17 @@ const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "couri
 @export var camera_hauteur_max := 7.0
 ## Ecart minimal entre la camera et le sol, pour ne pas passer sous les collines.
 @export var camera_sol := 0.4
+## Souris, bouton camera_souris maintenu : degres par pixel en travers, unites par pixel en hauteur.
+@export var souris_rotation := 0.3
+@export var souris_montee := 0.012
+## Molette (camera_approcher, camera_eloigner) : pas, et distance au sol minimale et maximale.
+@export var zoom_pas := 0.6
+@export var camera_distance_min := 2.5
+@export var camera_distance_max := 18.0
+## Couches de collision qui cachent Woinux : la camera passe devant (les arbres sont sur la couche 3).
+@export_flags_3d_physics var camera_obstacles := 4
+## Ecart garde entre la camera et l'obstacle qui cachait Woinux.
+@export var camera_marge := 0.35
 ## Point vise sur Woinux, a mi-hauteur.
 @export var visee := Vector3(0, 1.0, 0)
 ## La camera rattrape sa place plus ou moins vite.
@@ -119,6 +131,10 @@ func _touche(action: String) -> String:
 	var e := InputMap.action_get_events(action)
 	if e.is_empty():
 		return "?"
+	var b := e[0] as InputEventMouseButton
+	if b:
+		return {MOUSE_BUTTON_LEFT: "clic", MOUSE_BUTTON_RIGHT: "clic droit", MOUSE_BUTTON_MIDDLE: "clic milieu",
+			MOUSE_BUTTON_WHEEL_UP: "molette", MOUSE_BUTTON_WHEEL_DOWN: "molette"}.get(b.button_index, b.as_text())
 	var k := e[0] as InputEventKey
 	if not k:
 		return e[0].as_text()
@@ -129,20 +145,24 @@ func _touche(action: String) -> String:
 	return noms.get(code, OS.get_keycode_string(code))
 
 
-func _aide() -> String:
-	# une action sans libelle partage celui de la suivante : « Q D tourner »
-	var l1 := ""
+## Une action sans libelle partage celui de la suivante : « Q D tourner ».
+func _ligne(actions: Array) -> String:
+	var l := ""
 	var touches := ""
-	for a in AIDE:
+	for a in actions:
 		touches += _touche(a[0]) + " "
 		if a[1] != "":
-			l1 += "%s%s   " % [touches, a[1]]
+			l += "%s%s   " % [touches, a[1]]
 			touches = ""
+	return l
+
+
+func _aide() -> String:
 	var l2 := ""
 	for i in mouvements.size():
 		l2 += "%s %s   " % [_touche(ACTIONS_MOUVEMENTS[i]), mouvements[i]]
-	l2 += "%s Tout   %s pause" % [_touche("enchainement"), _touche("pause")]
-	return l1.strip_edges() + "\n" + l2
+	l2 += "%s Tout   %s pause   " % [_touche("enchainement"), _touche("pause")]
+	return (_ligne(AIDE) + "\n" + l2 + _ligne(AIDE_CAMERA)).strip_edges()
 
 
 func _physics_process(delta: float) -> void:
@@ -300,7 +320,13 @@ func _camera(delta: float) -> void:
 	if impact:
 		cible.y = maxf(cible.y, impact.position.y + camera_sol)
 	camera.position = camera.position.lerp(cible, minf(1.0, camera_souplesse * delta))
-	camera.look_at(joueur.position + visee)
+	# un arbre cache Woinux : la camera passe devant, sans adoucir pour ne jamais montrer le tronc
+	var vise := joueur.position + visee
+	var vue := PhysicsRayQueryParameters3D.create(vise, camera.position, camera_obstacles, [joueur.get_rid()])
+	var obstacle := get_world_3d().direct_space_state.intersect_ray(vue)
+	if obstacle:
+		camera.position = obstacle.position + (vise - camera.position).normalized() * camera_marge
+	camera.look_at(vise)
 
 
 func _etape(i: int) -> void:
@@ -354,6 +380,8 @@ func _fini(nom: StringName) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
+	if _souris(event):
+		return
 	for i in mini(mouvements.size(), ACTIONS_MOUVEMENTS.size()):
 		if event.is_action_pressed(ACTIONS_MOUVEMENTS[i]):
 			_reprendre()
@@ -378,6 +406,28 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("pause"):
 		en_pause = not en_pause
 		son.stream_paused = en_pause
+
+
+## Camera a la souris : bouton camera_souris maintenu pour tourner autour de Woinux, molette pour zoomer.
+func _souris(event: InputEvent) -> bool:
+	if event.is_action("camera_souris"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if event.is_pressed() else Input.MOUSE_MODE_VISIBLE
+		return true
+	if event is InputEventMouseMotion and Input.is_action_pressed("camera_souris"):
+		camera_angle -= deg_to_rad(event.relative.x * souris_rotation)
+		camera_hauteur = clampf(camera_hauteur + event.relative.y * souris_montee, camera_hauteur_min, camera_hauteur_max)
+		return true
+	var zoom := 0.0
+	if event.is_action_pressed("camera_approcher"):
+		zoom = -1.0
+	elif event.is_action_pressed("camera_eloigner"):
+		zoom = 1.0
+	if zoom != 0.0:
+		var d := clampf(camera_distance + zoom * zoom_pas, camera_distance_min, camera_distance_max)
+		camera_hauteur *= d / camera_distance  # garde l'angle de vue
+		camera_distance = d
+		return true
+	return false
 
 
 func _reprendre() -> void:
