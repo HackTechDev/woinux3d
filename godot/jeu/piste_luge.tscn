@@ -1,0 +1,167 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/piste_luge.gd" id="1_piste"]
+[ext_resource type="Script" path="res://jeu/course.gd" id="2_course"]
+[ext_resource type="PackedScene" path="res://jeu/objets/fanion.tscn" id="3_fanion"]
+[ext_resource type="Script" path="res://jeu/fanion.gd" id="4_fanion_script"]
+[ext_resource type="Script" path="res://jeu/fantome.gd" id="5_fantome"]
+[ext_resource type="Script" path="res://interaction.gd" id="6_interaction"]
+[ext_resource type="Script" path="res://jeu/grimpable.gd" id="7_grimpable"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_butte"]
+albedo_color = Color(0.33, 0.5, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="PrismMesh" id="Mesh_pente"]
+material = SubResource("Mat_butte")
+left_to_right = 0.0
+size = Vector3(16, 5.6, 4)
+
+[sub_resource type="ConvexPolygonShape3D" id="Forme_pente"]
+points = PackedVector3Array(-8, -2.8, -2, -8, -2.8, 2, 8, -2.8, -2, 8, -2.8, 2, -8, 2.8, -2, -8, 2.8, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_plateforme"]
+material = SubResource("Mat_butte")
+size = Vector3(2.5, 3.2, 4)
+
+[sub_resource type="BoxShape3D" id="Forme_plateforme"]
+size = Vector3(2.5, 3.2, 4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_bois"]
+albedo_color = Color(0.45, 0.3, 0.16, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_rambarde"]
+material = SubResource("Mat_bois")
+size = Vector3(2.5, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_piquet"]
+material = SubResource("Mat_bois")
+size = Vector3(0.08, 0.7, 0.08)
+
+[sub_resource type="CylinderShape3D" id="Forme_depart"]
+height = 2.0
+radius = 1.3
+
+[sub_resource type="CylinderShape3D" id="Forme_prise"]
+height = 2.0
+radius = 1.0
+
+[node name="PisteLuge" type="Node3D"]
+script = ExtResource("1_piste")
+materiau = SubResource("Mat_butte")
+
+[node name="Pente" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 3.4, 0)
+mesh = SubResource("Mesh_pente")
+
+[node name="CollisionPente" type="StaticBody3D" parent="Pente"]
+collision_layer = 3
+
+[node name="Forme" type="CollisionShape3D" parent="Pente/CollisionPente"]
+shape = SubResource("Forme_pente")
+
+[node name="Plateforme" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 4.6, 0)
+mesh = SubResource("Mesh_plateforme")
+
+[node name="CollisionPlateforme" type="StaticBody3D" parent="Plateforme"]
+collision_layer = 3
+
+[node name="Forme" type="CollisionShape3D" parent="Plateforme/CollisionPlateforme"]
+shape = SubResource("Forme_plateforme")
+
+[node name="RambardeG" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 6.8, -1.9)
+mesh = SubResource("Mesh_rambarde")
+
+[node name="RambardeD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 6.8, 1.9)
+mesh = SubResource("Mesh_rambarde")
+
+[node name="Piquet1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 6.55, -1.9)
+mesh = SubResource("Mesh_piquet")
+
+[node name="Piquet2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9, 6.55, -1.9)
+mesh = SubResource("Mesh_piquet")
+
+[node name="Piquet3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 6.55, 1.9)
+mesh = SubResource("Mesh_piquet")
+
+[node name="Piquet4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9, 6.55, 1.9)
+mesh = SubResource("Mesh_piquet")
+
+[node name="Depart" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 6.2, 0)
+collision_layer = 0
+monitorable = false
+script = ExtResource("6_interaction")
+animation = "Assis"
+invite = "descendre en luge"
+
+[node name="Portee" type="CollisionShape3D" parent="Depart"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1, 0)
+shape = SubResource("Forme_depart")
+
+[node name="Prise" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3, 3.8, 0)
+collision_layer = 0
+monitorable = false
+script = ExtResource("7_grimpable")
+sommet = NodePath("../Sommet")
+animation = "Repos"
+invite = "grimper en haut de la piste"
+
+[node name="Portee" type="CollisionShape3D" parent="Prise"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1, 0)
+shape = SubResource("Forme_prise")
+
+[node name="Sommet" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 6.22, 0)
+
+[node name="Course" type="Node3D" parent="."]
+script = ExtResource("2_course")
+affichage = NodePath("../../Interface/Luge")
+titre = "Luge"
+record = "luge"
+saison = 3
+saisons = NodePath("../../Saisons")
+
+[node name="Fanion1" type="Area3D" parent="Course" instance=ExtResource("3_fanion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 5.85, 0)
+collision_layer = 0
+monitorable = false
+script = ExtResource("4_fanion_script")
+
+[node name="Fanion2" type="Area3D" parent="Course" instance=ExtResource("3_fanion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 4.1, 1.0)
+collision_layer = 0
+monitorable = false
+script = ExtResource("4_fanion_script")
+
+[node name="Fanion3" type="Area3D" parent="Course" instance=ExtResource("3_fanion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2.6, -1.0)
+collision_layer = 0
+monitorable = false
+script = ExtResource("4_fanion_script")
+
+[node name="Fanion4" type="Area3D" parent="Course" instance=ExtResource("3_fanion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1.13, 1.5)
+collision_layer = 0
+monitorable = false
+script = ExtResource("4_fanion_script")
+
+[node name="Fanion5" type="Area3D" parent="Course" instance=ExtResource("3_fanion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 1.1, 0)
+collision_layer = 0
+monitorable = false
+script = ExtResource("4_fanion_script")
+
+[node name="Fantome" type="Node3D" parent="Course"]
+script = ExtResource("5_fantome")
+fichier = "user://fantome_luge.cfg"
+main = NodePath("../../..")

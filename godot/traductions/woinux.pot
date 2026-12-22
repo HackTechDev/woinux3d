@@ -384,6 +384,18 @@ msgstr ""
 msgid "grimper sur le rocher"
 msgstr ""
 
+#: jeu/piste_luge.tscn:104
+msgid "descendre en luge"
+msgstr ""
+
+#: jeu/piste_luge.tscn:117
+msgid "grimper en haut de la piste"
+msgstr ""
+
+#: jeu/piste_luge.tscn:129
+msgid "Luge"
+msgstr ""
+
 #: jeu/quetes.tscn:26
 msgid "la casquette Arch Linux"
 msgstr ""
@@ -404,51 +416,51 @@ msgstr ""
 msgid "le casque nain NetHack"
 msgstr ""
 
-#: main.tscn:383
+#: main.tscn:401
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:701
+#: main.tscn:750
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:719
+#: main.tscn:768
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:724
+#: main.tscn:773
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:729
+#: main.tscn:778
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:734
+#: main.tscn:783
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:899
+#: main.tscn:951
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:916
+#: main.tscn:968
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:923
+#: main.tscn:975
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:939 main.gd:65
+#: main.tscn:991 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:955
+#: main.tscn:1007
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:969
+#: main.tscn:1021
 msgid "Forces"
 msgstr ""
 
@@ -668,39 +680,43 @@ msgstr ""
 msgid "Construire : %s   %s poser   %s suivant   %s ranger   Échap finir"
 msgstr ""
 
-#: jeu/course.gd:22
+#: jeu/course.gd:11
+msgid "Course"
+msgstr ""
+
+#: jeu/course.gd:30
 msgid "Départ"
 msgstr ""
 
-#: jeu/course.gd:26
+#: jeu/course.gd:34
 msgid "Arrivée"
 msgstr ""
 
-#: jeu/course.gd:51
+#: jeu/course.gd:74
 msgid "Partez ! Fanion suivant : 2"
 msgstr ""
 
-#: jeu/course.gd:54
+#: jeu/course.gd:77
 msgid "Le fantôme du record court avec toi !"
 msgstr ""
 
-#: jeu/course.gd:73
+#: jeu/course.gd:96
 msgid "Nouveau record : %s !"
 msgstr ""
 
-#: jeu/course.gd:75
+#: jeu/course.gd:98
 msgid "Arrivée en %s (record %s)"
 msgstr ""
 
-#: jeu/course.gd:84
-msgid "Course %s"
+#: jeu/course.gd:110
+msgid "%s : au fanion Départ"
 msgstr ""
 
-#: jeu/course.gd:84
-msgid "Course : au fanion Départ"
+#: jeu/course.gd:110
+msgid "%s %s"
 msgstr ""
 
-#: jeu/course.gd:86
+#: jeu/course.gd:112
 msgid "   record %s"
 msgstr ""
 
@@ -1092,6 +1108,10 @@ msgstr ""
 msgid "le t-shirt Arch Linux"
 msgstr ""
 
+#: jeu/piste_luge.gd:31
+msgid "La piste de luge attend la neige de l'hiver."
+msgstr ""
+
 #: jeu/quetes.gd:22
 msgid "Woinux a trouvé %s (%d/%d)"
 msgstr ""
@@ -1364,19 +1384,19 @@ msgstr ""
 msgid "%s Tout   %s pause   "
 msgstr ""
 
-#: main.gd:247
+#: main.gd:248
 msgid "%s : %s"
 msgstr ""
 
-#: main.gd:547
+#: main.gd:548
 msgid "Woinux : %s   (%d/%d)"
 msgstr ""
 
-#: main.gd:549 main.gd:551
+#: main.gd:550 main.gd:552
 msgid "Woinux : %s"
 msgstr ""
 
-#: main.gd:551
+#: main.gd:552
 msgid "Reculer"
 msgstr ""
 

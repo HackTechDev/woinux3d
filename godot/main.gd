@@ -236,6 +236,7 @@ func _aide() -> String:
 func _physics_process(delta: float) -> void:
 	RenderingServer.global_shader_parameter_set("joueur", joueur.global_position)
 	if pilote:
+		invite.text = ""
 		pilote.piloter(delta)
 		_camera(delta)
 		return

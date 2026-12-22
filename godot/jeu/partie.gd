@@ -46,8 +46,8 @@ var endurance := 1.0
 ## Chasse au tresor (jeu/chasse_tresor.gd) : morceaux trouves (-1 : pas commencee).
 var tresor := -1
 ## Records, gardes d'une partie a l'autre dans user://records.cfg : temps de la course aux fanions
-## (en secondes, le plus petit gagne), points du Spectacle en rythme (le plus grand gagne). 0 : aucun.
-var records := {"course": 0.0, "rythme": 0.0, "cache_cache": 0.0}
+## et de la course de luge (en secondes, le plus petit gagne), points du Spectacle en rythme (le plus grand gagne). 0 : aucun.
+var records := {"course": 0.0, "rythme": 0.0, "cache_cache": 0.0, "luge": 0.0}
 const RECORDS := "user://records.cfg"
 
 
