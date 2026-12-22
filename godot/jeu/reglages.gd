@@ -7,20 +7,24 @@ signal change
 
 @export var fichier := "user://reglages.cfg"
 @export_range(0.0, 1.0, 0.05) var volume := 0.8
+## Qualite de l'image ; a la premiere partie, Moyenne sur un processeur graphique integre.
 @export_enum("Basse", "Moyenne", "Haute") var qualite := 2
+@export_enum("Basse", "Moyenne", "Haute") var qualite_integre := 1
 @export_range(0.25, 3.0, 0.05) var sensibilite := 1.0
 @export var plein_ecran := false
 
 @export_group("Qualite")
 ## Par niveau de qualite (Basse, Moyenne, Haute) : anticrenelage (0 sans, 1 2x, 2 4x)...
-@export var msaa := PackedInt32Array([0, 1, 2])
+@export var msaa := PackedInt32Array([0, 0, 1])
 ## ... echelle du rendu 3D...
 @export var echelle := PackedFloat32Array([0.7, 0.85, 1.0])
 ## ... part des touffes d'herbe et des fleurs dessinees...
 @export var densite_herbe := PackedFloat32Array([0.35, 0.7, 1.0])
 ## ... ombres et halo lumineux.
 @export var ombres := [false, true, true]
-@export var halo := [false, true, true]
+## ... decoupage de l'ombre du soleil (2 ou 4 cascades : 4 plus net de pres, plus couteux)...
+@export var cascades := PackedInt32Array([2, 2, 4])
+@export var halo := [false, false, true]
 @export var lumieres_ombre: Array[NodePath] = [^"../Cle", ^"../Lune"]
 @export var vegetation: Array[NodePath] = [^"../Clairiere/Herbe", ^"../Clairiere/Fleurs"]
 @export var environnement: NodePath = ^"../WorldEnvironment"
@@ -40,6 +44,8 @@ func _ready() -> void:
 func charger() -> void:
 	var c := ConfigFile.new()
 	if c.load(fichier) != OK:
+		if RenderingServer.get_video_adapter_type() == RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:
+			qualite = qualite_integre
 		return
 	volume = c.get_value("son", "volume", volume)
 	qualite = c.get_value("image", "qualite", qualite)
@@ -78,6 +84,8 @@ func appliquer() -> void:
 		var n := get_node_or_null(l) as Light3D
 		if n:
 			n.shadow_enabled = ombres[q]
+			if n is DirectionalLight3D:
+				n.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if cascades[q] >= 4 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	var c := get_node_or_null(ciel)
 	if c and "ombres" in c:
 		c.ombres = ombres[q]

@@ -10,6 +10,8 @@ radius = 0.6
 radius = 1.35
 
 [node name="Souche" type="MeshInstance3D" unique_id=109338433]
+visibility_range_end = 45.0
+visibility_range_end_margin = 3.0
 mesh = ExtResource("1_g2ij8")
 
 [node name="Collision" type="StaticBody3D" parent="." unique_id=535528960]

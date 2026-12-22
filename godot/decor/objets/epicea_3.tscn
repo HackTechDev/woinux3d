@@ -1,11 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="ArrayMesh" path="res://decor/modeles/epicea_3.res" id="1_lgo1r"]
+[ext_resource type="ArrayMesh" path="res://decor/modeles/epicea_3_lointain.res" id="2_4rmki"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_4rmki"]
 radius = 0.4
 
 [node name="Epicea3" type="MeshInstance3D" unique_id=1918584951]
+visibility_range_end = 30.0
+visibility_range_end_margin = 3.0
 mesh = ExtResource("1_lgo1r")
 
 [node name="Collision" type="StaticBody3D" parent="." unique_id=1566300702]
@@ -14,3 +17,10 @@ collision_layer = 5
 [node name="Forme" type="CollisionShape3D" parent="Collision" unique_id=2103582478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_4rmki")
+
+[node name="Lointain" type="MeshInstance3D" parent="." unique_id=1425749613]
+visibility_range_begin = 30.0
+visibility_range_begin_margin = 3.0
+visibility_range_end = 85.0
+visibility_range_end_margin = 3.0
+mesh = ExtResource("2_4rmki")

@@ -10,6 +10,8 @@ radius = 0.2
 radius = 1.4
 
 [node name="Panneau" type="MeshInstance3D" unique_id=1749760154]
+visibility_range_end = 45.0
+visibility_range_end_margin = 3.0
 mesh = ExtResource("1_45ws0")
 
 [node name="Collision" type="StaticBody3D" parent="." unique_id=874316418]

@@ -11,6 +11,9 @@ global uniform vec3 joueur;
 // Rayon autour de Woinux ou l'herbe se couche, et de combien elle s'ecarte (en metres).
 uniform float rayon_pas = 0.75;
 uniform float ecart = 0.35;
+// Au loin, les touffes rapetissent puis disparaissent (moins de pixels a dessiner) : debut et fin, en metres.
+uniform float fondu_debut = 20.0;
+uniform float fondu_fin = 30.0;
 
 // Les couleurs des sommets et des copies sont donnees en sRGB, comme dans un selecteur de couleur.
 vec3 lineaire(vec3 c) {
@@ -30,6 +33,7 @@ void vertex() {
 	vec3 pousse = vec3(normalize(d + vec2(0.001)).x, 0.0, normalize(d + vec2(0.001)).y) * ecart * k;
 	VERTEX += inverse(mat3(MODEL_MATRIX)) * pousse * h;
 	VERTEX.y *= 1.0 - 0.6 * k;
+	VERTEX *= 1.0 - smoothstep(fondu_debut, fondu_fin, distance(pied, CAMERA_POSITION_WORLD));
 	NORMAL = vec3(0.0, 1.0, 0.0);
 }
 

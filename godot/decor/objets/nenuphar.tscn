@@ -3,4 +3,6 @@
 [ext_resource type="ArrayMesh" path="res://decor/modeles/nenuphar.res" id="1_y82w5"]
 
 [node name="Nenuphar" type="MeshInstance3D" unique_id=293535046]
+visibility_range_end = 30.0
+visibility_range_end_margin = 3.0
 mesh = ExtResource("1_y82w5")

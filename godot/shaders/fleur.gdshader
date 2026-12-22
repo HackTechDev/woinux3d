@@ -9,6 +9,9 @@ global uniform vec3 joueur;
 // Rayon autour de Woinux ou les fleurs s'ecartent, et de combien (en metres).
 uniform float rayon_pas = 0.8;
 uniform float ecart = 0.3;
+// Au loin, les fleurs rapetissent puis disparaissent : debut et fin, en metres.
+uniform float fondu_debut = 22.0;
+uniform float fondu_fin = 32.0;
 
 varying float h;
 
@@ -26,6 +29,7 @@ void vertex() {
 	vec2 n = normalize(d + vec2(0.001));
 	VERTEX += inverse(mat3(MODEL_MATRIX)) * vec3(n.x, 0.0, n.y) * ecart * k * h * h;
 	VERTEX.y *= 1.0 - 0.35 * k * h;
+	VERTEX *= 1.0 - smoothstep(fondu_debut, fondu_fin, distance(pied, CAMERA_POSITION_WORLD));
 }
 
 void fragment() {
