@@ -163,6 +163,17 @@ BLENDER=/chemin/vers/blender GODOT=/chemin/vers/godot scripts/vers_godot.sh --fo
 
 L'enchaînement et les commandes sont dans [`godot/main.gd`](godot/main.gd). Sur un processeur graphique intégré (Intel HD 630), la scène tourne à environ 30 images/s en 960 × 720.
 
+#### Exporter le jeu
+
+Deux scripts exportent le jeu, avec les préréglages « Linux » et « Web » de [`godot/export_presets.cfg`](godot/export_presets.cfg), qu'on retrouve dans l'éditeur (*Projet > Exporter*). Il faut les modèles d'export de la même version de Godot (*Éditeur > Gérer les modèles d'export*). Les fichiers vont dans `export/`, ignoré par git, et le journal de chaque export dans `export.log`.
+
+```sh
+GODOT=/chemin/vers/godot scripts/exporter_linux.sh            # export/linux/woinux.x86_64, un seul exécutable
+GODOT=/chemin/vers/godot scripts/exporter_web.sh --servir     # export/web/index.html, puis http://localhost:8060/
+```
+
+Les deux scripts acceptent un autre dossier de sortie, et `--debug` pour une version de débogage. La version web n'utilise pas de fils d'exécution : elle tourne sur n'importe quel hébergement statique, sans en-têtes particuliers. Elle s'affiche avec le rendu Compatibilité (WebGL 2), un peu moins riche que celui du bureau. En WebGL, les nuances propres à chaque objet du décor sont limitées à 4096 : au-delà, certains objets gardent leur teinte de base. La page doit être servie par un serveur web : ouvrir `index.html` directement depuis le disque ne marche pas.
+
 ### Poses et accessoires
 
 Dans `woinux2_poses.blend`, les images 1, 2 et 3 de la frise correspondent aux trois poses, et chaque accessoire a sa collection.
