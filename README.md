@@ -2,6 +2,8 @@
 
 Woinux est une mascotte mi-manchot, mi-sanglier : la silhouette de Tux, avec un groin, des défenses, des sabots fendus et une queue en bataille.
 
+**Jouer** : [dans le navigateur](https://hacktechdev.github.io/woinux3d/) · [télécharger pour Linux ou Windows](https://github.com/HackTechDev/woinux3d/releases/latest) (une promenade en forêt avec Woinux, voir [Godot](#godot)).
+
 | Dessin d'origine | Modèle 3D |
 |:---:|:---:|
 | <img src="woinux2.svg" width="380" alt="Dessin vectoriel de Woinux, vu de face"> | <img src="images/woinux_3d.png" width="380" alt="Modèle 3D de Woinux, vu de trois quarts"> |
@@ -183,14 +185,20 @@ L'enchaînement et les commandes sont dans [`godot/main.gd`](godot/main.gd). Sur
 
 #### Exporter le jeu
 
-Deux scripts exportent le jeu, avec les préréglages « Linux » et « Web » de [`godot/export_presets.cfg`](godot/export_presets.cfg), qu'on retrouve dans l'éditeur (*Projet > Exporter*). Il faut les modèles d'export de la même version de Godot (*Éditeur > Gérer les modèles d'export*). Les fichiers vont dans `export/`, ignoré par git, et le journal de chaque export dans `export.log`.
+Trois scripts exportent le jeu, avec les préréglages « Linux », « Windows » et « Web » de [`godot/export_presets.cfg`](godot/export_presets.cfg), qu'on retrouve dans l'éditeur (*Projet > Exporter*). Il faut les modèles d'export de la même version de Godot (*Éditeur > Gérer les modèles d'export*). Les fichiers vont dans `export/`, ignoré par git, et le journal de chaque export dans `export.log`.
 
 ```sh
 GODOT=/chemin/vers/godot scripts/exporter_linux.sh            # export/linux/woinux.x86_64, un seul exécutable
+GODOT=/chemin/vers/godot scripts/exporter_windows.sh          # export/windows/woinux.exe, un seul exécutable
 GODOT=/chemin/vers/godot scripts/exporter_web.sh --servir     # export/web/index.html, puis http://localhost:8060/
 ```
 
-Les deux scripts acceptent un autre dossier de sortie, et `--debug` pour une version de débogage. La version web n'utilise pas de fils d'exécution : elle tourne sur n'importe quel hébergement statique, sans en-têtes particuliers. Elle s'affiche avec le rendu Compatibilité (WebGL 2), un peu moins riche que celui du bureau. En WebGL, les nuances propres à chaque objet du décor sont limitées à 4096 : au-delà, certains objets gardent leur teinte de base. La page doit être servie par un serveur web : ouvrir `index.html` directement depuis le disque ne marche pas.
+Les scripts acceptent un autre dossier de sortie, et `--debug` pour une version de débogage. La version web n'utilise pas de fils d'exécution : elle tourne sur n'importe quel hébergement statique, sans en-têtes particuliers. Elle s'affiche avec le rendu Compatibilité (WebGL 2), un peu moins riche que celui du bureau. En WebGL, les nuances propres à chaque objet du décor sont limitées à 4096 : au-delà, certains objets gardent leur teinte de base. La page doit être servie par un serveur web : ouvrir `index.html` directement depuis le disque ne marche pas.
+
+Le workflow GitHub [`.github/workflows/export.yml`](.github/workflows/export.yml) fait les trois exports à chaque étiquette `v*` (par exemple `git tag v1.0 && git push origin v1.0`) ou à la main (onglet *Actions*, *Export*, *Run workflow*). Il joint `woinux-linux.zip`, `woinux-windows.zip` et `woinux-web.zip` à une [version GitHub](https://github.com/HackTechDev/woinux3d/releases), publie la version web sur [GitHub Pages](https://hacktechdev.github.io/woinux3d/) et, si on lui en donne l'accès, l'envoie sur itch.io. Pour cela, une fois pour toutes, dans les réglages du dépôt sur GitHub :
+
+- *Settings > Pages > Source* : **GitHub Actions** (pour la version web) ;
+- pour itch.io : créer le projet sur itch.io, puis dans *Settings > Secrets and variables > Actions*, le secret `BUTLER_API_KEY` (clé d'API itch.io, *Settings > API keys* sur itch.io) et la variable `ITCH_PROJECT` (`utilisateur/woinux`). Les canaux envoyés sont `linux`, `windows` et `html5`.
 
 #### Tests automatiques
 
