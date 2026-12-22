@@ -32,7 +32,7 @@ func _enter_tree() -> void:
 	p.chapeau = c.get_value("partie", "chapeau", p.chapeau)
 	p.lucioles = c.get_value("partie", "lucioles", p.lucioles)
 	p.heure = c.get_value("monde", "heure", p.heure)
-	for k in ["position", "lacet", "temps", "allure"]:
+	for k in ["position", "lacet", "temps", "vitesse"]:
 		if c.has_section_key("monde", k):
 			_monde[k] = c.get_value("monde", k)
 	chargee = true
@@ -59,8 +59,8 @@ func _restaurer() -> void:
 		j.position = _monde["position"]
 		j.rotation.y = _monde.get("lacet", 0.0)
 	var s := get_node_or_null(main)
-	if s and _monde.has("allure") and "rang_allure" in s:
-		s.rang_allure = _monde["allure"]
+	if s and _monde.has("vitesse") and s.has_method("regler_vitesse"):
+		s.regler_vitesse(_monde["vitesse"])
 	var m := get_node_or_null(meteo)
 	if m and _monde.has("temps") and m.has_method("_changer"):
 		m._changer(_monde["temps"], false)
@@ -87,8 +87,8 @@ func enregistrer() -> void:
 	if m and "temps" in m:
 		c.set_value("monde", "temps", m.temps)
 	var s := get_node_or_null(main)
-	if s and "rang_allure" in s:
-		c.set_value("monde", "allure", s.rang_allure)
+	if s and "vitesse" in s:
+		c.set_value("monde", "vitesse", s.vitesse)
 	c.save(fichier)
 	_chrono = 0.0
 	_attente = -1.0

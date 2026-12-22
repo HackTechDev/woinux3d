@@ -55,13 +55,17 @@ const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_mon
 
 @export_group("Woinux")
 ## Allures de marche, de la plus lente a la plus rapide, en unites par seconde ; les actions
-## vitesse_moins et vitesse_plus passent de l'une a l'autre. L'animation de marche est acceleree
+## vitesse_moins et vitesse_plus passent de l'une a l'autre, et le curseur Interface/Vitesse regle
+## la vitesse librement entre la premiere et la derniere. L'animation de marche est acceleree
 ## d'autant, pour que les pieds ne glissent pas.
 @export var allures := PackedFloat32Array([0.6, 0.9, 1.25, 1.6])
-## Nom de chaque allure, annonce quand on en change.
-@export var noms_allures := PackedStringArray(["Allure lente", "Allure normale", "Allure rapide", "Allure très rapide"])
+## Nom de chaque allure, annonce quand on en change et affiche sous le curseur de vitesse.
+@export var noms_allures := PackedStringArray(["Tortue", "Hérisson", "Sanglier", "Lièvre"])
 ## Allure d'une nouvelle partie (rang dans « allures », 0 pour la premiere).
 @export var allure_depart := 1
+
+## Emis quand la vitesse de marche change (touches, curseur ou sauvegarde).
+signal vitesse_changee(v: float)
 ## A reculons, il marche plus lentement.
 @export var vitesse_recul := 0.55
 ## Vitesse a laquelle l'animation de marche, jouee normalement, avance sans glisser :
@@ -152,13 +156,8 @@ var en_pause := false
 var saut := Saut.AUCUN
 var chrono_saut := 0.0
 var allure := 0.0  # vitesse au sol actuelle, qui suit la vitesse voulue en douceur
-## Rang de l'allure de marche choisie dans « allures » (enregistre avec la partie).
-var rang_allure := -1:
-	set(r):
-		rang_allure = clampi(r, 0, maxi(allures.size() - 1, 0))
-		vitesse = allures[rang_allure] if allures.size() else 0.9
-## Vitesse de marche de l'allure choisie.
-var vitesse := 0.9
+## Vitesse de marche choisie, entre la premiere et la derniere des « allures » (enregistree avec la partie).
+var vitesse := -1.0
 var zone: Interaction = null  # ce que Woinux est en train de faire (renifler, lire...)
 var place_debout := Vector3.ZERO  # ou il se tenait avant de s'asseoir
 var pente := 0.0  # montee par unite de distance, droit devant Woinux (negative en descente)
@@ -173,8 +172,8 @@ var commandes_bloquees := false
 
 
 func _ready() -> void:
-	if rang_allure < 0:  # sinon deja reprise de la sauvegarde
-		rang_allure = allure_depart
+	if vitesse < 0.0:  # sinon deja reprise de la sauvegarde
+		regler_vitesse(allures[clampi(allure_depart, 0, allures.size() - 1)] if allures.size() else 0.9)
 	anim.fini.connect(_fini)
 	if aide_automatique:
 		aide.text = _aide()
@@ -204,9 +203,9 @@ func _ligne(actions: Array) -> String:
 	var l := ""
 	var touches := ""
 	for a in actions:
-		touches += _touche(a[0]) + " "
+		touches += _touche(a[0]) + "\u00a0"  # insecable : une touche reste avec son action
 		if a[1] != "":
-			l += "%s%s   " % [touches, a[1]]
+			l += "%s%s   " % [touches, a[1].replace(" ", "\u00a0")]
 			touches = ""
 	return l
 
@@ -214,7 +213,7 @@ func _ligne(actions: Array) -> String:
 func _aide() -> String:
 	var l2 := ""
 	for i in mouvements.size():
-		l2 += "%s %s   " % [_touche(ACTIONS_MOUVEMENTS[i]), mouvements[i]]
+		l2 += "%s\u00a0%s   " % [_touche(ACTIONS_MOUVEMENTS[i]), mouvements[i]]
 	l2 += "%s Tout   %s pause   " % [_touche("enchainement"), _touche("pause")]
 	return (_ligne(AIDE) + "\n" + l2 + _ligne(AIDE_CAMERA)).strip_edges()
 
@@ -417,13 +416,41 @@ func _commencer_saut() -> void:
 
 ## Passe a l'allure de marche plus rapide (1) ou plus lente (-1), et l'annonce.
 func changer_allure(sens_allure: int) -> void:
-	var r := rang_allure
-	rang_allure += sens_allure
-	if rang_allure != r:
-		var p := get_tree().root.get_node("Partie")
-		if rang_allure < noms_allures.size():
-			p.annoncer(noms_allures[rang_allure])
-		p.change.emit()  # pour que la sauvegarde la garde
+	# l'allure suivante au-dessus (ou au-dessous) de la vitesse actuelle, qui peut etre entre deux
+	var r := -1
+	for i in allures.size():
+		if (sens_allure > 0 and allures[i] > vitesse + 0.01) or (sens_allure < 0 and allures[i] < vitesse - 0.01):
+			if r < 0 or sens_allure < 0:
+				r = i
+			if sens_allure > 0:
+				break
+	if r < 0:
+		return
+	regler_vitesse(allures[r])
+	if r < noms_allures.size():
+		get_tree().root.get_node("Partie").annoncer(noms_allures[r])
+
+
+## Nom de l'allure la plus proche de la vitesse v.
+func nom_vitesse(v: float) -> String:
+	var r := -1
+	for i in mini(allures.size(), noms_allures.size()):
+		if r < 0 or absf(allures[i] - v) < absf(allures[r] - v):
+			r = i
+	return noms_allures[r] if r >= 0 else ""
+
+
+## Fixe la vitesse de marche, bornee par la premiere et la derniere des « allures ».
+func regler_vitesse(v: float) -> void:
+	if allures.size():
+		v = clampf(v, allures[0], allures[allures.size() - 1])
+	if is_equal_approx(v, vitesse):
+		return
+	var avant := vitesse
+	vitesse = v
+	vitesse_changee.emit(v)
+	if avant >= 0.0 and is_inside_tree():
+		get_tree().root.get_node("Partie").change.emit()  # pour que la sauvegarde la garde
 
 
 ## Cadence des pas et inclinaison du corps, d'apres l'allure.
