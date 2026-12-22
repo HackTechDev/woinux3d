@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Espece" format=3]
+
+[ext_resource type="Script" path="res://jeu/espece.gd" id="1_espece"]
+
+[resource]
+script = ExtResource("1_espece")
+nom = "Poisson rouge"
+prefixe = "Poisson"
+fiche = "Il nage sous les nénuphars et file au fond dès qu'une ombre approche. De temps en temps, il saute gober un insecte."

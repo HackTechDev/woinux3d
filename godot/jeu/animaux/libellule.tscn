@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/libellule.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="bleu"]
+albedo_color = Color(0.1, 0.45, 0.85, 1)
+metallic = 0.4
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="aile"]
+transparency = 1
+albedo_color = Color(0.85, 0.95, 1, 0.45)
+roughness = 0.2
+cull_mode = 2
+
+[sub_resource type="CapsuleMesh" id="abdomen"]
+radius = 0.008
+height = 0.13
+radial_segments = 8
+rings = 3
+material = SubResource("bleu")
+
+[sub_resource type="SphereMesh" id="tete"]
+radius = 0.014
+height = 0.024
+radial_segments = 10
+rings = 5
+material = SubResource("bleu")
+
+[sub_resource type="BoxMesh" id="aile_m"]
+size = Vector3(0.07, 0.002, 0.016)
+material = SubResource("aile")
+
+[node name="Libellule" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Abdomen" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.03)
+mesh = SubResource("abdomen")
+
+[node name="Tete" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04)
+mesh = SubResource("tete")
+
+[node name="AileAvG" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.006, 0.02)
+
+[node name="Aile" type="MeshInstance3D" parent="AileAvG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.035, 0, 0)
+mesh = SubResource("aile_m")
+
+[node name="AileArG" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.006, 0.0)
+
+[node name="Aile" type="MeshInstance3D" parent="AileArG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.035, 0, 0)
+mesh = SubResource("aile_m")
+
+[node name="AileAvD" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 0.006, 0.02)
+
+[node name="Aile" type="MeshInstance3D" parent="AileAvD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035, 0, 0)
+mesh = SubResource("aile_m")
+
+[node name="AileArD" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 0.006, 0.0)
+
+[node name="Aile" type="MeshInstance3D" parent="AileArD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035, 0, 0)
+mesh = SubResource("aile_m")

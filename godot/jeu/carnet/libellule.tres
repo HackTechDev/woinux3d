@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Espece" format=3]
+
+[ext_resource type="Script" path="res://jeu/espece.gd" id="1_espece"]
+
+[resource]
+script = ExtResource("1_espece")
+nom = "Libellule"
+prefixe = "Libellule"
+fiche = "Elle fait du sur-place au-dessus de la mare, puis file d'un coup. Ses quatre ailes battent trop vite pour qu'on les voie."

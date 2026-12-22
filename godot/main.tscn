@@ -59,6 +59,10 @@
 [ext_resource type="Script" path="res://jeu/succes.gd" id="54_succes"]
 [ext_resource type="Script" path="res://jeu/jardin.gd" id="56_jardin"]
 [ext_resource type="Script" path="res://jeu/saisons.gd" id="57_saisons"]
+[ext_resource type="PackedScene" path="res://jeu/animaux/poisson.tscn" id="58_poisson"]
+[ext_resource type="PackedScene" path="res://jeu/animaux/libellule.tscn" id="59_libellule"]
+[ext_resource type="Resource" path="res://jeu/carnet/poisson.tres" id="e_poisson"]
+[ext_resource type="Resource" path="res://jeu/carnet/libellule.tres" id="e_libellule"]
 [ext_resource type="Script" path="res://jeu/succes_def.gd" id="55_succes_def"]
 [ext_resource type="Resource" path="res://jeu/succes/cueilleur.tres" id="s_cueilleur"]
 [ext_resource type="Resource" path="res://jeu/succes/trufficulteur.tres" id="s_trufficulteur"]
@@ -294,6 +298,24 @@ invite = "jouer à cache-cache avec l'écureuil"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_cache_cache")
 
+[node name="VieMare" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.13, -3.5)
+
+[node name="Poisson1" parent="VieMare" instance=ExtResource("58_poisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 0.2)
+
+[node name="Poisson2" parent="VieMare" instance=ExtResource("58_poisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, -0.3)
+
+[node name="Poisson3" parent="VieMare" instance=ExtResource("58_poisson")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0.1, 0, -0.6)
+
+[node name="Libellule1" parent="VieMare" instance=ExtResource("59_libellule")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Libellule2" parent="VieMare" instance=ExtResource("59_libellule")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+
 [node name="Saisons" type="Node" parent="."]
 script = ExtResource("57_saisons")
 
@@ -441,7 +463,7 @@ script = ExtResource("29_reglages")
 
 [node name="Carnet" type="Node" parent="."]
 script = ExtResource("45_carnet")
-especes = Array[ExtResource("47_espece")]([ExtResource("e_papillon"), ExtResource("e_oiseau"), ExtResource("e_grenouille"), ExtResource("e_ecureuil"), ExtResource("e_tux"), ExtResource("e_luciole"), ExtResource("e_amanite"), ExtResource("e_truffe"), ExtResource("e_nenuphar"), ExtResource("e_fleurs"), ExtResource("e_chene"), ExtResource("e_epicea"), ExtResource("e_chataigne"), ExtResource("e_gland")])
+especes = Array[ExtResource("47_espece")]([ExtResource("e_papillon"), ExtResource("e_oiseau"), ExtResource("e_grenouille"), ExtResource("e_ecureuil"), ExtResource("e_tux"), ExtResource("e_luciole"), ExtResource("e_amanite"), ExtResource("e_truffe"), ExtResource("e_nenuphar"), ExtResource("e_fleurs"), ExtResource("e_chene"), ExtResource("e_epicea"), ExtResource("e_chataigne"), ExtResource("e_gland"), ExtResource("e_poisson"), ExtResource("e_libellule")])
 
 [node name="Succes" type="Node" parent="."]
 script = ExtResource("54_succes")

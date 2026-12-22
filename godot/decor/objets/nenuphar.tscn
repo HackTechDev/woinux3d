@@ -1,8 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://jeu/nenuphar.gd" id="9_tangue"]
 [ext_resource type="ArrayMesh" path="res://decor/modeles/nenuphar.res" id="1_y82w5"]
 
 [node name="Nenuphar" type="MeshInstance3D" unique_id=293535046]
+script = ExtResource("9_tangue")
 visibility_range_end = 30.0
 visibility_range_end_margin = 3.0
 mesh = ExtResource("1_y82w5")
