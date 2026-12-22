@@ -19,7 +19,7 @@ def rampe(a,b,x):
 def poids(nom,v):
     """Repartition de chaque sommet entre les os."""
     c=nom[-1]
-    if nom in('Corps','Ventre'):t=rampe(.6,1.0,v.z);return {'tete':t,'corps':1-t}
+    if nom in('Corps','Ventre') or nom.startswith(('Bouche','Langue','Dent_')):t=rampe(.6,1.0,v.z);return {'tete':t,'corps':1-t}
     if nom.startswith('Sabot'):return {'pied_'+c:1}
     if nom.startswith('Aileron'):  # la base reste solidaire du corps, sinon elle en ressort quand l'aileron se leve
         t=rampe(.76,.92,abs(v.x));b=rampe(.63,.77,abs(v.x));q=rampe(.6,1.0,v.z)

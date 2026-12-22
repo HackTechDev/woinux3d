@@ -35,7 +35,11 @@ def cavite(hw,dep,t):
         V=[(hw(Y+d) if 6.1<Y+d<102.1 else 0,math.sqrt(max(0,t*t-d*d))) for d in np.linspace(-t,t,41)]
         a,b=min(w-e for w,e in V),min(dep*w-e for w,e in V)
         if min(a,b)>1:R.append(cercle((0,0,GY-Y),a,b))
-    return solide.orienter(loft('Cavite',R,'body'))
+    c=solide.orienter(loft('Cavite',R,'body'))
+    # la cavite contourne la bouche, creusee dans le corps : la paroi reste pleine derriere elle
+    (x,y,z),(rx,ry,rz)=woinux.BOUCHE;rx,ry,rz=1.25*rx+1.5*t,ry+1.5*t,1.25*rz+1.5*t
+    E=[[(x+rx*math.sin(u)*math.cos(v),y+ry*math.cos(u),z+rz*math.sin(u)*math.sin(v)) for v in np.linspace(0,TAU,48,endpoint=False)] for u in np.linspace(.05,math.pi-.05,24)]
+    return solide.orienter(solide.booleen(c,solide.orienter(loft('Garde_bouche',E,'body')),'DIFFERENCE'))
 def paroi_min(cav,corps):
     """Plus petite distance entre la cavite et la surface exterieure."""
     bm=bmesh.new();bm.from_mesh(corps.data);bv=BVHTree.FromBMesh(bm)

@@ -32,7 +32,8 @@ def preparer():
     M=dict(body=mat('Pelage','#7a5333'),belly=mat('Ventre','#bfac98'),eye=mat('Oeil','#f0eef0',.15,1),
      pupil=mat('Pupille','#050505',.1,1),shine=mat('Reflet','#ffffff',.3,0),snout=mat('Groin','#9a7a35',.3,.7),
      rim=mat('Groin_bord','#634403'),tusk=mat('Defenses','#b9aca0',.25,.7),hoof=mat('Sabots','#5d351d',.3,.7),
-     tail=mat('Queue','#673b15'),brow=mat('Arcades','#a58670'))
+     tail=mat('Queue','#673b15'),brow=mat('Arcades','#a58670'),
+     mouth=mat('Bouche','#4a0f12',.5,.2),tongue=mat('Langue','#d4606a',.4,.5),tooth=mat('Dents','#f4f0e8',.25,.8),lip=mat('Levres','#8c5a48',.4,.3))
 def obj(n,vs,fs,m,smooth=True):
     me=bpy.data.meshes.new(n);me.from_pydata([[c*S for c in v] for v in vs],[],fs)
     bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free()
@@ -75,20 +76,31 @@ def construire(imp=False,renfort=1):
     loft('Corps',rings,'body')
     # --- plaque epousant une surface
     global patch
-    def patch(n,poly,f,m,off,thick,step,dome=0):
+    def patch(n,poly,f,m,off,thick,step,dome=0,trou=None):
         poly=[tuple(p) for p in poly];q=[poly[0]]
         for p in poly[1:]:
             if math.dist(p,q[-1])>step*.3:q.append(p)
         if math.dist(q[0],q[-1])<step*.3:q.pop()
-        P=np.array(q);lo,hi=P.min(0),P.max(0);A,B=P,np.roll(P,-1,0)
+        T=np.array(trou) if trou is not None else np.zeros((0,2))
+        P=np.array(q);lo,hi=P.min(0),P.max(0);A,B=np.vstack([P,T]),np.vstack([np.roll(P,-1,0),np.roll(T,-1,0)])
         def dist(g):
             d=B-A;t=np.clip(((g-A)*d).sum(1)/(d*d).sum(1),0,1);return np.sqrt((((A+d*t[:,None])-g)**2).sum(1)).min()
-        pts=[Vector(p) for p in q]
+        def dedans(g):  # dans le trou (pair-impair)
+            c=False
+            for a,b in zip(T,np.roll(T,-1,0)):
+                if (a[1]>g[1])!=(b[1]>g[1]) and g[0]<a[0]+(g[1]-a[1])*(b[0]-a[0])/(b[1]-a[1]):c=not c
+            return c
+        pts=[Vector(p) for p in q]+[Vector(p) for p in T]
         for x in np.arange(lo[0],hi[0],step):
             for y in np.arange(lo[1],hi[1],step):
-                if dist(np.array([x,y]))>step*.45:pts.append(Vector((x,y)))
-        V,_,F,*_=delaunay_2d_cdt(pts,[],[list(range(len(q)))],1,1e-5)
-        V=np.array([tuple(v) for v in V]);D=[dist(v) for v in V]
+                if dist(np.array([x,y]))>step*.45 and not dedans((x,y)):pts.append(Vector((x,y)))
+        faces=[list(range(len(q)))]+([list(range(len(q),len(q)+len(T)))] if len(T) else [])
+        V,_,F,*_=delaunay_2d_cdt(pts,[],faces,1,1e-5)
+        if len(T):F=[t for t in F if not dedans(np.mean([tuple(V[i]) for i in t],0))]
+        Pe,Pf=P,np.roll(P,-1,0)
+        def dist_ext(g):  # le bombe ne depend que du contour exterieur, pas du trou
+            d=Pf-Pe;t=np.clip(((g-Pe)*d).sum(1)/(d*d).sum(1),0,1);return np.sqrt((((Pe+d*t[:,None])-g)**2).sum(1)).min()
+        V=np.array([tuple(v) for v in V]);D=[dist_ext(v) for v in V]
         ht=[off+thick*math.sqrt(max(0,1-(1-min(1,d/(dome or 1e-6)))**2)) for d in D]
         vs=[(v[0]-CX,f(*v)-h,GY-v[1]) for v,h in zip(V,ht)];N=len(vs)
         if not imp:return obj(n,vs,F,m)
@@ -99,7 +111,6 @@ def construire(imp=False,renfort=1):
         return obj(n,vs,fs,m)
     shapes=contours(os.path.join(RACINE,'woinux2.svg'))
     def ell(cx,cy,rx,ry,n=64):return [(cx+rx*math.cos(a),cy+ry*math.sin(a)) for a in np.linspace(0,TAU,n,endpoint=False)]
-    patch('Ventre',ell(55.9,72.95,24,27.4,120),front,'belly',.06,1.3,1.0,dome=5)
     BROWS=[('Arcade_G','path4167'),('Arcade_D','path4155')]
     def brow(n,P):
         lo,hi=P[:,0].min(),P[:,0].max();xs=np.linspace(lo+.6,hi-.6,60);A,B=P,np.roll(P,-1,0);c=[]
@@ -138,12 +149,12 @@ def construire(imp=False,renfort=1):
         R.append([(SX-CX+11.3*k*math.cos(a),y,GY-SY+6.4*k*math.sin(a)) for a in np.linspace(0,TAU,72,endpoint=False)])
     loft('Groin',R,'snout')
     global tube
-    def tube(n,pts,rad,m,closed=False,seg=20,flat=1):
+    def tube(n,pts,rad,m,closed=False,seg=20,flat=1,axe=None):
         P=np.array(pts,float);N=len(P);rs=[];prev=None
         for i in range(N):
             t=(P[(i+1)%N]-P[i-1]) if closed else P[min(i+1,N-1)]-P[max(i-1,0)]
             t/=np.linalg.norm(t)
-            u=np.array([0,1.,0]) if prev is None else prev
+            u=np.array(axe,float) if axe is not None else np.array([0,1.,0]) if prev is None else prev
             u=u-t*(u@t);u/=np.linalg.norm(u);prev=u;v=np.cross(t,u)
             rs.append([P[i]+rad[i]*(flat*u*math.cos(a)+v*math.sin(a)) for a in np.linspace(0,TAU,seg,endpoint=False)])
         if not closed:return loft(n,rs,m)
@@ -154,6 +165,58 @@ def construire(imp=False,renfort=1):
         ellipsoid('Narine_'+s,(x-CX,-34.95,GY-47.8),(1.9,.35,2.3),'rim')
         tube('Narine_bord_'+s,[(a-CX,-35.05,GY-b) for a,b in ell(x,47.8,2,2.4,48)],[.3]*48,'snout',True,12)
     for n,i in BROWS:brow(n,shapes[i])
+    # --- bouche ouverte sous le groin (dessin woinux_bouche) : creusee dans le corps
+    MX,MT,MB,MW,MD=SX,55.0,64.2,7.4,5.5  # centre, haut, bas, demi-largeur, profondeur
+    MC=(MT+.8+MB)/2
+    global BOUCHE  # centre (a la surface du ventre) et demi-tailles de la bouche, pour les versions creuses
+    BOUCHE=((MX-CX,front(MX,MC)-1.36,GY-MC),(MW,MD+1.2,(MB-MT)/2))
+    def bord(t):  # contour : haut presque droit sous le groin, bas arrondi
+        a=TAU*t
+        if math.sin(a)<0:return (MX+MW*math.cos(a),MT+.8+.8*math.sin(a))
+        return (MX+MW*math.cos(a)*(1-.25*math.sin(a)**2),MT+.8+(MB-MT-.8)*math.sin(a))
+    NB=72;Bd=np.array([bord(t) for t in np.linspace(0,1,NB,endpoint=False)])
+    for _ in range(14):Bd=(np.roll(Bd,1,0)+2*Bd+np.roll(Bd,-1,0))/4  # coins arrondis (pour le bourrelet des levres)
+    Bd=[tuple(p) for p in Bd]
+    BEL=1.36  # epaisseur du ventre a cet endroit
+    def creux(k,d):  # anneau du creux : contour reduit de k, enfonce de d sous la surface du ventre
+        R=[]
+        for x,y in Bd:
+            qx,qy=MX+(x-MX)*k,MC+(y-MC)*k;R.append((qx-CX,front(qx,qy)-BEL+d,GY-qy))
+        return R
+    niv=[(math.sqrt(max(0,1-(d/MD)**2)),d) for d in np.linspace(0,MD,14)[:-1]]
+    # outil : le creux un peu plus profond, prolonge vers l'avant, ferme
+    outil=loft('outil',[creux(1.04,-4)]+[creux(k*1.04 if i==0 else k,d+.15) for i,(k,d) in enumerate(niv)],'mouth')
+    c_=o_=bpy.data.objects['Corps'];b=c_.modifiers.new('Bouche','BOOLEAN');b.object=outil;b.operation='DIFFERENCE';b.solver='MANIFOLD'
+    bpy.context.view_layer.objects.active=c_;bpy.ops.object.modifier_apply(modifier='Bouche');bpy.data.objects.remove(outil)
+    # paroi de la bouche : surface vue de l'avant (fermee en coque pour l'impression)
+    R=[creux(k,d) for k,d in niv];k_=len(R[0])
+    vs=[p for r in R for p in r];fs=[(i*k_+j,i*k_+(j+1)%k_,(i+1)*k_+(j+1)%k_,(i+1)*k_+j) for i in range(len(R)-1) for j in range(k_)]
+    c=len(vs);vs.append(tuple(np.mean(R[-1],0)));fs+=[(len(R)*k_-k_+j,len(R)*k_-k_+(j+1)%k_,c) for j in range(k_)]
+    if imp:
+        Rb=[creux(k*1.1,d+1.2) for k,d in niv];n0=len(vs);vs+=[p for r in Rb for p in r]  # evase : pas de face confondue avec le bord du ventre
+        fs+=[(n0+a,n0+d_,n0+c2,n0+b_) for a,b_,c2,d_ in fs[:(len(R)-1)*k_]]
+        c2=len(vs);vs.append(tuple(np.array(vs[c])+(0,1.2,0)));fs+=[(n0+len(R)*k_-k_+(j+1)%k_,n0+len(R)*k_-k_+j,c2) for j in range(k_)]
+        fs+=[(j,n0+j,n0+(j+1)%k_,(j+1)%k_) for j in range(k_)]
+    o=obj('Bouche',vs,fs,'mouth')
+    if not imp:  # faces tournees vers l'avant (elles ne se voient que de face)
+        if sum(p.normal.y for p in o.data.polygons)>0:
+            o.data.flip_normals()
+    ellipsoid('Langue',(MX+.3-CX,front(MX,MC)-BEL+MD*(.75 if imp else .62),GY-(MB-2.6)),(4.6,2.6,2.1),'tongue')
+    L=np.array(creux(1.0,-.25))
+    for _ in range(24):L=(np.roll(L,1,0)+2*L+np.roll(L,-1,0))/4  # coins plus doux pour le bourrelet epais
+    tube('Levres',L,[min(.55*renfort,.8) if imp else .5]*NB,'lip',True,16,axe=(0,1,0))
+    def croc(n,x,y,long,dz):  # cone qui part de la levre vers l'interieur de la bouche
+        y0=front(x,y)-BEL+1.2;ts=np.linspace(-.2,1,14)  # part du bord, derriere la levre ; racine dans la paroi
+        pts=[(x-CX,y0+.6*t,GY-(y+dz*t)) for t in ts]
+        rad=[max(.95*(1-max(t,0))**.9,.45*min(renfort,1.3) if imp else .06) for t in ts]
+        tube(n,pts,rad,'tooth',seg=16)
+    def levre(x,bas):  # hauteur du contour de la bouche a l'abscisse x, en haut ou en bas
+        A=np.array(Bd);A=A[(A[:,1]>MC) if bas else (A[:,1]<MC)];A=A[np.argsort(A[:,0])]
+        return float(np.interp(x,A[:,0],A[:,1]))
+    for s_,sg in(('G',-1),('D',1)):
+        x=MX+sg*3.6;croc('Dent_haut_'+s_,x,levre(x,False)+.3,3,3.0)
+        x=MX+sg*4.2;croc('Dent_bas_'+s_,x,levre(x,True)-.6,3,-2.6)
+    patch('Ventre',ell(55.9,72.95,24,27.4,120),front,'belly',.06,1.3,1.0,dome=5,trou=Bd)
     # --- courbes effilees
     def smooth(ctrl,n):
         c=np.array(ctrl,float);u=np.linspace(0,1,len(c));return np.stack([cr(u,c[:,k],np.linspace(0,1,n)) for k in range(c.shape[1])],1)

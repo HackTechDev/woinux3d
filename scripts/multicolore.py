@@ -7,6 +7,7 @@ import woinux,solide
 # de l'interieur vers l'exterieur : chaque couche est creusee par toutes les suivantes
 COUCHES=[('Pelage','#7A5333',('Corps','Aileron_')),('Beige','#CDBBA7',('Ventre','Arcade_','Defense_')),
  ('Yeux','#FFFFFF',('Oeil_',)),('Pupilles','#101010',('Pupille_',)),('Reflets','#FFFFFF',('Reflet_',)),
+ ('Bouche','#4A0F12',('Bouche',)),('Langue','#D4606A',('Langue',)),('Dents','#FFFFFF',('Dent_',)),
  ('Groin','#B08A3C',('Groin','Narine_bord_')),('Brun fonce','#5D351D',('Groin_bord','Narine_','Sabot_','Queue_'))]
 f=os.path.join(woinux.sortie(),'woinux2_multicolore.3mf')
 woinux.construire(imp=True);k=solide.echelle();P={o.name:o for o in solide.pieces()}

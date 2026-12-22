@@ -36,7 +36,7 @@ def arbre(noms):
     for n in noms:
         bm=bmesh.new();bm.from_mesh(O[n].data);B.append(BVHTree.FromBMesh(bm));bm.free()
     return B
-visage=arbre(['Ventre','Oeil_G','Oeil_D','Groin','Arcade_G','Arcade_D','Defense_G','Defense_D'])
+visage=arbre(['Ventre','Oeil_G','Oeil_D','Groin','Arcade_G','Arcade_D','Defense_G','Defense_D','Bouche','Langue','Dent_haut_G','Dent_haut_D','Dent_bas_G','Dent_bas_D'])
 reste=arbre(['Sabot_G','Sabot_D','Aileron_G','Aileron_D','Queue_1','Queue_2'])
 def loin(p,B,d):return all((b.find_nearest(p,d) or (None,))[0] is None for b in B)
 def contour(o):
