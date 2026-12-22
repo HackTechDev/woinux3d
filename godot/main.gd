@@ -14,7 +14,7 @@ enum Mode { ENCHAINEMENT, SEUL, LIBRE }
 ## Noms des actions des touches 1 a 4 (Controles), dans l'ordre de « mouvements ».
 const ACTIONS_MOUVEMENTS := ["mouvement_1", "mouvement_2", "mouvement_3", "mouvement_4"]
 ## Libelles de l'aide, par action ; la touche est lue dans les Controles.
-const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["tourner_gauche", "tourner à gauche"],
+const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "courir"], ["tourner_gauche", "tourner à gauche"],
 	["tourner_droite", "tourner à droite"], ["camera_gauche", ""], ["camera_droite", ""],
 	["camera_monter", ""], ["camera_baisser", "caméra"]]
 
@@ -40,6 +40,12 @@ const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["tourner_gauche"
 ## Vitesse a laquelle l'animation de marche, jouee normalement, avance sans glisser :
 ## le pied au sol recule de 0,26 par demi-pas de 0,5 s.
 @export var vitesse_animation := 0.52
+## Vitesse en courant (action courir, maintenue en avancant).
+@export var vitesse_course := 2.2
+## Inclinaison du corps vers l'avant en pleine course, en degres.
+@export var inclinaison_course := 9.0
+## Temps pour passer de la marche a la course, en secondes.
+@export var acceleration := 0.35
 ## Degres par seconde.
 @export var virage := 103.0
 ## Woinux ne s'eloigne pas plus du centre de la clairiere.
@@ -66,6 +72,7 @@ const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["tourner_gauche"
 @export var aide_automatique := true
 
 @onready var joueur: CharacterBody3D = $Joueur
+@onready var corps: Node3D = $Joueur/Woinux
 @onready var anim: AnimationPlayer = $Joueur/Woinux/AnimationPlayer
 @onready var son: AudioStreamPlayer = $BandeSon
 @onready var titre: Label = $Interface/Titre
@@ -81,6 +88,8 @@ var mode := Mode.ENCHAINEMENT
 var etape := 0
 var seul := ""
 var sens := 1.0  # 1 en avant, -1 a reculons : sens de lecture de la marche
+var en_pause := false
+var allure := 0.0  # vitesse au sol actuelle, qui suit la vitesse voulue en douceur
 
 
 func _ready() -> void:
@@ -121,23 +130,28 @@ func _aide() -> String:
 
 
 func _physics_process(delta: float) -> void:
-	var pause := anim.speed_scale == 0.0
 	var marche := Input.get_axis("reculer", "avancer")
 	var tourne := Input.get_axis("tourner_droite", "tourner_gauche")
+	var course := Input.is_action_pressed("courir") and marche > 0.0
 	var v := Vector3.ZERO
-	if (marche != 0.0 or tourne != 0.0) and not pause:
+	var voulue := 0.0
+	if (marche != 0.0 or tourne != 0.0) and not en_pause:
 		mode = Mode.LIBRE
 		# le modele regarde vers +Z ; tourner a gauche augmente l'angle autour de Y
 		joueur.rotation.y += tourne * deg_to_rad(virage) * delta
-		var devant := Vector3(sin(joueur.rotation.y), 0, cos(joueur.rotation.y))
-		v = devant * marche * (vitesse if marche > 0.0 else vitesse_recul)
+		voulue = absf(marche) * (vitesse_course if course else vitesse if marche > 0.0 else vitesse_recul)
 		var s := -1.0 if marche < 0.0 else 1.0
 		if anim.current_animation != animation_marche or s != sens:
 			sens = s
 			_jouer(animation_marche)
-	elif mode == Mode.LIBRE and anim.current_animation != animation_arret and not pause:
+	elif mode == Mode.LIBRE and anim.current_animation != animation_arret and not en_pause:
 		sens = 1.0
 		_jouer(animation_arret)
+	# l'allure monte et descend en douceur ; a l'arret ou en tournant sur place, Woinux pietine
+	allure = move_toward(allure, voulue, (vitesse_course - vitesse) / maxf(acceleration, 0.01) * delta) if voulue > 0.0 else voulue
+	var devant := Vector3(sin(joueur.rotation.y), 0, cos(joueur.rotation.y))
+	v = devant * sens * allure
+	_cadence(delta)
 	# au-dela de la limite, il ne peut que revenir vers le centre
 	var p := Vector2(joueur.position.x, joueur.position.z)
 	if p.length() > limite and Vector2(v.x, v.z).dot(p) > 0.0:
@@ -147,6 +161,20 @@ func _physics_process(delta: float) -> void:
 		joueur.velocity.y = minf(joueur.velocity.y, 0.0)
 	joueur.move_and_slide()
 	_camera(delta)
+
+
+## Cadence des pas et inclinaison du corps, d'apres l'allure.
+func _cadence(delta: float) -> void:
+	if en_pause:
+		anim.speed_scale = 0.0
+	elif mode == Mode.LIBRE and anim.current_animation == animation_marche:
+		anim.speed_scale = (allure if allure > 0.01 else vitesse) / vitesse_animation  # sur place : il pietine
+	else:
+		anim.speed_scale = 1.0
+	var penche := 0.0
+	if mode == Mode.LIBRE and sens > 0.0:
+		penche = inclinaison_course * clampf((allure - vitesse) / (vitesse_course - vitesse), 0.0, 1.0)
+	corps.rotation.x = lerp_angle(corps.rotation.x, deg_to_rad(penche), minf(1.0, 8.0 * delta))
 
 
 func _camera(delta: float) -> void:
@@ -177,9 +205,7 @@ func _jouer(nom: String) -> void:
 		return
 	if anim.current_animation == nom or anim.assigned_animation == nom:
 		anim.stop()
-	var v := 1.0
-	if nom == animation_marche and mode == Mode.LIBRE:
-		v = sens * (vitesse if sens > 0.0 else vitesse_recul) / vitesse_animation
+	var v := sens if nom == animation_marche and mode == Mode.LIBRE else 1.0  # cadence reglee par _cadence()
 	anim.play(nom, fondu, v, v < 0.0)
 	if nom == animation_musicale:
 		son.play()
@@ -223,10 +249,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		joueur.rotation.y = 0.0
 		_etape(0)
 	elif event.is_action_pressed("pause"):
-		anim.speed_scale = 1.0 - anim.speed_scale
-		son.stream_paused = anim.speed_scale == 0.0
+		en_pause = not en_pause
+		son.stream_paused = en_pause
 
 
 func _reprendre() -> void:
-	anim.speed_scale = 1.0
+	en_pause = false
 	son.stream_paused = false

@@ -72,6 +72,7 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | Touches | Action |
 |---|---|
 | Z / S | avancer / reculer |
+| Maj (maintenue en avançant) | courir |
 | Q / D | tourner à gauche / à droite |
 | ← / → | faire tourner la caméra autour de Woinux |
 | ↑ / ↓ | monter / baisser la caméra |
@@ -79,7 +80,7 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | 0 | ramener Woinux au centre et relancer l'enchaînement |
 | Espace | pause |
 
-Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `tourner_gauche`, `tourner_droite`, `camera_*`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief et bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux et ne passe pas sous les collines.
+Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `tourner_gauche`, `tourner_droite`, `camera_*`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief et bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux et ne passe pas sous les collines.
 
 **Tout se modifie dans l'éditeur Godot :**
 
