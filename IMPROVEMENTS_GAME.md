@@ -5,7 +5,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 ## Jouabilité
 
 - [x] **1. Courir** : une touche (Maj) pour courir, avec l'animation de marche jouée plus vite et une petite inclinaison du corps vers l'avant.
-- [ ] **2. Sauter** : une touche (Espace, la pause passant sur Échap ou P) qui reprend le saut du Spectacle, avec la gravité du `CharacterBody3D` pour franchir le tronc couché.
+- [x] **2. Sauter** : une touche (Espace, la pause passant sur P) qui reprend le saut du Spectacle, avec la gravité du `CharacterBody3D` pour franchir le tronc couché.
 - [ ] **3. Interagir** : une touche (E) près d'un objet le fait réagir : Woinux renifle les amanites, s'assoit sur la souche, lit le panneau, fait des ronds dans l'eau de la mare.
 - [ ] **4. Manette** : ajouter aux actions des Contrôles le stick gauche pour marcher, le stick droit pour la caméra et les boutons pour les mouvements.
 - [ ] **5. Caméra à la souris** : clic droit maintenu pour tourner autour de Woinux, molette pour zoomer ; la caméra s'approche quand un arbre la masque.

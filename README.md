@@ -73,14 +73,15 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 |---|---|
 | Z / S | avancer / reculer |
 | Maj (maintenue en avançant) | courir |
+| Espace | sauter (en courant, Woinux franchit le tronc couché) |
 | Q / D | tourner à gauche / à droite |
 | ← / → | faire tourner la caméra autour de Woinux |
 | ↑ / ↓ | monter / baisser la caméra |
 | 1 à 4 | jouer un seul mouvement (Repos, Saluer, Marcher, Spectacle) |
 | 0 | ramener Woinux au centre et relancer l'enchaînement |
-| Espace | pause |
+| P | pause |
 
-Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `tourner_gauche`, `tourner_droite`, `camera_*`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief et bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux et ne passe pas sous les collines.
+Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `tourner_gauche`, `tourner_droite`, `camera_*`, `sauter`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief et bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux et ne passe pas sous les collines.
 
 **Tout se modifie dans l'éditeur Godot :**
 
@@ -96,7 +97,7 @@ Le décor a été créé par [`godot/outils/generer_decor.gd`](godot/outils/gene
 godot --path godot -s outils/generer_decor.gd
 ```
 
-Woinux vient de Blender : `scripts/godot.py` exporte [`godot/woinux.glb`](godot/woinux.glb) (squelette, paupières et quatre animations), puis [`godot/outils/importer_woinux.gd`](godot/outils/importer_woinux.gd) le convertit en `personnage/`. Comme pour le décor, relancer cette conversion **efface les modifications** faites sur Woinux dans l'éditeur :
+Woinux vient de Blender : `scripts/godot.py` exporte [`godot/woinux.glb`](godot/woinux.glb) (squelette, paupières, les quatre animations et celles du jeu, comme `Sauter`), puis [`godot/outils/importer_woinux.gd`](godot/outils/importer_woinux.gd) le convertit en `personnage/`. Comme pour le décor, relancer cette conversion **efface les modifications** faites sur Woinux dans l'éditeur :
 
 ```sh
 godot --path godot -s outils/importer_woinux.gd

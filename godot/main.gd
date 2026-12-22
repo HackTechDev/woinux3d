@@ -10,13 +10,14 @@ extends Node3D
 ## collision du decor.
 
 enum Mode { ENCHAINEMENT, SEUL, LIBRE }
+enum Saut { AUCUN, ELAN, VOL, RECEPTION }
 
 ## Noms des actions des touches 1 a 4 (Controles), dans l'ordre de « mouvements ».
 const ACTIONS_MOUVEMENTS := ["mouvement_1", "mouvement_2", "mouvement_3", "mouvement_4"]
 ## Libelles de l'aide, par action ; la touche est lue dans les Controles.
-const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "courir"], ["tourner_gauche", "tourner à gauche"],
-	["tourner_droite", "tourner à droite"], ["camera_gauche", ""], ["camera_droite", ""],
-	["camera_monter", ""], ["camera_baisser", "caméra"]]
+const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "courir"],
+	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"],
+	["camera_gauche", ""], ["camera_droite", ""], ["camera_monter", ""], ["camera_baisser", "caméra"]]
 
 @export_group("Animations")
 ## Animations jouees en boucle au lancement, dans l'ordre ; repeter un nom le rejoue.
@@ -29,6 +30,8 @@ const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "couri
 @export var animation_arret := "Repos"
 ## Joue avec la bande-son (noeud BandeSon).
 @export var animation_musicale := "Spectacle"
+## Jouee pour sauter : elan, vol puis reception, sur place.
+@export var animation_saut := "Sauter"
 ## Duree du fondu d'une animation a l'autre, en secondes.
 @export var fondu := 0.3
 
@@ -51,6 +54,14 @@ const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "couri
 ## Woinux ne s'eloigne pas plus du centre de la clairiere.
 @export var limite := 40.0
 @export var gravite := 9.8
+
+@export_group("Saut")
+## Hauteur du saut, en unites : le tronc couche fait 0,76 de haut.
+@export var hauteur_saut := 1.2
+## Instant ou Woinux quitte le sol dans l'animation de saut, en secondes.
+@export var debut_vol := 0.25
+## Duree du vol dans l'animation ; la pesanteur du saut est calculee pour qu'il dure autant.
+@export var duree_vol := 0.79
 
 @export_group("Camera")
 ## Degres par seconde.
@@ -89,6 +100,8 @@ var etape := 0
 var seul := ""
 var sens := 1.0  # 1 en avant, -1 a reculons : sens de lecture de la marche
 var en_pause := false
+var saut := Saut.AUCUN
+var chrono_saut := 0.0
 var allure := 0.0  # vitesse au sol actuelle, qui suit la vitesse voulue en douceur
 
 
@@ -114,19 +127,19 @@ func _touche(action: String) -> String:
 
 
 func _aide() -> String:
+	# une action sans libelle partage celui de la suivante : « Q D tourner »
 	var l1 := ""
-	var cam := ""
+	var touches := ""
 	for a in AIDE:
-		if a[0].begins_with("camera"):
-			cam += _touche(a[0]) + " "
-		else:
-			l1 += "%s %s   " % [_touche(a[0]), a[1]]
-	l1 += "%s: caméra" % cam
+		touches += _touche(a[0]) + " "
+		if a[1] != "":
+			l1 += "%s%s   " % [touches, a[1]]
+			touches = ""
 	var l2 := ""
 	for i in mouvements.size():
 		l2 += "%s %s   " % [_touche(ACTIONS_MOUVEMENTS[i]), mouvements[i]]
-	l2 += "%s Tout   %s : pause" % [_touche("enchainement"), _touche("pause")]
-	return l1 + "\n" + l2
+	l2 += "%s Tout   %s pause" % [_touche("enchainement"), _touche("pause")]
+	return l1.strip_edges() + "\n" + l2
 
 
 func _physics_process(delta: float) -> void:
@@ -141,14 +154,19 @@ func _physics_process(delta: float) -> void:
 		joueur.rotation.y += tourne * deg_to_rad(virage) * delta
 		voulue = absf(marche) * (vitesse_course if course else vitesse if marche > 0.0 else vitesse_recul)
 		var s := -1.0 if marche < 0.0 else 1.0
-		if anim.current_animation != animation_marche or s != sens:
+		if saut == Saut.AUCUN and (anim.current_animation != animation_marche or s != sens):
 			sens = s
 			_jouer(animation_marche)
+		elif saut != Saut.AUCUN:
+			sens = s
+	elif saut != Saut.AUCUN:
+		pass  # en l'air, il garde son elan
 	elif mode == Mode.LIBRE and anim.current_animation != animation_arret and not en_pause:
 		sens = 1.0
 		_jouer(animation_arret)
 	# l'allure monte et descend en douceur ; a l'arret ou en tournant sur place, Woinux pietine
-	allure = move_toward(allure, voulue, (vitesse_course - vitesse) / maxf(acceleration, 0.01) * delta) if voulue > 0.0 else voulue
+	if saut == Saut.AUCUN or voulue > 0.0:
+		allure = move_toward(allure, voulue, (vitesse_course - vitesse) / maxf(acceleration, 0.01) * delta) if voulue > 0.0 else voulue
 	var devant := Vector3(sin(joueur.rotation.y), 0, cos(joueur.rotation.y))
 	v = devant * sens * allure
 	_cadence(delta)
@@ -156,17 +174,55 @@ func _physics_process(delta: float) -> void:
 	var p := Vector2(joueur.position.x, joueur.position.z)
 	if p.length() > limite and Vector2(v.x, v.z).dot(p) > 0.0:
 		v = Vector3.ZERO
-	joueur.velocity = Vector3(v.x, joueur.velocity.y - gravite * delta, v.z)
-	if joueur.is_on_floor():
+	joueur.velocity = Vector3(v.x, joueur.velocity.y - _pesanteur() * delta, v.z)
+	if joueur.is_on_floor() and saut != Saut.VOL:
 		joueur.velocity.y = minf(joueur.velocity.y, 0.0)
+	_sauter(delta)
 	joueur.move_and_slide()
 	_camera(delta)
+
+
+## Pesanteur du saut : calculee pour monter a hauteur_saut et retomber en duree_vol.
+func _pesanteur() -> float:
+	return 8.0 * hauteur_saut / (duree_vol * duree_vol) if saut == Saut.VOL else gravite
+
+
+func _sauter(delta: float) -> void:
+	if en_pause:
+		return
+	chrono_saut += delta
+	match saut:
+		Saut.ELAN:
+			if chrono_saut >= debut_vol:  # il quitte le sol
+				saut = Saut.VOL
+				joueur.velocity.y = 4.0 * hauteur_saut / duree_vol
+		Saut.VOL:
+			if joueur.is_on_floor() and chrono_saut > debut_vol + 0.1:
+				saut = Saut.RECEPTION
+				var d := debut_vol + duree_vol - anim.current_animation_position  # recale l'animation sur l'atterrissage
+				if not anim.is_playing():
+					anim.play(animation_saut)
+				if absf(d) > 0.05 or not anim.is_playing():
+					anim.seek(debut_vol + duree_vol, true)
+
+
+func _commencer_saut() -> void:
+	if saut != Saut.AUCUN or en_pause or not joueur.is_on_floor() or not anim.has_animation(animation_saut):
+		return
+	if mode != Mode.LIBRE:
+		mode = Mode.LIBRE
+		son.stop()
+	saut = Saut.ELAN
+	chrono_saut = 0.0
+	_jouer(animation_saut)
 
 
 ## Cadence des pas et inclinaison du corps, d'apres l'allure.
 func _cadence(delta: float) -> void:
 	if en_pause:
 		anim.speed_scale = 0.0
+	elif saut != Saut.AUCUN:
+		anim.speed_scale = 1.0
 	elif mode == Mode.LIBRE and anim.current_animation == animation_marche:
 		anim.speed_scale = (allure if allure > 0.01 else vitesse) / vitesse_animation  # sur place : il pietine
 	else:
@@ -221,6 +277,12 @@ func _jouer(nom: String) -> void:
 
 
 func _fini(nom: StringName) -> void:
+	if nom == animation_saut and saut != Saut.AUCUN:
+		if saut == Saut.VOL:  # pas encore retombe : il reste sur la derniere pose
+			return
+		saut = Saut.AUCUN
+		_jouer(animation_marche if allure > 0.0 else animation_arret)
+		return
 	match mode:
 		Mode.LIBRE:
 			_jouer(nom)
@@ -240,6 +302,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			seul = mouvements[i]
 			_jouer(seul)
 			return
+	if event.is_action_pressed("sauter"):
+		_commencer_saut()
+		return
 	if event.is_action_pressed("enchainement"):  # retour au centre, face a la camera, ou se joue le Spectacle
 		_reprendre()
 		mode = Mode.ENCHAINEMENT
@@ -254,5 +319,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _reprendre() -> void:
+	saut = Saut.AUCUN
 	en_pause = false
 	son.stream_paused = false
