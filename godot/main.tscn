@@ -44,6 +44,23 @@
 [ext_resource type="PackedScene" path="res://jeu/roulants.tscn" id="42_roulants"]
 [ext_resource type="Script" path="res://jeu/pousser.gd" id="43_pousser"]
 [ext_resource type="Script" path="res://jeu/glissade.gd" id="44_glissade"]
+[ext_resource type="Script" path="res://jeu/carnet.gd" id="45_carnet"]
+[ext_resource type="Script" path="res://jeu/espece.gd" id="47_espece"]
+[ext_resource type="PackedScene" path="res://interface/carnet.tscn" id="46_menu_carnet"]
+[ext_resource type="Resource" path="res://jeu/carnet/papillon.tres" id="e_papillon"]
+[ext_resource type="Resource" path="res://jeu/carnet/oiseau.tres" id="e_oiseau"]
+[ext_resource type="Resource" path="res://jeu/carnet/grenouille.tres" id="e_grenouille"]
+[ext_resource type="Resource" path="res://jeu/carnet/ecureuil.tres" id="e_ecureuil"]
+[ext_resource type="Resource" path="res://jeu/carnet/tux.tres" id="e_tux"]
+[ext_resource type="Resource" path="res://jeu/carnet/luciole.tres" id="e_luciole"]
+[ext_resource type="Resource" path="res://jeu/carnet/amanite.tres" id="e_amanite"]
+[ext_resource type="Resource" path="res://jeu/carnet/truffe.tres" id="e_truffe"]
+[ext_resource type="Resource" path="res://jeu/carnet/nenuphar.tres" id="e_nenuphar"]
+[ext_resource type="Resource" path="res://jeu/carnet/fleurs.tres" id="e_fleurs"]
+[ext_resource type="Resource" path="res://jeu/carnet/chene.tres" id="e_chene"]
+[ext_resource type="Resource" path="res://jeu/carnet/epicea.tres" id="e_epicea"]
+[ext_resource type="Resource" path="res://jeu/carnet/chataigne.tres" id="e_chataigne"]
+[ext_resource type="Resource" path="res://jeu/carnet/gland.tres" id="e_gland"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -353,6 +370,10 @@ stream = ExtResource("3_son")
 [node name="Reglages" type="Node" parent="."]
 script = ExtResource("29_reglages")
 
+[node name="Carnet" type="Node" parent="."]
+script = ExtResource("45_carnet")
+especes = Array[ExtResource("47_espece")]([ExtResource("e_papillon"), ExtResource("e_oiseau"), ExtResource("e_grenouille"), ExtResource("e_ecureuil"), ExtResource("e_tux"), ExtResource("e_luciole"), ExtResource("e_amanite"), ExtResource("e_truffe"), ExtResource("e_nenuphar"), ExtResource("e_fleurs"), ExtResource("e_chene"), ExtResource("e_epicea"), ExtResource("e_chataigne"), ExtResource("e_gland")])
+
 [node name="Photo" type="Node" parent="."]
 script = ExtResource("30_photo")
 
@@ -508,5 +529,7 @@ label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 1
 
 [node name="GardeRobe" parent="Interface" instance=ExtResource("27_garde_robe")]
+
+[node name="Carnet" parent="Interface" instance=ExtResource("46_menu_carnet")]
 
 [node name="Menu" parent="Interface" instance=ExtResource("28_menu")]

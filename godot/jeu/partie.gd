@@ -23,6 +23,8 @@ var chapeau := ""
 ## Heure de la partie (0 a 24 ; negative : pas encore fixee par le noeud Journee).
 var heure := -1.0
 var lucioles := 0
+## Especes photographiees pour le carnet de nature (noms des fichiers de jeu/carnet/).
+var carnet: PackedStringArray = []
 ## Records, gardes d'une partie a l'autre dans user://records.cfg : temps de la course aux fanions
 ## (en secondes, le plus petit gagne), points du Spectacle en rythme (le plus grand gagne). 0 : aucun.
 var records := {"course": 0.0, "rythme": 0.0}
@@ -47,6 +49,7 @@ func reinitialiser() -> void:
 	chapeau = ""
 	heure = -1.0
 	lucioles = 0
+	carnet = PackedStringArray()
 	change.emit()
 
 

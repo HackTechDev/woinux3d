@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Espece" format=3]
+
+[ext_resource type="Script" path="res://jeu/espece.gd" id="1_espece"]
+
+[resource]
+script = ExtResource("1_espece")
+nom = "Grenouille verte"
+prefixe = "Grenouille"
+fiche = "Elle se chauffe au soleil au bord de la mare et plonge au moindre bruit. On l'entend coasser le soir."

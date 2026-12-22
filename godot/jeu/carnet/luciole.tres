@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Espece" format=3]
+
+[ext_resource type="Script" path="res://jeu/espece.gd" id="1_espece"]
+
+[resource]
+script = ExtResource("1_espece")
+nom = "Luciole"
+prefixe = "Luciole"
+fiche = "Petit coléoptère dont le ventre s'allume la nuit pour trouver un compagnon. On en voit danser au-dessus de l'herbe après le coucher du soleil."

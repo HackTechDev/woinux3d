@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Espece" format=3]
+
+[ext_resource type="Script" path="res://jeu/espece.gd" id="1_espece"]
+
+[resource]
+script = ExtResource("1_espece")
+nom = "Écureuil roux"
+prefixe = "Ecureuil"
+fiche = "Grimpeur agile qui cache des noisettes et des glands pour l'hiver, et en oublie une partie : ils deviennent des arbres."

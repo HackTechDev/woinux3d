@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Espece" format=3]
+
+[ext_resource type="Script" path="res://jeu/espece.gd" id="1_espece"]
+
+[resource]
+script = ExtResource("1_espece")
+nom = "Fleurs des prés"
+prefixe = "Fleurs"
+fiche = "Pâquerettes, boutons d'or et campanules colorent la clairière ; l'herbe et les fleurs se couchent sous les pas de Woinux."

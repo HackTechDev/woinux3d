@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://interface/theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://jeu/menu_carnet.gd" id="2_carnet"]
+
+[node name="Carnet" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_carnet")
+
+[node name="Panneau" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 460.0
+offset_bottom = -24.0
+grow_vertical = 2
+
+[node name="Contenu" type="VBoxContainer" parent="Panneau"]
+layout_mode = 2
+
+[node name="Titre" type="Label" parent="Panneau/Contenu"]
+layout_mode = 2
+theme_type_variation = &"Titre"
+text = "Carnet de nature"
+
+[node name="Indice" type="Label" parent="Panneau/Contenu"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_type_variation = &"Discret"
+text = "Prenez en photo (F12) les animaux, les plantes et les champignons de la forêt pour remplir le carnet."
+autowrap_mode = 3
+
+[node name="Defilement" type="ScrollContainer" parent="Panneau/Contenu"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Liste" type="VBoxContainer" parent="Panneau/Contenu/Defilement"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Fermer" type="Button" parent="Panneau/Contenu"]
+layout_mode = 2
+text = "Fermer"

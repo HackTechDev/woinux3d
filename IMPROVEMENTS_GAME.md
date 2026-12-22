@@ -70,7 +70,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 
 ## Objectifs
 
-- [ ] **41. Carnet de nature** : chaque animal, fleur ou champignon photographié s'ajoute à un album à compléter, avec une courte fiche.
+- [x] **41. Carnet de nature** : chaque animal, fleur ou champignon photographié s'ajoute à un album à compléter, avec une courte fiche.
 - [ ] **42. Troc au village** : échanger glands, châtaignes et truffes contre de nouveaux chapeaux, des graines à planter ou des objets de décor.
 - [ ] **43. Cache-cache** : les écureuils se cachent derrière les arbres ; il faut les retrouver avant la fin du temps.
 - [ ] **44. Succès** : une liste de petits défis (tout ramasser, courir sous la pluie, dormir à la belle étoile…) visible dans le menu.
