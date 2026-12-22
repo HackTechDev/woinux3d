@@ -19,7 +19,7 @@ enum Saut { AUCUN, ELAN, VOL, RECEPTION }
 const ACTIONS_MOUVEMENTS := ["mouvement_1", "mouvement_2", "mouvement_3", "mouvement_4"]
 ## Libelles de l'aide, par action ; la touche est lue dans les Controles.
 const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "courir"], ["vitesse_moins", ""], ["vitesse_plus", "allure"],
-	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["interagir", "agir"], ["fouiller", "fouiller"], ["danser", "danser"],
+	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["glisser", "glisser"], ["interagir", "agir"], ["fouiller", "fouiller"], ["danser", "danser"],
 	["garde_robe", "garde-robe"], ["photo", "photo"]]
 const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_monter", ""], ["camera_baisser", ""],
 	["camera_souris", ""], ["camera_approcher", "caméra"]]
@@ -164,6 +164,9 @@ var pente := 0.0  # montee par unite de distance, droit devant Woinux (negative 
 var devers := 0.0  # montee par unite de distance, vers sa gauche
 var geste := ""  # animation jouee sur place a la demande d'un autre noeud (fouiller...)
 var frein := 1.0  # multiplie la vitesse au sol, regle par d'autres noeuds (l'eau...)
+## Noeud qui conduit Woinux a la place des commandes habituelles (la glissade...), ou null.
+## Il a une methode piloter(delta) appelee a chaque image de physique ; la camera suit toujours.
+var pilote: Node = null
 ## Multiplie la vitesse de la camera, au clavier et a la souris (reglage du joueur, noeud Reglages).
 var sensibilite := 1.0
 var inactif := 0.0  # secondes sans commande, en mode libre
@@ -221,6 +224,10 @@ func _aide() -> String:
 
 func _physics_process(delta: float) -> void:
 	RenderingServer.global_shader_parameter_set("joueur", joueur.global_position)
+	if pilote:
+		pilote.piloter(delta)
+		_camera(delta)
+		return
 	var marche := 0.0 if commandes_bloquees else Input.get_axis("reculer", "avancer")
 	var tourne := 0.0 if commandes_bloquees else Input.get_axis("tourner_droite", "tourner_gauche")
 	var course := Input.is_action_pressed("courir") and marche > 0.0
@@ -534,7 +541,7 @@ func _jouer(nom: String) -> void:
 
 
 func _fini(nom: StringName) -> void:
-	if endormi() and nom == geste:  # il dort jusqu'a ce qu'on le reveille
+	if (endormi() or pilote) and nom == geste:  # il dort (ou glisse) jusqu'a ce qu'on l'arrete
 		anim.play(nom, 0.0)
 		return
 	if geste != "" and nom == geste:

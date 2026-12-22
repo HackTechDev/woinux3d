@@ -73,6 +73,7 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 |---|---|
 | Z / S | avancer / reculer |
 | Maj (maintenue en avançant) | courir |
+| C | glisser sur le ventre (C ou S pour se relever) |
 | A / W | allure de marche plus rapide / plus lente (Tortue, Hérisson, Sanglier, Lièvre) ; le curseur *Vitesse*, à droite de l'écran, la règle aussi à la souris |
 | Espace | sauter (en courant, Woinux franchit le tronc couché) |
 | F | fouiller la terre avec le groin |
@@ -91,7 +92,7 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | 0 | ramener Woinux au centre et relancer l'enchaînement |
 | P | pause |
 
-Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `vitesse_plus`, `vitesse_moins`, `tourner_gauche`, `tourner_droite`, `camera_*` (dont `camera_souris`, `camera_approcher` et `camera_eloigner` pour la souris), `sauter`, `interagir`, `fouiller`, `danser`, `rythme_*`, `meteo`, `garde_robe`, `menu`, `photo`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief : il ralentit en montée, accélère en descente et se penche avec la pente (réglages du groupe *Relief* du nœud `Scene`). Il bute sur les arbres, les rochers, le tronc et le panneau, et patauge dans la mare et le ruisseau. La caméra vise toujours Woinux, ne passe pas sous les collines et se glisse devant un arbre qui le cacherait (les arbres sont sur la couche de collision 3 ; le réglage *camera_obstacles* du nœud `Scene` choisit les couches à éviter).
+Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `vitesse_plus`, `vitesse_moins`, `glisser`, `tourner_gauche`, `tourner_droite`, `camera_*` (dont `camera_souris`, `camera_approcher` et `camera_eloigner` pour la souris), `sauter`, `interagir`, `fouiller`, `danser`, `rythme_*`, `meteo`, `garde_robe`, `menu`, `photo`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief : il ralentit en montée, accélère en descente et se penche avec la pente (réglages du groupe *Relief* du nœud `Scene`). Il bute sur les arbres, les rochers, le tronc et le panneau, et patauge dans la mare et le ruisseau. La caméra vise toujours Woinux, ne passe pas sous les collines et se glisse devant un arbre qui le cacherait (les arbres sont sur la couche de collision 3 ; le réglage *camera_obstacles* du nœud `Scene` choisit les couches à éviter).
 
 **Dans la partie :**
 
@@ -121,6 +122,7 @@ Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme aill
 - **Patauger** : Woinux entre dans la mare et dans le ruisseau, où il avance moins vite ; chaque pas éclabousse, fait un bruit mouillé et des rides sur la mare. En ressortant, il s'ébroue dès qu'il s'arrête. L'eau est une zone `ZoneEau` (script [`jeu/zone_eau.gd`](godot/jeu/zone_eau.gd)) dont la forme se règle dans `decor/clairiere.tscn` et `lieux/ruisseau.tscn` ; le ralentissement, les sons et le geste sont sur le nœud `Joueur/Patauger`. Elle est trop peu profonde pour nager.
 - **Bain de boue** : dans la bauge, à l'ouest de la clairière, E fait se rouler Woinux dans la boue (animation *Rouler*). Son pelage se couvre de taches qui montent depuis les pieds ; l'eau, la pluie et les ébrouements les enlèvent peu à peu. La bauge est `jeu/objets/bauge.tscn` (nœud `Bauges` de la scène principale, à copier ailleurs), la boue un matériau en surimpression (`jeu/materiaux/boue_pelage.tres`, couleurs et hauteur) réglé par le nœud `Joueur/Boue` (vitesses de salissure et de lavage, maillages épargnés).
 - **Pousser et faire rouler** : les pommes de pin au pied des épicéas et les cailloux ronds de la clairière et du bord du ruisseau roulent quand Woinux les pousse, vite s'ils sont légers, lentement s'ils sont lourds ; on peut par exemple pousser les cailloux dans le ruisseau. Ce sont des corps rigides (`jeu/objets/pomme_de_pin.tscn`, `caillou_roulant.tscn` : masse, rebond, frottement), rangés dans `jeu/roulants.tscn` (placés par `outils/placer_roulants.gd`) ; la force de Woinux se règle sur le nœud `Joueur/Pousser`.
+- **Glissades** : avec C, Woinux se jette à plat ventre comme un manchot et glisse en suivant la pente : très loin sur la neige, à peine sur l'herbe. On le dirige avec Q et D ; il se relève quand il s'arrête ou bute, ou avec C ou S. Élan, frottements, vitesse maximale et virage se règlent sur le nœud `Joueur/Glissade` ([`jeu/glissade.gd`](godot/jeu/glissade.gd)).
 
 **Tout se modifie dans l'éditeur Godot :**
 

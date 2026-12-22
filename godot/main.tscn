@@ -43,6 +43,7 @@
 [ext_resource type="Material" path="res://jeu/materiaux/boue_pelage.tres" id="41_boue_pelage"]
 [ext_resource type="PackedScene" path="res://jeu/roulants.tscn" id="42_roulants"]
 [ext_resource type="Script" path="res://jeu/pousser.gd" id="43_pousser"]
+[ext_resource type="Script" path="res://jeu/glissade.gd" id="44_glissade"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -298,6 +299,12 @@ surimpression = ExtResource("41_boue_pelage")
 script = ExtResource("43_pousser")
 corps = NodePath("..")
 scene = NodePath("../..")
+
+[node name="Glissade" type="Node" parent="Joueur" node_paths=PackedStringArray("scene", "corps", "meteo")]
+script = ExtResource("44_glissade")
+scene = NodePath("../..")
+corps = NodePath("..")
+meteo = NodePath("../../Meteo")
 
 [node name="GardeRobe" type="Node" parent="Joueur"]
 script = ExtResource("9_garde_robe")
