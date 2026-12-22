@@ -81,7 +81,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 - [x] **46. Saisons** : printemps fleuri, été, automne aux feuilles rousses et hiver enneigé, qui se suivent au fil des jours de jeu ou selon la date réelle.
 - [x] **47. Vie de la mare** : poissons qui fuient, nénuphars qui tanguent quand Woinux passe, libellules au-dessus de l'eau.
 - [x] **48. Grotte** : sous les rochers des Ardennes, une grotte sombre à explorer, éclairée par les lucioles attrapées.
-- [ ] **49. Ciel animé** : arc-en-ciel après la pluie, étoiles filantes la nuit, nuages qui projettent leur ombre sur la clairière.
+- [x] **49. Ciel animé** : arc-en-ciel après la pluie, étoiles filantes la nuit, nuages qui projettent leur ombre sur la clairière.
 
 ## Son
 

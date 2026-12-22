@@ -61,6 +61,9 @@
 [ext_resource type="Script" path="res://jeu/saisons.gd" id="57_saisons"]
 [ext_resource type="PackedScene" path="res://jeu/animaux/poisson.tscn" id="58_poisson"]
 [ext_resource type="Script" path="res://jeu/lucioles_joueur.gd" id="60_lucioles_joueur"]
+[ext_resource type="Script" path="res://jeu/ciel_anime.gd" id="61_ciel_anime"]
+[ext_resource type="Shader" path="res://shaders/arc_en_ciel.gdshader" id="62_arc"]
+[ext_resource type="Shader" path="res://shaders/etoile_filante.gdshader" id="63_etoile"]
 [ext_resource type="PackedScene" path="res://jeu/animaux/libellule.tscn" id="59_libellule"]
 [ext_resource type="Resource" path="res://jeu/carnet/poisson.tres" id="e_poisson"]
 [ext_resource type="Resource" path="res://jeu/carnet/libellule.tres" id="e_libellule"]
@@ -211,6 +214,24 @@ material = SubResource("Materiau_flocon")
 height = 2.0
 radius = 2.5
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_arc"]
+render_priority = 0
+shader = ExtResource("62_arc")
+shader_parameter/intensite = 0.0
+shader_parameter/rayon = 0.78
+shader_parameter/epaisseur = 0.16
+
+[sub_resource type="QuadMesh" id="QuadMesh_arc"]
+center_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_etoile"]
+render_priority = 0
+shader = ExtResource("63_etoile")
+shader_parameter/intensite = 0.0
+shader_parameter/couleur = Color(0.85, 0.92, 1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_etoile"]
+
 [node name="Scene" type="Node3D"]
 script = ExtResource("1_main")
 
@@ -316,6 +337,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Libellule2" parent="VieMare" instance=ExtResource("59_libellule")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+
+[node name="CielAnime" type="Node3D" parent="."]
+script = ExtResource("61_ciel_anime")
+
+[node name="ArcEnCiel" type="MeshInstance3D" parent="CielAnime"]
+visible = false
+cast_shadow = 0
+extra_cull_margin = 1000.0
+mesh = SubResource("QuadMesh_arc")
+surface_material_override/0 = SubResource("ShaderMaterial_arc")
+
+[node name="EtoileFilante" type="MeshInstance3D" parent="CielAnime"]
+visible = false
+cast_shadow = 0
+extra_cull_margin = 1000.0
+mesh = SubResource("QuadMesh_etoile")
+surface_material_override/0 = SubResource("ShaderMaterial_etoile")
 
 [node name="Saisons" type="Node" parent="."]
 script = ExtResource("57_saisons")

@@ -10,6 +10,8 @@ global uniform float neige;
 global uniform vec3 joueur;
 // Saisons (noeud Saisons) : teinte de l'herbe (jaunie a l'automne, terne l'hiver).
 global uniform vec3 teinte_herbe;
+#include "res://shaders/nuages.gdshaderinc"
+varying vec3 monde;
 // Rayon autour de Woinux ou l'herbe se couche, et de combien elle s'ecarte (en metres).
 uniform float rayon_pas = 0.75;
 uniform float ecart = 0.35;
@@ -25,6 +27,7 @@ vec3 lineaire(vec3 c) {
 void vertex() {
 	h = UV.y;
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	monde = w;
 	float s = sin(TIME * 1.8 + w.x * 0.6 + w.z * 0.4) * 0.12 + sin(TIME * 3.1 + w.x * 1.7) * 0.04;
 	VERTEX.x += s * h * h;
 	VERTEX.z += s * 0.5 * h * h;
@@ -42,6 +45,7 @@ void vertex() {
 void fragment() {
 	ALBEDO = lineaire(COLOR.rgb) * mix(0.45, 1.1, h) * mix(1.0, 0.8, humidite) * teinte_herbe;
 	ALBEDO = mix(ALBEDO, vec3(0.9, 0.92, 0.96), neige * smoothstep(0.2, 0.9, h));
+	ALBEDO *= sous_nuage(monde);
 	ROUGHNESS = mix(0.9, 0.4, humidite);
 	BACKLIGHT = vec3(0.25, 0.35, 0.1);
 }

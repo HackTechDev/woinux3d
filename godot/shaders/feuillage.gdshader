@@ -18,6 +18,7 @@ uniform float caduc = 0.0;
 uniform vec3 couleur_automne : source_color = vec3(0.86, 0.46, 0.12);
 uniform vec3 couleur_automne_2 : source_color = vec3(0.7, 0.22, 0.08);
 varying vec3 monde;
+#include "res://shaders/nuages.gdshaderinc"
 
 // Les couleurs des sommets et des copies sont donnees en sRGB, comme dans un selecteur de couleur.
 vec3 lineaire(vec3 c) {
@@ -48,5 +49,6 @@ void fragment() {
 	ROUGHNESS = mix(rugosite, 0.3, humidite);
 	float haut = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
 	ALBEDO = mix(ALBEDO, vec3(0.92, 0.94, 0.97), neige * smoothstep(0.35, 0.8, haut));
+	ALBEDO *= sous_nuage(monde);
 	BACKLIGHT = ALBEDO * 0.25 * step(0.001, vent);
 }

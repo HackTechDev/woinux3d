@@ -253,3 +253,11 @@ floraison={
 "type": "float",
 "value": 1.0
 }
+ombre_nuages={
+"type": "float",
+"value": 0.0
+}
+decalage_nuages={
+"type": "vec2",
+"value": Vector2(0, 0)
+}
