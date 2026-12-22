@@ -62,6 +62,7 @@
 [ext_resource type="PackedScene" path="res://jeu/animaux/poisson.tscn" id="58_poisson"]
 [ext_resource type="Script" path="res://jeu/lucioles_joueur.gd" id="60_lucioles_joueur"]
 [ext_resource type="Script" path="res://jeu/ciel_anime.gd" id="61_ciel_anime"]
+[ext_resource type="Script" path="res://jeu/voix.gd" id="64_voix"]
 [ext_resource type="Shader" path="res://shaders/arc_en_ciel.gdshader" id="62_arc"]
 [ext_resource type="Shader" path="res://shaders/etoile_filante.gdshader" id="63_etoile"]
 [ext_resource type="PackedScene" path="res://jeu/animaux/libellule.tscn" id="59_libellule"]
@@ -448,6 +449,12 @@ script = ExtResource("44_glissade")
 scene = NodePath("../..")
 corps = NodePath("..")
 meteo = NodePath("../../Meteo")
+
+[node name="Voix" type="AudioStreamPlayer3D" parent="Joueur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.3)
+unit_size = 5.0
+volume_db = -2.0
+script = ExtResource("64_voix")
 
 [node name="Lucioles" type="Node3D" parent="Joueur"]
 script = ExtResource("60_lucioles_joueur")

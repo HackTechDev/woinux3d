@@ -9,6 +9,9 @@ extends Animal
 ## Il se repose a cette distance au plus de sa place de depart.
 @export var rayon := 9.0
 
+## Emis quand il s'envole.
+signal envole
+
 enum Etat { SOL, VOL, RETOUR }
 var etat := Etat.SOL
 var place := Vector3.ZERO
@@ -19,6 +22,7 @@ var _but := Vector3.ZERO
 
 func _ready() -> void:
 	super()
+	add_to_group("oiseau")
 	place = position
 	_t = randf() * 3.0
 
@@ -39,6 +43,7 @@ func _physics_process(delta: float) -> void:
 			if distance_joueur() < distance_fuite:
 				etat = Etat.VOL
 				_t = 0.0
+				envole.emit()
 				var loin := global_position - (_joueur.global_position if _joueur else global_position)
 				loin.y = 0.0
 				_dir = (loin.normalized() + Vector3(randf_range(-0.4, 0.4), 0, randf_range(-0.4, 0.4))).normalized()

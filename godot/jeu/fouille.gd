@@ -27,6 +27,9 @@ signal indice_trouve
 @onready var scene: Node3D = get_parent()
 var trous: Array[Vector3] = []
 var _rng := RandomNumberGenerator.new()
+## Emis a la fin de chaque fouille : truffe trouvee ou non.
+signal fouille_finie(trouve: bool)
+
 var _en_cours := false  # le geste en cours est une fouille (pas une plantation)
 
 
@@ -76,6 +79,7 @@ func _fin(nom: String, fini: bool) -> void:
 	trous.append(p)
 	_motte(p)
 	scene.titre.text = "Woinux : une truffe !" if trouve else "Woinux : rien ici…"
+	fouille_finie.emit(trouve)
 	if trouve:
 		var t: Node3D = truffe.instantiate()
 		t.name = "TruffeDeterree%d" % trous.size()
