@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://decor/clairiere.tscn" id="4_decor"]
 [ext_resource type="PackedScene" path="res://jeu/cueillette.tscn" id="5_cueillette"]
 [ext_resource type="Script" path="res://jeu/panier.gd" id="6_panier"]
+[ext_resource type="Script" path="res://jeu/fouille.gd" id="7_fouille"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -56,6 +57,9 @@ environment = SubResource("Environment_clairiere")
 [node name="Clairiere" parent="." instance=ExtResource("4_decor")]
 
 [node name="Cueillette" parent="." instance=ExtResource("5_cueillette")]
+
+[node name="Fouille" type="Node" parent="."]
+script = ExtResource("7_fouille")
 
 [node name="Joueur" type="CharacterBody3D" parent="."]
 

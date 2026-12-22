@@ -2,7 +2,7 @@
 
 Animations a 24 images/s : Repos, Saluer, Marcher (anime.py), Spectacle (spectacle.py)
 et celles du jeu, sur place (la physique de Godot deplace Woinux) : Sauter, Renifler, Assis,
-Lire et Eclabousser.
+Lire, Eclabousser et Fouiller.
 """
 import math,os,shutil,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -51,11 +51,17 @@ def eclabousser(f):
     p.r('corps',x=10*e);p.r('tete',x=8*e,z=4*sin(t)*e);p.k*=1-.04*e
     p.bras(e*(10+30*sin(t)),e*(10-30*sin(t)),e*20*sin(t),-e*20*sin(t))
     p.r('queue',y=16*sin(2*t)*e);p.lid=.25*e*(1+sin(t))/2;return p
+def fouiller(f):
+    """2 s : groin au sol, il fouille la terre de droite a gauche par a-coups, la queue en l'air."""
+    p=Pose();e=fenetre(f,1,49,9);r=fenetre(f,10,42,4);t=f*2*pi/8
+    p.r('corps',x=24*e);p.r('tete',x=22*e+5*r*sin(2*t),z=12*r*sin(t));p.l('corps',z=-.04*e);p.k*=1-.05*e
+    p.bras(-18*e+6*r*sin(t),-18*e-6*r*sin(t));p.r('queue',y=22*e+8*r*sin(2*t));p.r('queue_bout',y=18*r*sin(2*t-.7))
+    p.lid=.4*r*(.5+.5*sin(t));return p
 if __name__=='__main__':
     woinux.construire();arm,L=rig.creer();anime.animer(arm,L)
     spectacle.animer(arm,L).ranger(spectacle.FIN)
     animation(arm,L,'Sauter',SAUT[-1][0]+1,sauter)
-    for nom,fin,etat in(('Renifler',49,renifler),('Assis',49,assis),('Lire',73,lire),('Eclabousser',49,eclabousser)):
+    for nom,fin,etat in(('Renifler',49,renifler),('Assis',49,assis),('Lire',73,lire),('Eclabousser',49,eclabousser),('Fouiller',49,fouiller)):
         animation(arm,L,nom,fin,etat)
     for o in[arm]+L:o.animation_data.action=None
     for n in rig.OS:rig.poser(arm,n)

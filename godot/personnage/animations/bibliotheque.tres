@@ -1,24 +1,26 @@
 [gd_resource type="AnimationLibrary" format=3]
 
-[ext_resource type="Animation" path="res://personnage/animations/assis.tres" id="1_rsqnq"]
-[ext_resource type="Animation" path="res://personnage/animations/eclabousser.tres" id="2_raiel"]
-[ext_resource type="Animation" path="res://personnage/animations/lire.tres" id="3_2v5ow"]
-[ext_resource type="Animation" path="res://personnage/animations/marcher.tres" id="4_ks3nq"]
-[ext_resource type="Animation" path="res://personnage/animations/renifler.tres" id="5_0iwvj"]
-[ext_resource type="Animation" path="res://personnage/animations/repos.tres" id="6_mtsta"]
-[ext_resource type="Animation" path="res://personnage/animations/saluer.tres" id="7_85h3t"]
-[ext_resource type="Animation" path="res://personnage/animations/sauter.tres" id="8_1minb"]
-[ext_resource type="Animation" path="res://personnage/animations/spectacle.tres" id="9_iqg5s"]
+[ext_resource type="Animation" path="res://personnage/animations/assis.tres" id="1_raiel"]
+[ext_resource type="Animation" path="res://personnage/animations/eclabousser.tres" id="2_2v5ow"]
+[ext_resource type="Animation" path="res://personnage/animations/fouiller.tres" id="3_ks3nq"]
+[ext_resource type="Animation" path="res://personnage/animations/lire.tres" id="4_0iwvj"]
+[ext_resource type="Animation" path="res://personnage/animations/marcher.tres" id="5_mtsta"]
+[ext_resource type="Animation" path="res://personnage/animations/renifler.tres" id="6_85h3t"]
+[ext_resource type="Animation" path="res://personnage/animations/repos.tres" id="7_1minb"]
+[ext_resource type="Animation" path="res://personnage/animations/saluer.tres" id="8_iqg5s"]
+[ext_resource type="Animation" path="res://personnage/animations/sauter.tres" id="9_smc3h"]
+[ext_resource type="Animation" path="res://personnage/animations/spectacle.tres" id="10_icnd3"]
 
 [resource]
 _data = {
-&"Assis": ExtResource("1_rsqnq"),
-&"Eclabousser": ExtResource("2_raiel"),
-&"Lire": ExtResource("3_2v5ow"),
-&"Marcher": ExtResource("4_ks3nq"),
-&"Renifler": ExtResource("5_0iwvj"),
-&"Repos": ExtResource("6_mtsta"),
-&"Saluer": ExtResource("7_85h3t"),
-&"Sauter": ExtResource("8_1minb"),
-&"Spectacle": ExtResource("9_iqg5s")
+&"Assis": ExtResource("1_raiel"),
+&"Eclabousser": ExtResource("2_2v5ow"),
+&"Fouiller": ExtResource("3_ks3nq"),
+&"Lire": ExtResource("4_0iwvj"),
+&"Marcher": ExtResource("5_mtsta"),
+&"Renifler": ExtResource("6_85h3t"),
+&"Repos": ExtResource("7_1minb"),
+&"Saluer": ExtResource("8_iqg5s"),
+&"Sauter": ExtResource("9_smc3h"),
+&"Spectacle": ExtResource("10_icnd3")
 }

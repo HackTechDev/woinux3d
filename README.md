@@ -74,6 +74,7 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | Z / S | avancer / reculer |
 | Maj (maintenue en avançant) | courir |
 | Espace | sauter (en courant, Woinux franchit le tronc couché) |
+| F | fouiller la terre avec le groin |
 | E | agir, près d'un objet : renifler une amanite, s'asseoir sur la souche, lire le panneau, faire des ronds dans la mare |
 | Q / D | tourner à gauche / à droite |
 | ← / → | faire tourner la caméra autour de Woinux |
@@ -84,11 +85,12 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | 0 | ramener Woinux au centre et relancer l'enchaînement |
 | P | pause |
 
-Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `tourner_gauche`, `tourner_droite`, `camera_*` (dont `camera_souris`, `camera_approcher` et `camera_eloigner` pour la souris), `sauter`, `interagir`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief : il ralentit en montée, accélère en descente et se penche avec la pente (réglages du groupe *Relief* du nœud `Scene`). Il bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux, ne passe pas sous les collines et se glisse devant un arbre qui le cacherait (les arbres sont sur la couche de collision 3 ; le réglage *camera_obstacles* du nœud `Scene` choisit les couches à éviter).
+Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `tourner_gauche`, `tourner_droite`, `camera_*` (dont `camera_souris`, `camera_approcher` et `camera_eloigner` pour la souris), `sauter`, `interagir`, `fouiller`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief : il ralentit en montée, accélère en descente et se penche avec la pente (réglages du groupe *Relief* du nœud `Scene`). Il bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux, ne passe pas sous les collines et se glisse devant un arbre qui le cacherait (les arbres sont sur la couche de collision 3 ; le réglage *camera_obstacles* du nœud `Scene` choisit les couches à éviter).
 
 **Dans la partie :**
 
 - **Cueillette** : glands, châtaignes et truffes sont cachés dans l'herbe au pied des feuillus ; Woinux les ramasse en passant dessus, et le panier s'affiche en haut à droite.
+- **Fouiller** : avec F, Woinux fouille la terre ; il déterre parfois une truffe, une fois sur deux sous les chênes (les feuillus), rarement ailleurs. Un trou déjà creusé ne donne plus rien. Les chances se règlent dans le nœud `Fouille`.
 
 **Tout se modifie dans l'éditeur Godot :**
 

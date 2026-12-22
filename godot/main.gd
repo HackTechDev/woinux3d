@@ -9,6 +9,9 @@ extends Node3D
 ## Woinux est un CharacterBody3D (noeud Joueur) : il suit le relief et bute sur les formes de
 ## collision du decor.
 
+## Emis quand un geste (faire_geste) se termine, ou est interrompu (fini = false).
+signal geste_fini(nom: String, fini: bool)
+
 enum Mode { ENCHAINEMENT, SEUL, LIBRE }
 enum Saut { AUCUN, ELAN, VOL, RECEPTION }
 
@@ -16,7 +19,7 @@ enum Saut { AUCUN, ELAN, VOL, RECEPTION }
 const ACTIONS_MOUVEMENTS := ["mouvement_1", "mouvement_2", "mouvement_3", "mouvement_4"]
 ## Libelles de l'aide, par action ; la touche est lue dans les Controles.
 const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "courir"],
-	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["interagir", "agir"]]
+	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["interagir", "agir"], ["fouiller", "fouiller"]]
 const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_monter", ""], ["camera_baisser", ""],
 	["camera_souris", ""], ["camera_approcher", "caméra"]]
 
@@ -133,6 +136,7 @@ var zone: Interaction = null  # ce que Woinux est en train de faire (renifler, l
 var place_debout := Vector3.ZERO  # ou il se tenait avant de s'asseoir
 var pente := 0.0  # montee par unite de distance, droit devant Woinux (negative en descente)
 var devers := 0.0  # montee par unite de distance, vers sa gauche
+var geste := ""  # animation jouee sur place a la demande d'un autre noeud (fouiller...)
 
 
 func _ready() -> void:
@@ -184,14 +188,14 @@ func _physics_process(delta: float) -> void:
 	var marche := Input.get_axis("reculer", "avancer")
 	var tourne := Input.get_axis("tourner_droite", "tourner_gauche")
 	var course := Input.is_action_pressed("courir") and marche > 0.0
-	var proche := _proche() if zone == null and saut == Saut.AUCUN else null
+	var proche := _proche() if zone == null and geste == "" and saut == Saut.AUCUN else null
 	invite.text = "%s : %s" % [_touche("interagir"), proche.invite] if proche else ""
-	if zone:
+	if zone or geste != "":
 		if (marche != 0.0 or tourne != 0.0) and not en_pause:
 			_finir_interaction()  # il se releve et repart
 		else:
 			_cadence(delta)
-			if not zone.assise:  # assis, il reste pose sur la souche
+			if not (zone and zone.assise):  # assis, il reste pose sur la souche
 				joueur.velocity = Vector3(0, joueur.velocity.y - gravite * delta, 0)
 				joueur.move_and_slide()
 			_camera(delta)
@@ -294,7 +298,7 @@ func _proche() -> Interaction:
 
 func _interagir() -> void:
 	var z := _proche()
-	if z == null or zone != null or saut != Saut.AUCUN or en_pause or not anim.has_animation(z.animation):
+	if z == null or zone != null or geste != "" or saut != Saut.AUCUN or en_pause or not anim.has_animation(z.animation):
 		return
 	mode = Mode.LIBRE
 	zone = z
@@ -317,10 +321,32 @@ func _finir_interaction() -> void:
 	if zone and zone.assise:
 		joueur.position = place_debout
 	zone = null
+	if geste != "":
+		var g := geste
+		geste = ""
+		geste_fini.emit(g, false)
+
+
+## Joue une animation sur place, Woinux immobile, jusqu'a sa fin ou jusqu'a ce qu'on le fasse bouger.
+## Renvoie false s'il est occupe (en l'air, en pause, deja en train d'agir).
+func faire_geste(nom: String) -> bool:
+	if zone or geste != "" or saut != Saut.AUCUN or en_pause or not anim.has_animation(nom):
+		return false
+	mode = Mode.LIBRE
+	allure = 0.0
+	sens = 1.0
+	geste = nom
+	_jouer(nom)
+	return true
+
+
+## Woinux est libre d'agir : ni en l'air, ni assis, ni en plein geste.
+func disponible() -> bool:
+	return zone == null and geste == "" and saut == Saut.AUCUN and not en_pause
 
 
 func _commencer_saut() -> void:
-	if zone != null or saut != Saut.AUCUN or en_pause or not joueur.is_on_floor() or not anim.has_animation(animation_saut):
+	if zone != null or geste != "" or saut != Saut.AUCUN or en_pause or not joueur.is_on_floor() or not anim.has_animation(animation_saut):
 		return
 	if mode != Mode.LIBRE:
 		mode = Mode.LIBRE
@@ -402,6 +428,11 @@ func _jouer(nom: String) -> void:
 
 
 func _fini(nom: StringName) -> void:
+	if geste != "" and nom == geste:
+		geste = ""
+		_jouer(animation_arret)
+		geste_fini.emit(String(nom), true)
+		return
 	if zone and nom == zone.animation and not zone.en_boucle:
 		zone = null
 		_jouer(animation_arret)
