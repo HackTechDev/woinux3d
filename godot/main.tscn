@@ -65,6 +65,7 @@
 [ext_resource type="Script" path="res://jeu/voix.gd" id="64_voix"]
 [ext_resource type="Script" path="res://jeu/expressions.gd" id="65_expressions"]
 [ext_resource type="Script" path="res://jeu/pelage.gd" id="66_pelage"]
+[ext_resource type="Script" path="res://jeu/reactions.gd" id="67_reactions"]
 [ext_resource type="Shader" path="res://shaders/arc_en_ciel.gdshader" id="62_arc"]
 [ext_resource type="Shader" path="res://shaders/etoile_filante.gdshader" id="63_etoile"]
 [ext_resource type="PackedScene" path="res://jeu/animaux/libellule.tscn" id="59_libellule"]
@@ -454,6 +455,9 @@ script = ExtResource("44_glissade")
 scene = NodePath("../..")
 corps = NodePath("..")
 meteo = NodePath("../../Meteo")
+
+[node name="Reactions" type="Node" parent="Joueur"]
+script = ExtResource("67_reactions")
 
 [node name="Pelage" type="Node" parent="Joueur"]
 script = ExtResource("66_pelage")
