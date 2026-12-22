@@ -27,7 +27,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 - [x] **15. Animaux** : papillons autour des fleurs, oiseaux qui s'envolent à l'approche, grenouille sur un nénuphar, écureuil dans un feuillu, et un Tux de passage.
 - [x] **16. Forêt plus grande** : des sentiers vers d'autres lieux (ruisseau et pont, cabane, rochers des Ardennes, village), chargés au besoin.
 - [x] **17. Végétation vivante** : l'herbe se couche sous les pas de Woinux, les fleurs s'écartent, les feuilles tombent des feuillus.
-- [ ] **18. Traces** : empreintes de sabots dans la boue du chemin et au bord de la mare, qui s'effacent peu à peu.
+- [x] **18. Traces** : empreintes de sabots dans la boue du chemin et au bord de la mare, qui s'effacent peu à peu.
 
 ## Son
 

@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" path="res://lieux/sentiers.tscn" id="19_sentiers"]
 [ext_resource type="Script" path="res://jeu/lieu.gd" id="20_lieu"]
 [ext_resource type="PackedScene" path="res://jeu/feuilles.tscn" id="21_feuilles"]
+[ext_resource type="Script" path="res://jeu/traces.gd" id="22_traces"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -187,6 +188,9 @@ process_material = SubResource("Process_neige")
 draw_pass_1 = SubResource("Flocon")
 
 [node name="Animaux" parent="." instance=ExtResource("18_animaux")]
+
+[node name="Traces" type="Node3D" parent="."]
+script = ExtResource("22_traces")
 
 [node name="Feuilles" parent="." instance=ExtResource("21_feuilles")]
 

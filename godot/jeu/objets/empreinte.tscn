@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://jeu/objets/empreinte.png" id="1_tex"]
+
+[node name="Empreinte" type="Decal"]
+size = Vector3(0.2, 0.3, 0.24)
+texture_albedo = ExtResource("1_tex")
+modulate = Color(0.22, 0.15, 0.09, 0.85)
+normal_fade = 0.5
+upper_fade = 0.1
+lower_fade = 0.1
+cull_mask = 1048573
