@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/grenouille.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="m0"]
+albedo_color = Color(0.3, 0.55, 0.2, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m1"]
+albedo_color = Color(0.85, 0.85, 0.55, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m2"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m3"]
+albedo_color = Color(0.26, 0.48, 0.17, 1)
+roughness = 0.75
+
+[sub_resource type="SphereMesh" id="g0"]
+radius = 0.07
+height = 0.14
+radial_segments = 12
+rings = 6
+material = SubResource("m0")
+
+[sub_resource type="SphereMesh" id="g1"]
+radius = 0.05
+height = 0.1
+radial_segments = 12
+rings = 6
+material = SubResource("m1")
+
+[sub_resource type="SphereMesh" id="g2"]
+radius = 0.022
+height = 0.044
+radial_segments = 12
+rings = 6
+material = SubResource("m0")
+
+[sub_resource type="SphereMesh" id="g3"]
+radius = 0.022
+height = 0.044
+radial_segments = 12
+rings = 6
+material = SubResource("m0")
+
+[sub_resource type="SphereMesh" id="g4"]
+radius = 0.011
+height = 0.022
+radial_segments = 12
+rings = 6
+material = SubResource("m2")
+
+[sub_resource type="SphereMesh" id="g5"]
+radius = 0.011
+height = 0.022
+radial_segments = 12
+rings = 6
+material = SubResource("m2")
+
+[sub_resource type="SphereMesh" id="g6"]
+radius = 0.035
+height = 0.07
+radial_segments = 12
+rings = 6
+material = SubResource("m3")
+
+[sub_resource type="SphereMesh" id="g7"]
+radius = 0.035
+height = 0.07
+radial_segments = 12
+rings = 6
+material = SubResource("m3")
+
+[node name="Grenouille" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Corps3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Corps" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1.2, 0, 0.05, 0)
+mesh = SubResource("g0")
+
+[node name="Gorge" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 0.8, 0, 0.04, 0.05)
+mesh = SubResource("g1")
+
+[node name="OeilG" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.035, 0.1, 0.04)
+mesh = SubResource("g2")
+
+[node name="OeilD" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035, 0.1, 0.04)
+mesh = SubResource("g3")
+
+[node name="PupilleG" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.105, 0.058)
+mesh = SubResource("g4")
+
+[node name="PupilleD" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.105, 0.058)
+mesh = SubResource("g5")
+
+[node name="PatteG" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1.6, 0.07, 0.02, -0.03)
+mesh = SubResource("g6")
+
+[node name="PatteD" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1.6, -0.07, 0.02, -0.03)
+mesh = SubResource("g7")

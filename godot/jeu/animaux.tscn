@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://jeu/animaux/papillon.tscn" id="1_egba4"]
+[ext_resource type="Script" path="res://jeu/papillon.gd" id="2_xnc02"]
+[ext_resource type="PackedScene" path="res://jeu/animaux/oiseau.tscn" id="3_63c2u"]
+[ext_resource type="Script" path="res://jeu/oiseau.gd" id="4_8jfjf"]
+[ext_resource type="PackedScene" path="res://jeu/animaux/grenouille.tscn" id="5_uyvyb"]
+[ext_resource type="Script" path="res://jeu/grenouille.gd" id="6_mkd4l"]
+[ext_resource type="PackedScene" path="res://jeu/animaux/ecureuil.tscn" id="7_mniwe"]
+[ext_resource type="Script" path="res://jeu/ecureuil.gd" id="8_fpk7s"]
+[ext_resource type="PackedScene" path="res://jeu/animaux/tux.tscn" id="9_5qvx2"]
+[ext_resource type="Script" path="res://jeu/tux.gd" id="10_2juqc"]
+
+[node name="Animaux" type="Node3D" unique_id=2087526917]
+
+[node name="Papillon1" type="Node3D" parent="." unique_id=1651352514 instance=ExtResource("1_egba4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6028805, 0, 5.154508)
+script = ExtResource("2_xnc02")
+
+[node name="Papillon2" type="Node3D" parent="." unique_id=1804948470 instance=ExtResource("1_egba4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9729559, 0, 3.114752)
+script = ExtResource("2_xnc02")
+
+[node name="Papillon3" type="Node3D" parent="." unique_id=604242536 instance=ExtResource("1_egba4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2563428, -0.004051518, -4.112996)
+script = ExtResource("2_xnc02")
+
+[node name="Papillon4" type="Node3D" parent="." unique_id=2146042351 instance=ExtResource("1_egba4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4253116, -0.019122532, -1.4231408)
+script = ExtResource("2_xnc02")
+
+[node name="Papillon5" type="Node3D" parent="." unique_id=107931672 instance=ExtResource("1_egba4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.227235, -0.0003840401, 8.818257)
+script = ExtResource("2_xnc02")
+
+[node name="Papillon6" type="Node3D" parent="." unique_id=2052114702 instance=ExtResource("1_egba4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1682434, 0, 1.2384875)
+script = ExtResource("2_xnc02")
+
+[node name="Papillon7" type="Node3D" parent="." unique_id=1327094870 instance=ExtResource("1_egba4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.164898, -3.775607e-06, 0.7141162)
+script = ExtResource("2_xnc02")
+
+[node name="Papillon8" type="Node3D" parent="." unique_id=879552314 instance=ExtResource("1_egba4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5073872, -0.050359458, -5.134797)
+script = ExtResource("2_xnc02")
+
+[node name="Oiseau1" type="Node3D" parent="." unique_id=331733922 instance=ExtResource("3_63c2u")]
+transform = Transform3D(0.10817776, 0, -0.99413157, 0, 1, 0, 0.99413157, 0, 0.10817776, -3.1189837, 0, -4.29233)
+script = ExtResource("4_8jfjf")
+
+[node name="Oiseau2" type="Node3D" parent="." unique_id=1498968330 instance=ExtResource("3_63c2u")]
+transform = Transform3D(-0.16098991, 0, -0.98695606, 0, 1, 0, 0.98695606, 0, -0.16098991, -8.636321, 4.230851e-06, 0.2184615)
+script = ExtResource("4_8jfjf")
+
+[node name="Oiseau3" type="Node3D" parent="." unique_id=1233267940 instance=ExtResource("3_63c2u")]
+transform = Transform3D(-0.9845222, 0, -0.17525987, 0, 1, 0, 0.17525987, 0, -0.9845222, -2.7052696, 0, -4.3551493)
+script = ExtResource("4_8jfjf")
+
+[node name="Oiseau4" type="Node3D" parent="." unique_id=129901413 instance=ExtResource("3_63c2u")]
+transform = Transform3D(-0.93674874, 0, 0.35000262, 0, 1, 0, -0.35000262, 0, -0.93674874, 7.1557446, 0, -1.1718162)
+script = ExtResource("4_8jfjf")
+
+[node name="Grenouille" type="Node3D" parent="." unique_id=422512241 instance=ExtResource("5_uyvyb")]
+transform = Transform3D(0.8320503, 0, -0.55470014, 0, 1, 0, 0.55470014, 0, 0.8320503, 5.4, -0.095, -4.1)
+script = ExtResource("6_mkd4l")
+
+[node name="Ecureuil" type="Node3D" parent="." unique_id=735026451 instance=ExtResource("7_mniwe")]
+transform = Transform3D(0.23117806, 0, 0.9729115, 0, 1, 0, -0.9729115, 0, 0.23117806, -10.949399, 0.005542582, -2.6017373)
+script = ExtResource("8_fpk7s")
+
+[node name="Tux" type="Node3D" parent="." unique_id=1872253386 instance=ExtResource("9_5qvx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 1.5005453, 6)
+script = ExtResource("10_2juqc")
+chemin = PackedVector2Array(-24, 6, -9, 4, -2, 7, 7, 6, 24, 10)

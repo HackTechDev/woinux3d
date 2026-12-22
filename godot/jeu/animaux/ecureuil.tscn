@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/ecureuil.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="m0"]
+albedo_color = Color(0.72, 0.33, 0.12, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m1"]
+albedo_color = Color(0.93, 0.86, 0.72, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m2"]
+albedo_color = Color(0.05, 0.03, 0.02, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m3"]
+albedo_color = Color(0.78, 0.38, 0.15, 1)
+roughness = 0.75
+
+[sub_resource type="CapsuleMesh" id="g0"]
+radius = 0.06
+height = 0.2
+radial_segments = 12
+rings = 4
+material = SubResource("m0")
+
+[sub_resource type="CapsuleMesh" id="g1"]
+radius = 0.05
+height = 0.15
+radial_segments = 12
+rings = 4
+material = SubResource("m1")
+
+[sub_resource type="SphereMesh" id="g2"]
+radius = 0.05
+height = 0.1
+radial_segments = 12
+rings = 6
+material = SubResource("m0")
+
+[sub_resource type="CylinderMesh" id="g3"]
+top_radius = 0.0
+bottom_radius = 0.015
+height = 0.04
+radial_segments = 6
+material = SubResource("m0")
+
+[sub_resource type="CylinderMesh" id="g4"]
+top_radius = 0.0
+bottom_radius = 0.015
+height = 0.04
+radial_segments = 6
+material = SubResource("m0")
+
+[sub_resource type="SphereMesh" id="g5"]
+radius = 0.012
+height = 0.024
+radial_segments = 12
+rings = 6
+material = SubResource("m2")
+
+[sub_resource type="CapsuleMesh" id="g6"]
+radius = 0.05
+height = 0.2
+radial_segments = 12
+rings = 4
+material = SubResource("m3")
+
+[sub_resource type="CapsuleMesh" id="g7"]
+radius = 0.055
+height = 0.2
+radial_segments = 12
+rings = 4
+material = SubResource("m3")
+
+[node name="Ecureuil" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Corps3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Corps" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 0.8776, -0.4794, 0, 0.4794, 0.8776, 0, 0.12, 0)
+mesh = SubResource("g0")
+
+[node name="Ventre" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8776, -0.2877, 0, 0.4794, 0.5265, 0, 0.11, 0.035)
+mesh = SubResource("g1")
+
+[node name="Tete" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.06)
+mesh = SubResource("g2")
+
+[node name="OreilleG" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 0.3, 0.05)
+mesh = SubResource("g3")
+
+[node name="OreilleD" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 0.3, 0.05)
+mesh = SubResource("g4")
+
+[node name="Oeil" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1.6, 0, 0, 0, 0.6, 0, 0, 0, 0.4, 0, 0.26, 0.1)
+mesh = SubResource("g5")
+
+[node name="Queue1" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 0.8253, 0.5646, 0, -0.5646, 0.8253, 0, 0.1, -0.1)
+mesh = SubResource("g6")
+
+[node name="Queue2" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 0.9801, -0.1987, 0, 0.1987, 0.9801, 0, 0.26, -0.16)
+mesh = SubResource("g7")

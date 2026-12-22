@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/oiseau.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="m0"]
+albedo_color = Color(0.45, 0.33, 0.22, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m1"]
+albedo_color = Color(0.9, 0.42, 0.18, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m2"]
+albedo_color = Color(0.2, 0.17, 0.12, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m3"]
+albedo_color = Color(0.38, 0.28, 0.18, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m4"]
+albedo_color = Color(0.4, 0.3, 0.2, 1)
+roughness = 0.75
+
+[sub_resource type="SphereMesh" id="g0"]
+radius = 0.07
+height = 0.14
+radial_segments = 12
+rings = 6
+material = SubResource("m0")
+
+[sub_resource type="SphereMesh" id="g1"]
+radius = 0.06
+height = 0.12
+radial_segments = 12
+rings = 6
+material = SubResource("m1")
+
+[sub_resource type="SphereMesh" id="g2"]
+radius = 0.045
+height = 0.09
+radial_segments = 12
+rings = 6
+material = SubResource("m0")
+
+[sub_resource type="CylinderMesh" id="g3"]
+top_radius = 0.0
+bottom_radius = 0.012
+height = 0.04
+radial_segments = 6
+material = SubResource("m2")
+
+[sub_resource type="BoxMesh" id="g4"]
+size = Vector3(0.05, 0.008, 0.08)
+material = SubResource("m3")
+
+[sub_resource type="BoxMesh" id="g5"]
+size = Vector3(0.1, 0.008, 0.07)
+material = SubResource("m4")
+
+[sub_resource type="BoxMesh" id="g6"]
+size = Vector3(0.1, 0.008, 0.07)
+material = SubResource("m4")
+
+[node name="Oiseau" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Corps3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="AileG" type="Node3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.11, 0)
+
+[node name="AileD" type="Node3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.11, 0)
+
+[node name="Corps" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1.25, 0, 0.09, 0)
+mesh = SubResource("g0")
+
+[node name="Gorge" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.6, 0, 0.085, 0.05)
+mesh = SubResource("g1")
+
+[node name="Tete" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.07)
+mesh = SubResource("g2")
+
+[node name="Bec" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 6.123e-17, -1, 0, 1, 6.123e-17, 0, 0.16, 0.12)
+mesh = SubResource("g3")
+
+[node name="Queue" type="MeshInstance3D" parent="Corps3D"]
+transform = Transform3D(1, 0, 0, 0, 0.8776, -0.4794, 0, 0.4794, 0.8776, 0, 0.1, -0.11)
+mesh = SubResource("g4")
+
+[node name="Aile" type="MeshInstance3D" parent="Corps3D/AileG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0, -0.02)
+mesh = SubResource("g5")
+
+[node name="Aile" type="MeshInstance3D" parent="Corps3D/AileD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0, -0.02)
+mesh = SubResource("g6")

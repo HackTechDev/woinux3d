@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://jeu/ciel.gd" id="15_ciel"]
 [ext_resource type="Script" path="res://jeu/meteo.gd" id="16_meteo"]
 [ext_resource type="PackedScene" path="res://jeu/flaques.tscn" id="17_flaques"]
+[ext_resource type="PackedScene" path="res://jeu/animaux.tscn" id="18_animaux"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -181,6 +182,8 @@ visibility_aabb = AABB(-16, -20, -16, 32, 24, 32)
 local_coords = false
 process_material = SubResource("Process_neige")
 draw_pass_1 = SubResource("Flocon")
+
+[node name="Animaux" parent="." instance=ExtResource("18_animaux")]
 
 [node name="Joueur" type="CharacterBody3D" parent="."]
 
