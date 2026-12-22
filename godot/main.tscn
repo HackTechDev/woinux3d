@@ -30,6 +30,7 @@
 [ext_resource type="PackedScene" path="res://interface/menu.tscn" id="28_menu"]
 [ext_resource type="Script" path="res://jeu/reglages.gd" id="29_reglages"]
 [ext_resource type="Script" path="res://jeu/photo.gd" id="30_photo"]
+[ext_resource type="Script" path="res://jeu/sauvegarde.gd" id="31_sauvegarde"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -146,6 +147,9 @@ material = SubResource("Materiau_flocon")
 
 [node name="Scene" type="Node3D"]
 script = ExtResource("1_main")
+
+[node name="Sauvegarde" type="Node" parent="."]
+script = ExtResource("31_sauvegarde")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_clairiere")

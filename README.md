@@ -77,7 +77,7 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | F | fouiller la terre avec le groin |
 | G | garde-robe : choisir une tenue gagnée et un chapeau (Échap pour fermer) |
 | F12 ou Impr. écran | photo sans l'interface |
-| Échap | menu : Jouer, Spectacle, Commandes, Réglages, Quitter |
+| Échap | menu : Jouer (ou Continuer), Nouvelle partie, Spectacle, Commandes, Réglages, Quitter |
 | M | changer le temps : pluie, brume, neige, beau temps |
 | R | Spectacle en rythme (← ↓ ↑ → en mesure ; R de nouveau pour arrêter) |
 | E | agir, près d'un objet : renifler une amanite, s'asseoir sur la souche, lire le panneau, faire des ronds dans la mare |
@@ -113,6 +113,7 @@ Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme aill
 - **Menu de départ** : au lancement, un menu propose de jouer, de regarder le Spectacle, de voir les commandes (lues dans les Contrôles, donc à jour si on les change) ou de quitter, pendant que Woinux enchaîne ses mouvements derrière ; Échap le rouvre en cours de jeu. Mise en page : `interface/menu.tscn` ; le nœud `Interface/Menu` règle s'il s'ouvre au lancement et la liste des commandes montrées.
 - **Réglages** : depuis le menu, le volume, la qualité de l'image (basse, moyenne, haute : anticrénelage, résolution 3D, ombres, halo et densité de l'herbe), la sensibilité de la caméra et le plein écran ; ils sont gardés dans `user://reglages.cfg`. Le nœud `Reglages` donne les valeurs de départ et ce que change chaque niveau de qualité.
 - **Photo** : F12 (ou Impr. écran) cache l'interface, enregistre l'image dans `user://photos/` (sous Linux, `~/.local/share/godot/app_userdata/Woinux/photos/`) et annonce le nom du fichier. Le nœud `Photo` règle le dossier, ce qu'il cache et le flash.
+- **Sauvegarde** : la partie (position de Woinux, panier et objets ramassés, pièces et tenues gagnées, tenue et chapeau portés, heure, temps qu'il fait, lucioles attrapées) s'enregistre d'elle-même dans `user://partie.cfg` après chaque changement, régulièrement et en quittant, et reprend au lancement (le menu propose alors *Continuer*) ; *Nouvelle partie* l'efface et recommence, en gardant les records. Le nœud `Sauvegarde` règle le fichier et la fréquence.
 
 **Tout se modifie dans l'éditeur Godot :**
 

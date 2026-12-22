@@ -11,16 +11,16 @@ gradient = SubResource("Gradient_f3nrr")
 width = 256
 height = 4
 
-[node name="Menu" type="Control" unique_id=806886765]
+[node name="Menu" type="Control" unique_id=1030474483]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 theme = ExtResource("1_sj848")
 script = ExtResource("2_uwb57")
-commandes = Array[PackedStringArray]([PackedStringArray("avancer", "avancer"), PackedStringArray("reculer", "reculer"), PackedStringArray("tourner_gauche", "tourner à gauche"), PackedStringArray("tourner_droite", "tourner à droite"), PackedStringArray("courir", "courir (maintenir)"), PackedStringArray("sauter", "sauter"), PackedStringArray("interagir", "renifler, lire, s\'asseoir..."), PackedStringArray("fouiller", "fouiller la terre"), PackedStringArray("danser", "Spectacle en rythme"), PackedStringArray("meteo", "changer le temps"), PackedStringArray("garde_robe", "garde-robe"), PackedStringArray("mouvement_2", "saluer"), PackedStringArray("camera_gauche", "caméra à gauche"), PackedStringArray("camera_droite", "caméra à droite"), PackedStringArray("camera_monter", "caméra plus haut"), PackedStringArray("camera_baisser", "caméra plus bas"), PackedStringArray("camera_souris", "tourner la caméra (maintenir)"), PackedStringArray("camera_approcher", "zoom"), PackedStringArray("pause", "pause"), PackedStringArray("menu", "ce menu")])
+commandes = Array[PackedStringArray]([PackedStringArray("avancer", "avancer"), PackedStringArray("reculer", "reculer"), PackedStringArray("tourner_gauche", "tourner à gauche"), PackedStringArray("tourner_droite", "tourner à droite"), PackedStringArray("courir", "courir (maintenir)"), PackedStringArray("sauter", "sauter"), PackedStringArray("interagir", "renifler, lire, s\'asseoir..."), PackedStringArray("fouiller", "fouiller la terre"), PackedStringArray("danser", "Spectacle en rythme"), PackedStringArray("meteo", "changer le temps"), PackedStringArray("garde_robe", "garde-robe"), PackedStringArray("mouvement_2", "saluer"), PackedStringArray("photo", "photo (sans l\'interface)"), PackedStringArray("camera_gauche", "caméra à gauche"), PackedStringArray("camera_droite", "caméra à droite"), PackedStringArray("camera_monter", "caméra plus haut"), PackedStringArray("camera_baisser", "caméra plus bas"), PackedStringArray("camera_souris", "tourner la caméra (maintenir)"), PackedStringArray("camera_approcher", "zoom"), PackedStringArray("pause", "pause"), PackedStringArray("menu", "ce menu")])
 
-[node name="Voile" type="TextureRect" parent="." unique_id=239819095]
+[node name="Voile" type="TextureRect" parent="." unique_id=1894243627]
 layout_mode = 0
 anchor_right = 0.6
 anchor_bottom = 1.0
@@ -28,7 +28,7 @@ mouse_filter = 2
 texture = SubResource("GradientTexture2D_hobu1")
 expand_mode = 1
 
-[node name="Choix" type="VBoxContainer" parent="." unique_id=208673762]
+[node name="Choix" type="VBoxContainer" parent="." unique_id=1404154681]
 layout_mode = 0
 anchor_top = 0.5
 anchor_bottom = 0.5
@@ -37,46 +37,51 @@ offset_right = 70.0
 grow_vertical = 2
 theme_override_constants/separation = 14
 
-[node name="Titre" type="Label" parent="Choix" unique_id=84227304]
+[node name="Titre" type="Label" parent="Choix" unique_id=1634220226]
 layout_mode = 2
 theme_type_variation = &"GrandTitre"
 text = "Woinux"
 
-[node name="SousTitre" type="Label" parent="Choix" unique_id=1069885192]
+[node name="SousTitre" type="Label" parent="Choix" unique_id=674879761]
 layout_mode = 2
 theme_type_variation = &"Discret"
 text = "Promenade dans la clairière"
 
-[node name="Espace" type="Control" parent="Choix" unique_id=1309764731]
+[node name="Espace" type="Control" parent="Choix" unique_id=2115001776]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
-[node name="Jouer" type="Button" parent="Choix" unique_id=1935637480]
+[node name="Jouer" type="Button" parent="Choix" unique_id=842401407]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 text = "Jouer"
 
-[node name="Spectacle" type="Button" parent="Choix" unique_id=918234431]
+[node name="Nouvelle" type="Button" parent="Choix" unique_id=400829586]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Nouvelle partie"
+
+[node name="Spectacle" type="Button" parent="Choix" unique_id=771197832]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 text = "Spectacle"
 
-[node name="Commandes" type="Button" parent="Choix" unique_id=482998358]
+[node name="Commandes" type="Button" parent="Choix" unique_id=1909476845]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 text = "Commandes"
 
-[node name="Reglages" type="Button" parent="Choix" unique_id=115144182]
+[node name="Reglages" type="Button" parent="Choix" unique_id=1282939570]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 text = "Réglages"
 
-[node name="Quitter" type="Button" parent="Choix" unique_id=688225812]
+[node name="Quitter" type="Button" parent="Choix" unique_id=1673160475]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 text = "Quitter"
 
-[node name="Commandes" type="PanelContainer" parent="." unique_id=1312722994]
+[node name="Commandes" type="PanelContainer" parent="." unique_id=1754012180]
 visible = false
 layout_mode = 0
 anchor_left = 0.5
@@ -86,30 +91,30 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Contenu" type="VBoxContainer" parent="Commandes" unique_id=914667905]
+[node name="Contenu" type="VBoxContainer" parent="Commandes" unique_id=715297909]
 layout_mode = 2
 
-[node name="Titre" type="Label" parent="Commandes/Contenu" unique_id=1420612454]
+[node name="Titre" type="Label" parent="Commandes/Contenu" unique_id=1455386996]
 layout_mode = 2
 theme_type_variation = &"Titre"
 text = "Commandes"
 
-[node name="Liste" type="GridContainer" parent="Commandes/Contenu" unique_id=710824591]
+[node name="Liste" type="GridContainer" parent="Commandes/Contenu" unique_id=1601492530]
 layout_mode = 2
 theme_override_constants/h_separation = 18
 theme_override_constants/v_separation = 4
 columns = 4
 
-[node name="Note" type="Label" parent="Commandes/Contenu" unique_id=615478974]
+[node name="Note" type="Label" parent="Commandes/Contenu" unique_id=1718728502]
 layout_mode = 2
 theme_type_variation = &"Discret"
 text = "Toutes les touches se changent dans Projet > Paramètres du projet > Contrôles."
 
-[node name="Retour" type="Button" parent="Commandes/Contenu" unique_id=1388461863]
+[node name="Retour" type="Button" parent="Commandes/Contenu" unique_id=1559918263]
 layout_mode = 2
 text = "Retour"
 
-[node name="Reglages" type="PanelContainer" parent="." unique_id=2077897075]
+[node name="Reglages" type="PanelContainer" parent="." unique_id=1842489120]
 visible = false
 layout_mode = 0
 anchor_left = 0.5
@@ -119,36 +124,36 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Contenu" type="VBoxContainer" parent="Reglages" unique_id=1851461778]
+[node name="Contenu" type="VBoxContainer" parent="Reglages" unique_id=982176253]
 layout_mode = 2
 
-[node name="Titre" type="Label" parent="Reglages/Contenu" unique_id=241899627]
+[node name="Titre" type="Label" parent="Reglages/Contenu" unique_id=56847393]
 layout_mode = 2
 theme_type_variation = &"Titre"
 text = "Réglages"
 
-[node name="Grille" type="GridContainer" parent="Reglages/Contenu" unique_id=1196702387]
+[node name="Grille" type="GridContainer" parent="Reglages/Contenu" unique_id=581741197]
 layout_mode = 2
 theme_override_constants/h_separation = 24
 theme_override_constants/v_separation = 14
 columns = 2
 
-[node name="TexteVolume" type="Label" parent="Reglages/Contenu/Grille" unique_id=2000088736]
+[node name="TexteVolume" type="Label" parent="Reglages/Contenu/Grille" unique_id=2006210208]
 layout_mode = 2
 text = "Volume"
 
-[node name="Volume" type="HSlider" parent="Reglages/Contenu/Grille" unique_id=742629792]
+[node name="Volume" type="HSlider" parent="Reglages/Contenu/Grille" unique_id=716660257]
 custom_minimum_size = Vector2(280, 28)
 layout_mode = 2
 size_flags_vertical = 4
 max_value = 1.0
 step = 0.05
 
-[node name="TexteQualite" type="Label" parent="Reglages/Contenu/Grille" unique_id=1245758594]
+[node name="TexteQualite" type="Label" parent="Reglages/Contenu/Grille" unique_id=235035571]
 layout_mode = 2
 text = "Qualité de l'image"
 
-[node name="Qualite" type="OptionButton" parent="Reglages/Contenu/Grille" unique_id=802916276]
+[node name="Qualite" type="OptionButton" parent="Reglages/Contenu/Grille" unique_id=1990487669]
 layout_mode = 2
 selected = 0
 item_count = 3
@@ -159,11 +164,11 @@ popup/item_1/id = 1
 popup/item_2/text = "Haute"
 popup/item_2/id = 2
 
-[node name="TexteSensibilite" type="Label" parent="Reglages/Contenu/Grille" unique_id=1192060906]
+[node name="TexteSensibilite" type="Label" parent="Reglages/Contenu/Grille" unique_id=117252264]
 layout_mode = 2
 text = "Sensibilité de la caméra"
 
-[node name="Sensibilite" type="HSlider" parent="Reglages/Contenu/Grille" unique_id=1362143912]
+[node name="Sensibilite" type="HSlider" parent="Reglages/Contenu/Grille" unique_id=264667072]
 custom_minimum_size = Vector2(280, 28)
 layout_mode = 2
 size_flags_vertical = 4
@@ -172,18 +177,18 @@ max_value = 3.0
 step = 0.05
 value = 0.25
 
-[node name="TextePleinEcran" type="Label" parent="Reglages/Contenu/Grille" unique_id=1091487817]
+[node name="TextePleinEcran" type="Label" parent="Reglages/Contenu/Grille" unique_id=1030553939]
 layout_mode = 2
 text = "Plein écran"
 
-[node name="PleinEcran" type="CheckButton" parent="Reglages/Contenu/Grille" unique_id=635975357]
+[node name="PleinEcran" type="CheckButton" parent="Reglages/Contenu/Grille" unique_id=1640323951]
 layout_mode = 2
 
-[node name="Note" type="Label" parent="Reglages/Contenu" unique_id=753530480]
+[node name="Note" type="Label" parent="Reglages/Contenu" unique_id=1445925757]
 layout_mode = 2
 theme_type_variation = &"Discret"
 text = "Les réglages sont gardés pour les prochaines parties."
 
-[node name="Retour" type="Button" parent="Reglages/Contenu" unique_id=203603578]
+[node name="Retour" type="Button" parent="Reglages/Contenu" unique_id=1568079771]
 layout_mode = 2
 text = "Retour"

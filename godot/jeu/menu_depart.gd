@@ -10,6 +10,8 @@ extends Control
 @export var cacher: Array[NodePath] = [^"../Titre", ^"../Panier", ^"../Heure", ^"../Lucioles", ^"../Chrono", ^"../Invite", ^"../Aide", ^"../Annonce"]
 ## Les autres menus, qui gardent la touche Echap pour eux quand ils sont ouverts.
 @export var autres_menus: Array[NodePath] = [^"../GardeRobe"]
+## Noeud de la sauvegarde (jeu/sauvegarde.gd) : enregistree en quittant ; Nouvelle partie l'efface.
+@export var sauvegarde: NodePath = ^"../../Sauvegarde"
 ## Noeud des reglages (jeu/reglages.gd), modifie par le panneau Reglages.
 @export var reglages: NodePath = ^"../../Reglages"
 ## Jeux en cours (propriete « actif ») pendant lesquels Echap ne fait rien.
@@ -34,7 +36,8 @@ func _ready() -> void:
 	$Choix/Jouer.pressed.connect(jouer)
 	$Choix/Spectacle.pressed.connect(spectacle)
 	$Choix/Commandes.pressed.connect(montrer_commandes)
-	$Choix/Quitter.pressed.connect(func(): get_tree().quit())
+	$Choix/Quitter.pressed.connect(quitter)
+	$Choix/Nouvelle.pressed.connect(nouvelle_partie)
 	$Commandes/Contenu/Retour.pressed.connect(_retour)
 	$Choix/Reglages.pressed.connect(montrer_reglages)
 	$Reglages/Contenu/Retour.pressed.connect(_retour)
@@ -58,6 +61,11 @@ func ouvrir() -> void:
 	$Commandes.visible = false
 	$Reglages.visible = false
 	_cacher(true)
+	var s := get_node_or_null(sauvegarde)
+	$Choix/Nouvelle.visible = s != null and s.existe()
+	$Choix/Jouer.text = "Continuer" if s and s.existe() else "Jouer"
+	if s and visible and s.existe() and _main() and _main().mode == 2:
+		s.enregistrer()
 	var m := _main()
 	if m:
 		m.commandes_bloquees = true
@@ -85,6 +93,19 @@ func jouer() -> void:
 	var m := _main()
 	if m and m.has_method("jouer_librement"):
 		m.jouer_librement()
+
+
+func quitter() -> void:
+	var s := get_node_or_null(sauvegarde)
+	if s:
+		s.enregistrer()
+	get_tree().quit()
+
+
+func nouvelle_partie() -> void:
+	var s := get_node_or_null(sauvegarde)
+	if s:
+		s.nouvelle_partie()
 
 
 ## Regarder le Spectacle avec sa musique ; Echap revient au menu.

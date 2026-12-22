@@ -2,7 +2,8 @@ extends SceneTree
 ## Cree les menus du jeu, a retoucher ensuite dans l'editeur :
 ##   interface/theme.tres       le theme commun (panneaux, boutons, textes) ;
 ##   interface/garde_robe.tscn  la garde-robe (touche G) : tenues gagnees et chapeaux ;
-##   interface/menu.tscn        le menu de depart (Jouer, Spectacle, Commandes, Reglages, Quitter ; Echap).
+##   interface/menu.tscn        le menu de depart (Jouer, Nouvelle partie, Spectacle, Commandes, Reglages,
+##                              Quitter ; Echap).
 ##
 ##   godot --headless --path godot -s outils/creer_interface.gd
 ##
@@ -181,7 +182,7 @@ func _menu(theme: Theme) -> Control:
 	espace.name = "Espace"
 	espace.custom_minimum_size.y = 20
 	v.add_child(espace)
-	for b in [["Jouer", "Jouer"], ["Spectacle", "Spectacle"], ["Commandes", "Commandes"], ["Reglages", "Réglages"], ["Quitter", "Quitter"]]:
+	for b in [["Jouer", "Jouer"], ["Nouvelle", "Nouvelle partie"], ["Spectacle", "Spectacle"], ["Commandes", "Commandes"], ["Reglages", "Réglages"], ["Quitter", "Quitter"]]:
 		_bouton(v, b[0], b[1]).custom_minimum_size.x = 260
 	var p := PanelContainer.new()
 	p.name = "Commandes"

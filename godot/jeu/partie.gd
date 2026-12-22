@@ -37,6 +37,19 @@ func _ready() -> void:
 
 
 ## Enregistre valeur si elle bat le record (plus petite si plus_petit, sinon plus grande).
+## Remet la partie a zero (nouvelle partie) ; les records restent.
+func reinitialiser() -> void:
+	panier = {"gland": 0, "chataigne": 0, "truffe": 0}
+	ramasses = PackedStringArray()
+	pieces = {}
+	tenues_gagnees = PackedStringArray()
+	tenue = ""
+	chapeau = ""
+	heure = -1.0
+	lucioles = 0
+	change.emit()
+
+
 func battre_record(cle: String, valeur: float, plus_petit := true) -> bool:
 	var r: float = records.get(cle, 0.0)
 	if r > 0.0 and (valeur >= r if plus_petit else valeur <= r):
