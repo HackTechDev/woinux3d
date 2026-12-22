@@ -108,3 +108,42 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 - [x] **61. Mode photo avancé** : caméra libre, poses de Woinux, filtres et flou de profondeur avant la capture.
 - [x] **62. Fantôme de la course** : rejouer le meilleur parcours de la course contre la montre sous la forme d'un Woinux transparent.
 - [x] **63. Tenues ajoutées par les joueurs** : charger des tenues et chapeaux depuis un dossier `user://tenues`, en `.glb` ou en scène Godot.
+
+# Encore d'autres idées
+
+## Jouabilité
+
+- [ ] **64. Pêche** : une canne à la mare ou au ruisseau, un petit jeu de timing, et les poissons notés dans le carnet.
+- [ ] **65. Cuisine** : un feu de camp où préparer glands, châtaignes et truffes en recettes qui donnent un bonus (courir plus longtemps, voir dans le noir…).
+- [ ] **66. Construction** : poser des objets troqués (nichoir, lanterne, banc, cabane) n'importe où dans la clairière, gardés par la sauvegarde.
+- [ ] **67. Escalade** : grimper sur les rochers de schiste et les souches pour atteindre des cachettes en hauteur.
+- [ ] **68. Endurance** : la course fatigue Woinux ; il récupère en mangeant ou en dormant.
+- [ ] **69. Sommeil choisi** : dormir à la cabane fait passer la nuit en accéléré, avec un rêve en scène bonus.
+
+## Mini-jeux
+
+- [ ] **70. Chasse aux trésors** : une carte déchirée en morceaux à réunir, une énigme par morceau.
+- [ ] **71. Course de luge** : en hiver, une pente enneigée avec chrono et fantôme.
+- [ ] **72. Concours de danse à deux** : le Spectacle en rythme en écran partagé, Woinux contre Tux.
+- [ ] **73. Tir aux pommes de pin** : renverser des cibles en bois au village.
+
+## Monde
+
+- [ ] **74. Habitants du village** : des personnages avec leurs horaires, des dialogues et de petites demandes.
+- [ ] **75. Événements saisonniers** : fête des châtaignes en automne, marché de Noël et bonshommes de neige en hiver, chasse aux œufs au printemps.
+- [ ] **76. Animaux apprivoisables** : un écureuil ou un hérisson qui suit Woinux après plusieurs cadeaux.
+- [ ] **77. Nouveaux lieux** : une cascade, une tourbière, une tour de guet avec vue sur toute la forêt.
+- [ ] **78. Faune nocturne** : chouettes, chauves-souris, lucioles plus nombreuses, et des étoiles à relier en constellations.
+
+## Présentation
+
+- [ ] **79. Cinématique d'ouverture** : Woinux se réveille dans sa cabane, et la caméra survole la forêt.
+- [ ] **80. Journal illustré** : chaque succès ou découverte ajoute une page avec une photo prise automatiquement.
+- [ ] **81. Météo en reflets** : des flaques qui reflètent le ciel et des gouttes sur l'objectif de la caméra.
+- [ ] **82. Musique dynamique** : des pistes qui changent selon le lieu, l'heure et la saison, avec des fondus.
+
+## Technique
+
+- [ ] **83. Version web plus légère** : contourner la limite WebGL de 4096 réglages par objet (teintes du décor dans les couleurs des sommets).
+- [ ] **84. Sauvegardes multiples** : trois emplacements de partie, avec une miniature et la date.
+- [ ] **85. Mods** : en plus des tenues, ajouter des quêtes et des offres de troc depuis des fichiers `.tres` de `user://`.
