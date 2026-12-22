@@ -10,6 +10,8 @@ uniform vec2 ondes_centre = vec2(0.0);
 uniform float ondes_age = 100.0;
 uniform float ondes_force = 0.6;
 uniform float ondes_vitesse = 0.9;
+// Pluie (parametre global, regle par le noeud Meteo) : des ronds partout sur la mare.
+global uniform float pluie;
 varying vec2 monde;
 
 void vertex() {
@@ -32,6 +34,15 @@ void fragment() {
 	float anneaux = smoothstep(front, front - 0.08, d) * smoothstep(front - 0.9, front - 0.5, d);
 	float onde = cos((d - front) * 22.0) * anneaux * exp(-ondes_age * 0.8) / (1.0 + d * 1.5);
 	n.xz += normalize(r + 1e-4) * onde * ondes_force;
+	if (pluie > 0.0) {  // une goutte par case, a un instant propre a chaque case
+		vec2 g = monde * 2.2;
+		vec2 id = floor(g);
+		float hasard = fract(sin(dot(id, vec2(12.9898, 78.233))) * 43758.5453);
+		vec2 f = fract(g) - 0.5 - (vec2(hasard, fract(hasard * 7.13)) - 0.5) * 0.5;
+		float age = fract(TIME * 0.8 + hasard);
+		float rond = exp(-pow((length(f) - age * 0.45) * 22.0, 2.0)) * (1.0 - age);
+		n.xz += normalize(f + 1e-4) * rond * pluie * 0.7;
+	}
 	n = normalize(n);
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);

@@ -265,10 +265,8 @@ func _sol(racine: Node3D) -> void:
 			for k in [a, a + 1, a + n + 1, a + 1, a + n + 2, a + n + 1]:
 				st.add_index(k)
 	st.generate_normals()
-	var m := StandardMaterial3D.new()
-	m.vertex_color_use_as_albedo = true
-	m.vertex_color_is_srgb = true
-	m.roughness = 1.0
+	var m := ShaderMaterial.new()  # couleur des sommets, pluie et neige : shaders/sol.gdshader
+	m.shader = load("res://shaders/sol.gdshader")
 	var mesh := st.commit()
 	mesh.surface_set_material(0, _sauver(m, "materiaux/sol.tres"))
 	var sol := MeshInstance3D.new()

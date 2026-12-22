@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" path="res://jeu/course.tscn" id="13_course"]
 [ext_resource type="Script" path="res://jeu/spectacle_rythme.gd" id="14_rythme"]
 [ext_resource type="Script" path="res://jeu/ciel.gd" id="15_ciel"]
+[ext_resource type="Script" path="res://jeu/meteo.gd" id="16_meteo"]
+[ext_resource type="PackedScene" path="res://jeu/flaques.tscn" id="17_flaques"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -73,6 +75,62 @@ colors = PackedColorArray(0.015, 0.025, 0.07, 1, 0.02, 0.03, 0.09, 1, 0.22, 0.3,
 offsets = PackedFloat32Array(0.0, 0.2167, 0.2625, 0.3542, 0.7292, 0.8167, 0.8583, 0.9, 1.0)
 colors = PackedColorArray(0.04, 0.06, 0.12, 1, 0.05, 0.06, 0.13, 1, 0.95, 0.6, 0.42, 1, 0.62, 0.71, 0.8, 1, 0.62, 0.71, 0.8, 1, 1, 0.55, 0.3, 1, 0.45, 0.2, 0.22, 1, 0.04, 0.06, 0.12, 1, 0.04, 0.06, 0.12, 1)
 
+[sub_resource type="ParticleProcessMaterial" id="Process_pluie"]
+emission_shape = 3
+emission_box_extents = Vector3(14, 1, 14)
+direction = Vector3(0.05, -1, 0)
+spread = 3.0
+initial_velocity_min = 9.0
+initial_velocity_max = 11.0
+gravity = Vector3(0, -4, 0)
+
+[sub_resource type="StandardMaterial3D" id="Materiau_goutte"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.78, 0.84, 0.92, 0.35)
+billboard_mode = 2
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="Goutte"]
+size = Vector2(0.018, 0.45)
+material = SubResource("Materiau_goutte")
+
+[sub_resource type="ParticleProcessMaterial" id="Process_neige"]
+emission_shape = 3
+emission_box_extents = Vector3(14, 1, 14)
+direction = Vector3(0, -1, 0)
+spread = 20.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.2
+gravity = Vector3(0, -0.5, 0)
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 3.0
+
+[sub_resource type="Gradient" id="Gradient_flocon"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_flocon"]
+gradient = SubResource("Gradient_flocon")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="Materiau_flocon"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.9)
+albedo_texture = SubResource("Texture_flocon")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+
+[sub_resource type="QuadMesh" id="Flocon"]
+size = Vector2(0.07, 0.07)
+material = SubResource("Materiau_flocon")
+
 [node name="Scene" type="Node3D"]
 script = ExtResource("1_main")
 
@@ -95,6 +153,34 @@ script = ExtResource("12_lucioles")
 
 [node name="Fouille" type="Node" parent="."]
 script = ExtResource("7_fouille")
+
+[node name="Flaques" parent="." instance=ExtResource("17_flaques")]
+visible = false
+
+[node name="Meteo" type="Node3D" parent="."]
+script = ExtResource("16_meteo")
+
+[node name="Pluie" type="GPUParticles3D" parent="Meteo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+cast_shadow = 0
+emitting = false
+amount = 3000
+lifetime = 1.4
+visibility_aabb = AABB(-16, -20, -16, 32, 24, 32)
+local_coords = false
+process_material = SubResource("Process_pluie")
+draw_pass_1 = SubResource("Goutte")
+
+[node name="Neige" type="GPUParticles3D" parent="Meteo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+cast_shadow = 0
+emitting = false
+amount = 2500
+lifetime = 8.0
+visibility_aabb = AABB(-16, -20, -16, 32, 24, 32)
+local_coords = false
+process_material = SubResource("Process_neige")
+draw_pass_1 = SubResource("Flocon")
 
 [node name="Joueur" type="CharacterBody3D" parent="."]
 

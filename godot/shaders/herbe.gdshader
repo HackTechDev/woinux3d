@@ -3,6 +3,9 @@ shader_type spatial;
 render_mode cull_disabled;
 
 varying float h;
+// Meteo (parametres globaux, regles par le noeud Meteo) : herbe mouillee, pointes enneigees.
+global uniform float humidite;
+global uniform float neige;
 
 // Les couleurs des sommets et des copies sont donnees en sRGB, comme dans un selecteur de couleur.
 vec3 lineaire(vec3 c) {
@@ -19,7 +22,8 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = lineaire(COLOR.rgb) * mix(0.45, 1.1, h);
-	ROUGHNESS = 0.9;
+	ALBEDO = lineaire(COLOR.rgb) * mix(0.45, 1.1, h) * mix(1.0, 0.8, humidite);
+	ALBEDO = mix(ALBEDO, vec3(0.9, 0.92, 0.96), neige * smoothstep(0.2, 0.9, h));
+	ROUGHNESS = mix(0.9, 0.4, humidite);
 	BACKLIGHT = vec3(0.25, 0.35, 0.1);
 }

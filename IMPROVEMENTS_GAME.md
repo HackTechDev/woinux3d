@@ -23,7 +23,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 ## Monde
 
 - [x] **13. Cycle jour et nuit** : le soleil tourne, le ciel rougit au couchant, les lucioles s'allument la nuit et une lune éclaire la clairière.
-- [ ] **14. Météo** : pluie avec flaques et ronds sur la mare, brume du matin, neige l'hiver (Woinux en bonnet de Noël, déjà modélisé dans Blender).
+- [x] **14. Météo** : pluie avec flaques et ronds sur la mare, brume du matin, neige l'hiver (Woinux en bonnet de Noël, déjà modélisé dans Blender).
 - [ ] **15. Animaux** : papillons autour des fleurs, oiseaux qui s'envolent à l'approche, grenouille sur un nénuphar, écureuil dans un feuillu, et un Tux de passage.
 - [ ] **16. Forêt plus grande** : des sentiers vers d'autres lieux (ruisseau et pont, cabane, rochers des Ardennes, village), chargés au besoin.
 - [ ] **17. Végétation vivante** : l'herbe se couche sous les pas de Woinux, les fleurs s'écartent, les feuilles tombent des feuillus.

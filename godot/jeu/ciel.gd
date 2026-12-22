@@ -33,6 +33,9 @@ extends Node
 @export var etoiles := 900
 
 var jour := 1.0  # 1 en plein jour, 0 la nuit
+## Regles par le noeud Meteo : part du soleil qui passe les nuages, et ciel grise (0 a 1).
+var attenuation := 1.0
+var voile := 0.0
 
 
 func _ready() -> void:
@@ -72,7 +75,7 @@ func appliquer(h: float) -> void:
 	var s := get_node_or_null(soleil) as DirectionalLight3D
 	if s:
 		_orienter(s, p.x, p.y)
-		s.light_energy = energie_soleil * smoothstep(-0.02, 0.12, p.x)
+		s.light_energy = energie_soleil * smoothstep(-0.02, 0.12, p.x) * attenuation
 		s.shadow_enabled = s.light_energy > 0.05
 		if couleur_soleil:
 			s.light_color = couleur_soleil.sample(f)
@@ -94,16 +97,23 @@ func appliquer(h: float) -> void:
 		if env.sky and env.sky.sky_material is ProceduralSkyMaterial:
 			var m: ProceduralSkyMaterial = env.sky.sky_material
 			if ciel_haut:
-				m.sky_top_color = ciel_haut.sample(f)
+				m.sky_top_color = _gris(ciel_haut.sample(f))
 			if ciel_horizon:
-				m.sky_horizon_color = ciel_horizon.sample(f)
-				m.ground_horizon_color = ciel_horizon.sample(f) * 1.05
-				env.fog_light_color = ciel_horizon.sample(f) * 0.85
+				var hz := _gris(ciel_horizon.sample(f))
+				m.sky_horizon_color = hz
+				m.ground_horizon_color = hz * 1.05
+				env.fog_light_color = hz * 0.85
 			m.sky_cover_modulate = Color(1, 1, 1, (1.0 - jour) * 0.9)
 	var luc := get_node_or_null(lucioles) as GPUParticles3D
 	if luc:
 		luc.amount_ratio = clampf(1.3 - jour * 1.3, 0.0, 1.0)
 		luc.emitting = luc.amount_ratio > 0.01
+
+
+## Couleur grisee par les nuages (voile), en gardant sa luminosite.
+func _gris(c: Color) -> Color:
+	var l := c.get_luminance()
+	return c.lerp(Color(l, l, l * 1.03) * 0.9, voile)
 
 
 func _orienter(n: Node3D, e: float, azimut: float) -> void:

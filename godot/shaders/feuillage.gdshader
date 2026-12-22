@@ -4,6 +4,9 @@
 shader_type spatial;
 
 uniform float vent = 0.0;
+// Meteo (parametres globaux, regles par le noeud Meteo) : la neige se pose sur le dessus.
+global uniform float humidite;
+global uniform float neige;
 uniform float rugosite = 0.85;
 instance uniform vec3 nuance : source_color = vec3(1.0);
 
@@ -20,7 +23,9 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = lineaire(COLOR.rgb) * nuance;
-	ROUGHNESS = rugosite;
+	ALBEDO = lineaire(COLOR.rgb) * nuance * mix(1.0, 0.75, humidite);
+	ROUGHNESS = mix(rugosite, 0.3, humidite);
+	float haut = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
+	ALBEDO = mix(ALBEDO, vec3(0.92, 0.94, 0.97), neige * smoothstep(0.35, 0.8, haut));
 	BACKLIGHT = ALBEDO * 0.25 * step(0.001, vent);
 }
