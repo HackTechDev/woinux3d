@@ -12,6 +12,7 @@ extends Control
 
 @onready var _liste: VBoxContainer = find_child("Liste")
 var _offres: Array[Offre] = []
+var _titre_defaut := ""
 
 
 func _ready() -> void:
@@ -19,7 +20,13 @@ func _ready() -> void:
 	$Panneau/Contenu/Fermer.pressed.connect(fermer)
 
 
-func ouvrir(offres: Array[Offre]) -> void:
+## Ouvre le menu sur ces offres ; « titre » remplace un moment celui du menu (vide : le sien).
+func ouvrir(offres: Array[Offre], titre := "") -> void:
+	var t := find_child("Titre") as Label
+	if t:
+		if _titre_defaut == "":
+			_titre_defaut = t.text
+		t.text = titre if titre != "" else _titre_defaut
 	_offres = offres
 	visible = true
 	var m := get_node_or_null(main)

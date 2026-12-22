@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Recette" format=3]
+
+[ext_resource type="Script" path="res://jeu/recette.gd" id="1_recette"]
+
+[resource]
+script = ExtResource("1_recette")
+bonus = PackedStringArray("course", "saut")
+duree = 180.0
+nom = "Pain d'épices"
+description = "Au miel et aux châtaignes, du marché de Noël : course rapide et grands sauts pendant trois minutes."
+glands = 2
+chataignes = 2
+truffes = 0
+energie = 0.4

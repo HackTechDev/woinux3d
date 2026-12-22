@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/oeuf.gd" id="1_oeuf"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_coquille"]
+albedo_color = Color(0.9, 0.4, 0.5, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_bande"]
+albedo_color = Color(1, 0.95, 0.6, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="Mesh_coquille"]
+material = SubResource("Mat_coquille")
+radius = 0.1
+height = 0.26
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_bande"]
+material = SubResource("Mat_bande")
+top_radius = 0.102
+bottom_radius = 0.102
+height = 0.04
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereShape3D" id="Forme_oeuf"]
+radius = 0.5
+
+[node name="Oeuf" type="Area3D"]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_oeuf")
+
+[node name="Coquille" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("Mesh_coquille")
+
+[node name="Bande" type="MeshInstance3D" parent="Coquille"]
+mesh = SubResource("Mesh_bande")
+
+[node name="Forme" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("Forme_oeuf")

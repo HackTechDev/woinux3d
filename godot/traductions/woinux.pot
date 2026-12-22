@@ -352,12 +352,36 @@ msgstr ""
 msgid "Échangez ce que vous avez ramassé dans la forêt."
 msgstr ""
 
+#: jeu/evenements/fete_chataignes.tscn:131 jeu/evenements/fete_chataignes.tscn:362
+msgid "Fête des châtaignes"
+msgstr ""
+
+#: jeu/evenements/fete_chataignes.tscn:132
+msgid "La fête des châtaignes a commencé au village !"
+msgstr ""
+
+#: jeu/evenements/fete_chataignes.tscn:317
+msgid "goûter les marrons chauds"
+msgstr ""
+
+#: jeu/evenements/marche_noel.tscn:150 jeu/evenements/marche_noel.tscn:327 jeu/evenements/marche_noel.tscn:332
+msgid "Marché de Noël"
+msgstr ""
+
+#: jeu/evenements/marche_noel.tscn:151
+msgid "Marché de Noël au village, et neige pour les bonshommes !"
+msgstr ""
+
 #: jeu/objets/banc.tscn:70
 msgid "s'asseoir sur le banc"
 msgstr ""
 
 #: jeu/objets/bauge.tscn:49
 msgid "se rouler dans la boue"
+msgstr ""
+
+#: jeu/objets/bonhomme_neige.tscn:129 jeu/bonhomme_neige.gd:55
+msgid "faire un bonhomme de neige"
 msgstr ""
 
 #: jeu/objets/bouteille.tscn:78
@@ -420,116 +444,148 @@ msgstr ""
 msgid "le casque nain NetHack"
 msgstr ""
 
-#: main.tscn:434
+#: main.tscn:440
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:783
+#: main.tscn:789
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:801
+#: main.tscn:807
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:806
+#: main.tscn:812
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:811
+#: main.tscn:817
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:816
+#: main.tscn:822
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:865 jeu/habitant.gd:8
+#: main.tscn:871 jeu/habitant.gd:8
 msgid "Gaston"
 msgstr ""
 
-#: main.tscn:866
+#: main.tscn:872
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:870
+#: main.tscn:876
 msgid "Le pain aux châtaignes, c'est ma spécialité."
 msgstr ""
 
-#: main.tscn:870
+#: main.tscn:876
 msgid "Tu as vu Tux ce matin ? Il cherchait des truffes."
 msgstr ""
 
-#: main.tscn:870
+#: main.tscn:876
 msgid "Le four est chaud dès six heures !"
 msgstr ""
 
-#: main.tscn:874
+#: main.tscn:880
 msgid "Mirabelle"
 msgstr ""
 
-#: main.tscn:875
+#: main.tscn:881
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:879
+#: main.tscn:885
 msgid "Les lucioles sortent quand il fait nuit, tu le savais ?"
 msgstr ""
 
-#: main.tscn:879
+#: main.tscn:885
 msgid "Mes salades poussent mieux quand il pleut."
 msgstr ""
 
-#: main.tscn:879
+#: main.tscn:885
 msgid "Il paraît qu'un trésor dort quelque part dans la forêt..."
 msgstr ""
 
-#: main.tscn:883
+#: main.tscn:889
 msgid "Barnabé"
 msgstr ""
 
-#: main.tscn:884
+#: main.tscn:890
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:889
+#: main.tscn:895
 msgid "De mon temps, on grimpait aux rochers sans prise !"
 msgstr ""
 
-#: main.tscn:889
+#: main.tscn:895
 msgid "En hiver, toute la jeunesse fait de la luge à l'ouest."
 msgstr ""
 
-#: main.tscn:889
+#: main.tscn:895
 msgid "Le stand de tir ? J'ai le record depuis quarante ans."
 msgstr ""
 
-#: main.tscn:1052
+#: main.tscn:909
+msgid "Bonshommes de neige"
+msgstr ""
+
+#: main.tscn:924
+msgid "Chasse aux œufs"
+msgstr ""
+
+#: main.tscn:925
+msgid "Printemps : des œufs peints sont cachés dans la forêt !"
+msgstr ""
+
+#: main.tscn:1128
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1069
+#: main.tscn:1145
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1076
+#: main.tscn:1152
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1092 main.gd:65
+#: main.tscn:1168 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1108
+#: main.tscn:1184
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1122
+#: main.tscn:1198
 msgid "Forces"
 msgstr ""
 
 #: interaction.gd:10 jeu/endurance.gd:23 personnage/animations/renifler.tres:4
 msgid "Renifler"
+msgstr ""
+
+#: jeu/bonhomme_neige.gd:7 main.gd:49 personnage/animations/gratter.tres:4
+msgid "Gratter"
+msgstr ""
+
+#: jeu/bonhomme_neige.gd:33
+msgid "Ce bonhomme de neige est fini : il a fière allure !"
+msgstr ""
+
+#: jeu/bonhomme_neige.gd:41
+msgid "Woinux a fait un bonhomme de neige !"
+msgstr ""
+
+#: jeu/bonhomme_neige.gd:44 jeu/bonhomme_neige.gd:55
+msgid "finir le bonhomme de neige"
+msgstr ""
+
+#: jeu/bonhomme_neige.gd:44 jeu/bonhomme_neige.gd:55
+msgid "admirer le bonhomme de neige"
 msgstr ""
 
 #: jeu/bonus.gd:16
@@ -608,6 +664,14 @@ msgstr ""
 msgid "★ %d m"
 msgstr ""
 
+#: jeu/brasero.gd:24
+msgid "Des marrons chauds tout juste grillés : Woinux reprend des forces."
+msgstr ""
+
+#: jeu/brasero.gd:29
+msgid "Bonne fête des châtaignes ! Woinux reçoit %d châtaignes grillées."
+msgstr ""
+
 #: jeu/bruit_pas.gd:156 jeu/fouille.gd:14 jeu/carnet/chene.tres:8
 msgid "Feuillu"
 msgstr ""
@@ -670,6 +734,14 @@ msgstr ""
 
 #: jeu/chasse_lucioles.gd:66
 msgid "La nuit tombe : %d lucioles sur %d"
+msgstr ""
+
+#: jeu/chasse_oeufs.gd:40
+msgid "Un œuf peint ! (%d/%d)"
+msgstr ""
+
+#: jeu/chasse_oeufs.gd:45
+msgid "Tous les œufs trouvés ! Joyeux printemps, Woinux !"
 msgstr ""
 
 #: jeu/chasse_tresor.gd:15
@@ -1016,15 +1088,15 @@ msgstr ""
 msgid "Cuisiner"
 msgstr ""
 
-#: jeu/menu_troc.gd:64
+#: jeu/menu_troc.gd:71
 msgid "Troc : %s !"
 msgstr ""
 
-#: jeu/menu_troc.gd:77
+#: jeu/menu_troc.gd:84
 msgid "%s — %s"
 msgstr ""
 
-#: jeu/menu_troc.gd:91
+#: jeu/menu_troc.gd:98
 msgid "Pas assez dans le panier"
 msgstr ""
 
@@ -1448,10 +1520,6 @@ msgstr ""
 msgid "caméra"
 msgstr ""
 
-#: main.gd:49 personnage/animations/gratter.tres:4
-msgid "Gratter"
-msgstr ""
-
 #: main.gd:49 personnage/animations/bailler.tres:4
 msgid "Bailler"
 msgstr ""
@@ -1844,12 +1912,28 @@ msgstr ""
 msgid "Chaudes et sucrées, elles donnent des ressorts : Woinux saute plus haut pendant deux minutes."
 msgstr ""
 
+#: jeu/recettes/chocolat_chaud.tres:9
+msgid "Chocolat chaud"
+msgstr ""
+
+#: jeu/recettes/chocolat_chaud.tres:10
+msgid "Une tasse fumante du marché de Noël : sans fatigue pendant quatre minutes, même dans la neige."
+msgstr ""
+
 #: jeu/recettes/glands_grilles.tres:9
 msgid "Glands grillés"
 msgstr ""
 
 #: jeu/recettes/glands_grilles.tres:10
 msgid "Croquants et un peu amers : Woinux court plus vite pendant deux minutes."
+msgstr ""
+
+#: jeu/recettes/pain_epices.tres:9
+msgid "Pain d'épices"
+msgstr ""
+
+#: jeu/recettes/pain_epices.tres:10
+msgid "Au miel et aux châtaignes, du marché de Noël : course rapide et grands sauts pendant trois minutes."
 msgstr ""
 
 #: jeu/recettes/soupe_foret.tres:9

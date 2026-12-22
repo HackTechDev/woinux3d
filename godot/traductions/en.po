@@ -352,6 +352,26 @@ msgstr "Village barter"
 msgid "Échangez ce que vous avez ramassé dans la forêt."
 msgstr "Trade what you have gathered in the forest."
 
+#: jeu/evenements/fete_chataignes.tscn:131 jeu/evenements/fete_chataignes.tscn:362
+msgid "Fête des châtaignes"
+msgstr "Chestnut festival"
+
+#: jeu/evenements/fete_chataignes.tscn:132
+msgid "La fête des châtaignes a commencé au village !"
+msgstr "The chestnut festival has begun in the village!"
+
+#: jeu/evenements/fete_chataignes.tscn:317
+msgid "goûter les marrons chauds"
+msgstr "taste the roast chestnuts"
+
+#: jeu/evenements/marche_noel.tscn:150 jeu/evenements/marche_noel.tscn:327 jeu/evenements/marche_noel.tscn:332
+msgid "Marché de Noël"
+msgstr "Christmas market"
+
+#: jeu/evenements/marche_noel.tscn:151
+msgid "Marché de Noël au village, et neige pour les bonshommes !"
+msgstr "Christmas market in the village, and snow for snowmen!"
+
 #: jeu/objets/banc.tscn:70
 msgid "s'asseoir sur le banc"
 msgstr "sit on the bench"
@@ -359,6 +379,10 @@ msgstr "sit on the bench"
 #: jeu/objets/bauge.tscn:49
 msgid "se rouler dans la boue"
 msgstr "roll in the mud"
+
+#: jeu/objets/bonhomme_neige.tscn:129 jeu/bonhomme_neige.gd:55
+msgid "faire un bonhomme de neige"
+msgstr "build a snowman"
 
 #: jeu/objets/bouteille.tscn:78
 msgid "lire le vieux parchemin"
@@ -420,117 +444,149 @@ msgstr "the NetHack tunic"
 msgid "le casque nain NetHack"
 msgstr "the NetHack dwarvish helmet"
 
-#: main.tscn:434
+#: main.tscn:440
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:783
+#: main.tscn:789
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:801
+#: main.tscn:807
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:806
+#: main.tscn:812
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:811
+#: main.tscn:817
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:816
+#: main.tscn:822
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:865 jeu/habitant.gd:8
+#: main.tscn:871 jeu/habitant.gd:8
 msgid "Gaston"
 msgstr "Gaston"
 
-#: main.tscn:866
+#: main.tscn:872
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:870
+#: main.tscn:876
 msgid "Le pain aux châtaignes, c'est ma spécialité."
 msgstr "Chestnut bread is my speciality."
 
-#: main.tscn:870
+#: main.tscn:876
 msgid "Tu as vu Tux ce matin ? Il cherchait des truffes."
 msgstr "Did you see Tux this morning? He was looking for truffles."
 
-#: main.tscn:870
+#: main.tscn:876
 msgid "Le four est chaud dès six heures !"
 msgstr "The oven is hot from six o'clock!"
 
-#: main.tscn:874
+#: main.tscn:880
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: main.tscn:875
+#: main.tscn:881
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:879
+#: main.tscn:885
 msgid "Les lucioles sortent quand il fait nuit, tu le savais ?"
 msgstr "Fireflies come out at night, did you know?"
 
-#: main.tscn:879
+#: main.tscn:885
 msgid "Mes salades poussent mieux quand il pleut."
 msgstr "My lettuces grow better when it rains."
 
-#: main.tscn:879
+#: main.tscn:885
 msgid "Il paraît qu'un trésor dort quelque part dans la forêt..."
 msgstr "They say a treasure sleeps somewhere in the forest..."
 
-#: main.tscn:883
+#: main.tscn:889
 msgid "Barnabé"
 msgstr "Barnabé"
 
-#: main.tscn:884
+#: main.tscn:890
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:889
+#: main.tscn:895
 msgid "De mon temps, on grimpait aux rochers sans prise !"
 msgstr "In my day, we climbed rocks without holds!"
 
-#: main.tscn:889
+#: main.tscn:895
 msgid "En hiver, toute la jeunesse fait de la luge à l'ouest."
 msgstr "In winter, all the youngsters go sledding in the west."
 
-#: main.tscn:889
+#: main.tscn:895
 msgid "Le stand de tir ? J'ai le record depuis quarante ans."
 msgstr "The shooting stand? I've held the record for forty years."
 
-#: main.tscn:1052
+#: main.tscn:909
+msgid "Bonshommes de neige"
+msgstr "Snowmen"
+
+#: main.tscn:924
+msgid "Chasse aux œufs"
+msgstr "Egg hunt"
+
+#: main.tscn:925
+msgid "Printemps : des œufs peints sont cachés dans la forêt !"
+msgstr "Spring: painted eggs are hidden in the forest!"
+
+#: main.tscn:1128
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1069
+#: main.tscn:1145
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1076
+#: main.tscn:1152
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1092 main.gd:65
+#: main.tscn:1168 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1108
+#: main.tscn:1184
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1122
+#: main.tscn:1198
 msgid "Forces"
 msgstr "Stamina"
 
 #: interaction.gd:10 jeu/endurance.gd:23 personnage/animations/renifler.tres:4
 msgid "Renifler"
 msgstr "Sniff"
+
+#: jeu/bonhomme_neige.gd:7 main.gd:49 personnage/animations/gratter.tres:4
+msgid "Gratter"
+msgstr "Scratch"
+
+#: jeu/bonhomme_neige.gd:33
+msgid "Ce bonhomme de neige est fini : il a fière allure !"
+msgstr "This snowman is finished: he looks grand!"
+
+#: jeu/bonhomme_neige.gd:41
+msgid "Woinux a fait un bonhomme de neige !"
+msgstr "Woinux built a snowman!"
+
+#: jeu/bonhomme_neige.gd:44 jeu/bonhomme_neige.gd:55
+msgid "finir le bonhomme de neige"
+msgstr "finish the snowman"
+
+#: jeu/bonhomme_neige.gd:44 jeu/bonhomme_neige.gd:55
+msgid "admirer le bonhomme de neige"
+msgstr "admire the snowman"
 
 #: jeu/bonus.gd:16
 msgid "course rapide"
@@ -608,6 +664,14 @@ msgstr "%s %d m"
 msgid "★ %d m"
 msgstr "★ %d m"
 
+#: jeu/brasero.gd:24
+msgid "Des marrons chauds tout juste grillés : Woinux reprend des forces."
+msgstr "Freshly roasted chestnuts: Woinux gets his strength back."
+
+#: jeu/brasero.gd:29
+msgid "Bonne fête des châtaignes ! Woinux reçoit %d châtaignes grillées."
+msgstr "Happy chestnut festival! Woinux gets %d roast chestnuts."
+
 #: jeu/bruit_pas.gd:156 jeu/fouille.gd:14 jeu/carnet/chene.tres:8
 msgid "Feuillu"
 msgstr "Broadleaf tree"
@@ -671,6 +735,14 @@ msgstr "Well done: %d fireflies caught before nightfall!"
 #: jeu/chasse_lucioles.gd:66
 msgid "La nuit tombe : %d lucioles sur %d"
 msgstr "Night falls: %d fireflies out of %d"
+
+#: jeu/chasse_oeufs.gd:40
+msgid "Un œuf peint ! (%d/%d)"
+msgstr "A painted egg! (%d/%d)"
+
+#: jeu/chasse_oeufs.gd:45
+msgid "Tous les œufs trouvés ! Joyeux printemps, Woinux !"
+msgstr "All the eggs found! Happy spring, Woinux!"
 
 #: jeu/chasse_tresor.gd:15
 msgid "Trésor"
@@ -1016,15 +1088,15 @@ msgstr "Trade"
 msgid "Cuisiner"
 msgstr "Cook"
 
-#: jeu/menu_troc.gd:64
+#: jeu/menu_troc.gd:71
 msgid "Troc : %s !"
 msgstr "Barter: %s!"
 
-#: jeu/menu_troc.gd:77
+#: jeu/menu_troc.gd:84
 msgid "%s — %s"
 msgstr "%s — %s"
 
-#: jeu/menu_troc.gd:91
+#: jeu/menu_troc.gd:98
 msgid "Pas assez dans le panier"
 msgstr "Not enough in the basket"
 
@@ -1448,10 +1520,6 @@ msgstr "eat"
 msgid "caméra"
 msgstr "camera"
 
-#: main.gd:49 personnage/animations/gratter.tres:4
-msgid "Gratter"
-msgstr "Scratch"
-
 #: main.gd:49 personnage/animations/bailler.tres:4
 msgid "Bailler"
 msgstr "Yawn"
@@ -1844,6 +1912,14 @@ msgstr "Roast chestnuts"
 msgid "Chaudes et sucrées, elles donnent des ressorts : Woinux saute plus haut pendant deux minutes."
 msgstr "Warm and sweet, they put a spring in his step: Woinux jumps higher for two minutes."
 
+#: jeu/recettes/chocolat_chaud.tres:9
+msgid "Chocolat chaud"
+msgstr "Hot chocolate"
+
+#: jeu/recettes/chocolat_chaud.tres:10
+msgid "Une tasse fumante du marché de Noël : sans fatigue pendant quatre minutes, même dans la neige."
+msgstr "A steaming cup from the Christmas market: no tiredness for four minutes, even in the snow."
+
 #: jeu/recettes/glands_grilles.tres:9
 msgid "Glands grillés"
 msgstr "Toasted acorns"
@@ -1851,6 +1927,14 @@ msgstr "Toasted acorns"
 #: jeu/recettes/glands_grilles.tres:10
 msgid "Croquants et un peu amers : Woinux court plus vite pendant deux minutes."
 msgstr "Crunchy and a little bitter: Woinux runs faster for two minutes."
+
+#: jeu/recettes/pain_epices.tres:9
+msgid "Pain d'épices"
+msgstr "Gingerbread"
+
+#: jeu/recettes/pain_epices.tres:10
+msgid "Au miel et aux châtaignes, du marché de Noël : course rapide et grands sauts pendant trois minutes."
+msgstr "With honey and chestnuts, from the Christmas market: fast running and big jumps for three minutes."
 
 #: jeu/recettes/soupe_foret.tres:9
 msgid "Soupe de la forêt"

@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/bonhomme_neige.gd" id="1_bonhomme"]
+[ext_resource type="Script" path="res://interaction.gd" id="2_interaction"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_neige"]
+albedo_color = Color(0.95, 0.97, 1.0, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_charbon"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_carotte"]
+albedo_color = Color(0.95, 0.5, 0.1, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_echarpe"]
+albedo_color = Color(0.8, 0.15, 0.15, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_branche"]
+albedo_color = Color(0.35, 0.22, 0.12, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="Mesh_base"]
+material = SubResource("Mat_neige")
+radius = 0.45
+height = 0.9
+
+[sub_resource type="SphereMesh" id="Mesh_ventre"]
+material = SubResource("Mat_neige")
+radius = 0.33
+height = 0.66
+
+[sub_resource type="SphereMesh" id="Mesh_tete"]
+material = SubResource("Mat_neige")
+radius = 0.24
+height = 0.48
+
+[sub_resource type="SphereMesh" id="Mesh_tas"]
+material = SubResource("Mat_neige")
+radius = 0.5
+height = 0.4
+is_hemisphere = true
+
+[sub_resource type="SphereMesh" id="Mesh_charbon"]
+material = SubResource("Mat_charbon")
+radius = 0.035
+height = 0.07
+
+[sub_resource type="CylinderMesh" id="Mesh_carotte"]
+material = SubResource("Mat_carotte")
+top_radius = 0.0
+bottom_radius = 0.04
+height = 0.2
+
+[sub_resource type="TorusMesh" id="Mesh_echarpe"]
+material = SubResource("Mat_echarpe")
+inner_radius = 0.17
+outer_radius = 0.25
+
+[sub_resource type="CylinderMesh" id="Mesh_branche"]
+material = SubResource("Mat_branche")
+top_radius = 0.015
+bottom_radius = 0.025
+height = 0.55
+
+[sub_resource type="CylinderShape3D" id="Forme_bonhomme"]
+height = 2.0
+radius = 1.4
+
+[node name="BonhommeNeige" type="Node3D"]
+script = ExtResource("1_bonhomme")
+
+[node name="Tas" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_tas")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+mesh = SubResource("Mesh_base")
+
+[node name="Ventre" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+mesh = SubResource("Mesh_ventre")
+
+[node name="Bouton1" type="MeshInstance3D" parent="Ventre"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.32)
+mesh = SubResource("Mesh_charbon")
+
+[node name="Bouton2" type="MeshInstance3D" parent="Ventre"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.32)
+mesh = SubResource("Mesh_charbon")
+
+[node name="BrasG" type="MeshInstance3D" parent="Ventre"]
+transform = Transform3D(0.5, 0.866, 0, -0.866, 0.5, 0, 0, 0, 1, -0.42, 0.08, 0)
+mesh = SubResource("Mesh_branche")
+
+[node name="BrasD" type="MeshInstance3D" parent="Ventre"]
+transform = Transform3D(0.5, -0.866, 0, 0.866, 0.5, 0, 0, 0, 1, 0.42, 0.08, 0)
+mesh = SubResource("Mesh_branche")
+
+[node name="Tete" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46, 0)
+mesh = SubResource("Mesh_tete")
+
+[node name="OeilG" type="MeshInstance3D" parent="Tete"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.06, 0.21)
+mesh = SubResource("Mesh_charbon")
+
+[node name="OeilD" type="MeshInstance3D" parent="Tete"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.06, 0.21)
+mesh = SubResource("Mesh_charbon")
+
+[node name="Nez" type="MeshInstance3D" parent="Tete"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.3)
+mesh = SubResource("Mesh_carotte")
+
+[node name="Echarpe" type="MeshInstance3D" parent="Ventre"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+mesh = SubResource("Mesh_echarpe")
+
+[node name="Interaction" type="Area3D" parent="."]
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_interaction")
+animation = "Gratter"
+invite = "faire un bonhomme de neige"
+
+[node name="Portee" type="CollisionShape3D" parent="Interaction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Forme_bonhomme")

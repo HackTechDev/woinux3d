@@ -160,6 +160,12 @@
 [ext_resource type="Resource" path="res://jeu/habitants/barnabe_nuit.tres" id="h_barnabe_nuit"]
 [ext_resource type="Resource" path="res://jeu/habitants/barnabe_chataignes.tres" id="h_barnabe_chataignes"]
 [ext_resource type="Resource" path="res://jeu/habitants/barnabe_truffe.tres" id="h_barnabe_truffe"]
+[ext_resource type="PackedScene" path="res://jeu/evenements/fete_chataignes.tscn" id="104_fete"]
+[ext_resource type="PackedScene" path="res://jeu/evenements/marche_noel.tscn" id="105_marche"]
+[ext_resource type="Script" path="res://jeu/evenement.gd" id="106_evenement"]
+[ext_resource type="Script" path="res://jeu/chasse_oeufs.gd" id="107_chasse_oeufs"]
+[ext_resource type="PackedScene" path="res://jeu/objets/bonhomme_neige.tscn" id="108_bonhomme"]
+[ext_resource type="PackedScene" path="res://jeu/objets/oeuf.tscn" id="109_oeuf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -888,6 +894,76 @@ chapeau = true
 horaires = Array[ExtResource("102_horaire")]([ExtResource("h_barnabe_jour"), ExtResource("h_barnabe_soir"), ExtResource("h_barnabe_nuit")])
 repliques = PackedStringArray("De mon temps, on grimpait aux rochers sans prise !", "En hiver, toute la jeunesse fait de la luge à l'ouest.", "Le stand de tir ? J'ai le record depuis quarante ans.")
 demandes = Array[ExtResource("103_demande")]([ExtResource("h_barnabe_chataignes"), ExtResource("h_barnabe_truffe")])
+
+[node name="Evenements" type="Node3D" parent="."]
+
+[node name="FeteChataignes" parent="Evenements" instance=ExtResource("104_fete")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3.4, -38)
+
+[node name="MarcheNoel" parent="Evenements" instance=ExtResource("105_marche")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3.6, -37.5)
+
+[node name="Bonshommes" type="Node3D" parent="Evenements"]
+script = ExtResource("106_evenement")
+saison = 3
+titre = "Bonshommes de neige"
+saisons = NodePath("../../Saisons")
+
+[node name="Bonhomme1" parent="Evenements/Bonshommes" instance=ExtResource("108_bonhomme")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.1, 2, -11)
+
+[node name="Bonhomme2" parent="Evenements/Bonshommes" instance=ExtResource("108_bonhomme")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.9, 2, -6.2)
+
+[node name="Bonhomme3" parent="Evenements/Bonshommes" instance=ExtResource("108_bonhomme")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 2, -24.2)
+
+[node name="ChasseOeufs" type="Node3D" parent="Evenements"]
+script = ExtResource("107_chasse_oeufs")
+saison = 0
+titre = "Chasse aux œufs"
+annonce = "Printemps : des œufs peints sont cachés dans la forêt !"
+saisons = NodePath("../../Saisons")
+
+[node name="Oeuf1" parent="Evenements/ChasseOeufs" instance=ExtResource("109_oeuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.7, 3, -7.5)
+couleur = Color(0.9, 0.4, 0.5, 1)
+couleur_motif = Color(1, 0.95, 0.6, 1)
+
+[node name="Oeuf2" parent="Evenements/ChasseOeufs" instance=ExtResource("109_oeuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.9, 3, -6.2)
+couleur = Color(0.4, 0.6, 0.95, 1)
+couleur_motif = Color(1, 1, 1, 1)
+
+[node name="Oeuf3" parent="Evenements/ChasseOeufs" instance=ExtResource("109_oeuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 3, -30.1)
+couleur = Color(0.95, 0.8, 0.25, 1)
+couleur_motif = Color(0.9, 0.3, 0.3, 1)
+
+[node name="Oeuf4" parent="Evenements/ChasseOeufs" instance=ExtResource("109_oeuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 3, -24.2)
+couleur = Color(0.5, 0.85, 0.45, 1)
+couleur_motif = Color(0.95, 0.9, 0.4, 1)
+
+[node name="Oeuf5" parent="Evenements/ChasseOeufs" instance=ExtResource("109_oeuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.5, 3, 5.2)
+couleur = Color(0.75, 0.5, 0.9, 1)
+couleur_motif = Color(1, 1, 1, 1)
+
+[node name="Oeuf6" parent="Evenements/ChasseOeufs" instance=ExtResource("109_oeuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 3, -26)
+couleur = Color(1, 0.6, 0.25, 1)
+couleur_motif = Color(0.4, 0.6, 0.95, 1)
+
+[node name="Oeuf7" parent="Evenements/ChasseOeufs" instance=ExtResource("109_oeuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.7, 3, -19.9)
+couleur = Color(0.95, 0.95, 0.9, 1)
+couleur_motif = Color(0.9, 0.4, 0.5, 1)
+
+[node name="Oeuf8" parent="Evenements/ChasseOeufs" instance=ExtResource("109_oeuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3, 36.5)
+couleur = Color(0.3, 0.75, 0.8, 1)
+couleur_motif = Color(1, 0.8, 0.3, 1)
 
 [node name="FiltrePhoto" type="CanvasLayer" parent="." unique_id=495743468]
 layer = 0

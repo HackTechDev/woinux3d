@@ -1,0 +1,383 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/evenement.gd" id="1_evenement"]
+[ext_resource type="Script" path="res://jeu/brasero.gd" id="2_brasero"]
+[ext_resource type="Script" path="res://interaction.gd" id="3_interaction"]
+[ext_resource type="PackedScene" path="res://jeu/objets/chataigne.tscn" id="4_chataigne"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_bois"]
+albedo_color = Color(0.45, 0.3, 0.16, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_fer"]
+albedo_color = Color(0.18, 0.17, 0.17, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_braise"]
+albedo_color = Color(1, 0.35, 0.05, 1)
+roughness = 0.85
+emission_enabled = true
+emission = Color(1, 0.35, 0.05, 1)
+emission_energy_multiplier = 2.0
+[sub_resource type="StandardMaterial3D" id="Mat_flamme"]
+albedo_color = Color(1, 0.6, 0.1, 1)
+roughness = 0.85
+emission_enabled = true
+emission = Color(1, 0.55, 0.1, 1)
+emission_energy_multiplier = 3.0
+transparency = 1
+albedo_color = Color(1, 0.6, 0.1, 0.8)
+[sub_resource type="StandardMaterial3D" id="Mat_fanion0"]
+albedo_color = Color(0.85, 0.3, 0.1, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_fanion1"]
+albedo_color = Color(0.95, 0.7, 0.15, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_fanion2"]
+albedo_color = Color(0.55, 0.3, 0.12, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_fanion3"]
+albedo_color = Color(0.75, 0.45, 0.1, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_nappe"]
+albedo_color = Color(0.85, 0.35, 0.15, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_marron"]
+albedo_color = Color(0.4, 0.22, 0.1, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="Mesh_poteau"]
+material = SubResource("Mat_bois")
+top_radius = 0.05
+bottom_radius = 0.06
+height = 2.6
+
+[sub_resource type="CylinderMesh" id="Mesh_fil"]
+material = SubResource("Mat_bois")
+top_radius = 0.008
+bottom_radius = 0.008
+height = 1.0
+
+[sub_resource type="CylinderMesh" id="Mesh_bol"]
+material = SubResource("Mat_fer")
+top_radius = 0.45
+bottom_radius = 0.25
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="Mesh_pied"]
+material = SubResource("Mat_fer")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.7
+
+[sub_resource type="CylinderMesh" id="Mesh_braises"]
+material = SubResource("Mat_braise")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.04
+
+[sub_resource type="CylinderMesh" id="Mesh_flamme"]
+material = SubResource("Mat_flamme")
+top_radius = 0.0
+bottom_radius = 0.16
+height = 0.5
+
+[sub_resource type="BoxMesh" id="Mesh_table"]
+material = SubResource("Mat_nappe")
+size = Vector3(1.6, 0.06, 0.7)
+
+[sub_resource type="BoxMesh" id="Mesh_patte"]
+material = SubResource("Mat_bois")
+size = Vector3(0.06, 0.75, 0.06)
+
+[sub_resource type="SphereMesh" id="Mesh_tas_marrons"]
+material = SubResource("Mat_marron")
+radius = 0.22
+height = 0.22
+is_hemisphere = true
+
+[sub_resource type="BoxMesh" id="Mesh_panneau"]
+material = SubResource("Mat_bois")
+size = Vector3(1.8, 0.5, 0.05)
+
+[sub_resource type="CylinderShape3D" id="Forme_brasero"]
+height = 2.0
+radius = 1.4
+
+[sub_resource type="PrismMesh" id="Mesh_fanion0"]
+material = SubResource("Mat_fanion0")
+size = Vector3(0.22, 0.26, 0.01)
+
+[sub_resource type="PrismMesh" id="Mesh_fanion1"]
+material = SubResource("Mat_fanion1")
+size = Vector3(0.22, 0.26, 0.01)
+
+[sub_resource type="PrismMesh" id="Mesh_fanion2"]
+material = SubResource("Mat_fanion2")
+size = Vector3(0.22, 0.26, 0.01)
+
+[sub_resource type="PrismMesh" id="Mesh_fanion3"]
+material = SubResource("Mat_fanion3")
+size = Vector3(0.22, 0.26, 0.01)
+
+[node name="FeteChataignes" type="Node3D"]
+script = ExtResource("1_evenement")
+saison = 2
+titre = "Fête des châtaignes"
+annonce = "La fête des châtaignes a commencé au village !"
+saisons = NodePath("../../Saisons")
+
+[node name="Poteau1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.3, -1.6)
+mesh = SubResource("Mesh_poteau")
+
+[node name="Poteau2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.3, -1.6)
+mesh = SubResource("Mesh_poteau")
+
+[node name="Poteau3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.3, 1.6)
+mesh = SubResource("Mesh_poteau")
+
+[node name="Poteau4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.3, 1.6)
+mesh = SubResource("Mesh_poteau")
+
+[node name="Fanion0" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.000, 0, 0.000, 0, -1, 0, 0.000, 0, 1.000, -1.711, 2.25, -1.6)
+mesh = SubResource("Mesh_fanion0")
+
+[node name="Fanion1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.000, 0, 0.000, 0, -1, 0, 0.000, 0, 1.000, -1.222, 2.145, -1.6)
+mesh = SubResource("Mesh_fanion1")
+
+[node name="Fanion2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.000, 0, 0.000, 0, -1, 0, 0.000, 0, 1.000, -0.733, 2.067, -1.6)
+mesh = SubResource("Mesh_fanion2")
+
+[node name="Fanion3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.000, 0, 0.000, 0, -1, 0, 0.000, 0, 1.000, -0.244, 2.025, -1.6)
+mesh = SubResource("Mesh_fanion3")
+
+[node name="Fanion4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.000, 0, 0.000, 0, -1, 0, 0.000, 0, 1.000, 0.244, 2.025, -1.6)
+mesh = SubResource("Mesh_fanion0")
+
+[node name="Fanion5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.000, 0, 0.000, 0, -1, 0, 0.000, 0, 1.000, 0.733, 2.067, -1.6)
+mesh = SubResource("Mesh_fanion1")
+
+[node name="Fanion6" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.000, 0, 0.000, 0, -1, 0, 0.000, 0, 1.000, 1.222, 2.145, -1.6)
+mesh = SubResource("Mesh_fanion2")
+
+[node name="Fanion7" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.000, 0, 0.000, 0, -1, 0, 0.000, 0, 1.000, 1.711, 2.25, -1.6)
+mesh = SubResource("Mesh_fanion3")
+
+[node name="Fanion8" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.000, 0, 1.000, 0, -1, 0, 1.000, 0, 0.000, 2.2, 2.218, -1.143)
+mesh = SubResource("Mesh_fanion0")
+
+[node name="Fanion9" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.000, 0, 1.000, 0, -1, 0, 1.000, 0, 0.000, 2.2, 2.096, -0.686)
+mesh = SubResource("Mesh_fanion1")
+
+[node name="Fanion10" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.000, 0, 1.000, 0, -1, 0, 1.000, 0, 0.000, 2.2, 2.029, -0.229)
+mesh = SubResource("Mesh_fanion2")
+
+[node name="Fanion11" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.000, 0, 1.000, 0, -1, 0, 1.000, 0, 0.000, 2.2, 2.029, 0.229)
+mesh = SubResource("Mesh_fanion3")
+
+[node name="Fanion12" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.000, 0, 1.000, 0, -1, 0, 1.000, 0, 0.000, 2.2, 2.096, 0.686)
+mesh = SubResource("Mesh_fanion0")
+
+[node name="Fanion13" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.000, 0, 1.000, 0, -1, 0, 1.000, 0, 0.000, 2.2, 2.218, 1.143)
+mesh = SubResource("Mesh_fanion1")
+
+[node name="Fanion14" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000, 0, 0.000, 0, -1, 0, 0.000, 0, -1.000, 1.711, 2.25, 1.6)
+mesh = SubResource("Mesh_fanion2")
+
+[node name="Fanion15" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000, 0, 0.000, 0, -1, 0, 0.000, 0, -1.000, 1.222, 2.145, 1.6)
+mesh = SubResource("Mesh_fanion3")
+
+[node name="Fanion16" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000, 0, 0.000, 0, -1, 0, 0.000, 0, -1.000, 0.733, 2.067, 1.6)
+mesh = SubResource("Mesh_fanion0")
+
+[node name="Fanion17" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000, 0, 0.000, 0, -1, 0, 0.000, 0, -1.000, 0.244, 2.025, 1.6)
+mesh = SubResource("Mesh_fanion1")
+
+[node name="Fanion18" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000, 0, 0.000, 0, -1, 0, 0.000, 0, -1.000, -0.244, 2.025, 1.6)
+mesh = SubResource("Mesh_fanion2")
+
+[node name="Fanion19" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000, 0, 0.000, 0, -1, 0, 0.000, 0, -1.000, -0.733, 2.067, 1.6)
+mesh = SubResource("Mesh_fanion3")
+
+[node name="Fanion20" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000, 0, 0.000, 0, -1, 0, 0.000, 0, -1.000, -1.222, 2.145, 1.6)
+mesh = SubResource("Mesh_fanion0")
+
+[node name="Fanion21" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.000, 0, 0.000, 0, -1, 0, 0.000, 0, -1.000, -1.711, 2.25, 1.6)
+mesh = SubResource("Mesh_fanion1")
+
+[node name="Fanion22" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.000, 0, -1.000, 0, -1, 0, -1.000, 0, 0.000, -2.2, 2.218, 1.143)
+mesh = SubResource("Mesh_fanion2")
+
+[node name="Fanion23" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.000, 0, -1.000, 0, -1, 0, -1.000, 0, 0.000, -2.2, 2.096, 0.686)
+mesh = SubResource("Mesh_fanion3")
+
+[node name="Fanion24" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.000, 0, -1.000, 0, -1, 0, -1.000, 0, 0.000, -2.2, 2.029, 0.229)
+mesh = SubResource("Mesh_fanion0")
+
+[node name="Fanion25" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.000, 0, -1.000, 0, -1, 0, -1.000, 0, 0.000, -2.2, 2.029, -0.229)
+mesh = SubResource("Mesh_fanion1")
+
+[node name="Fanion26" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.000, 0, -1.000, 0, -1, 0, -1.000, 0, 0.000, -2.2, 2.096, -0.686)
+mesh = SubResource("Mesh_fanion2")
+
+[node name="Fanion27" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.000, 0, -1.000, 0, -1, 0, -1.000, 0, 0.000, -2.2, 2.218, -1.143)
+mesh = SubResource("Mesh_fanion3")
+
+[node name="Brasero" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("2_brasero")
+
+[node name="Pied1" type="MeshInstance3D" parent="Brasero"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.35, 0.0)
+mesh = SubResource("Mesh_pied")
+
+[node name="Pied2" type="MeshInstance3D" parent="Brasero"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.35, 0.191)
+mesh = SubResource("Mesh_pied")
+
+[node name="Pied3" type="MeshInstance3D" parent="Brasero"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.35, -0.191)
+mesh = SubResource("Mesh_pied")
+
+[node name="Bol" type="MeshInstance3D" parent="Brasero"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("Mesh_bol")
+
+[node name="Braises" type="MeshInstance3D" parent="Brasero"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+mesh = SubResource("Mesh_braises")
+
+[node name="Flammes" type="Node3D" parent="Brasero"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+
+[node name="Flamme1" type="MeshInstance3D" parent="Brasero/Flammes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+mesh = SubResource("Mesh_flamme")
+
+[node name="Flamme2" type="MeshInstance3D" parent="Brasero/Flammes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.22, 0.08)
+mesh = SubResource("Mesh_flamme")
+
+[node name="Flamme3" type="MeshInstance3D" parent="Brasero/Flammes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.22, 0.1)
+mesh = SubResource("Mesh_flamme")
+
+[node name="Flamme4" type="MeshInstance3D" parent="Brasero/Flammes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.22, -0.15)
+mesh = SubResource("Mesh_flamme")
+
+[node name="Lumiere" type="OmniLight3D" parent="Brasero"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 1.5
+omni_range = 6.0
+
+[node name="Interaction" type="Area3D" parent="Brasero"]
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_interaction")
+animation = "Renifler"
+invite = "goûter les marrons chauds"
+
+[node name="Portee" type="CollisionShape3D" parent="Brasero/Interaction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Forme_brasero")
+
+[node name="Table" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -1.2)
+mesh = SubResource("Mesh_table")
+
+[node name="Patte1" type="MeshInstance3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, -0.4, -0.3)
+mesh = SubResource("Mesh_patte")
+
+[node name="Patte2" type="MeshInstance3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, -0.4, -0.3)
+mesh = SubResource("Mesh_patte")
+
+[node name="Patte3" type="MeshInstance3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, -0.4, 0.3)
+mesh = SubResource("Mesh_patte")
+
+[node name="Patte4" type="MeshInstance3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, -0.4, 0.3)
+mesh = SubResource("Mesh_patte")
+
+[node name="Marrons1" type="MeshInstance3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.03, 0)
+mesh = SubResource("Mesh_tas_marrons")
+
+[node name="Marrons2" type="MeshInstance3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.03, 0)
+mesh = SubResource("Mesh_tas_marrons")
+
+[node name="Marrons3" type="MeshInstance3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.03, 0)
+mesh = SubResource("Mesh_tas_marrons")
+
+[node name="Panneau" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, -1.6)
+mesh = SubResource("Mesh_panneau")
+
+[node name="Titre" type="Label3D" parent="Panneau"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+pixel_size = 0.004
+text = "Fête des châtaignes"
+font_size = 64
+outline_size = 10
+modulate = Color(1, 0.9, 0.6, 1)
+
+[node name="Chataigne1" parent="." instance=ExtResource("4_chataigne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.15, 0.5)
+
+[node name="Chataigne2" parent="." instance=ExtResource("4_chataigne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.15, -2.5)
+
+[node name="Chataigne3" parent="." instance=ExtResource("4_chataigne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.15, 3.2)
+
+[node name="Chataigne4" parent="." instance=ExtResource("4_chataigne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.15, 2.5)
+
+[node name="Chataigne5" parent="." instance=ExtResource("4_chataigne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.15, -2.8)
+
+[node name="Chataigne6" parent="." instance=ExtResource("4_chataigne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.15, 3.6)

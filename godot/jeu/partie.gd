@@ -47,6 +47,8 @@ var endurance := 1.0
 var tresor := -1
 ## Habitants du village (jeu/habitant.gd) : nom -> etape de leurs demandes.
 var habitants := {}
+## Evenements de saison (jeu/evenement.gd) : nom -> etat de l'annee (oeufs trouves, bonshommes...).
+var evenements := {}
 ## Records, gardes d'une partie a l'autre dans user://records.cfg : temps de la course aux fanions
 ## et de la course de luge (en secondes, le plus petit gagne), lancers du tir aux pommes de pin (le moins gagne), points du Spectacle en rythme (le plus grand gagne). 0 : aucun.
 var records := {"course": 0.0, "rythme": 0.0, "cache_cache": 0.0, "luge": 0.0, "tir": 0.0}
@@ -77,6 +79,7 @@ func reinitialiser() -> void:
 	endurance = 1.0
 	tresor = -1
 	habitants = {}
+	evenements = {}
 	objets = PackedStringArray()
 	succes = PackedStringArray()
 	plantations = []

@@ -5,6 +5,8 @@ extends Node3D
 @export var offres: Array[Offre] = []
 ## Menu du troc (interface/troc.tscn).
 @export var menu: NodePath
+## Titre du menu a son ouverture (vide : celui du menu).
+@export var titre := ""
 
 
 func _ready() -> void:
@@ -16,4 +18,4 @@ func _ready() -> void:
 func _ouvrir() -> void:
 	var m := get_node_or_null(menu)
 	if m and m.has_method("ouvrir"):
-		m.ouvrir(offres)
+		m.ouvrir(offres, titre)

@@ -130,7 +130,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 ## Monde
 
 - [x] **74. Habitants du village** : des personnages avec leurs horaires, des dialogues et de petites demandes.
-- [ ] **75. Événements saisonniers** : fête des châtaignes en automne, marché de Noël et bonshommes de neige en hiver, chasse aux œufs au printemps.
+- [x] **75. Événements saisonniers** : fête des châtaignes en automne, marché de Noël et bonshommes de neige en hiver, chasse aux œufs au printemps.
 - [ ] **76. Animaux apprivoisables** : un écureuil ou un hérisson qui suit Woinux après plusieurs cadeaux.
 - [ ] **77. Nouveaux lieux** : une cascade, une tourbière, une tour de guet avec vue sur toute la forêt.
 - [ ] **78. Faune nocturne** : chouettes, chauves-souris, lucioles plus nombreuses, et des étoiles à relier en constellations.
