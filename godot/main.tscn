@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" path="res://interface/garde_robe.tscn" id="27_garde_robe"]
 [ext_resource type="PackedScene" path="res://interface/menu.tscn" id="28_menu"]
 [ext_resource type="Script" path="res://jeu/reglages.gd" id="29_reglages"]
+[ext_resource type="Script" path="res://jeu/photo.gd" id="30_photo"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -285,6 +286,9 @@ stream = ExtResource("3_son")
 
 [node name="Reglages" type="Node" parent="."]
 script = ExtResource("29_reglages")
+
+[node name="Photo" type="Node" parent="."]
+script = ExtResource("30_photo")
 
 [node name="Interface" type="CanvasLayer" parent="."]
 

@@ -20,7 +20,7 @@ extends Control
 	["tourner_droite", "tourner à droite"], ["courir", "courir (maintenir)"], ["sauter", "sauter"],
 	["interagir", "renifler, lire, s'asseoir..."], ["fouiller", "fouiller la terre"],
 	["danser", "Spectacle en rythme"], ["meteo", "changer le temps"], ["garde_robe", "garde-robe"],
-	["mouvement_2", "saluer"], ["camera_gauche", "caméra à gauche"], ["camera_droite", "caméra à droite"],
+	["mouvement_2", "saluer"], ["photo", "photo (sans l'interface)"], ["camera_gauche", "caméra à gauche"], ["camera_droite", "caméra à droite"],
 	["camera_monter", "caméra plus haut"], ["camera_baisser", "caméra plus bas"],
 	["camera_souris", "tourner la caméra (maintenir)"], ["camera_approcher", "zoom"],
 	["pause", "pause"], ["menu", "ce menu"],
