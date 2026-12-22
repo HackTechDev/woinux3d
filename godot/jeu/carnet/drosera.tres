@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Espece" format=3]
+
+[ext_resource type="Script" path="res://jeu/espece.gd" id="1_espece"]
+
+[resource]
+script = ExtResource("1_espece")
+nom = "Droséra"
+prefixe = "Drosera"
+fiche = "Petite plante rouge de la tourbière, aux feuilles couvertes de gouttes collantes : elle attrape les moucherons pour les manger !"

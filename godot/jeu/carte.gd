@@ -8,7 +8,7 @@ extends Control
 @export var lieux: NodePath = ^"../../Lieux"
 @export var arbres: NodePath = ^"../../Clairiere/Arbres"
 @export var sentiers: NodePath = ^"../../Sentiers"
-@export var noms: Dictionary[String, String] = {"Ruisseau": "Ruisseau", "Cabane": "Cabane", "Rochers": "Rochers", "Grotte": "Grotte", "Village": "Village"}
+@export var noms: Dictionary[String, String] = {"Ruisseau": "Ruisseau", "Cabane": "Cabane", "Rochers": "Rochers", "Grotte": "Grotte", "Village": "Village", "Cascade": "Cascade", "Tourbiere": "Tourbière", "Tour": "Tour de guet"}
 ## Etendue de la carte (metres, de -etendue a +etendue), taille d'une case, rayon devoile autour
 ## de Woinux.
 @export var etendue := 64.0
@@ -32,6 +32,7 @@ var _t := 0.0
 
 
 func _ready() -> void:
+	add_to_group("carte")
 	visible = false
 	var n := int(etendue * 2.0 / case)
 	_image = Image.create(n, n, false, Image.FORMAT_LA8)
@@ -96,18 +97,24 @@ func _process(delta: float) -> void:
 ## Devoile les cases autour de Woinux.
 func _devoiler() -> void:
 	var j := get_node_or_null(joueur) as Node3D
-	if j == null or _texture == null:
+	if j:
+		devoiler(j.global_position, rayon_vue)
+
+
+## Devoile les cases a moins de « rayon » metres de « centre » (la tour de guet devoile tout).
+func devoiler(centre: Vector3, rayon: float) -> void:
+	if _texture == null:
 		return
 	var n := _n()
 	var p: PackedByteArray = _partie().carte
 	if p.size() != n * n:
 		p.resize(n * n)
 	var change := false
-	var cx := (j.global_position.x + etendue) / case
-	var cz := (etendue - j.global_position.z) / case
-	var r := rayon_vue / case
-	for y in range(int(cz - r), int(cz + r) + 1):
-		for x in range(int(cx - r), int(cx + r) + 1):
+	var cx := (centre.x + etendue) / case
+	var cz := (etendue - centre.z) / case
+	var r := rayon / case
+	for y in range(maxi(0, int(cz - r)), mini(n, int(cz + r) + 1)):
+		for x in range(maxi(0, int(cx - r)), mini(n, int(cx + r) + 1)):
 			if x < 0 or y < 0 or x >= n or y >= n:
 				continue
 			if Vector2(x + 0.5 - cx, y + 0.5 - cz).length() <= r and p[y * n + x] == 0:

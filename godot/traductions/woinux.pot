@@ -448,123 +448,135 @@ msgstr ""
 msgid "le casque nain NetHack"
 msgstr ""
 
-#: main.tscn:441
+#: lieux/tour_guet.tscn:385
+msgid "monter à la tour de guet"
+msgstr ""
+
+#: lieux/tour_guet.tscn:400
+msgid "observer la forêt"
+msgstr ""
+
+#: lieux/tour_guet.tscn:414 jeu/boussole.gd:11 jeu/carte.gd:11
+msgid "Tour de guet"
+msgstr ""
+
+#: main.tscn:443
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:790
+#: main.tscn:807
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:808
+#: main.tscn:825
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:813
+#: main.tscn:830
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:818
+#: main.tscn:835
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:823
+#: main.tscn:840
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:872 jeu/habitant.gd:8
+#: main.tscn:889 jeu/habitant.gd:8
 msgid "Gaston"
 msgstr ""
 
-#: main.tscn:873
+#: main.tscn:890
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:877
+#: main.tscn:894
 msgid "Le pain aux châtaignes, c'est ma spécialité."
 msgstr ""
 
-#: main.tscn:877
+#: main.tscn:894
 msgid "Tu as vu Tux ce matin ? Il cherchait des truffes."
 msgstr ""
 
-#: main.tscn:877
+#: main.tscn:894
 msgid "Le four est chaud dès six heures !"
 msgstr ""
 
-#: main.tscn:881
+#: main.tscn:898
 msgid "Mirabelle"
 msgstr ""
 
-#: main.tscn:882
+#: main.tscn:899
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:886
+#: main.tscn:903
 msgid "Les lucioles sortent quand il fait nuit, tu le savais ?"
 msgstr ""
 
-#: main.tscn:886
+#: main.tscn:903
 msgid "Mes salades poussent mieux quand il pleut."
 msgstr ""
 
-#: main.tscn:886
+#: main.tscn:903
 msgid "Il paraît qu'un trésor dort quelque part dans la forêt..."
 msgstr ""
 
-#: main.tscn:890
+#: main.tscn:907
 msgid "Barnabé"
 msgstr ""
 
-#: main.tscn:891
+#: main.tscn:908
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:896
+#: main.tscn:913
 msgid "De mon temps, on grimpait aux rochers sans prise !"
 msgstr ""
 
-#: main.tscn:896
+#: main.tscn:913
 msgid "En hiver, toute la jeunesse fait de la luge à l'ouest."
 msgstr ""
 
-#: main.tscn:896
+#: main.tscn:913
 msgid "Le stand de tir ? J'ai le record depuis quarante ans."
 msgstr ""
 
-#: main.tscn:910
+#: main.tscn:927
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:925
+#: main.tscn:942
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:926
+#: main.tscn:943
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1138
+#: main.tscn:1155
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1155
+#: main.tscn:1172
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1162
+#: main.tscn:1179
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1178 main.gd:65
+#: main.tscn:1195 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1194
+#: main.tscn:1211
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1208
+#: main.tscn:1225
 msgid "Forces"
 msgstr ""
 
@@ -680,6 +692,22 @@ msgstr ""
 msgid "Village"
 msgstr ""
 
+#: jeu/boussole.gd:11 jeu/boussole.gd:11 jeu/carte.gd:11 jeu/carte.gd:11
+msgid "Cascade"
+msgstr ""
+
+#: jeu/boussole.gd:11 jeu/carte.gd:11
+msgid "Tourbiere"
+msgstr ""
+
+#: jeu/boussole.gd:11 jeu/carte.gd:11
+msgid "Tourbière"
+msgstr ""
+
+#: jeu/boussole.gd:11 jeu/carte.gd:11
+msgid "Tour"
+msgstr ""
+
 #: jeu/boussole.gd:57
 msgctxt "boussole"
 msgid "N"
@@ -760,11 +788,11 @@ msgstr ""
 msgid "Carnet de nature : %s (%d/%d)"
 msgstr ""
 
-#: jeu/carte.gd:190
+#: jeu/carte.gd:197
 msgid "Carte de la forêt"
 msgstr ""
 
-#: jeu/carte.gd:192
+#: jeu/carte.gd:199
 msgid "Tab ou Échap : fermer"
 msgstr ""
 
@@ -1492,6 +1520,10 @@ msgstr ""
 msgid "Tir : %d/%d cibles   %d pommes   %d s"
 msgstr ""
 
+#: jeu/tour_guet.gd:37
+msgid "Depuis la tour, toute la carte se dévoile !"
+msgstr ""
+
 #: jeu/tux.gd:63
 msgid "Tux vous accompagne !"
 msgstr ""
@@ -1704,6 +1736,18 @@ msgstr ""
 msgid "Grand arbre aux feuilles lobées qui donne des glands en automne. Les truffes poussent à son pied."
 msgstr ""
 
+#: jeu/carnet/drosera.tres:7
+msgid "Droséra"
+msgstr ""
+
+#: jeu/carnet/drosera.tres:8
+msgid "Drosera"
+msgstr ""
+
+#: jeu/carnet/drosera.tres:9
+msgid "Petite plante rouge de la tourbière, aux feuilles couvertes de gouttes collantes : elle attrape les moucherons pour les manger !"
+msgstr ""
+
 #: jeu/carnet/ecureuil.tres:7
 msgid "Écureuil roux"
 msgstr ""
@@ -1774,6 +1818,14 @@ msgstr ""
 
 #: jeu/carnet/libellule.tres:9
 msgid "Elle fait du sur-place au-dessus de la mare, puis file d'un coup. Ses quatre ailes battent trop vite pour qu'on les voie."
+msgstr ""
+
+#: jeu/carnet/linaigrette.tres:7 jeu/carnet/linaigrette.tres:8
+msgid "Linaigrette"
+msgstr ""
+
+#: jeu/carnet/linaigrette.tres:9
+msgid "Ses touffes de coton blanc se balancent au-dessus de la tourbière : on dirait de la laine accrochée aux herbes."
 msgstr ""
 
 #: jeu/carnet/luciole.tres:7 jeu/carnet/luciole.tres:8

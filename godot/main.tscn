@@ -80,6 +80,8 @@
 [ext_resource type="Resource" path="res://jeu/carnet/chataigne.tres" id="e_chataigne"]
 [ext_resource type="Resource" path="res://jeu/carnet/chene.tres" id="e_chene"]
 [ext_resource type="Resource" path="res://jeu/carnet/ecureuil.tres" id="e_ecureuil"]
+[ext_resource type="Resource" path="res://jeu/carnet/linaigrette.tres" id="e_linaigrette"]
+[ext_resource type="Resource" path="res://jeu/carnet/drosera.tres" id="e_drosera"]
 [ext_resource type="Resource" path="res://jeu/carnet/epicea.tres" id="e_epicea"]
 [ext_resource type="Resource" path="res://jeu/carnet/fleurs.tres" id="e_fleurs"]
 [ext_resource type="Resource" path="res://jeu/carnet/gland.tres" id="e_gland"]
@@ -514,6 +516,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, -28)
 script = ExtResource("20_lieu")
 scene = "res://lieux/grotte.tscn"
 
+[node name="Cascade" type="Node3D" parent="Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 37.5)
+script = ExtResource("20_lieu")
+scene = "res://lieux/cascade.tscn"
+
+[node name="Tourbiere" type="Node3D" parent="Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 23)
+script = ExtResource("20_lieu")
+scene = "res://lieux/tourbiere.tscn"
+
+[node name="Tour" type="Node3D" parent="Lieux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 27)
+script = ExtResource("20_lieu")
+scene = "res://lieux/tour_guet.tscn"
+
 [node name="Village" type="Node3D" parent="Lieux" unique_id=1217739596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.01, 0, -47)
 script = ExtResource("20_lieu")
@@ -711,7 +728,7 @@ script = ExtResource("29_reglages")
 
 [node name="Carnet" type="Node" parent="." unique_id=1823795307]
 script = ExtResource("45_carnet")
-especes = Array[ExtResource("47_espece")]([ExtResource("e_papillon"), ExtResource("e_oiseau"), ExtResource("e_grenouille"), ExtResource("e_ecureuil"), ExtResource("e_tux"), ExtResource("e_luciole"), ExtResource("e_amanite"), ExtResource("e_truffe"), ExtResource("e_nenuphar"), ExtResource("e_fleurs"), ExtResource("e_chene"), ExtResource("e_epicea"), ExtResource("e_chataigne"), ExtResource("e_gland"), ExtResource("e_poisson"), ExtResource("e_libellule"), ExtResource("e_gardon"), ExtResource("e_carpe"), ExtResource("e_brochet"), ExtResource("e_truite"), ExtResource("e_chabot")])
+especes = Array[ExtResource("47_espece")]([ExtResource("e_papillon"), ExtResource("e_oiseau"), ExtResource("e_grenouille"), ExtResource("e_ecureuil"), ExtResource("e_tux"), ExtResource("e_luciole"), ExtResource("e_amanite"), ExtResource("e_truffe"), ExtResource("e_nenuphar"), ExtResource("e_fleurs"), ExtResource("e_chene"), ExtResource("e_epicea"), ExtResource("e_chataigne"), ExtResource("e_gland"), ExtResource("e_poisson"), ExtResource("e_libellule"), ExtResource("e_gardon"), ExtResource("e_carpe"), ExtResource("e_brochet"), ExtResource("e_truite"), ExtResource("e_chabot"), ExtResource("e_linaigrette"), ExtResource("e_drosera")])
 
 [node name="Succes" type="Node" parent="." unique_id=1938585348]
 script = ExtResource("54_succes")

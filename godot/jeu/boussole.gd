@@ -8,7 +8,7 @@ extends Control
 @export var lieux: NodePath = ^"../../Lieux"
 @export var quetes: NodePath = ^"../../Quetes"
 ## Noms affiches des lieux (nom du noeud -> texte ; absent : le nom du noeud).
-@export var noms: Dictionary[String, String] = {"Ruisseau": "Ruisseau", "Cabane": "Cabane", "Rochers": "Rochers", "Grotte": "Grotte", "Village": "Village"}
+@export var noms: Dictionary[String, String] = {"Ruisseau": "Ruisseau", "Cabane": "Cabane", "Rochers": "Rochers", "Grotte": "Grotte", "Village": "Village", "Cascade": "Cascade", "Tourbiere": "Tourbière", "Tour": "Tour de guet"}
 ## Angle couvert par la bande, en degres.
 @export var champ := 160.0
 @export var couleur_lieu := Color(1.0, 0.92, 0.7)

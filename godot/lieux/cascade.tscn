@@ -1,0 +1,395 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/cascade.gdshader" id="1_cascade"]
+[ext_resource type="AudioStream" path="res://sons/ambiance_ruisseau.wav" id="2_son"]
+[ext_resource type="Script" path="res://jeu/au_sol.gd" id="3_au_sol"]
+
+[sub_resource type="ShaderMaterial" id="Mat_chute"]
+render_priority = 0
+shader = ExtResource("1_cascade")
+
+[sub_resource type="StandardMaterial3D" id="Mat_roche"]
+albedo_color = Color(0.45, 0.44, 0.42, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_roche_sombre"]
+albedo_color = Color(0.33, 0.32, 0.31, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_mousse"]
+albedo_color = Color(0.25, 0.42, 0.18, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_bassin"]
+albedo_color = Color(0.3, 0.5, 0.6, 0.75)
+roughness = 0.08
+transparency = 1
+metallic_specular = 0.8
+[sub_resource type="Gradient" id="Degrade_brume"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_brume"]
+gradient = SubResource("Degrade_brume")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_brume"]
+albedo_texture = SubResource("Texture_brume")
+albedo_color = Color(1, 1, 1, 0.25)
+roughness = 1.0
+transparency = 1
+shading_mode = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+[sub_resource type="StandardMaterial3D" id="Mat_fougere"]
+albedo_color = Color(0.2, 0.45, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="Mesh_roche"]
+material = SubResource("Mat_roche")
+radius = 1.0
+height = 2.0
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="Mesh_roche_sombre"]
+material = SubResource("Mat_roche_sombre")
+radius = 1.0
+height = 2.0
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="Mesh_mousse"]
+material = SubResource("Mat_mousse")
+radius = 0.5
+height = 0.3
+is_hemisphere = true
+
+[sub_resource type="QuadMesh" id="Mesh_chute"]
+material = SubResource("Mat_chute")
+size = Vector2(1.6, 3.4)
+
+[sub_resource type="PlaneMesh" id="Mesh_ru"]
+material = SubResource("Mat_bassin")
+size = Vector2(1.4, 3.0)
+
+[sub_resource type="CylinderMesh" id="Mesh_bassin"]
+material = SubResource("Mat_bassin")
+top_radius = 2.0
+bottom_radius = 2.0
+height = 0.04
+radial_segments = 24
+rings = 1
+
+[sub_resource type="QuadMesh" id="Mesh_brume"]
+material = SubResource("Mat_brume")
+size = Vector2(0.8, 0.8)
+
+[sub_resource type="CylinderMesh" id="Mesh_fougere"]
+material = SubResource("Mat_fougere")
+top_radius = 0.0
+bottom_radius = 0.06
+height = 0.7
+radial_segments = 4
+rings = 1
+
+[sub_resource type="BoxShape3D" id="Forme_falaise"]
+size = Vector3(7.5, 3.4, 2.6)
+
+[node name="Cascade" type="Node3D"]
+
+[node name="Site" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 3.15, 37.5)
+
+[node name="Roche0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.029, 0, 0.960, 0, 0.900, 0, -0.780, 0, -0.035, -3.155, 0.6, -1.371)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Roche1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.211, 0, 0.890, 0, 0.800, 0, -0.763, 0, 0.246, -3.198, 1.7, -1.385)
+mesh = SubResource("Mesh_roche")
+
+[node name="Roche2" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.669, 0, 0.340, 0, 0.700, 0, -0.260, 0, 0.872, -3.223, 2.7, -1.069)
+mesh = SubResource("Mesh_roche")
+
+[node name="Roche3" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.281, 0, 1.069, 0, 0.900, 0, -0.702, 0, 0.428, -1.866, 0.6, -1.169)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Roche4" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.857, 0, 0.385, 0, 0.800, 0, -0.396, 0, 0.834, -1.892, 1.7, -1.284)
+mesh = SubResource("Mesh_roche")
+
+[node name="Roche5" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.126, 0, 1.008, 0, 0.700, 0, -0.718, 0, -0.177, -1.905, 2.7, -1.328)
+mesh = SubResource("Mesh_roche")
+
+[node name="Roche6" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.846, 0, 0.187, 0, 0.900, 0, -0.153, 0, 1.032, -0.886, 0.6, -1.375)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Roche7" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.139, 0, 1.152, 0, 0.800, 0, -0.739, 0, -0.217, -0.922, 1.7, -1.274)
+mesh = SubResource("Mesh_roche")
+
+[node name="Roche8" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.605, 0, 0.682, 0, 0.900, 0, -0.544, 0, 0.758, 0.988, 0.6, -1.12)
+mesh = SubResource("Mesh_roche")
+
+[node name="Roche9" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.548, 0, 0.844, 0, 0.800, 0, -0.641, 0, 0.721, 1.013, 1.7, -1.108)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Roche10" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.848, 0, 0.417, 0, 0.900, 0, -0.416, 0, 0.850, 1.975, 0.6, -1.097)
+mesh = SubResource("Mesh_roche")
+
+[node name="Roche11" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.121, 0, 0.906, 0, 0.800, 0, -0.813, 0, -0.135, 2.05, 1.7, -1.094)
+mesh = SubResource("Mesh_roche")
+
+[node name="Roche12" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.154, 0, 1.011, 0, 0.700, 0, -0.906, 0, -0.172, 2.059, 2.7, -1.162)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Roche13" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.333, 0, 1.128, 0, 0.900, 0, -0.743, 0, -0.506, 3.333, 0.6, -1.21)
+mesh = SubResource("Mesh_roche")
+
+[node name="Roche14" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.558, 0, 0.739, 0, 0.800, 0, -0.447, 0, -0.921, 3.244, 1.7, -1.003)
+mesh = SubResource("Mesh_roche")
+
+[node name="Roche15" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.142, 0, 1.036, 0, 0.700, 0, -0.758, 0, 0.195, 3.251, 2.7, -1.391)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Roche16" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.430, 0, 0.177, 0, 1.500, 0, -0.133, 0, 0.573, -1.25, 1.4, -0.3)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Roche17" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.430, 0, 0.177, 0, 1.500, 0, -0.133, 0, 0.573, 1.25, 1.4, -0.3)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Mousse18" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1.400, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.300, -2.6, 3.35, -1.1)
+mesh = SubResource("Mesh_mousse")
+
+[node name="Mousse19" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1.400, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.300, -1.6, 3.35, -1.1)
+mesh = SubResource("Mesh_mousse")
+
+[node name="Mousse20" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1.400, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.300, 1.6, 3.35, -1.1)
+mesh = SubResource("Mesh_mousse")
+
+[node name="Mousse21" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1.400, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.300, 2.6, 3.35, -1.1)
+mesh = SubResource("Mesh_mousse")
+
+[node name="Ru" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.32, -1.6)
+mesh = SubResource("Mesh_ru")
+
+[node name="Chute" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 0.995, -0.1, 0, 0.1, 0.995, 0, 1.72, -0.02)
+mesh = SubResource("Mesh_chute")
+
+[node name="Bassin" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 1.6)
+mesh = SubResource("Mesh_bassin")
+
+[node name="Galet0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.320, 0, 0.000, 0, 0.180, 0, -0.000, 0, 0.280, 2.1, 0.08, 1.6)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Galet1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.277, 0, 0.140, 0, 0.180, 0, -0.160, 0, 0.242, 1.819, 0.08, 2.65)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Galet5" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.277, 0, 0.140, 0, 0.180, 0, -0.160, 0, -0.242, -1.819, 0.08, 2.65)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Galet6" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.320, 0, 0.000, 0, 0.180, 0, -0.000, 0, -0.280, -2.1, 0.08, 1.6)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Galet7" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.277, 0, -0.140, 0, 0.180, 0, 0.160, 0, -0.242, -1.819, 0.08, 0.55)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Galet8" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.160, 0, -0.242, 0, 0.180, 0, 0.277, 0, -0.140, -1.05, 0.08, -0.219)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Galet9" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.000, 0, -0.280, 0, 0.180, 0, 0.320, 0, -0.000, -0.0, 0.08, -0.5)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Galet10" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.160, 0, -0.242, 0, 0.180, 0, 0.277, 0, 0.140, 1.05, 0.08, -0.219)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Galet11" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.277, 0, -0.140, 0, 0.180, 0, 0.160, 0, 0.242, 1.819, 0.08, 0.55)
+mesh = SubResource("Mesh_roche_sombre")
+
+[node name="Fougere0_0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1.000, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, -3.6, 0.3, 0.4)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere0_1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.315, 0, 0.949, 0, 1.000, 0, -0.949, 0, 0.315, -3.6, 0.3, 0.4)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere0_2" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.801, 0, 0.598, 0, 1.000, 0, -0.598, 0, -0.801, -3.6, 0.3, 0.4)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere0_3" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.821, 0, -0.572, 0, 1.000, 0, 0.572, 0, -0.821, -3.6, 0.3, 0.4)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere0_4" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.284, 0, -0.959, 0, 1.000, 0, 0.959, 0, 0.284, -3.6, 0.3, 0.4)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere1_0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1.000, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, -3.9, 0.3, 1.4)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere1_1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.315, 0, 0.949, 0, 1.000, 0, -0.949, 0, 0.315, -3.9, 0.3, 1.4)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere1_2" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.801, 0, 0.598, 0, 1.000, 0, -0.598, 0, -0.801, -3.9, 0.3, 1.4)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere1_3" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.821, 0, -0.572, 0, 1.000, 0, 0.572, 0, -0.821, -3.9, 0.3, 1.4)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere1_4" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.284, 0, -0.959, 0, 1.000, 0, 0.959, 0, 0.284, -3.9, 0.3, 1.4)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere2_0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1.000, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, 3.6, 0.3, 0.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere2_1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.315, 0, 0.949, 0, 1.000, 0, -0.949, 0, 0.315, 3.6, 0.3, 0.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere2_2" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.801, 0, 0.598, 0, 1.000, 0, -0.598, 0, -0.801, 3.6, 0.3, 0.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere2_3" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.821, 0, -0.572, 0, 1.000, 0, 0.572, 0, -0.821, 3.6, 0.3, 0.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere2_4" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.284, 0, -0.959, 0, 1.000, 0, 0.959, 0, 0.284, 3.6, 0.3, 0.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere3_0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1.000, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, 3.9, 0.3, 1.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere3_1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.315, 0, 0.949, 0, 1.000, 0, -0.949, 0, 0.315, 3.9, 0.3, 1.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere3_2" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.801, 0, 0.598, 0, 1.000, 0, -0.598, 0, -0.801, 3.9, 0.3, 1.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere3_3" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.821, 0, -0.572, 0, 1.000, 0, 0.572, 0, -0.821, 3.9, 0.3, 1.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere3_4" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.284, 0, -0.959, 0, 1.000, 0, 0.959, 0, 0.284, 3.9, 0.3, 1.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere4_0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1.000, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, -2.9, 0.3, -0.2)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere4_1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.315, 0, 0.949, 0, 1.000, 0, -0.949, 0, 0.315, -2.9, 0.3, -0.2)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere4_2" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.801, 0, 0.598, 0, 1.000, 0, -0.598, 0, -0.801, -2.9, 0.3, -0.2)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere4_3" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.821, 0, -0.572, 0, 1.000, 0, 0.572, 0, -0.821, -2.9, 0.3, -0.2)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere4_4" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.284, 0, -0.959, 0, 1.000, 0, 0.959, 0, 0.284, -2.9, 0.3, -0.2)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere5_0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1.000, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, 3.0, 0.3, -0.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere5_1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.315, 0, 0.949, 0, 1.000, 0, -0.949, 0, 0.315, 3.0, 0.3, -0.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere5_2" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.801, 0, 0.598, 0, 1.000, 0, -0.598, 0, -0.801, 3.0, 0.3, -0.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere5_3" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(-0.821, 0, -0.572, 0, 1.000, 0, 0.572, 0, -0.821, 3.0, 0.3, -0.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="Fougere5_4" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.284, 0, -0.959, 0, 1.000, 0, 0.959, 0, 0.284, 3.0, 0.3, -0.3)
+mesh = SubResource("Mesh_fougere")
+
+[node name="CollisionFalaise" type="StaticBody3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -1.2)
+
+[node name="Forme" type="CollisionShape3D" parent="Site/CollisionFalaise"]
+shape = SubResource("Forme_falaise")
+
+[node name="Brume" type="CPUParticles3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.5)
+amount = 24
+lifetime = 2.5
+mesh = SubResource("Mesh_brume")
+emission_shape = 3
+emission_box_extents = Vector3(0.8, 0.1, 0.4)
+direction = Vector3(0, 1, 1)
+spread = 30.0
+gravity = Vector3(0, 0.15, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 0.7
+scale_amount_min = 0.6
+scale_amount_max = 1.6
+
+[node name="Son" type="AudioStreamPlayer3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.5)
+stream = ExtResource("2_son")
+volume_db = 3.0
+unit_size = 6.0
+max_distance = 36.0
+pitch_scale = 0.75
+autoplay = true
+bus = &"Ambiance"

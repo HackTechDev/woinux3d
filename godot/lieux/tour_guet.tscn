@@ -1,0 +1,417 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/tour_guet.gd" id="1_tour"]
+[ext_resource type="Script" path="res://jeu/grimpable.gd" id="2_grimpable"]
+[ext_resource type="Script" path="res://interaction.gd" id="3_interaction"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_bois"]
+albedo_color = Color(0.45, 0.31, 0.18, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_bois_clair"]
+albedo_color = Color(0.6, 0.45, 0.28, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_toit"]
+albedo_color = Color(0.32, 0.2, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_drapeau"]
+albedo_color = Color(0.85, 0.2, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_pied"]
+material = SubResource("Mat_bois")
+size = Vector3(0.25, 7.2, 0.25)
+
+[sub_resource type="BoxMesh" id="Mesh_traverse"]
+material = SubResource("Mat_bois")
+size = Vector3(0.12, 0.12, 3.4)
+
+[sub_resource type="BoxMesh" id="Mesh_plancher"]
+material = SubResource("Mat_bois_clair")
+size = Vector3(3.2, 0.15, 3.2)
+
+[sub_resource type="BoxMesh" id="Mesh_rambarde"]
+material = SubResource("Mat_bois")
+size = Vector3(3.2, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_poteau"]
+material = SubResource("Mat_bois")
+size = Vector3(0.1, 1.0, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_montant"]
+material = SubResource("Mat_bois")
+size = Vector3(0.1, 2.0, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_barreau"]
+material = SubResource("Mat_bois_clair")
+size = Vector3(0.6, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_rail"]
+material = SubResource("Mat_bois")
+size = Vector3(0.07, 7.6, 0.07)
+
+[sub_resource type="BoxMesh" id="Mesh_drapeau"]
+material = SubResource("Mat_drapeau")
+size = Vector3(0.6, 0.35, 0.02)
+
+[sub_resource type="CylinderMesh" id="Mesh_toit"]
+material = SubResource("Mat_toit")
+top_radius = 0.0
+bottom_radius = 2.6
+height = 1.4
+radial_segments = 4
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_mat"]
+material = SubResource("Mat_bois")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 1.2
+
+[sub_resource type="BoxShape3D" id="Forme_pied"]
+size = Vector3(0.25, 7.0, 0.25)
+
+[sub_resource type="BoxShape3D" id="Forme_plancher"]
+size = Vector3(3.2, 0.15, 3.2)
+
+[sub_resource type="BoxShape3D" id="Forme_rambarde"]
+size = Vector3(3.2, 1.0, 0.1)
+
+[sub_resource type="CylinderShape3D" id="Forme_prise"]
+height = 2.0
+radius = 1.0
+
+[sub_resource type="CylinderShape3D" id="Forme_vue"]
+height = 1.6
+radius = 1.4
+
+[node name="Tour" type="Node3D"]
+
+[node name="Site" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 2.6, 27)
+script = ExtResource("1_tour")
+
+[node name="Pied1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 3.3, -1.35)
+mesh = SubResource("Mesh_pied")
+
+[node name="CollisionPied1" type="StaticBody3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 3.2, -1.35)
+
+[node name="Forme" type="CollisionShape3D" parent="Site/CollisionPied1"]
+shape = SubResource("Forme_pied")
+
+[node name="Pied2" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 3.3, -1.35)
+mesh = SubResource("Mesh_pied")
+
+[node name="CollisionPied2" type="StaticBody3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 3.2, -1.35)
+
+[node name="Forme" type="CollisionShape3D" parent="Site/CollisionPied2"]
+shape = SubResource("Forme_pied")
+
+[node name="Pied3" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 3.3, 1.35)
+mesh = SubResource("Mesh_pied")
+
+[node name="CollisionPied3" type="StaticBody3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 3.2, 1.35)
+
+[node name="Forme" type="CollisionShape3D" parent="Site/CollisionPied3"]
+shape = SubResource("Forme_pied")
+
+[node name="Pied4" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 3.3, 1.35)
+mesh = SubResource("Mesh_pied")
+
+[node name="CollisionPied4" type="StaticBody3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 3.2, 1.35)
+
+[node name="Forme" type="CollisionShape3D" parent="Site/CollisionPied4"]
+shape = SubResource("Forme_pied")
+
+[node name="Traverse0_0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0, 0.000, 1, 0, 1.000, 0, -1, 0, 0, 0, 1.8, -1.35)
+mesh = SubResource("Mesh_traverse")
+
+[node name="Traverse0_1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0, 0.000, 1, 0, 1.000, 0, -1, 0, 0, 0, 4.4, -1.35)
+mesh = SubResource("Mesh_traverse")
+
+[node name="Traverse1_0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0, 0.000, 1, 0, 1.000, 0, -1, 0, 0, 0, 1.8, 1.35)
+mesh = SubResource("Mesh_traverse")
+
+[node name="Traverse1_1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0, 0.000, 1, 0, 1.000, 0, -1, 0, 0, 0, 4.4, 1.35)
+mesh = SubResource("Mesh_traverse")
+
+[node name="Traverse2_0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 0.796, -0.605, 0, 0.605, 0.796, -1.35, 1.8, 0)
+mesh = SubResource("Mesh_traverse")
+
+[node name="Traverse2_1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 0.796, 0.605, 0, -0.605, 0.796, -1.35, 4.4, 0)
+mesh = SubResource("Mesh_traverse")
+
+[node name="Traverse3_0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 0.796, -0.605, 0, 0.605, 0.796, 1.35, 1.8, 0)
+mesh = SubResource("Mesh_traverse")
+
+[node name="Traverse3_1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 0.796, 0.605, 0, -0.605, 0.796, 1.35, 4.4, 0)
+mesh = SubResource("Mesh_traverse")
+
+[node name="Plancher" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.0, 0)
+mesh = SubResource("Mesh_plancher")
+
+[node name="CollisionPlancher" type="StaticBody3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.0, 0)
+
+[node name="Forme" type="CollisionShape3D" parent="Site/CollisionPlancher"]
+shape = SubResource("Forme_plancher")
+
+[node name="RambardeNord0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1.000, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, 0, 7.5, 1.55)
+mesh = SubResource("Mesh_rambarde")
+
+[node name="RambardeNord1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1.000, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, 0, 7.95, 1.55)
+mesh = SubResource("Mesh_rambarde")
+
+[node name="CollisionRambardeNord" type="StaticBody3D" parent="Site"]
+transform = Transform3D(1.000, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, 0, 7.55, 1.55)
+
+[node name="Forme" type="CollisionShape3D" parent="Site/CollisionRambardeNord"]
+shape = SubResource("Forme_rambarde")
+
+[node name="RambardeEst0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.55, 7.5, 0)
+mesh = SubResource("Mesh_rambarde")
+
+[node name="RambardeEst1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.55, 7.95, 0)
+mesh = SubResource("Mesh_rambarde")
+
+[node name="CollisionRambardeEst" type="StaticBody3D" parent="Site"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.55, 7.55, 0)
+
+[node name="Forme" type="CollisionShape3D" parent="Site/CollisionRambardeEst"]
+shape = SubResource("Forme_rambarde")
+
+[node name="RambardeOuest0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.55, 7.5, 0)
+mesh = SubResource("Mesh_rambarde")
+
+[node name="RambardeOuest1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.55, 7.95, 0)
+mesh = SubResource("Mesh_rambarde")
+
+[node name="CollisionRambardeOuest" type="StaticBody3D" parent="Site"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.55, 7.55, 0)
+
+[node name="Forme" type="CollisionShape3D" parent="Site/CollisionRambardeOuest"]
+shape = SubResource("Forme_rambarde")
+
+[node name="RambardeSud0_0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.340, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, -1.05, 7.5, -1.55)
+mesh = SubResource("Mesh_rambarde")
+
+[node name="RambardeSud0_1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.340, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, 1.05, 7.5, -1.55)
+mesh = SubResource("Mesh_rambarde")
+
+[node name="RambardeSud1_0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.340, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, -1.05, 7.95, -1.55)
+mesh = SubResource("Mesh_rambarde")
+
+[node name="RambardeSud1_1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.340, 0, 0.000, 0, 1.000, 0, -0.000, 0, 1.000, 1.05, 7.95, -1.55)
+mesh = SubResource("Mesh_rambarde")
+
+[node name="CollisionRambardeSud0" type="StaticBody3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 7.55, -1.55)
+
+[node name="Forme" type="CollisionShape3D" parent="Site/CollisionRambardeSud0"]
+transform = Transform3D(0.34, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Forme_rambarde")
+
+[node name="CollisionRambardeSud1" type="StaticBody3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 7.55, -1.55)
+
+[node name="Forme" type="CollisionShape3D" parent="Site/CollisionRambardeSud1"]
+transform = Transform3D(0.34, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Forme_rambarde")
+
+[node name="Poteau1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 7.55, -1.5)
+mesh = SubResource("Mesh_poteau")
+
+[node name="Poteau2" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 7.55, -1.5)
+mesh = SubResource("Mesh_poteau")
+
+[node name="Poteau3" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 7.55, 1.5)
+mesh = SubResource("Mesh_poteau")
+
+[node name="Poteau4" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 7.55, 1.5)
+mesh = SubResource("Mesh_poteau")
+
+[node name="Poteau5" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 7.55, -1.55)
+mesh = SubResource("Mesh_poteau")
+
+[node name="Poteau6" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 7.55, -1.55)
+mesh = SubResource("Mesh_poteau")
+
+[node name="Montant1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 8.0, -1.5)
+mesh = SubResource("Mesh_montant")
+
+[node name="Montant2" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 8.0, -1.5)
+mesh = SubResource("Mesh_montant")
+
+[node name="Montant3" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 8.0, 1.5)
+mesh = SubResource("Mesh_montant")
+
+[node name="Montant4" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 8.0, 1.5)
+mesh = SubResource("Mesh_montant")
+
+[node name="Toit" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0.707, 0, 0.707, 0, 1.000, 0, -0.707, 0, 0.707, 0, 9.65, 0)
+mesh = SubResource("Mesh_toit")
+
+[node name="Mat" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.9, 0)
+mesh = SubResource("Mesh_mat")
+
+[node name="Drapeau" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 11.25, 0)
+mesh = SubResource("Mesh_drapeau")
+
+[node name="Rail0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 3.5, -1.75)
+mesh = SubResource("Mesh_rail")
+
+[node name="Rail1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 3.5, -1.75)
+mesh = SubResource("Mesh_rail")
+
+[node name="Barreau0" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau1" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau2" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau3" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau4" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau5" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau6" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau7" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau8" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau9" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau10" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau11" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.65, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau12" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.05, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau13" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.45, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau14" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.85, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau15" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.25, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Barreau16" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.65, -1.75)
+mesh = SubResource("Mesh_barreau")
+
+[node name="Prise" type="Area3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.3)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_grimpable")
+sommet = NodePath("../Sommet")
+animation = "Repos"
+invite = "monter à la tour de guet"
+
+[node name="Portee" type="CollisionShape3D" parent="Site/Prise"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Forme_prise")
+
+[node name="Sommet" type="Marker3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.08, -0.7)
+
+[node name="Vue" type="Area3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.08, 0.3)
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_interaction")
+animation = "Repos"
+invite = "observer la forêt"
+
+[node name="Portee" type="CollisionShape3D" parent="Site/Vue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Forme_vue")
+
+[node name="Panorama" type="Camera3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.6, 0)
+fov = 60.0
+far = 300.0
+
+[node name="Panneau" type="Label3D" parent="Site"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 2.4, -1.9)
+pixel_size = 0.004
+text = "Tour de guet"
+font_size = 64
+outline_size = 10
+modulate = Color(1, 0.92, 0.7, 1)
