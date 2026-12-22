@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/ouverture.gd" id="1_ouverture"]
+
+[sub_resource type="Animation" id="Anim_survol"]
+resource_name = "survol"
+length = 24.5
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0.0, 1.0, -31.8197, 3.65, -19.4656, 4.0, 1.0, -31.1957, 3.85, -20.1442, 7.0, 1.0, -30.895, 5.15, -18.468, 10.0, 1.0, -20.0, 20.0, -12.0, 13.0, 1.0, 2.0, 16.0, 12.0, 16.0, 1.0, 28.0, 18.0, 8.0, 19.0, 1.0, 4.0, 20.0, -30.0, 22.5, 1.0, -22.0, 12.0, -12.0, 24.5, 1.0, -40.665, 4.95, -23.547)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0.0, 1.0, -0.0473, 0.6121, 0.0367, 0.7885, 4.0, 1.0, -0.0557, 0.6915, 0.0536, 0.7182, 7.0, 1.0, -0.1878, 0.5327, 0.1226, 0.8161, 10.0, 1.0, 0.171, 0.8161, 0.302, -0.4621, 13.0, 1.0, 0.0156, 0.961, 0.2705, -0.0553, 16.0, 1.0, 0.2238, 0.1841, 0.0431, -0.9561, 19.0, 1.0, 0.3824, -0.1315, -0.0551, -0.913, 22.5, 1.0, 0.2254, -0.4652, -0.1238, -0.847, 24.5, 1.0, 0.0673, 0.8584, 0.1167, -0.4949)
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3, 5.5, 8.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": ["Dormir"],
+"method": &"geste"
+}, {
+"args": ["Bailler"],
+"method": &"geste"
+}, {
+"args": ["Ebrouer"],
+"method": &"geste"
+}, {
+"args": ["Repos"],
+"method": &"geste"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Texte/Titre:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 9.5, 11, 15, 16.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Texte/SousTitre:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 10.5, 12, 15.5, 17),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="Bibliotheque_ouverture"]
+_data = {
+&"survol": SubResource("Anim_survol")
+}
+
+[sub_resource type="LabelSettings" id="Reglages_titre"]
+font_size = 96
+outline_size = 18
+outline_color = Color(0.15, 0.08, 0.02, 0.85)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 0.35)
+
+[sub_resource type="LabelSettings" id="Reglages_sous_titre"]
+font_size = 30
+outline_size = 10
+outline_color = Color(0.1, 0.05, 0.02, 0.8)
+
+[sub_resource type="LabelSettings" id="Reglages_passer"]
+font_size = 18
+outline_size = 6
+outline_color = Color(0, 0, 0, 0.6)
+font_color = Color(1, 1, 1, 0.7)
+
+[node name="Ouverture" type="Node3D"]
+script = ExtResource("1_ouverture")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.82, 3.65, -19.466)
+fov = 50.0
+far = 300.0
+
+[node name="Animation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Bibliotheque_ouverture")
+}
+
+[node name="Texte" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Titre" type="Label" parent="Texte"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 150.0
+offset_bottom = 280.0
+grow_horizontal = 2
+text = "Woinux"
+label_settings = SubResource("Reglages_titre")
+horizontal_alignment = 1
+
+[node name="SousTitre" type="Label" parent="Texte"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 280.0
+offset_bottom = 330.0
+grow_horizontal = 2
+text = "Une nouvelle journée commence dans la forêt"
+label_settings = SubResource("Reglages_sous_titre")
+horizontal_alignment = 1
+
+[node name="Passer" type="Label" parent="Texte"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -44.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Échap : passer"
+label_settings = SubResource("Reglages_passer")
+horizontal_alignment = 2

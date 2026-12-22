@@ -14,6 +14,8 @@ extends Control
 @export var succes: NodePath = ^"../../Succes"
 ## Noeud du mode deux joueurs (bouton Deux joueurs / Un joueur).
 @export var deux_joueurs: NodePath = ^"../../DeuxJoueurs"
+## Cinematique d'ouverture (jeu/ouverture.gd), jouee au debut d'une nouvelle partie.
+@export var ouverture: NodePath = ^"../../Ouverture"
 ## Noeud de la sauvegarde (jeu/sauvegarde.gd) : enregistree en quittant ; Nouvelle partie l'efface.
 @export var sauvegarde: NodePath = ^"../../Sauvegarde"
 ## Noeud des reglages (jeu/reglages.gd), modifie par le panneau Reglages.
@@ -113,10 +115,18 @@ func _cacher(oui: bool) -> void:
 			n.visible = not oui
 
 
-## Jouer : Woinux est a vous, la ou il se trouve.
+## Jouer : Woinux est a vous, la ou il se trouve. Au debut d'une nouvelle partie (pas encore de
+## sauvegarde), la cinematique d'ouverture (noeud « ouverture ») passe d'abord.
 func jouer() -> void:
-	fermer()
+	var s := get_node_or_null(sauvegarde)
+	var o := get_node_or_null(ouverture)
 	var m := _main()
+	if o and o.active and not o.en_cours and (s == null or not s.existe()):
+		visible = false  # l'interface reste cachee pendant la cinematique
+		o.finie.connect(func(): fermer(), CONNECT_ONE_SHOT)
+		o.jouer()
+		return
+	fermer()
 	if m and m.has_method("jouer_librement"):
 		m.jouer_librement()
 

@@ -23,6 +23,9 @@ func _process(_delta: float) -> bool:
 	if _fini:
 		return false
 	if _n == 2:
+		var o := scene.get_node_or_null("Ouverture")
+		if o:
+			o.active = false  # pas de cinematique d'ouverture dans les tests
 		scene.get_node("Interface/Menu").jouer()
 		scene.get_node("Journee").arretee = true
 		partie.heure = 12.0

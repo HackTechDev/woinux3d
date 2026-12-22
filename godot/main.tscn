@@ -179,6 +179,7 @@
 [ext_resource type="Resource" path="res://jeu/constellations/manchot.tres" id="k_manchot"]
 [ext_resource type="Resource" path="res://jeu/constellations/chataigne.tres" id="k_chataigne"]
 [ext_resource type="Resource" path="res://jeu/constellations/chouette.tres" id="k_chouette"]
+[ext_resource type="PackedScene" path="res://jeu/ouverture.tscn" id="117_ouverture"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -1113,6 +1114,8 @@ initial_velocity_min = 0.05
 initial_velocity_max = 0.25
 color_ramp = SubResource("Gradient_luciole_nuee")
 script = ExtResource("113_nuee")
+
+[node name="Ouverture" parent="." instance=ExtResource("117_ouverture")]
 
 [node name="FiltrePhoto" type="CanvasLayer" parent="." unique_id=495743468]
 layer = 0

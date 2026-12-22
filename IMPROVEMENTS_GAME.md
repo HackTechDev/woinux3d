@@ -137,7 +137,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 
 ## Présentation
 
-- [ ] **79. Cinématique d'ouverture** : Woinux se réveille dans sa cabane, et la caméra survole la forêt.
+- [x] **79. Cinématique d'ouverture** : Woinux se réveille dans sa cabane, et la caméra survole la forêt.
 - [ ] **80. Journal illustré** : chaque succès ou découverte ajoute une page avec une photo prise automatiquement.
 - [ ] **81. Météo en reflets** : des flaques qui reflètent le ciel et des gouttes sur l'objectif de la caméra.
 - [ ] **82. Musique dynamique** : des pistes qui changent selon le lieu, l'heure et la saison, avec des fondus.

@@ -56,15 +56,15 @@ msgstr ""
 msgid "reculer"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:25
+#: interface/menu.tscn:21 jeu/menu_depart.gd:27
 msgid "tourner à gauche"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:26
+#: interface/menu.tscn:21 jeu/menu_depart.gd:28
 msgid "tourner à droite"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:26
+#: interface/menu.tscn:21 jeu/menu_depart.gd:28
 msgid "courir (maintenir)"
 msgstr ""
 
@@ -72,27 +72,27 @@ msgstr ""
 msgid "sauter"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:27
+#: interface/menu.tscn:21 jeu/menu_depart.gd:29
 msgid "renifler, lire, s'asseoir..."
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:27
+#: interface/menu.tscn:21 jeu/menu_depart.gd:29
 msgid "fouiller la terre"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:28
+#: interface/menu.tscn:21 jeu/menu_depart.gd:30
 msgid "glisser sur le ventre"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:28
+#: interface/menu.tscn:21 jeu/menu_depart.gd:30
 msgid "planter un gland"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:29 jeu/spectacle_rythme.gd:113 jeu/spectacle_rythme.gd:131
+#: interface/menu.tscn:21 jeu/menu_depart.gd:31 jeu/spectacle_rythme.gd:113 jeu/spectacle_rythme.gd:131
 msgid "Spectacle en rythme"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:29
+#: interface/menu.tscn:21 jeu/menu_depart.gd:31
 msgid "changer le temps"
 msgstr ""
 
@@ -100,11 +100,11 @@ msgstr ""
 msgid "garde-robe"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:30
+#: interface/menu.tscn:21 jeu/menu_depart.gd:32
 msgid "carnet de nature"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:30
+#: interface/menu.tscn:21 jeu/menu_depart.gd:32
 msgid "carte de la forêt"
 msgstr ""
 
@@ -112,35 +112,35 @@ msgstr ""
 msgid "saluer"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:31
+#: interface/menu.tscn:21 jeu/menu_depart.gd:33
 msgid "photo (sans l'interface)"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:31 main.gd:24
+#: interface/menu.tscn:21 jeu/menu_depart.gd:33 main.gd:24
 msgid "mode photo"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:31
+#: interface/menu.tscn:21 jeu/menu_depart.gd:33
 msgid "deux joueurs"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:32
+#: interface/menu.tscn:21 jeu/menu_depart.gd:34
 msgid "caméra à gauche"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:32
+#: interface/menu.tscn:21 jeu/menu_depart.gd:34
 msgid "caméra à droite"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:33
+#: interface/menu.tscn:21 jeu/menu_depart.gd:35
 msgid "caméra plus haut"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:33
+#: interface/menu.tscn:21 jeu/menu_depart.gd:35
 msgid "caméra plus bas"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:34
+#: interface/menu.tscn:21 jeu/menu_depart.gd:36
 msgid "tourner la caméra (maintenir)"
 msgstr ""
 
@@ -152,7 +152,7 @@ msgstr ""
 msgid "pause"
 msgstr ""
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:35
+#: interface/menu.tscn:21 jeu/menu_depart.gd:37
 msgid "ce menu"
 msgstr ""
 
@@ -160,7 +160,7 @@ msgstr ""
 msgid "Promenade dans la clairière"
 msgstr ""
 
-#: interface/menu.tscn:57 jeu/menu_depart.gd:92
+#: interface/menu.tscn:57 jeu/menu_depart.gd:94
 msgid "Jouer"
 msgstr ""
 
@@ -168,7 +168,7 @@ msgstr ""
 msgid "Nouvelle partie"
 msgstr ""
 
-#: interface/menu.tscn:67 jeu/menu_depart.gd:84
+#: interface/menu.tscn:67 jeu/menu_depart.gd:86
 msgid "Deux joueurs"
 msgstr ""
 
@@ -420,6 +420,14 @@ msgstr ""
 msgid "jouer au tir aux pommes de pin"
 msgstr ""
 
+#: jeu/ouverture.tscn:127
+msgid "Une nouvelle journée commence dans la forêt"
+msgstr ""
+
+#: jeu/ouverture.tscn:143
+msgid "Échap : passer"
+msgstr ""
+
 #: jeu/piste_luge.tscn:104
 msgid "descendre en luge"
 msgstr ""
@@ -464,123 +472,123 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:473
+#: main.tscn:474
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:837
+#: main.tscn:838
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:855
+#: main.tscn:856
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:860
+#: main.tscn:861
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:865
+#: main.tscn:866
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:870
+#: main.tscn:871
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:919 jeu/habitant.gd:8
+#: main.tscn:920 jeu/habitant.gd:8
 msgid "Gaston"
 msgstr ""
 
-#: main.tscn:920
+#: main.tscn:921
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:924
+#: main.tscn:925
 msgid "Le pain aux châtaignes, c'est ma spécialité."
 msgstr ""
 
-#: main.tscn:924
+#: main.tscn:925
 msgid "Tu as vu Tux ce matin ? Il cherchait des truffes."
 msgstr ""
 
-#: main.tscn:924
+#: main.tscn:925
 msgid "Le four est chaud dès six heures !"
 msgstr ""
 
-#: main.tscn:928
+#: main.tscn:929
 msgid "Mirabelle"
 msgstr ""
 
-#: main.tscn:929
+#: main.tscn:930
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:933
+#: main.tscn:934
 msgid "Les lucioles sortent quand il fait nuit, tu le savais ?"
 msgstr ""
 
-#: main.tscn:933
+#: main.tscn:934
 msgid "Mes salades poussent mieux quand il pleut."
 msgstr ""
 
-#: main.tscn:933
+#: main.tscn:934
 msgid "Il paraît qu'un trésor dort quelque part dans la forêt..."
 msgstr ""
 
-#: main.tscn:937
+#: main.tscn:938
 msgid "Barnabé"
 msgstr ""
 
-#: main.tscn:938
+#: main.tscn:939
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:943
+#: main.tscn:944
 msgid "De mon temps, on grimpait aux rochers sans prise !"
 msgstr ""
 
-#: main.tscn:943
+#: main.tscn:944
 msgid "En hiver, toute la jeunesse fait de la luge à l'ouest."
 msgstr ""
 
-#: main.tscn:943
+#: main.tscn:944
 msgid "Le stand de tir ? J'ai le record depuis quarante ans."
 msgstr ""
 
-#: main.tscn:957
+#: main.tscn:958
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:972
+#: main.tscn:973
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:973
+#: main.tscn:974
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1277
+#: main.tscn:1280
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1294
+#: main.tscn:1297
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1301
+#: main.tscn:1304
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1317 main.gd:65
+#: main.tscn:1320 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1333
+#: main.tscn:1336
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1347
+#: main.tscn:1350
 msgid "Forces"
 msgstr ""
 
@@ -1100,35 +1108,35 @@ msgstr ""
 msgid "Carnet de nature (%d/%d)"
 msgstr ""
 
-#: jeu/menu_depart.gd:30
+#: jeu/menu_depart.gd:32
 msgid "construire (objets du troc)"
 msgstr ""
 
-#: jeu/menu_depart.gd:30
+#: jeu/menu_depart.gd:32
 msgid "manger (reprendre des forces)"
 msgstr ""
 
-#: jeu/menu_depart.gd:30
+#: jeu/menu_depart.gd:32
 msgid "lancer une pomme de pin (tir)"
 msgstr ""
 
-#: jeu/menu_depart.gd:84
+#: jeu/menu_depart.gd:86
 msgid "Un joueur"
 msgstr ""
 
-#: jeu/menu_depart.gd:92
+#: jeu/menu_depart.gd:94
 msgid "Continuer"
 msgstr ""
 
-#: jeu/menu_depart.gd:171
+#: jeu/menu_depart.gd:181
 msgid "Changer la touche"
 msgstr ""
 
-#: jeu/menu_depart.gd:248
+#: jeu/menu_depart.gd:258
 msgid "Succès (%d/%d)"
 msgstr ""
 
-#: jeu/menu_depart.gd:252
+#: jeu/menu_depart.gd:262
 msgid "%s %s — %s"
 msgstr ""
 
