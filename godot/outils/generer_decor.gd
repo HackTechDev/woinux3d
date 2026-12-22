@@ -478,8 +478,12 @@ func _mare(racine: Node3D) -> void:
 	eau.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	eau.position.y = -0.13
 	mare.add_child(eau)
-	var corps := StaticBody3D.new()
-	corps.name = "Collision"
+	# Woinux peut y patauger (jeu/patauger.gd)
+	var corps := Area3D.new()
+	corps.name = "ZoneEau"
+	corps.set_script(load("res://jeu/zone_eau.gd"))
+	corps.set("surface", eau)
+	corps.set("rides", plan.material)
 	var cs := CollisionShape3D.new()
 	cs.name = "Bord"
 	cs.shape = _poteau_forme(MARE.z + 0.2)

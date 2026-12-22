@@ -222,9 +222,10 @@ func _ruisseau() -> Node3D:
 	e.mesh = ruban(pts, 3.0, Color.WHITE, 0.09, eau)
 	e.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	r.add_child(e)
-	# on ne traverse l'eau que sur le pont
-	var bords := StaticBody3D.new()
-	bords.name = "Collision"
+	# zone ou Woinux patauge (jeu/patauger.gd) ; le pont l'enjambe
+	var bords := Area3D.new()
+	bords.name = "ZoneEau"
+	bords.set_script(load("res://jeu/zone_eau.gd"))
 	r.add_child(bords)
 	for i in ligne.size() - 1:
 		var a: Vector2 = ligne[i]

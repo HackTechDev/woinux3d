@@ -62,7 +62,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 
 ## Jouabilité
 
-- [ ] **36. Patauger et nager** : Woinux entre dans le ruisseau et la mare, avec éclaboussures, ronds dans l'eau et bruit de pas mouillés ; en ressortant, il s'ébroue tout seul.
+- [x] **36. Patauger et nager** : Woinux entre dans le ruisseau et la mare, avec éclaboussures, ronds dans l'eau et bruit de pas mouillés ; en ressortant, il s'ébroue tout seul.
 - [ ] **37. Bain de boue** : en vrai sanglier, il se roule dans la boue du chemin ; son pelage reste taché jusqu'à la prochaine pluie ou au prochain passage dans le ruisseau.
 - [ ] **38. Pousser et faire rouler** : pommes de pin, châtaignes et petits rochers qui roulent quand il les pousse (physique Godot), pour par exemple combler un gué.
 - [ ] **39. Glissades** : en hiver, glisser sur le ventre dans les pentes enneigées, comme un manchot, avec une vitesse qui dépend de la pente.

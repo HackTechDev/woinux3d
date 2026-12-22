@@ -5,8 +5,8 @@ extends AudioStreamPlayer3D
 ## de ce qui est sous les pieds, et il est plus fort quand Woinux va vite.
 ## Le son de base est « stream » (l'herbe) ; « sons_sol » donne d'autres sons selon le sol.
 
-## Emis a chaque pas, avec le son joue.
-signal pose(son: AudioStream)
+## Emis a chaque pas, avec le son joue et la position du pied.
+signal pose(son: AudioStream, pied: Vector3)
 
 @export var squelette: Skeleton3D
 @export var corps: CharacterBody3D
@@ -27,6 +27,8 @@ signal pose(son: AudioStream)
 var _os: PackedInt32Array = []
 var _leve: Array[bool] = []
 var _son_herbe: AudioStream
+## Son impose par un autre noeud (l'eau, voir Patauger), a la place de celui du sol.
+var son_force: AudioStream = null
 
 
 func _ready() -> void:
@@ -48,16 +50,18 @@ func _process(_delta: float) -> void:
 		elif h < hauteur_contact and _leve[i]:
 			_leve[i] = false
 			if corps.is_on_floor() and not (muet_pendant and muet_pendant.playing):
-				poser()
+				poser((squelette.global_transform * squelette.get_bone_global_pose(_os[i])).origin)
 
 
 ## Joue un pas, avec le son du sol actuel.
-func poser() -> void:
-	stream = _son_du_sol()
+func poser(pied := Vector3.INF) -> void:
+	if pied == Vector3.INF:
+		pied = corps.global_position
+	stream = son_force if son_force else _son_du_sol()
 	var v := Vector2(corps.velocity.x, corps.velocity.z).length()
 	volume_db = lerpf(volume_lent, volume_course, clampf(v / maxf(vitesse_pleine, 0.01), 0.0, 1.0))
 	play()
-	pose.emit(stream)
+	pose.emit(stream, pied)
 
 
 func _son_du_sol() -> AudioStream:

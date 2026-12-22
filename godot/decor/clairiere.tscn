@@ -3,6 +3,7 @@
 [ext_resource type="ArrayMesh" path="res://decor/modeles/sol.res" id="1_lvqre"]
 [ext_resource type="Shape3D" path="res://decor/modeles/sol_collision.res" id="2_j2guc"]
 [ext_resource type="Material" path="res://decor/materiaux/eau.tres" id="3_t6wsm"]
+[ext_resource type="Script" path="res://jeu/zone_eau.gd" id="90_zone_eau"]
 [ext_resource type="PackedScene" path="res://decor/objets/nenuphar.tscn" id="4_pa41f"]
 [ext_resource type="Script" path="res://interaction.gd" id="6_6btj6"]
 [ext_resource type="PackedScene" path="res://decor/objets/galet.tscn" id="6_v1j1n"]
@@ -97,9 +98,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_hh3y8")
 
-[node name="Collision" type="StaticBody3D" parent="Mare" unique_id=1626015837]
+[node name="ZoneEau" type="Area3D" parent="Mare" unique_id=1626015837 node_paths=PackedStringArray("surface")]
+script = ExtResource("90_zone_eau")
+surface = NodePath("../Eau")
+rides = ExtResource("3_t6wsm")
 
-[node name="Bord" type="CollisionShape3D" parent="Mare/Collision" unique_id=1311485894]
+[node name="Bord" type="CollisionShape3D" parent="Mare/ZoneEau" unique_id=1311485894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_ok0v4")
 

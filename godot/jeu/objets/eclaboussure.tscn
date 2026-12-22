@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/eclaboussure.gd" id="1_script"]
+
+[sub_resource type="ParticleProcessMaterial" id="ProcessMaterial_gouttes"]
+emission_shape = 1
+emission_sphere_radius = 0.12
+direction = Vector3(0, 1, 0)
+spread = 55.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.2
+gravity = Vector3(0, -9.8, 0)
+scale_min = 0.5
+scale_max = 1.2
+
+[sub_resource type="StandardMaterial3D" id="Material_goutte"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.85, 0.93, 1, 0.75)
+
+[sub_resource type="SphereMesh" id="SphereMesh_goutte"]
+material = SubResource("Material_goutte")
+radius = 0.025
+height = 0.05
+radial_segments = 6
+rings = 3
+
+[node name="Eclaboussure" type="GPUParticles3D"]
+cast_shadow = 0
+emitting = false
+amount = 18
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("ProcessMaterial_gouttes")
+draw_pass_1 = SubResource("SphereMesh_goutte")
+script = ExtResource("1_script")

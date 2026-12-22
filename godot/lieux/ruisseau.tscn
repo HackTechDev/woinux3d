@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" path="res://shaders/sol.gdshader" id="1_iud0j"]
 [ext_resource type="Shader" path="res://shaders/riviere.gdshader" id="2_sp1gu"]
+[ext_resource type="Script" path="res://jeu/zone_eau.gd" id="90_zone_eau"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6yous"]
 render_priority = 0
@@ -311,225 +312,226 @@ mesh = SubResource("ArrayMesh_ckw0b")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_vphdp")
 
-[node name="Collision" type="StaticBody3D" parent="." unique_id=2130254198]
+[node name="ZoneEau" type="Area3D" parent="." unique_id=2130254198]
+script = ExtResource("90_zone_eau")
 
-[node name="Eau0" type="CollisionShape3D" parent="Collision" unique_id=394161924]
+[node name="Eau0" type="CollisionShape3D" parent="ZoneEau" unique_id=394161924]
 transform = Transform3D(0.9899834, 0, -0.14118396, 0, 1, 0, 0.14118396, 0, 0.9899834, -57, 3.9875152, 44.92409)
 shape = SubResource("BoxShape3D_psbmb")
 
-[node name="Eau1" type="CollisionShape3D" parent="Collision" unique_id=1947838543]
+[node name="Eau1" type="CollisionShape3D" parent="ZoneEau" unique_id=1947838543]
 transform = Transform3D(0.9940879, 0, -0.10857857, 0, 1, 0, 0.10857857, 0, 0.9940879, -55, 3.8185837, 45.175926)
 shape = SubResource("BoxShape3D_eiumr")
 
-[node name="Eau2" type="CollisionShape3D" parent="Collision" unique_id=2047701268]
+[node name="Eau2" type="CollisionShape3D" parent="ZoneEau" unique_id=2047701268]
 transform = Transform3D(0.9973964, 0, -0.07211362, 0, 1, 0, 0.07211362, 0, 0.9973964, -53, 4.073648, 45.357452)
 shape = SubResource("BoxShape3D_v6ne8")
 
-[node name="Eau3" type="CollisionShape3D" parent="Collision" unique_id=835216431]
+[node name="Eau3" type="CollisionShape3D" parent="ZoneEau" unique_id=835216431]
 transform = Transform3D(0.9994543, 0, -0.033030596, 0, 1, 0, 0.033030596, 0, 0.9994543, -51, 4.829481, 45.462807)
 shape = SubResource("BoxShape3D_b85vu")
 
-[node name="Eau4" type="CollisionShape3D" parent="Collision" unique_id=852582040]
+[node name="Eau4" type="CollisionShape3D" parent="ZoneEau" unique_id=852582040]
 transform = Transform3D(0.99997354, 0, 0.0072763423, 0, 1, 0, -0.0072763423, 0, 0.99997354, -49, 5.2487197, 45.48858)
 shape = SubResource("BoxShape3D_mnokg")
 
-[node name="Eau5" type="CollisionShape3D" parent="Collision" unique_id=337139196]
+[node name="Eau5" type="CollisionShape3D" parent="ZoneEau" unique_id=337139196]
 transform = Transform3D(0.99888015, 0, 0.047312148, 0, 1, 0, -0.047312148, 0, 0.99888015, -47, 5.112295, 45.433937)
 shape = SubResource("BoxShape3D_ihl6u")
 
-[node name="Eau6" type="CollisionShape3D" parent="Collision" unique_id=2016911012]
+[node name="Eau6" type="CollisionShape3D" parent="ZoneEau" unique_id=2016911012]
 transform = Transform3D(0.99632883, 0, 0.08560871, 0, 1, 0, -0.08560871, 0, 0.99632883, -45, 4.648222, 45.300644)
 shape = SubResource("BoxShape3D_ashbl")
 
-[node name="Eau7" type="CollisionShape3D" parent="Collision" unique_id=1122509682]
+[node name="Eau7" type="CollisionShape3D" parent="ZoneEau" unique_id=1122509682]
 transform = Transform3D(0.9926753, 0, 0.120812654, 0, 1, 0, -0.120812654, 0, 0.9926753, -43, 4.0515985, 45.093018)
 shape = SubResource("BoxShape3D_ypmrj")
 
-[node name="Eau8" type="CollisionShape3D" parent="Collision" unique_id=2108993505]
+[node name="Eau8" type="CollisionShape3D" parent="ZoneEau" unique_id=2108993505]
 transform = Transform3D(0.98841494, 0, 0.15177597, 0, 1, 0, -0.15177597, 0, 0.98841494, -41, 3.0731456, 44.817757)
 shape = SubResource("BoxShape3D_wo4g1")
 
-[node name="Eau9" type="CollisionShape3D" parent="Collision" unique_id=475864477]
+[node name="Eau9" type="CollisionShape3D" parent="ZoneEau" unique_id=475864477]
 transform = Transform3D(0.9841076, 0, 0.17757325, 0, 1, 0, -0.17757325, 0, 0.9841076, -39, 2.1933196, 44.483765)
 shape = SubResource("BoxShape3D_j3y8a")
 
-[node name="Eau10" type="CollisionShape3D" parent="Collision" unique_id=1715391608]
+[node name="Eau10" type="CollisionShape3D" parent="ZoneEau" unique_id=1715391608]
 transform = Transform3D(0.98029727, 0, 0.19752796, 0, 1, 0, -0.19752796, 0, 0.98029727, -37, 1.946799, 44.10182)
 shape = SubResource("BoxShape3D_6xsoq")
 
-[node name="Eau11" type="CollisionShape3D" parent="Collision" unique_id=623633568]
+[node name="Eau11" type="CollisionShape3D" parent="ZoneEau" unique_id=623633568]
 transform = Transform3D(0.97744864, 0, 0.21117327, 0, 1, 0, -0.21117327, 0, 0.97744864, -35, 2.2278473, 43.68428)
 shape = SubResource("BoxShape3D_jqk8i")
 
-[node name="Eau12" type="CollisionShape3D" parent="Collision" unique_id=1423073845]
+[node name="Eau12" type="CollisionShape3D" parent="ZoneEau" unique_id=1423073845]
 transform = Transform3D(0.9758998, 0, 0.21821903, 0, 1, 0, -0.21821903, 0, 0.9758998, -33, 2.6018615, 43.24463)
 shape = SubResource("BoxShape3D_ut80w")
 
-[node name="Eau13" type="CollisionShape3D" parent="Collision" unique_id=1655488256]
+[node name="Eau13" type="CollisionShape3D" parent="ZoneEau" unique_id=1655488256]
 transform = Transform3D(0.9758288, 0, 0.21853632, 0, 1, 0, -0.21853632, 0, 0.9758288, -31, 3.4496126, 42.79707)
 shape = SubResource("BoxShape3D_qtmn6")
 
-[node name="Eau14" type="CollisionShape3D" parent="Collision" unique_id=720898159]
+[node name="Eau14" type="CollisionShape3D" parent="ZoneEau" unique_id=720898159]
 transform = Transform3D(0.97724503, 0, 0.21211344, 0, 1, 0, -0.21211344, 0, 0.97724503, -29, 4.1069217, 42.356068)
 shape = SubResource("BoxShape3D_cwseq")
 
-[node name="Eau15" type="CollisionShape3D" parent="Collision" unique_id=2121073142]
+[node name="Eau15" type="CollisionShape3D" parent="ZoneEau" unique_id=2121073142]
 transform = Transform3D(0.9799844, 0, 0.19907428, 0, 1, 0, -0.19907428, 0, 0.9799844, -27, 4.3686194, 41.935875)
 shape = SubResource("BoxShape3D_jpwpu")
 
-[node name="Eau16" type="CollisionShape3D" parent="Collision" unique_id=2015664147]
+[node name="Eau16" type="CollisionShape3D" parent="ZoneEau" unique_id=2015664147]
 transform = Transform3D(0.9837223, 0, 0.17969526, 0, 1, 0, -0.17969526, 0, 0.9837223, -25, 3.9599867, 41.550064)
 shape = SubResource("BoxShape3D_6rmtw")
 
-[node name="Eau17" type="CollisionShape3D" parent="Collision" unique_id=103716517]
+[node name="Eau17" type="CollisionShape3D" parent="ZoneEau" unique_id=103716517]
 transform = Transform3D(0.988006, 0, 0.1544155, 0, 1, 0, -0.1544155, 0, 0.988006, -23, 3.755833, 41.211105)
 shape = SubResource("BoxShape3D_wxt67")
 
-[node name="Eau18" type="CollisionShape3D" parent="Collision" unique_id=2014147691]
+[node name="Eau18" type="CollisionShape3D" parent="ZoneEau" unique_id=2014147691]
 transform = Transform3D(0.99229443, 0, 0.123902425, 0, 1, 0, -0.123902425, 0, 0.99229443, -21, 3.4539974, 40.929955)
 shape = SubResource("BoxShape3D_alwop")
 
-[node name="Eau19" type="CollisionShape3D" parent="Collision" unique_id=1632823908]
+[node name="Eau19" type="CollisionShape3D" parent="ZoneEau" unique_id=1632823908]
 transform = Transform3D(0.9960275, 0, 0.0890461, 0, 1, 0, -0.0890461, 0, 0.9960275, -19, 3.486416, 40.715687)
 shape = SubResource("BoxShape3D_1jnha")
 
-[node name="Eau20" type="CollisionShape3D" parent="Collision" unique_id=1930793048]
+[node name="Eau20" type="CollisionShape3D" parent="ZoneEau" unique_id=1930793048]
 transform = Transform3D(0.99869937, 0, 0.050985694, 0, 1, 0, -0.050985694, 0, 0.99869937, -17, 3.4657106, 40.575233)
 shape = SubResource("BoxShape3D_fjanx")
 
-[node name="Eau21" type="CollisionShape3D" parent="Collision" unique_id=321209923]
+[node name="Eau21" type="CollisionShape3D" parent="ZoneEau" unique_id=321209923]
 transform = Transform3D(0.99993896, 0, 0.011050503, 0, 1, 0, -0.011050503, 0, 0.99993896, -15, 2.8206387, 40.51313)
 shape = SubResource("BoxShape3D_ludbo")
 
-[node name="Eau22" type="CollisionShape3D" parent="Collision" unique_id=91596995]
+[node name="Eau22" type="CollisionShape3D" parent="ZoneEau" unique_id=91596995]
 transform = Transform3D(0.99957085, 0, -0.029293835, 0, 1, 0, 0.029293835, 0, 0.99957085, -13, 2.534023, 40.531387)
 shape = SubResource("BoxShape3D_32tx0")
 
-[node name="Eau23" type="CollisionShape3D" parent="Collision" unique_id=1548006466]
+[node name="Eau23" type="CollisionShape3D" parent="ZoneEau" unique_id=1548006466]
 transform = Transform3D(0.9976474, 0, -0.06855439, 0, 1, 0, 0.06855439, 0, 0.9976474, -11, 3.3384435, 40.62941)
 shape = SubResource("BoxShape3D_dik2l")
 
-[node name="Eau24" type="CollisionShape3D" parent="Collision" unique_id=511508125]
+[node name="Eau24" type="CollisionShape3D" parent="ZoneEau" unique_id=511508125]
 transform = Transform3D(0.99443877, 0, -0.105316564, 0, 1, 0, 0.105316564, 0, 0.99443877, -9, 4.2575407, 40.80403)
 shape = SubResource("BoxShape3D_oe18f")
 
-[node name="Eau25" type="CollisionShape3D" parent="Collision" unique_id=1343737795]
+[node name="Eau25" type="CollisionShape3D" parent="ZoneEau" unique_id=1343737795]
 transform = Transform3D(0.9903861, 0, -0.13833043, 0, 1, 0, 0.13833043, 0, 0.9903861, -7, 4.913093, 41.049606)
 shape = SubResource("BoxShape3D_ju0rr")
 
-[node name="Eau26" type="CollisionShape3D" parent="Collision" unique_id=1436681962]
+[node name="Eau26" type="CollisionShape3D" parent="ZoneEau" unique_id=1436681962]
 transform = Transform3D(0.9860299, 0, -0.1665682, 0, 1, 0, 0.1665682, 0, 0.9860299, -5, 4.849946, 41.358208)
 shape = SubResource("BoxShape3D_4mhbx")
 
-[node name="Eau27" type="CollisionShape3D" parent="Collision" unique_id=1027777673]
+[node name="Eau27" type="CollisionShape3D" parent="ZoneEau" unique_id=1027777673]
 transform = Transform3D(0.9819305, 0, -0.1892418, 0, 1, 0, 0.1892418, 0, 0.9819305, -3, 4.8518424, 41.719864)
 shape = SubResource("BoxShape3D_70cpj")
 
-[node name="Eau28" type="CollisionShape3D" parent="Collision" unique_id=137775107]
+[node name="Eau28" type="CollisionShape3D" parent="ZoneEau" unique_id=137775107]
 transform = Transform3D(0.97859585, 0, -0.20579167, 0, 1, 0, 0.20579167, 0, 0.97859585, -1, 5.0571218, 42.12288)
 shape = SubResource("BoxShape3D_udery")
 
-[node name="Eau32" type="CollisionShape3D" parent="Collision" unique_id=1473794657]
+[node name="Eau32" type="CollisionShape3D" parent="ZoneEau" unique_id=1473794657]
 transform = Transform3D(0.97859585, 0, -0.20579167, 0, 1, 0, 0.20579167, 0, 0.97859585, 7, 5.0775905, 43.87712)
 shape = SubResource("BoxShape3D_4uq2h")
 
-[node name="Eau33" type="CollisionShape3D" parent="Collision" unique_id=1360914602]
+[node name="Eau33" type="CollisionShape3D" parent="ZoneEau" unique_id=1360914602]
 transform = Transform3D(0.9819305, 0, -0.1892418, 0, 1, 0, 0.1892418, 0, 0.9819305, 9, 5.2226295, 44.280136)
 shape = SubResource("BoxShape3D_4hs8j")
 
-[node name="Eau34" type="CollisionShape3D" parent="Collision" unique_id=2112984423]
+[node name="Eau34" type="CollisionShape3D" parent="ZoneEau" unique_id=2112984423]
 transform = Transform3D(0.9860299, 0, -0.1665682, 0, 1, 0, 0.1665682, 0, 0.9860299, 11, 4.709597, 44.641792)
 shape = SubResource("BoxShape3D_a0caj")
 
-[node name="Eau35" type="CollisionShape3D" parent="Collision" unique_id=1160961378]
+[node name="Eau35" type="CollisionShape3D" parent="ZoneEau" unique_id=1160961378]
 transform = Transform3D(0.9903861, 0, -0.13833043, 0, 1, 0, 0.13833043, 0, 0.9903861, 13, 4.399269, 44.950394)
 shape = SubResource("BoxShape3D_vknxm")
 
-[node name="Eau36" type="CollisionShape3D" parent="Collision" unique_id=496331680]
+[node name="Eau36" type="CollisionShape3D" parent="ZoneEau" unique_id=496331680]
 transform = Transform3D(0.99443877, 0, -0.105316564, 0, 1, 0, 0.105316564, 0, 0.99443877, 15, 4.077468, 45.19597)
 shape = SubResource("BoxShape3D_0bg87")
 
-[node name="Eau37" type="CollisionShape3D" parent="Collision" unique_id=1515622724]
+[node name="Eau37" type="CollisionShape3D" parent="ZoneEau" unique_id=1515622724]
 transform = Transform3D(0.9976474, 0, -0.06855439, 0, 1, 0, 0.06855439, 0, 0.9976474, 17, 4.1865015, 45.37059)
 shape = SubResource("BoxShape3D_7n72s")
 
-[node name="Eau38" type="CollisionShape3D" parent="Collision" unique_id=1299424597]
+[node name="Eau38" type="CollisionShape3D" parent="ZoneEau" unique_id=1299424597]
 transform = Transform3D(0.99957085, 0, -0.029293835, 0, 1, 0, 0.029293835, 0, 0.99957085, 19, 4.3079505, 45.468613)
 shape = SubResource("BoxShape3D_hviu0")
 
-[node name="Eau39" type="CollisionShape3D" parent="Collision" unique_id=1709559273]
+[node name="Eau39" type="CollisionShape3D" parent="ZoneEau" unique_id=1709559273]
 transform = Transform3D(0.99993896, 0, 0.011050503, 0, 1, 0, -0.011050503, 0, 0.99993896, 21, 3.7132993, 45.48687)
 shape = SubResource("BoxShape3D_0mv67")
 
-[node name="Eau40" type="CollisionShape3D" parent="Collision" unique_id=1350304299]
+[node name="Eau40" type="CollisionShape3D" parent="ZoneEau" unique_id=1350304299]
 transform = Transform3D(0.99869937, 0, 0.050985694, 0, 1, 0, -0.050985694, 0, 0.99869937, 23, 3.0346162, 45.424767)
 shape = SubResource("BoxShape3D_p2wwd")
 
-[node name="Eau41" type="CollisionShape3D" parent="Collision" unique_id=1715968311]
+[node name="Eau41" type="CollisionShape3D" parent="ZoneEau" unique_id=1715968311]
 transform = Transform3D(0.9960275, 0, 0.0890461, 0, 1, 0, -0.0890461, 0, 0.9960275, 25, 2.9322689, 45.284313)
 shape = SubResource("BoxShape3D_q7anv")
 
-[node name="Eau42" type="CollisionShape3D" parent="Collision" unique_id=1429520971]
+[node name="Eau42" type="CollisionShape3D" parent="ZoneEau" unique_id=1429520971]
 transform = Transform3D(0.99229443, 0, 0.123902425, 0, 1, 0, -0.123902425, 0, 0.99229443, 27, 2.7327573, 45.070045)
 shape = SubResource("BoxShape3D_ivoce")
 
-[node name="Eau43" type="CollisionShape3D" parent="Collision" unique_id=7250812]
+[node name="Eau43" type="CollisionShape3D" parent="ZoneEau" unique_id=7250812]
 transform = Transform3D(0.988006, 0, 0.1544155, 0, 1, 0, -0.1544155, 0, 0.988006, 29, 2.792517, 44.788895)
 shape = SubResource("BoxShape3D_fsghh")
 
-[node name="Eau44" type="CollisionShape3D" parent="Collision" unique_id=107375833]
+[node name="Eau44" type="CollisionShape3D" parent="ZoneEau" unique_id=107375833]
 transform = Transform3D(0.9837223, 0, 0.17969526, 0, 1, 0, -0.17969526, 0, 0.9837223, 31, 2.5220041, 44.449936)
 shape = SubResource("BoxShape3D_e7nc5")
 
-[node name="Eau45" type="CollisionShape3D" parent="Collision" unique_id=1145891013]
+[node name="Eau45" type="CollisionShape3D" parent="ZoneEau" unique_id=1145891013]
 transform = Transform3D(0.9799844, 0, 0.19907428, 0, 1, 0, -0.19907428, 0, 0.9799844, 33, 2.4754446, 44.064125)
 shape = SubResource("BoxShape3D_i8bkw")
 
-[node name="Eau46" type="CollisionShape3D" parent="Collision" unique_id=1421556088]
+[node name="Eau46" type="CollisionShape3D" parent="ZoneEau" unique_id=1421556088]
 transform = Transform3D(0.97724503, 0, 0.21211344, 0, 1, 0, -0.21211344, 0, 0.97724503, 35, 2.2329283, 43.643932)
 shape = SubResource("BoxShape3D_lsxls")
 
-[node name="Eau47" type="CollisionShape3D" parent="Collision" unique_id=201281691]
+[node name="Eau47" type="CollisionShape3D" parent="ZoneEau" unique_id=201281691]
 transform = Transform3D(0.9758288, 0, 0.21853632, 0, 1, 0, -0.21853632, 0, 0.9758288, 37, 1.9509326, 43.20293)
 shape = SubResource("BoxShape3D_llcar")
 
-[node name="Eau48" type="CollisionShape3D" parent="Collision" unique_id=1777823713]
+[node name="Eau48" type="CollisionShape3D" parent="ZoneEau" unique_id=1777823713]
 transform = Transform3D(0.9758998, 0, 0.21821903, 0, 1, 0, -0.21821903, 0, 0.9758998, 39, 1.9137, 42.75537)
 shape = SubResource("BoxShape3D_ypc31")
 
-[node name="Eau49" type="CollisionShape3D" parent="Collision" unique_id=1846662043]
+[node name="Eau49" type="CollisionShape3D" parent="ZoneEau" unique_id=1846662043]
 transform = Transform3D(0.97744864, 0, 0.21117327, 0, 1, 0, -0.21117327, 0, 0.97744864, 41, 2.2493696, 42.31572)
 shape = SubResource("BoxShape3D_ojyff")
 
-[node name="Eau50" type="CollisionShape3D" parent="Collision" unique_id=1145958647]
+[node name="Eau50" type="CollisionShape3D" parent="ZoneEau" unique_id=1145958647]
 transform = Transform3D(0.98029727, 0, 0.19752796, 0, 1, 0, -0.19752796, 0, 0.98029727, 43, 3.055148, 41.89818)
 shape = SubResource("BoxShape3D_eo5c8")
 
-[node name="Eau51" type="CollisionShape3D" parent="Collision" unique_id=344028368]
+[node name="Eau51" type="CollisionShape3D" parent="ZoneEau" unique_id=344028368]
 transform = Transform3D(0.9841076, 0, 0.17757325, 0, 1, 0, -0.17757325, 0, 0.9841076, 45, 3.7567406, 41.516235)
 shape = SubResource("BoxShape3D_uq1r0")
 
-[node name="Eau52" type="CollisionShape3D" parent="Collision" unique_id=1402675511]
+[node name="Eau52" type="CollisionShape3D" parent="ZoneEau" unique_id=1402675511]
 transform = Transform3D(0.98841494, 0, 0.15177597, 0, 1, 0, -0.15177597, 0, 0.98841494, 47, 4.3735027, 41.182243)
 shape = SubResource("BoxShape3D_6yw6f")
 
-[node name="Eau53" type="CollisionShape3D" parent="Collision" unique_id=1555422244]
+[node name="Eau53" type="CollisionShape3D" parent="ZoneEau" unique_id=1555422244]
 transform = Transform3D(0.9926753, 0, 0.120812654, 0, 1, 0, -0.120812654, 0, 0.9926753, 49, 4.244009, 40.906982)
 shape = SubResource("BoxShape3D_aj2uo")
 
-[node name="Eau54" type="CollisionShape3D" parent="Collision" unique_id=1284397208]
+[node name="Eau54" type="CollisionShape3D" parent="ZoneEau" unique_id=1284397208]
 transform = Transform3D(0.99632883, 0, 0.08560871, 0, 1, 0, -0.08560871, 0, 0.99632883, 51, 3.5893474, 40.699356)
 shape = SubResource("BoxShape3D_5pgxc")
 
-[node name="Eau55" type="CollisionShape3D" parent="Collision" unique_id=1875925950]
+[node name="Eau55" type="CollisionShape3D" parent="ZoneEau" unique_id=1875925950]
 transform = Transform3D(0.99888015, 0, 0.047312148, 0, 1, 0, -0.047312148, 0, 0.99888015, 53, 3.7507179, 40.566063)
 shape = SubResource("BoxShape3D_uaarj")
 
-[node name="Eau56" type="CollisionShape3D" parent="Collision" unique_id=129680579]
+[node name="Eau56" type="CollisionShape3D" parent="ZoneEau" unique_id=129680579]
 transform = Transform3D(0.99997354, 0, 0.0072763423, 0, 1, 0, -0.0072763423, 0, 0.99997354, 55, 3.9216542, 40.51142)
 shape = SubResource("BoxShape3D_jfxlj")
 
-[node name="Eau57" type="CollisionShape3D" parent="Collision" unique_id=236147830]
+[node name="Eau57" type="CollisionShape3D" parent="ZoneEau" unique_id=236147830]
 transform = Transform3D(0.9994543, 0, -0.033030596, 0, 1, 0, 0.033030596, 0, 0.9994543, 57, 3.528704, 40.537193)
 shape = SubResource("BoxShape3D_yx12n")
 

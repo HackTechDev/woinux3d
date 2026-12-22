@@ -163,6 +163,7 @@ var place_debout := Vector3.ZERO  # ou il se tenait avant de s'asseoir
 var pente := 0.0  # montee par unite de distance, droit devant Woinux (negative en descente)
 var devers := 0.0  # montee par unite de distance, vers sa gauche
 var geste := ""  # animation jouee sur place a la demande d'un autre noeud (fouiller...)
+var frein := 1.0  # multiplie la vitesse au sol, regle par d'autres noeuds (l'eau...)
 ## Multiplie la vitesse de la camera, au clavier et a la souris (reglage du joueur, noeud Reglages).
 var sensibilite := 1.0
 var inactif := 0.0  # secondes sans commande, en mode libre
@@ -258,7 +259,7 @@ func _physics_process(delta: float) -> void:
 	if saut == Saut.AUCUN or voulue > 0.0:
 		allure = move_toward(allure, voulue, maxf(vitesse_course - vitesse, 0.5) / maxf(acceleration, 0.01) * delta) if voulue > 0.0 else voulue
 	var devant := Vector3(sin(joueur.rotation.y), 0, cos(joueur.rotation.y))
-	v = devant * sens * allure * _facteur_pente()
+	v = devant * sens * allure * _facteur_pente() * frein
 	_cadence(delta)
 	# au-dela de la limite, il ne peut que revenir vers le centre
 	var p := Vector2(joueur.position.x, joueur.position.z)
@@ -460,7 +461,7 @@ func _cadence(delta: float) -> void:
 	elif saut != Saut.AUCUN:
 		anim.speed_scale = 1.0
 	elif mode == Mode.LIBRE and anim.current_animation == animation_marche:
-		anim.speed_scale = (allure * _facteur_pente() if allure > 0.01 else vitesse) / vitesse_animation  # sur place : il pietine
+		anim.speed_scale = (allure * _facteur_pente() * frein if allure > 0.01 else vitesse) / vitesse_animation  # sur place : il pietine
 	else:
 		anim.speed_scale = 1.0
 	# part de marche dans le melange : suit la vitesse au demarrage ; pleine quand il pietine en tournant

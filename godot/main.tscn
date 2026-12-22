@@ -35,6 +35,9 @@
 [ext_resource type="AudioStream" path="res://sons/pas_herbe.tres" id="33_pas_herbe"]
 [ext_resource type="AudioStream" path="res://sons/pas_bois.tres" id="34_pas_bois"]
 [ext_resource type="Script" path="res://jeu/curseur_vitesse.gd" id="35_curseur_vitesse"]
+[ext_resource type="Script" path="res://jeu/patauger.gd" id="36_patauger"]
+[ext_resource type="AudioStream" path="res://sons/pas_eau.tres" id="37_pas_eau"]
+[ext_resource type="PackedScene" path="res://jeu/objets/eclaboussure.tscn" id="38_eclaboussure"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -262,6 +265,14 @@ sons_sol = Dictionary[String, AudioStream]({
 "CabaneSocle": ExtResource("34_pas_bois")
 })
 muet_pendant = NodePath("../../BandeSon")
+
+[node name="Patauger" type="Node" parent="Joueur" node_paths=PackedStringArray("scene", "corps", "pas")]
+script = ExtResource("36_patauger")
+scene = NodePath("../..")
+corps = NodePath("..")
+pas = NodePath("../Pas")
+son_eau = ExtResource("37_pas_eau")
+eclaboussure = ExtResource("38_eclaboussure")
 
 [node name="GardeRobe" type="Node" parent="Joueur"]
 script = ExtResource("9_garde_robe")
