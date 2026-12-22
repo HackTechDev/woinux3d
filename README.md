@@ -63,11 +63,38 @@ Les bruitages et le rythme de la danse sont entièrement synthétisés par [`scr
 
 ### Godot
 
-Le dossier [`godot/`](godot) est un projet Godot 4.7. Ouvrez-le dans Godot (*Importer*, puis choisir `godot/project.godot`) et lancez-le avec F5 : Woinux enchaîne en boucle tous ses mouvements, `Repos`, `Saluer`, `Marcher` puis le `Spectacle` avec sa bande-son. Pour déplacer Woinux, Z le fait avancer, S reculer, Q tourner à gauche et D tourner à droite ; il se repose dès qu'on lâche les touches. Les flèches gauche et droite font tourner la caméra autour de lui, haut et bas la montent et la baissent ; elle vise toujours Woinux et le suit. Les touches 1 à 4 jouent un seul mouvement, 0 ramène Woinux au centre et relance l'enchaînement, et Espace met en pause. Les chiffres marchent sans Maj sur un clavier AZERTY, comme sur le pavé numérique.
+Le dossier [`godot/`](godot) est un projet Godot 4.7. Ouvrez-le dans Godot (*Importer*, puis choisir `godot/project.godot`) et lancez-le avec F5. Woinux se promène dans une clairière des Ardennes en fin d'après-midi : collines boisées d'épicéas et de feuillus, herbe et fleurs qui ondulent au vent, mare aux nénuphars, tronc couché, souche entourée d'amanites, chemin qui s'enfonce dans la forêt, lucioles, et un panneau qui indique Arch Linux, FreeBSD et NetHack.
 
-<img src="images/woinux_godot.png" width="480" alt="Woinux qui salue dans la scène Godot">
+<img src="images/woinux_godot.png" width="480" alt="Woinux dans la clairière, devant le panneau indicateur, la souche aux amanites et la forêt">
 
-Le personnage arrive par [`godot/woinux.glb`](godot/woinux.glb), avec son squelette, ses paupières et les quatre animations ; l'enchaînement est dans [`godot/main.gd`](godot/main.gd). Dans l'éditeur, le nœud `AnimationPlayer` de `Woinux` donne accès à chaque animation.
+Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`, `Marcher` puis le `Spectacle` avec sa bande-son.
+
+| Touches | Action |
+|---|---|
+| Z / S | avancer / reculer |
+| Q / D | tourner à gauche / à droite |
+| ← / → | faire tourner la caméra autour de Woinux |
+| ↑ / ↓ | monter / baisser la caméra |
+| 1 à 4 | jouer un seul mouvement (Repos, Saluer, Marcher, Spectacle) |
+| 0 | ramener Woinux au centre et relancer l'enchaînement |
+| Espace | pause |
+
+Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Woinux suit le relief et bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux et ne passe pas sous les collines.
+
+**Tout se modifie dans l'éditeur Godot :**
+
+- `main.tscn` : la scène principale. Le ciel, le brouillard et les lumières sont dans `WorldEnvironment` et les nœuds `Cle`, `Appoint` et `Contre`. Les réglages de la marche et de la caméra (vitesses, hauteurs, souplesse) sont dans l'inspecteur du nœud `Scene`.
+- `decor/clairiere.tscn` : la clairière. Chaque arbre, rocher, champignon ou galet est un nœud à déplacer, dupliquer ou supprimer, et chacun se teinte avec le paramètre *nuance* (section *Instance Shader Parameters* de l'inspecteur). L'herbe et les fleurs sont des `MultiMeshInstance3D` : le menu *MultiMesh > Populate Surface* de l'éditeur les redistribue.
+- `decor/objets/*.tscn` : un modèle par objet. Le modifier change toutes ses copies ; les textes du panneau sont dans `panneau.tscn`. Chaque objet qui arrête Woinux a sa forme de collision, visible et modifiable.
+- `decor/materiaux/` et `shaders/` : matériaux et shaders (vent dans le feuillage et l'herbe, eau de la mare).
+
+Le décor a été créé par [`godot/outils/generer_decor.gd`](godot/outils/generer_decor.gd). Le relancer recrée tout le dossier `decor/` et **efface les modifications** faites dans l'éditeur ; il ouvre un instant une fenêtre, sans laquelle Godot enregistrerait l'herbe vide :
+
+```sh
+godot --path godot -s outils/generer_decor.gd
+```
+
+Le personnage arrive par [`godot/woinux.glb`](godot/woinux.glb), avec son squelette, ses paupières et les quatre animations ; l'enchaînement et les commandes sont dans [`godot/main.gd`](godot/main.gd). Sur un processeur graphique intégré (Intel HD 630), la scène tourne à environ 30 images/s en 960 × 720.
 
 ### Poses et accessoires
 

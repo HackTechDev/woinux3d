@@ -1,0 +1,972 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://decor/modeles/sol.res" id="1_lvqre"]
+[ext_resource type="Shape3D" path="res://decor/modeles/sol_collision.res" id="2_j2guc"]
+[ext_resource type="Material" path="res://decor/materiaux/eau.tres" id="3_t6wsm"]
+[ext_resource type="PackedScene" path="res://decor/objets/nenuphar.tscn" id="4_pa41f"]
+[ext_resource type="PackedScene" path="res://decor/objets/galet.tscn" id="6_v1j1n"]
+[ext_resource type="PackedScene" path="res://decor/objets/feuillu_1.tscn" id="8_dalfp"]
+[ext_resource type="PackedScene" path="res://decor/objets/feuillu_2.tscn" id="10_70scp"]
+[ext_resource type="PackedScene" path="res://decor/objets/epicea_3.tscn" id="12_6q6md"]
+[ext_resource type="PackedScene" path="res://decor/objets/epicea_1.tscn" id="14_xnrsp"]
+[ext_resource type="PackedScene" path="res://decor/objets/epicea_2.tscn" id="16_x3li7"]
+[ext_resource type="PackedScene" path="res://decor/objets/rocher_1.tscn" id="18_1dw7t"]
+[ext_resource type="PackedScene" path="res://decor/objets/rocher_3.tscn" id="20_avc4a"]
+[ext_resource type="PackedScene" path="res://decor/objets/rocher_2.tscn" id="22_gwa3i"]
+[ext_resource type="PackedScene" path="res://decor/objets/tronc_couche.tscn" id="24_rhecc"]
+[ext_resource type="PackedScene" path="res://decor/objets/souche.tscn" id="26_ucfrn"]
+[ext_resource type="PackedScene" path="res://decor/objets/panneau.tscn" id="28_26fjg"]
+[ext_resource type="PackedScene" path="res://decor/objets/amanite.tscn" id="30_s0w7y"]
+[ext_resource type="Material" path="res://decor/materiaux/herbe.tres" id="32_mk8gf"]
+[ext_resource type="MultiMesh" path="res://decor/modeles/herbe.res" id="33_cplgx"]
+[ext_resource type="Material" path="res://decor/materiaux/fleurs.tres" id="34_q3boo"]
+[ext_resource type="MultiMesh" path="res://decor/modeles/fleurs.res" id="35_4v0fy"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hh3y8"]
+material = ExtResource("3_t6wsm")
+size = Vector2(4.6, 4.6)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ok0v4"]
+radius = 2.0
+
+[sub_resource type="Gradient" id="Gradient_7bxln"]
+offsets = PackedFloat32Array(0, 1, 0.25, 0.75)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_x6ww5"]
+gradient = SubResource("Gradient_7bxln")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nj2d4"]
+emission_shape = 3
+emission_box_extents = Vector3(13, 1.2, 13)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_x6ww5")
+turbulence_enabled = true
+turbulence_noise_strength = 0.4
+turbulence_noise_scale = 3.0
+
+[sub_resource type="Gradient" id="Gradient_8nyfy"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rjipf"]
+gradient = SubResource("Gradient_8nyfy")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ix7xt"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.9, 0.45, 1)
+albedo_texture = SubResource("GradientTexture2D_rjipf")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_rno0t"]
+material = SubResource("StandardMaterial3D_ix7xt")
+size = Vector2(0.07, 0.07)
+
+[node name="Clairiere" type="Node3D" unique_id=2094200928]
+
+[node name="Sol" type="MeshInstance3D" parent="." unique_id=944756039]
+mesh = ExtResource("1_lvqre")
+
+[node name="Collision" type="StaticBody3D" parent="Sol" unique_id=68885008]
+collision_layer = 3
+
+[node name="Relief" type="CollisionShape3D" parent="Sol/Collision" unique_id=1684668438]
+shape = ExtResource("2_j2guc")
+
+[node name="Mare" type="Node3D" parent="." unique_id=403423480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -3.5)
+
+[node name="Eau" type="MeshInstance3D" parent="Mare" unique_id=208361355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_hh3y8")
+
+[node name="Collision" type="StaticBody3D" parent="Mare" unique_id=70882910]
+
+[node name="Bord" type="CollisionShape3D" parent="Mare/Collision" unique_id=1386789662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_ok0v4")
+
+[node name="Nenuphar1" type="MeshInstance3D" parent="Mare" unique_id=50645271 instance=ExtResource("4_pa41f")]
+transform = Transform3D(-0.43029317, 0, -0.9026892, 0, 1, 0, 0.9026892, 0, -0.43029317, -0.7, -0.115, 0.3)
+
+[node name="Nenuphar2" type="MeshInstance3D" parent="Mare" unique_id=1001820591 instance=ExtResource("4_pa41f")]
+transform = Transform3D(0.84923023, 0, -0.036166638, 0, 0.85, 0, 0.036166638, 0, 0.84923023, 0.4, -0.115, -0.6)
+
+[node name="Nenuphar3" type="MeshInstance3D" parent="Mare" unique_id=1183334411 instance=ExtResource("4_pa41f")]
+transform = Transform3D(0.6483365, 0, 0.3770407, 0, 0.75, 0, -0.3770407, 0, 0.6483365, 0.6, -0.115, 0.5)
+
+[node name="Nenuphar4" type="MeshInstance3D" parent="Mare" unique_id=660474939 instance=ExtResource("4_pa41f")]
+transform = Transform3D(0.30527058, 0, 0.5165364, 0, 0.6, 0, -0.5165364, 0, 0.30527058, -0.2, -0.115, -0.2)
+
+[node name="Galet1" type="MeshInstance3D" parent="Mare" unique_id=2091536527 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.39333206, 0, 1.2175541, 0, 1.2795109, 0, -1.2175541, 0, -0.39333206, 2.1155899, 0, 0.04398509)
+instance_shader_parameters/nuance = Color(1.0095309, 0.9947114, 0.97989196, 1)
+
+[node name="Galet2" type="MeshInstance3D" parent="Mare" unique_id=1600982349 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.82328206, 0, 0.11942217, 0, 0.83189845, 0, -0.11942217, 0, -0.82328206, 1.7540876, -0.10536906, 0.42224243)
+instance_shader_parameters/nuance = Color(1.0186366, 1.0334119, 1.0481871, 1)
+
+[node name="Galet3" type="MeshInstance3D" parent="Mare" unique_id=270989918 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.89786583, 0, -0.021135053, 0, 0.89811456, 0, 0.021135053, 0, -0.89786583, 1.5979615, -0.0981347, 0.86257476)
+instance_shader_parameters/nuance = Color(1.0887482, 1.0499275, 1.0111067, 1)
+
+[node name="Galet4" type="MeshInstance3D" parent="Mare" unique_id=2129032509 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.39607906, 0, 0.68334025, 0, 0.7898307, 0, -0.68334025, 0, -0.39607906, 1.3225267, 0, 1.6728072)
+instance_shader_parameters/nuance = Color(1.0351051, 1.0697013, 1.1042975, 1)
+
+[node name="Galet5" type="MeshInstance3D" parent="Mare" unique_id=1764769266 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.110944234, 0, 1.1447177, 0, 1.1500814, 0, -1.1447177, 0, -0.110944234, 0.79749954, -0.032972604, 1.7721531)
+instance_shader_parameters/nuance = Color(1.0179482, 0.9982481, 0.978548, 1)
+
+[node name="Galet6" type="MeshInstance3D" parent="Mare" unique_id=715164932 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.78693825, 0, 0.683011, 0, 1.0420057, 0, -0.683011, 0, -0.78693825, 0.18525994, -0.054879908, 1.8849838)
+instance_shader_parameters/nuance = Color(1.0282865, 1.040727, 1.0531676, 1)
+
+[node name="Galet7" type="MeshInstance3D" parent="Mare" unique_id=1023031224 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(0.6430088, 0, 0.3355229, 0, 0.7252833, 0, -0.3355229, 0, 0.6430088, -0.25138757, 0, 2.12174)
+instance_shader_parameters/nuance = Color(1.0434446, 1.0338326, 1.0242205, 1)
+
+[node name="Galet8" type="MeshInstance3D" parent="Mare" unique_id=686201509 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.00310307, 0, -0.9609585, 0, 0.9609635, 0, 0.9609585, 0, -0.00310307, -0.8874969, -0.058830105, 1.6642777)
+instance_shader_parameters/nuance = Color(0.9331259, 0.9279752, 0.92282444, 1)
+
+[node name="Galet9" type="MeshInstance3D" parent="Mare" unique_id=361489299 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.6309806, 0, 1.1026635, 0, 1.2704344, 0, -1.1026635, 0, -0.6309806, -1.4668308, -0.0016691345, 1.4552798)
+instance_shader_parameters/nuance = Color(1.0984265, 1.059553, 1.0206796, 1)
+
+[node name="Galet10" type="MeshInstance3D" parent="Mare" unique_id=432728788 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.27320987, 0, 0.6653089, 0, 0.7192215, 0, -0.6653089, 0, -0.27320987, -1.4500209, -0.09899075, 1.0908115)
+instance_shader_parameters/nuance = Color(1.0707211, 1.0663935, 1.0620658, 1)
+
+[node name="Galet11" type="MeshInstance3D" parent="Mare" unique_id=117877546 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(0.18527126, 0, -1.1491249, 0, 1.1639645, 0, 1.1491249, 0, 0.18527126, -1.807399, -0.07394715, 0.42851666)
+instance_shader_parameters/nuance = Color(0.9818276, 0.99570394, 1.0095803, 1)
+
+[node name="Galet12" type="MeshInstance3D" parent="Mare" unique_id=2001469328 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.81559336, 0, -0.40197542, 0, 0.9092727, 0, 0.40197542, 0, -0.81559336, -1.9264418, -0.03660455, 0.1749978)
+instance_shader_parameters/nuance = Color(1.0433137, 1.0145019, 0.98569006, 1)
+
+[node name="Galet13" type="MeshInstance3D" parent="Mare" unique_id=432670476 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(1.030716, 0, 0.39483207, 0, 1.1037517, 0, -0.39483207, 0, 1.030716, -1.7495044, -0.05957842, -0.7008033)
+instance_shader_parameters/nuance = Color(1.0352794, 1.0216458, 1.0080122, 1)
+
+[node name="Galet14" type="MeshInstance3D" parent="Mare" unique_id=1551102577 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.029468182, 0, -0.90091074, 0, 0.9013926, 0, 0.90091074, 0, -0.029468182, -1.6142938, -0.013916354, -1.1812266)
+instance_shader_parameters/nuance = Color(1.0909313, 1.0541153, 1.0172993, 1)
+
+[node name="Galet15" type="MeshInstance3D" parent="Mare" unique_id=1566746503 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(1.2601019, 0, 0.003599195, 0, 1.260107, 0, -0.003599195, 0, 1.2601019, -1.2802212, 0, -1.6655226)
+instance_shader_parameters/nuance = Color(0.9621821, 0.95651305, 0.950844, 1)
+
+[node name="Galet16" type="MeshInstance3D" parent="Mare" unique_id=1562401140 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.92912745, 0, 0.1532021, 0, 0.9416734, 0, -0.1532021, 0, -0.92912745, -0.710503, -0.0955871, -1.6756945)
+instance_shader_parameters/nuance = Color(0.948033, 0.9597207, 0.97140837, 1)
+
+[node name="Galet17" type="MeshInstance3D" parent="Mare" unique_id=1036228286 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.8480574, 0, -0.0047825873, 0, 0.84807086, 0, 0.0047825873, 0, -0.8480574, -0.43456712, -0.0024492822, -2.012647)
+instance_shader_parameters/nuance = Color(0.93428385, 0.9377832, 0.9412825, 1)
+
+[node name="Galet18" type="MeshInstance3D" parent="Mare" unique_id=994887949 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.40134534, 0, 1.2071719, 0, 1.2721407, 0, -1.2071719, 0, -0.40134534, 0.24493372, -0.023791762, -1.9528283)
+instance_shader_parameters/nuance = Color(0.9738156, 0.95000803, 0.92620045, 1)
+
+[node name="Galet19" type="MeshInstance3D" parent="Mare" unique_id=772274252 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(0.7622075, 0, -0.30780092, 0, 0.82201076, 0, 0.30780092, 0, 0.7622075, 0.9278514, -0.031461343, -1.7119019)
+instance_shader_parameters/nuance = Color(1.0192652, 1.0114526, 1.0036399, 1)
+
+[node name="Galet20" type="MeshInstance3D" parent="Mare" unique_id=1662683898 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(0.5297966, 0, 0.79834235, 0, 0.9581414, 0, -0.79834235, 0, 0.5297966, 1.4603759, 0, -1.5286703)
+instance_shader_parameters/nuance = Color(0.94532144, 0.94612235, 0.94692326, 1)
+
+[node name="Galet21" type="MeshInstance3D" parent="Mare" unique_id=1935904180 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(0.70131373, 0, 0.21932016, 0, 0.73480767, 0, -0.21932016, 0, 0.70131373, 1.8032218, 0, -1.168567)
+instance_shader_parameters/nuance = Color(1.0777376, 1.0477884, 1.0178392, 1)
+
+[node name="Galet22" type="MeshInstance3D" parent="Mare" unique_id=1807812936 instance=ExtResource("6_v1j1n")]
+transform = Transform3D(-0.5962672, 0, -0.39208198, 0, 0.71362656, 0, 0.39208198, 0, -0.5962672, 1.7392502, -0.06527758, -0.69671303)
+instance_shader_parameters/nuance = Color(0.9757629, 0.9497154, 0.92366785, 1)
+
+[node name="Arbres" type="Node3D" parent="." unique_id=1007614361]
+
+[node name="Feuillu1" type="MeshInstance3D" parent="Arbres" unique_id=450113258 instance=ExtResource("8_dalfp")]
+transform = Transform3D(-0.07119571, 0, 1.189611, 0, 1.1917396, 0, -1.189611, 0, -0.07119571, -5.6002846, 0.18066052, -12.287786)
+instance_shader_parameters/nuance = Color(0.9293271, 0.91029304, 0.891259, 1)
+
+[node name="Feuillu2" type="MeshInstance3D" parent="Arbres" unique_id=270590635 instance=ExtResource("10_70scp")]
+transform = Transform3D(-0.34958714, 0, -0.7070074, 0, 0.7887145, 0, 0.7070074, 0, -0.34958714, 6.185325, 0.4919349, 15.644519)
+instance_shader_parameters/nuance = Color(1.0413132, 1.0364159, 1.0315187, 1)
+
+[node name="Epicea3" type="MeshInstance3D" parent="Arbres" unique_id=1467741515 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.1493093, 0, -1.1854, 0, 1.1947663, 0, 1.1854, 0, -0.1493093, 13.809438, 0.8742383, -45.840225)
+instance_shader_parameters/nuance = Color(1.0100361, 1.0293012, 1.0485662, 1)
+
+[node name="Feuillu4" type="MeshInstance3D" parent="Arbres" unique_id=1549368492 instance=ExtResource("8_dalfp")]
+transform = Transform3D(0.5926446, 0, 0.9873012, 0, 1.1515169, 0, -0.9873012, 0, 0.5926446, 45.995388, 1.2875286, 0.37497813)
+instance_shader_parameters/nuance = Color(1.1195797, 1.1104597, 1.1013397, 1)
+
+[node name="Epicea5" type="MeshInstance3D" parent="Arbres" unique_id=350350094 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(-0.37490943, 0, -0.68967587, 0, 0.7849904, 0, 0.68967587, 0, -0.37490943, -1.392078, 0.6632334, -15.872834)
+instance_shader_parameters/nuance = Color(1.0805358, 1.0594523, 1.0383688, 1)
+
+[node name="Feuillu6" type="MeshInstance3D" parent="Arbres" unique_id=268612150 instance=ExtResource("10_70scp")]
+transform = Transform3D(-0.08806845, 0, 1.1369087, 0, 1.1403146, 0, -1.1369087, 0, -0.08806845, 38.35632, 2.5911052, -33.163628)
+instance_shader_parameters/nuance = Color(1.048701, 1.0206834, 0.99266577, 1)
+
+[node name="Epicea7" type="MeshInstance3D" parent="Arbres" unique_id=2108978259 instance=ExtResource("16_x3li7")]
+transform = Transform3D(1.2412131, 0, -0.015556362, 0, 1.2413106, 0, 0.015556362, 0, 1.2412131, 13.316353, 1.5115658, 25.645)
+instance_shader_parameters/nuance = Color(0.95750064, 0.94074035, 0.92398006, 1)
+
+[node name="Epicea8" type="MeshInstance3D" parent="Arbres" unique_id=1382707393 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.9263592, 0, -0.2056097, 0, 0.94890285, 0, 0.2056097, 0, -0.9263592, -9.889488, 1.962726, 17.508188)
+instance_shader_parameters/nuance = Color(0.8840555, 0.8874972, 0.8909389, 1)
+
+[node name="Feuillu9" type="MeshInstance3D" parent="Arbres" unique_id=743530590 instance=ExtResource("8_dalfp")]
+transform = Transform3D(-0.1671335, 0, -1.148416, 0, 1.1605141, 0, 1.148416, 0, -0.1671335, -11.4845, -0.0717154, -2.7288852)
+instance_shader_parameters/nuance = Color(0.9609652, 0.94147354, 0.9219819, 1)
+
+[node name="Feuillu10" type="MeshInstance3D" parent="Arbres" unique_id=983052693 instance=ExtResource("8_dalfp")]
+transform = Transform3D(0.872507, 0, 0.60409594, 0, 1.0612259, 0, -0.60409594, 0, 0.872507, 36.519115, 2.3335648, 6.631437)
+instance_shader_parameters/nuance = Color(0.8539962, 0.88759625, 0.9211963, 1)
+
+[node name="Epicea11" type="MeshInstance3D" parent="Arbres" unique_id=519370880 instance=ExtResource("16_x3li7")]
+transform = Transform3D(-0.72442055, 0, -0.985794, 0, 1.2233458, 0, 0.985794, 0, -0.72442055, -12.310945, 1.1474347, 10.465841)
+instance_shader_parameters/nuance = Color(1.0551462, 1.055637, 1.0561278, 1)
+
+[node name="Feuillu12" type="MeshInstance3D" parent="Arbres" unique_id=651061974 instance=ExtResource("8_dalfp")]
+transform = Transform3D(-0.7151774, 0, 0.391565, 0, 0.8153538, 0, -0.391565, 0, -0.7151774, -28.2032, 3.6852875, -40.920723)
+instance_shader_parameters/nuance = Color(0.9279535, 0.9357595, 0.9435655, 1)
+
+[node name="Epicea13" type="MeshInstance3D" parent="Arbres" unique_id=1462811893 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.9631717, 0, 0.64365333, 0, 1.1584426, 0, -0.64365333, 0, -0.9631717, 5.147519, 2.8974214, 34.73106)
+instance_shader_parameters/nuance = Color(1.0676913, 1.0526267, 1.0375621, 1)
+
+[node name="Epicea14" type="MeshInstance3D" parent="Arbres" unique_id=1848119921 instance=ExtResource("16_x3li7")]
+transform = Transform3D(0.55676454, 0, 0.88527334, 0, 1.045799, 0, -0.88527334, 0, 0.55676454, -6.1390433, 2.1124568, -29.193733)
+instance_shader_parameters/nuance = Color(1.0427767, 1.02187, 1.0009633, 1)
+
+[node name="Epicea15" type="MeshInstance3D" parent="Arbres" unique_id=149383146 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.8429049, 0, -0.20631325, 0, 0.86778677, 0, 0.20631325, 0, -0.8429049, -11.550522, -0.0864307, 3.7639432)
+instance_shader_parameters/nuance = Color(0.93816024, 0.9194154, 0.9006706, 1)
+
+[node name="Feuillu16" type="MeshInstance3D" parent="Arbres" unique_id=1199787725 instance=ExtResource("10_70scp")]
+transform = Transform3D(0.16923703, 0, -0.89952064, 0, 0.91530246, 0, 0.89952064, 0, 0.16923703, -15.614267, 2.318708, -30.098652)
+instance_shader_parameters/nuance = Color(1.1259786, 1.1072265, 1.0884744, 1)
+
+[node name="Epicea17" type="MeshInstance3D" parent="Arbres" unique_id=1141884145 instance=ExtResource("16_x3li7")]
+transform = Transform3D(-0.7590147, 0, -0.53613853, 0, 0.9292728, 0, 0.53613853, 0, -0.7590147, -8.964342, 1.710232, -30.794277)
+instance_shader_parameters/nuance = Color(1.053115, 1.0409336, 1.0287522, 1)
+
+[node name="Feuillu18" type="MeshInstance3D" parent="Arbres" unique_id=84227993 instance=ExtResource("8_dalfp")]
+transform = Transform3D(-0.82063776, 0, 0.2900755, 0, 0.87039655, 0, -0.2900755, 0, -0.82063776, 0.8481927, 3.8573716, 41.612503)
+instance_shader_parameters/nuance = Color(1.1313739, 1.1090376, 1.0867014, 1)
+
+[node name="Epicea19" type="MeshInstance3D" parent="Arbres" unique_id=102435564 instance=ExtResource("16_x3li7")]
+transform = Transform3D(0.7395595, 0, 0.5368139, 0, 0.91384757, 0, -0.5368139, 0, 0.7395595, 30.164095, 3.3477836, -21.760134)
+instance_shader_parameters/nuance = Color(0.9521286, 0.98459375, 1.017059, 1)
+
+[node name="Feuillu20" type="MeshInstance3D" parent="Arbres" unique_id=51537827 instance=ExtResource("10_70scp")]
+transform = Transform3D(1.1095557, 0, 0.55183077, 0, 1.2392058, 0, -0.55183077, 0, 1.1095557, 38.9938, 2.2096481, 33.80319)
+instance_shader_parameters/nuance = Color(0.90143245, 0.9323005, 0.96316856, 1)
+
+[node name="Epicea21" type="MeshInstance3D" parent="Arbres" unique_id=67790906 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(0.21087843, 0, 0.87548155, 0, 0.90052074, 0, -0.87548155, 0, 0.21087843, 32.524666, 3.66641, 17.163912)
+instance_shader_parameters/nuance = Color(0.9045891, 0.9080263, 0.91146344, 1)
+
+[node name="Epicea22" type="MeshInstance3D" parent="Arbres" unique_id=1896064993 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(0.27855924, 0, 0.7181504, 0, 0.77028257, 0, -0.7181504, 0, 0.27855924, -17.499966, 1.7327316, -12.012475)
+instance_shader_parameters/nuance = Color(1.0664722, 1.0592896, 1.052107, 1)
+
+[node name="Epicea23" type="MeshInstance3D" parent="Arbres" unique_id=740290931 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(-0.74129945, 0, -0.114328094, 0, 0.7500639, 0, 0.114328094, 0, -0.74129945, -0.6635398, 0.014575407, -12.5964775)
+instance_shader_parameters/nuance = Color(0.9943694, 1.0108585, 1.0273477, 1)
+
+[node name="Feuillu24" type="MeshInstance3D" parent="Arbres" unique_id=1645639549 instance=ExtResource("8_dalfp")]
+transform = Transform3D(0.10731745, 0, -0.8717226, 0, 0.87830365, 0, 0.8717226, 0, 0.10731745, -35.738453, 0.6714147, 30.397257)
+instance_shader_parameters/nuance = Color(0.9068702, 0.9066615, 0.90645283, 1)
+
+[node name="Feuillu25" type="MeshInstance3D" parent="Arbres" unique_id=1505855012 instance=ExtResource("8_dalfp")]
+transform = Transform3D(0.3213695, 0, 1.0114213, 0, 1.06125, 0, -1.0114213, 0, 0.3213695, -22.813932, 0.62331516, -7.0918)
+instance_shader_parameters/nuance = Color(0.9179615, 0.887212, 0.8564625, 1)
+
+[node name="Epicea26" type="MeshInstance3D" parent="Arbres" unique_id=2098628289 instance=ExtResource("12_6q6md")]
+transform = Transform3D(0.3395714, 0, 1.0753323, 0, 1.1276739, 0, -1.0753323, 0, 0.3395714, 34.74078, 1.988773, -19.90975)
+instance_shader_parameters/nuance = Color(1.1193383, 1.0957701, 1.072202, 1)
+
+[node name="Epicea27" type="MeshInstance3D" parent="Arbres" unique_id=1833893139 instance=ExtResource("12_6q6md")]
+transform = Transform3D(0.2190922, 0, 1.0268781, 0, 1.0499905, 0, -1.0268781, 0, 0.2190922, -5.4298453, 1.2088906, -15.511259)
+instance_shader_parameters/nuance = Color(0.98982525, 1.016815, 1.0438046, 1)
+
+[node name="Feuillu28" type="MeshInstance3D" parent="Arbres" unique_id=2015495424 instance=ExtResource("8_dalfp")]
+transform = Transform3D(-0.6568064, 0, 0.9984189, 0, 1.1950879, 0, -0.9984189, 0, -0.6568064, -13.995341, 2.5688572, 22.38801)
+instance_shader_parameters/nuance = Color(0.9785878, 0.9878857, 0.9971836, 1)
+
+[node name="Feuillu29" type="MeshInstance3D" parent="Arbres" unique_id=808841303 instance=ExtResource("8_dalfp")]
+transform = Transform3D(-0.9151458, 0, -0.43933374, 0, 1.0151384, 0, 0.43933374, 0, -0.9151458, 35.03919, 2.4220493, -13.300676)
+instance_shader_parameters/nuance = Color(0.87282497, 0.8997841, 0.9267432, 1)
+
+[node name="Feuillu30" type="MeshInstance3D" parent="Arbres" unique_id=2010594380 instance=ExtResource("8_dalfp")]
+transform = Transform3D(0.74071854, 0, 0.5508758, 0, 0.9231078, 0, -0.5508758, 0, 0.74071854, 23.684938, 1.9229997, -30.321785)
+instance_shader_parameters/nuance = Color(1.0369949, 1.064087, 1.0911791, 1)
+
+[node name="Epicea31" type="MeshInstance3D" parent="Arbres" unique_id=2020133092 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.60893965, 0, -0.62963307, 0, 0.87592536, 0, 0.62963307, 0, -0.60893965, -21.604237, 1.2677044, -14.338484)
+instance_shader_parameters/nuance = Color(0.93293643, 0.9359502, 0.938964, 1)
+
+[node name="Epicea32" type="MeshInstance3D" parent="Arbres" unique_id=832375172 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.37406132, 0, 0.6584597, 0, 0.7572919, 0, -0.6584597, 0, -0.37406132, -35.976234, 3.6785212, 8.236366)
+instance_shader_parameters/nuance = Color(0.8714913, 0.8842139, 0.89693654, 1)
+
+[node name="Feuillu33" type="MeshInstance3D" parent="Arbres" unique_id=1921677478 instance=ExtResource("10_70scp")]
+transform = Transform3D(0.3837525, 0, 0.76640743, 0, 0.85711515, 0, -0.76640743, 0, 0.3837525, -16.246155, 0.8015305, -0.2161027)
+instance_shader_parameters/nuance = Color(1.079048, 1.0883434, 1.0976387, 1)
+
+[node name="Epicea34" type="MeshInstance3D" parent="Arbres" unique_id=679567235 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(0.30094886, 0, -1.2107652, 0, 1.2476068, 0, 1.2107652, 0, 0.30094886, 21.231121, 1.4822905, 30.709045)
+instance_shader_parameters/nuance = Color(1.1056795, 1.0864122, 1.0671449, 1)
+
+[node name="Epicea35" type="MeshInstance3D" parent="Arbres" unique_id=1011543903 instance=ExtResource("16_x3li7")]
+transform = Transform3D(0.085380845, 0, -0.8514967, 0, 0.8557666, 0, 0.8514967, 0, 0.085380845, -46.76433, 1.0537876, 12.503989)
+instance_shader_parameters/nuance = Color(1.0153795, 1.0383345, 1.0612894, 1)
+
+[node name="Epicea36" type="MeshInstance3D" parent="Arbres" unique_id=632973046 instance=ExtResource("12_6q6md")]
+transform = Transform3D(0.9113743, 0, -0.0407059, 0, 0.9122828, 0, 0.0407059, 0, 0.9113743, 16.074762, 1.0681201, 2.9830902)
+instance_shader_parameters/nuance = Color(0.98276776, 0.957364, 0.9319603, 1)
+
+[node name="Epicea37" type="MeshInstance3D" parent="Arbres" unique_id=1751845223 instance=ExtResource("16_x3li7")]
+transform = Transform3D(-0.22195755, 0, 1.0101887, 0, 1.0342854, 0, -1.0101887, 0, -0.22195755, -4.3986173, 1.8183651, 19.774483)
+instance_shader_parameters/nuance = Color(1.0565387, 1.1002594, 1.1439801, 1)
+
+[node name="Epicea38" type="MeshInstance3D" parent="Arbres" unique_id=1641317323 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.7152648, 0, -0.84974337, 0, 1.1107059, 0, 0.84974337, 0, -0.7152648, -35.260113, 2.0815895, -14.886545)
+instance_shader_parameters/nuance = Color(1.1109945, 1.0864868, 1.0619792, 1)
+
+[node name="Feuillu39" type="MeshInstance3D" parent="Arbres" unique_id=1419721015 instance=ExtResource("10_70scp")]
+transform = Transform3D(-0.84566903, 0, 0.38114324, 0, 0.9275917, 0, -0.38114324, 0, -0.84566903, -9.073794, 0.3595299, 11.032105)
+instance_shader_parameters/nuance = Color(0.9501748, 0.95141774, 0.9526607, 1)
+
+[node name="Epicea40" type="MeshInstance3D" parent="Arbres" unique_id=1421506453 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.43167162, 0, -1.0701295, 0, 1.153914, 0, 1.0701295, 0, -0.43167162, 2.8635666, -0.0078477, 11.865273)
+instance_shader_parameters/nuance = Color(1.0102881, 0.98977566, 0.9692632, 1)
+
+[node name="Feuillu41" type="MeshInstance3D" parent="Arbres" unique_id=106704394 instance=ExtResource("10_70scp")]
+transform = Transform3D(-0.6740143, 0, 0.5051804, 0, 0.84231967, 0, -0.5051804, 0, -0.6740143, -23.837845, 2.4946945, 22.087662)
+instance_shader_parameters/nuance = Color(0.90725297, 0.9307681, 0.9542832, 1)
+
+[node name="Feuillu42" type="MeshInstance3D" parent="Arbres" unique_id=249103835 instance=ExtResource("10_70scp")]
+transform = Transform3D(0.7229268, 0, -0.2036665, 0, 0.75106806, 0, 0.2036665, 0, 0.7229268, -47.798954, 2.0054464, -14.654421)
+instance_shader_parameters/nuance = Color(0.921085, 0.90701723, 0.89294946, 1)
+
+[node name="Feuillu43" type="MeshInstance3D" parent="Arbres" unique_id=1554995479 instance=ExtResource("8_dalfp")]
+transform = Transform3D(0.03852277, 0, -1.118894, 0, 1.1195569, 0, 1.118894, 0, 0.03852277, -5.753148, 1.6410235, -20.559963)
+instance_shader_parameters/nuance = Color(0.9067436, 0.92846805, 0.9501925, 1)
+
+[node name="Epicea44" type="MeshInstance3D" parent="Arbres" unique_id=1589577886 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.7364169, 0, -1.0052805, 0, 1.2461535, 0, 1.0052805, 0, -0.7364169, -27.544443, 2.2510428, 1.5628349)
+instance_shader_parameters/nuance = Color(0.96778554, 1.0045652, 1.041345, 1)
+
+[node name="Epicea45" type="MeshInstance3D" parent="Arbres" unique_id=767706321 instance=ExtResource("12_6q6md")]
+transform = Transform3D(0.75398046, 0, 0.5269533, 0, 0.919873, 0, -0.5269533, 0, 0.75398046, 1.7569892, 2.5744994, -32.944855)
+instance_shader_parameters/nuance = Color(1.1041794, 1.0808929, 1.0576065, 1)
+
+[node name="Feuillu46" type="MeshInstance3D" parent="Arbres" unique_id=1410144751 instance=ExtResource("8_dalfp")]
+transform = Transform3D(1.0717175, 0, 0.26586702, 0, 1.1042027, 0, -0.26586702, 0, 1.0717175, 34.547974, 1.3787034, -9.292935)
+instance_shader_parameters/nuance = Color(1.003626, 1.0307972, 1.0579685, 1)
+
+[node name="Feuillu47" type="MeshInstance3D" parent="Arbres" unique_id=1712289145 instance=ExtResource("8_dalfp")]
+transform = Transform3D(-0.0075485446, 0, 1.1448488, 0, 1.1448737, 0, -1.1448488, 0, -0.0075485446, 30.629435, 3.2121062, 34.42176)
+instance_shader_parameters/nuance = Color(0.9168132, 0.9527957, 0.9887782, 1)
+
+[node name="Feuillu48" type="MeshInstance3D" parent="Arbres" unique_id=551776623 instance=ExtResource("8_dalfp")]
+transform = Transform3D(-0.12792535, 0, -1.0969924, 0, 1.1044261, 0, 1.0969924, 0, -0.12792535, -41.661736, 3.933082, -7.270969)
+instance_shader_parameters/nuance = Color(1.022956, 1.0491443, 1.0753325, 1)
+
+[node name="Feuillu49" type="MeshInstance3D" parent="Arbres" unique_id=275010300 instance=ExtResource("8_dalfp")]
+transform = Transform3D(-0.88822156, 0, 0.068726294, 0, 0.8908765, 0, -0.068726294, 0, -0.88822156, 21.314625, 1.573342, -20.477612)
+instance_shader_parameters/nuance = Color(0.9244419, 0.9270763, 0.9297107, 1)
+
+[node name="Feuillu50" type="MeshInstance3D" parent="Arbres" unique_id=1921606670 instance=ExtResource("8_dalfp")]
+transform = Transform3D(0.62366414, 0, -0.71437466, 0, 0.94830805, 0, 0.71437466, 0, 0.62366414, 19.664778, 3.23823, 16.444767)
+instance_shader_parameters/nuance = Color(0.8888794, 0.8946308, 0.90038216, 1)
+
+[node name="Epicea51" type="MeshInstance3D" parent="Arbres" unique_id=250357385 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(-1.0204713, 0, -0.4446893, 0, 1.1131533, 0, 0.4446893, 0, -1.0204713, -21.212933, 3.0035753, 24.494434)
+instance_shader_parameters/nuance = Color(0.93568516, 0.958059, 0.98043287, 1)
+
+[node name="Epicea52" type="MeshInstance3D" parent="Arbres" unique_id=671579783 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.8145325, 0, 0.6334996, 0, 1.0318842, 0, -0.6334996, 0, -0.8145325, -27.020468, 2.469818, 35.024883)
+instance_shader_parameters/nuance = Color(0.96947396, 0.9596197, 0.94976544, 1)
+
+[node name="Epicea53" type="MeshInstance3D" parent="Arbres" unique_id=678885233 instance=ExtResource("12_6q6md")]
+transform = Transform3D(0.78741246, 0, -0.35126838, 0, 0.86221105, 0, 0.35126838, 0, 0.78741246, -32.756104, 1.8074415, -30.430553)
+instance_shader_parameters/nuance = Color(1.028642, 1.0681678, 1.1076936, 1)
+
+[node name="Epicea54" type="MeshInstance3D" parent="Arbres" unique_id=1518961364 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.86626744, 0, -0.32408583, 0, 0.9249059, 0, 0.32408583, 0, -0.86626744, 14.905177, 0.41158608, -1.3239489)
+instance_shader_parameters/nuance = Color(1.0021012, 0.96985453, 0.9376079, 1)
+
+[node name="Epicea55" type="MeshInstance3D" parent="Arbres" unique_id=1213125607 instance=ExtResource("16_x3li7")]
+transform = Transform3D(0.16960011, 0, -0.82991856, 0, 0.8470709, 0, 0.82991856, 0, 0.16960011, -38.290604, 1.8258045, -18.590607)
+instance_shader_parameters/nuance = Color(1.0545595, 1.0784364, 1.1023133, 1)
+
+[node name="Feuillu56" type="MeshInstance3D" parent="Arbres" unique_id=188483495 instance=ExtResource("8_dalfp")]
+transform = Transform3D(0.11323255, 0, -1.139295, 0, 1.1449082, 0, 1.139295, 0, 0.11323255, -41.30047, 2.6545875, 7.2707486)
+instance_shader_parameters/nuance = Color(0.9223635, 0.9146142, 0.9068649, 1)
+
+[node name="Feuillu57" type="MeshInstance3D" parent="Arbres" unique_id=1271685848 instance=ExtResource("8_dalfp")]
+transform = Transform3D(0.8099087, 0, 0.5540988, 0, 0.9813142, 0, -0.5540988, 0, 0.8099087, -32.633266, 2.6075976, 13.903084)
+instance_shader_parameters/nuance = Color(1.0171582, 1.0399749, 1.0627917, 1)
+
+[node name="Epicea58" type="MeshInstance3D" parent="Arbres" unique_id=921259538 instance=ExtResource("12_6q6md")]
+transform = Transform3D(0.820618, 0, -0.42714635, 0, 0.92513126, 0, 0.42714635, 0, 0.820618, -18.57632, 2.825369, -29.832668)
+instance_shader_parameters/nuance = Color(0.8582525, 0.89312947, 0.9280064, 1)
+
+[node name="Feuillu59" type="MeshInstance3D" parent="Arbres" unique_id=1550477859 instance=ExtResource("8_dalfp")]
+transform = Transform3D(-1.0713482, 0, 0.2703156, 0, 1.1049242, 0, -0.2703156, 0, -1.0713482, 43.39826, 2.7625408, 24.716335)
+instance_shader_parameters/nuance = Color(1.0251504, 0.9988672, 0.972584, 1)
+
+[node name="Epicea60" type="MeshInstance3D" parent="Arbres" unique_id=780622703 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.48762882, 0, -0.9613182, 0, 1.0779214, 0, 0.9613182, 0, -0.48762882, -40.075813, 3.0979218, -10.652224)
+instance_shader_parameters/nuance = Color(0.8872864, 0.9230956, 0.95890474, 1)
+
+[node name="Epicea61" type="MeshInstance3D" parent="Arbres" unique_id=404884491 instance=ExtResource("16_x3li7")]
+transform = Transform3D(-0.28369617, 0, 1.1308511, 0, 1.1658936, 0, -1.1308511, 0, -0.28369617, 6.112238, -0.07248383, 11.007205)
+instance_shader_parameters/nuance = Color(1.0117851, 1.0160009, 1.0202166, 1)
+
+[node name="Feuillu62" type="MeshInstance3D" parent="Arbres" unique_id=1345242481 instance=ExtResource("8_dalfp")]
+transform = Transform3D(1.0942038, 0, -0.2595417, 0, 1.1245638, 0, 0.2595417, 0, 1.0942038, -39.854523, 1.4647954, 24.914206)
+instance_shader_parameters/nuance = Color(0.99502915, 0.9969506, 0.9988721, 1)
+
+[node name="Feuillu63" type="MeshInstance3D" parent="Arbres" unique_id=1998315418 instance=ExtResource("10_70scp")]
+transform = Transform3D(-0.336247, 0, -1.1231701, 0, 1.1724219, 0, 1.1231701, 0, -0.336247, 13.970584, 0.34461534, -6.1789103)
+instance_shader_parameters/nuance = Color(1.0561777, 1.0416179, 1.027058, 1)
+
+[node name="Feuillu64" type="MeshInstance3D" parent="Arbres" unique_id=1759096320 instance=ExtResource("10_70scp")]
+transform = Transform3D(0.3623514, 0, -0.81149566, 0, 0.8887203, 0, 0.81149566, 0, 0.3623514, -1.6003642, 1.5764481, 19.913422)
+instance_shader_parameters/nuance = Color(0.97846884, 0.98916084, 0.99985284, 1)
+
+[node name="Feuillu65" type="MeshInstance3D" parent="Arbres" unique_id=2118617119 instance=ExtResource("8_dalfp")]
+transform = Transform3D(0.6410087, 0, -0.557869, 0, 0.8497705, 0, 0.557869, 0, 0.6410087, 11.991339, 2.531557, -39.223553)
+instance_shader_parameters/nuance = Color(0.98130596, 0.9876278, 0.99394965, 1)
+
+[node name="Epicea66" type="MeshInstance3D" parent="Arbres" unique_id=963107463 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(-0.8376869, 0, 0.2909699, 0, 0.8867823, 0, -0.2909699, 0, -0.8376869, 23.382557, 3.5632288, -44.99421)
+instance_shader_parameters/nuance = Color(0.95092, 0.92414534, 0.8973707, 1)
+
+[node name="Feuillu67" type="MeshInstance3D" parent="Arbres" unique_id=703466978 instance=ExtResource("10_70scp")]
+transform = Transform3D(-0.8083937, 0, -0.5769932, 0, 0.99318755, 0, 0.5769932, 0, -0.8083937, 11.5986395, 0.1397778, 7.675431)
+instance_shader_parameters/nuance = Color(0.922646, 0.9498266, 0.9770072, 1)
+
+[node name="Epicea68" type="MeshInstance3D" parent="Arbres" unique_id=699433352 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(-0.7788396, 0, -0.43574953, 0, 0.892451, 0, 0.43574953, 0, -0.7788396, -9.238146, 2.3968687, 27.811562)
+instance_shader_parameters/nuance = Color(1.0056268, 1.0210915, 1.0365561, 1)
+
+[node name="Epicea69" type="MeshInstance3D" parent="Arbres" unique_id=2072378967 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(-0.19044517, 0, -0.77159405, 0, 0.7947495, 0, 0.77159405, 0, -0.19044517, 10.978435, 0.04839357, -6.960793)
+instance_shader_parameters/nuance = Color(1.1056525, 1.0759482, 1.046244, 1)
+
+[node name="Epicea70" type="MeshInstance3D" parent="Arbres" unique_id=472517560 instance=ExtResource("12_6q6md")]
+transform = Transform3D(0.5174583, 0, 0.67889243, 0, 0.8536147, 0, -0.67889243, 0, 0.5174583, 12.459793, 0.6588548, -10.446922)
+instance_shader_parameters/nuance = Color(0.8556631, 0.89000714, 0.92435116, 1)
+
+[node name="Feuillu71" type="MeshInstance3D" parent="Arbres" unique_id=1226798687 instance=ExtResource("8_dalfp")]
+transform = Transform3D(-0.68232274, 0, -0.36086488, 0, 0.77187294, 0, 0.36086488, 0, -0.68232274, 5.5110755, 0.43403274, -13.374505)
+instance_shader_parameters/nuance = Color(1.093218, 1.1095409, 1.1258639, 1)
+
+[node name="Epicea72" type="MeshInstance3D" parent="Arbres" unique_id=2103706869 instance=ExtResource("16_x3li7")]
+transform = Transform3D(-0.8548544, 0, -0.7113307, 0, 1.1121005, 0, 0.7113307, 0, -0.8548544, -25.090538, 1.5436447, -9.066155)
+instance_shader_parameters/nuance = Color(1.0142794, 0.9928493, 0.9714192, 1)
+
+[node name="Feuillu73" type="MeshInstance3D" parent="Arbres" unique_id=86610388 instance=ExtResource("10_70scp")]
+transform = Transform3D(-0.63707733, 0, 0.86772466, 0, 1.076482, 0, -0.86772466, 0, -0.63707733, 36.13112, 2.9858165, 28.679497)
+instance_shader_parameters/nuance = Color(0.8889926, 0.8968527, 0.90471274, 1)
+
+[node name="Feuillu74" type="MeshInstance3D" parent="Arbres" unique_id=1197454501 instance=ExtResource("10_70scp")]
+transform = Transform3D(0.16049606, 0, 0.7466139, 0, 0.76366967, 0, -0.7466139, 0, 0.16049606, 44.198265, 1.7871279, -23.79004)
+instance_shader_parameters/nuance = Color(0.88436687, 0.9105167, 0.9366665, 1)
+
+[node name="Feuillu75" type="MeshInstance3D" parent="Arbres" unique_id=1820582992 instance=ExtResource("10_70scp")]
+transform = Transform3D(-0.5334557, 0, -0.7831978, 0, 0.9476148, 0, 0.7831978, 0, -0.5334557, -14.541957, 0.8479476, -8.212355)
+instance_shader_parameters/nuance = Color(0.8705142, 0.8908542, 0.91119415, 1)
+
+[node name="Epicea76" type="MeshInstance3D" parent="Arbres" unique_id=734837289 instance=ExtResource("16_x3li7")]
+transform = Transform3D(0.8894528, 0, -0.40888786, 0, 0.9789359, 0, 0.40888786, 0, 0.8894528, -12.924708, 1.7934073, -14.820945)
+instance_shader_parameters/nuance = Color(1.1024815, 1.098448, 1.0944146, 1)
+
+[node name="Feuillu77" type="MeshInstance3D" parent="Arbres" unique_id=1787638588 instance=ExtResource("10_70scp")]
+transform = Transform3D(-0.85236436, 0, 0.19654395, 0, 0.8747311, 0, -0.19654395, 0, -0.85236436, 9.085183, 2.6772995, -22.266804)
+instance_shader_parameters/nuance = Color(0.9906615, 0.9667681, 0.94287467, 1)
+
+[node name="Feuillu78" type="MeshInstance3D" parent="Arbres" unique_id=355435536 instance=ExtResource("8_dalfp")]
+transform = Transform3D(-1.0373505, 0, -0.2941499, 0, 1.0782487, 0, 0.2941499, 0, -1.0373505, 18.15332, 2.5940428, -28.84384)
+instance_shader_parameters/nuance = Color(0.99906856, 0.9809323, 0.96279603, 1)
+
+[node name="Feuillu79" type="MeshInstance3D" parent="Arbres" unique_id=815056132 instance=ExtResource("10_70scp")]
+transform = Transform3D(0.3586039, 0, -0.8291756, 0, 0.9033986, 0, 0.8291756, 0, 0.3586039, -1.872829, 3.1929822, 31.862709)
+instance_shader_parameters/nuance = Color(0.9645682, 0.99922967, 1.0338912, 1)
+
+[node name="Feuillu80" type="MeshInstance3D" parent="Arbres" unique_id=111116260 instance=ExtResource("8_dalfp")]
+transform = Transform3D(1.1404146, 0, 0.30897883, 0, 1.1815301, 0, -0.30897883, 0, 1.1404146, -11.000414, 0.056197636, -6.5123825)
+instance_shader_parameters/nuance = Color(1.0894631, 1.0623968, 1.0353304, 1)
+
+[node name="Epicea81" type="MeshInstance3D" parent="Arbres" unique_id=66600875 instance=ExtResource("16_x3li7")]
+transform = Transform3D(-0.11070804, 0, 0.79063517, 0, 0.7983484, 0, -0.79063517, 0, -0.11070804, -14.940886, 1.8325316, 32.78583)
+instance_shader_parameters/nuance = Color(0.9918904, 0.9707077, 0.94952506, 1)
+
+[node name="Epicea82" type="MeshInstance3D" parent="Arbres" unique_id=1816124589 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(0.017403325, 0, 0.836268, 0, 0.8364491, 0, -0.836268, 0, 0.017403325, 16.244524, 1.4099576, 7.4336863)
+instance_shader_parameters/nuance = Color(1.0477268, 1.0505978, 1.0534688, 1)
+
+[node name="Epicea83" type="MeshInstance3D" parent="Arbres" unique_id=597640002 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.6021032, 0, -0.5198243, 0, 0.7954531, 0, 0.5198243, 0, -0.6021032, 4.8806715, 1.6310328, -46.869762)
+instance_shader_parameters/nuance = Color(1.1282154, 1.1197255, 1.1112355, 1)
+
+[node name="Epicea84" type="MeshInstance3D" parent="Arbres" unique_id=800185810 instance=ExtResource("16_x3li7")]
+transform = Transform3D(-0.118914396, 0, -1.0581832, 0, 1.0648438, 0, 1.0581832, 0, -0.118914396, -27.487791, 2.113258, 18.135855)
+instance_shader_parameters/nuance = Color(1.0331517, 1.0527357, 1.0723196, 1)
+
+[node name="Epicea85" type="MeshInstance3D" parent="Arbres" unique_id=521117138 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(-0.96639526, 0, 0.48894602, 0, 1.0830457, 0, -0.48894602, 0, -0.96639526, -13.592848, 3.2295954, 17.681671)
+instance_shader_parameters/nuance = Color(1.0840623, 1.0816514, 1.0792406, 1)
+
+[node name="Epicea86" type="MeshInstance3D" parent="Arbres" unique_id=1829164654 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(-0.88368976, 0, -0.3369036, 0, 0.9457334, 0, 0.3369036, 0, -0.88368976, 8.372662, 1.8383167, -16.045273)
+instance_shader_parameters/nuance = Color(1.0204766, 1.0393058, 1.058135, 1)
+
+[node name="Feuillu87" type="MeshInstance3D" parent="Arbres" unique_id=1945926751 instance=ExtResource("10_70scp")]
+transform = Transform3D(0.41861415, 0, -0.85023963, 0, 0.94770527, 0, 0.85023963, 0, 0.41861415, 14.022552, 2.4722042, -18.221724)
+instance_shader_parameters/nuance = Color(1.0125006, 1.0209044, 1.0293082, 1)
+
+[node name="Epicea88" type="MeshInstance3D" parent="Arbres" unique_id=24309879 instance=ExtResource("16_x3li7")]
+transform = Transform3D(-0.29866278, 0, 0.91195256, 0, 0.9596129, 0, -0.91195256, 0, -0.29866278, -45.78523, 2.3490522, -23.554413)
+instance_shader_parameters/nuance = Color(0.9302787, 0.9411388, 0.9519989, 1)
+
+[node name="Feuillu89" type="MeshInstance3D" parent="Arbres" unique_id=259823807 instance=ExtResource("10_70scp")]
+transform = Transform3D(-0.65469605, 0, -0.5570743, 0, 0.85962707, 0, 0.5570743, 0, -0.65469605, -1.7361699, 0.14634638, 13.360775)
+instance_shader_parameters/nuance = Color(0.9418611, 0.9122009, 0.88254076, 1)
+
+[node name="Epicea90" type="MeshInstance3D" parent="Arbres" unique_id=564838980 instance=ExtResource("16_x3li7")]
+transform = Transform3D(-1.1813133, 0, 0.088427335, 0, 1.1846182, 0, -0.088427335, 0, -1.1813133, 23.294083, 4.2441773, 4.6970186)
+instance_shader_parameters/nuance = Color(1.0642025, 1.0867949, 1.1093872, 1)
+
+[node name="Epicea91" type="MeshInstance3D" parent="Arbres" unique_id=1622831183 instance=ExtResource("16_x3li7")]
+transform = Transform3D(0.12043378, 0, -1.2331971, 0, 1.2390639, 0, 1.2331971, 0, 0.12043378, 9.871639, 4.0779047, 48.320164)
+instance_shader_parameters/nuance = Color(0.8987868, 0.92273873, 0.9466907, 1)
+
+[node name="Feuillu92" type="MeshInstance3D" parent="Arbres" unique_id=648972788 instance=ExtResource("8_dalfp")]
+transform = Transform3D(-0.7574821, 0, -0.81253266, 0, 1.1108503, 0, 0.81253266, 0, -0.7574821, -21.710052, 3.6750908, -26.162346)
+instance_shader_parameters/nuance = Color(0.8913278, 0.906841, 0.92235416, 1)
+
+[node name="Epicea93" type="MeshInstance3D" parent="Arbres" unique_id=715906231 instance=ExtResource("16_x3li7")]
+transform = Transform3D(0.8046345, 0, -0.61297286, 0, 1.0115199, 0, 0.61297286, 0, 0.8046345, 28.020567, 2.968024, 38.744778)
+instance_shader_parameters/nuance = Color(1.11322, 1.0791073, 1.0449946, 1)
+
+[node name="Epicea94" type="MeshInstance3D" parent="Arbres" unique_id=704763514 instance=ExtResource("16_x3li7")]
+transform = Transform3D(-0.020836877, 0, -1.0759885, 0, 1.0761902, 0, 1.0759885, 0, -0.020836877, 18.800243, 1.3192589, -18.790432)
+instance_shader_parameters/nuance = Color(0.933852, 0.922934, 0.912016, 1)
+
+[node name="Epicea95" type="MeshInstance3D" parent="Arbres" unique_id=2059547204 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.7179179, 0, 0.56373936, 0, 0.9128024, 0, -0.56373936, 0, -0.7179179, 32.72978, 2.8807962, 12.429167)
+instance_shader_parameters/nuance = Color(0.94050103, 0.9691994, 0.9978978, 1)
+
+[node name="Feuillu96" type="MeshInstance3D" parent="Arbres" unique_id=2006759763 instance=ExtResource("10_70scp")]
+transform = Transform3D(0.80480903, 0, 0.9507376, 0, 1.2456403, 0, -0.9507376, 0, 0.80480903, 0.6283132, 3.2003381, -40.704975)
+instance_shader_parameters/nuance = Color(0.9380895, 0.94808644, 0.9580834, 1)
+
+[node name="Epicea97" type="MeshInstance3D" parent="Arbres" unique_id=2126563668 instance=ExtResource("16_x3li7")]
+transform = Transform3D(-0.45785818, 0, 0.69797045, 0, 0.8347436, 0, -0.69797045, 0, -0.45785818, -8.706685, 2.0163584, -16.25304)
+instance_shader_parameters/nuance = Color(0.8574404, 0.88602954, 0.9146187, 1)
+
+[node name="Feuillu98" type="MeshInstance3D" parent="Arbres" unique_id=1779790875 instance=ExtResource("10_70scp")]
+transform = Transform3D(1.1799097, 0, 0.09713871, 0, 1.1839015, 0, -0.09713871, 0, 1.1799097, 23.802757, 3.6786025, 0.2647562)
+instance_shader_parameters/nuance = Color(0.9843431, 1.0045372, 1.0247314, 1)
+
+[node name="Feuillu99" type="MeshInstance3D" parent="Arbres" unique_id=1884494552 instance=ExtResource("10_70scp")]
+transform = Transform3D(0.4904567, 0, -0.94974816, 0, 1.0689104, 0, 0.94974816, 0, 0.4904567, 14.47374, 1.3445078, -49.487045)
+instance_shader_parameters/nuance = Color(0.9552574, 0.9775173, 0.9997772, 1)
+
+[node name="Epicea100" type="MeshInstance3D" parent="Arbres" unique_id=1565195068 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(-0.24328868, 0, 0.98388886, 0, 1.0135219, 0, -0.98388886, 0, -0.24328868, 6.3329597, -0.014091494, -10.39029)
+instance_shader_parameters/nuance = Color(1.1396801, 1.1158249, 1.0919697, 1)
+
+[node name="Epicea101" type="MeshInstance3D" parent="Arbres" unique_id=1762225892 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.52680075, 0, 0.85235316, 0, 1.0020105, 0, -0.85235316, 0, -0.52680075, 48.622852, 1.2208985, 17.010302)
+instance_shader_parameters/nuance = Color(0.9819388, 0.9545716, 0.92720443, 1)
+
+[node name="Epicea102" type="MeshInstance3D" parent="Arbres" unique_id=128790710 instance=ExtResource("12_6q6md")]
+transform = Transform3D(-0.6937761, 0, 0.99916273, 0, 1.2164092, 0, -0.99916273, 0, -0.6937761, 10.963623, 1.5223231, 21.221315)
+instance_shader_parameters/nuance = Color(1.1072998, 1.07277, 1.0382402, 1)
+
+[node name="Epicea103" type="MeshInstance3D" parent="Arbres" unique_id=271962454 instance=ExtResource("16_x3li7")]
+transform = Transform3D(-0.8898034, 0, -0.60644287, 0, 1.0768116, 0, 0.60644287, 0, -0.8898034, -18.052134, 3.3512847, -45.30217)
+instance_shader_parameters/nuance = Color(0.9059421, 0.9259194, 0.94589674, 1)
+
+[node name="Epicea104" type="MeshInstance3D" parent="Arbres" unique_id=1348461460 instance=ExtResource("16_x3li7")]
+transform = Transform3D(-0.7603828, 0, -0.79188085, 0, 1.0978421, 0, 0.79188085, 0, -0.7603828, 31.210009, 3.9781606, -30.505247)
+instance_shader_parameters/nuance = Color(0.92858505, 0.95706356, 0.98554206, 1)
+
+[node name="Epicea105" type="MeshInstance3D" parent="Arbres" unique_id=538314880 instance=ExtResource("12_6q6md")]
+transform = Transform3D(0.7073214, 0, 0.32683906, 0, 0.7791838, 0, -0.32683906, 0, 0.7073214, -26.731487, 3.2308755, -26.035248)
+instance_shader_parameters/nuance = Color(0.87631977, 0.89922804, 0.9221363, 1)
+
+[node name="Epicea106" type="MeshInstance3D" parent="Arbres" unique_id=1014779605 instance=ExtResource("16_x3li7")]
+transform = Transform3D(-0.7825495, 0, 0.53643167, 0, 0.9487585, 0, -0.53643167, 0, -0.7825495, -13.980236, 0.32499197, 2.177125)
+instance_shader_parameters/nuance = Color(1.021587, 0.9921701, 0.9627532, 1)
+
+[node name="Epicea107" type="MeshInstance3D" parent="Arbres" unique_id=89819678 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(-0.6741783, 0, -1.0483838, 0, 1.246445, 0, 1.0483838, 0, -0.6741783, -46.602535, 1.2372087, 7.1956325)
+instance_shader_parameters/nuance = Color(0.8661391, 0.88218546, 0.8982318, 1)
+
+[node name="Feuillu108" type="MeshInstance3D" parent="Arbres" unique_id=156768097 instance=ExtResource("8_dalfp")]
+transform = Transform3D(0.746767, 0, 0.60524505, 0, 0.96124005, 0, -0.60524505, 0, 0.746767, -39.028656, 2.3673584, -13.289953)
+instance_shader_parameters/nuance = Color(0.99434024, 0.97535086, 0.9563615, 1)
+
+[node name="Epicea109" type="MeshInstance3D" parent="Arbres" unique_id=1275784726 instance=ExtResource("16_x3li7")]
+transform = Transform3D(0.84916186, 0, 0.20185381, 0, 0.8728235, 0, -0.20185381, 0, 0.84916186, -21.306253, 1.9591093, 7.168843)
+instance_shader_parameters/nuance = Color(1.0537844, 1.0313957, 1.009007, 1)
+
+[node name="Epicea110" type="MeshInstance3D" parent="Arbres" unique_id=809242229 instance=ExtResource("14_xnrsp")]
+transform = Transform3D(-0.8282145, 0, -0.6446742, 0, 1.0495447, 0, 0.6446742, 0, -0.8282145, 34.510185, 2.6572695, 21.284073)
+instance_shader_parameters/nuance = Color(0.93498313, 0.89913774, 0.86329234, 1)
+
+[node name="Rochers" type="Node3D" parent="." unique_id=1433987782]
+
+[node name="Rocher1" type="MeshInstance3D" parent="Rochers" unique_id=360165861 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-0.9986251, 0, -0.062922455, 0, 1.0006055, 0, 0.062922455, 0, -0.9986251, 3.144154, -0.05, 7.476441)
+instance_shader_parameters/nuance = Color(0.9140632, 0.90524167, 0.8964201, 1)
+
+[node name="Rocher2" type="MeshInstance3D" parent="Rochers" unique_id=13141163 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(0.9928775, 0, -0.062617086, 0, 0.99485004, 0, 0.062617086, 0, 0.9928775, 7.0499268, -0.05145989, 7.05399)
+instance_shader_parameters/nuance = Color(1.043548, 1.0233597, 1.0031713, 1)
+
+[node name="Rocher3" type="MeshInstance3D" parent="Rochers" unique_id=1237018519 instance=ExtResource("20_avc4a")]
+transform = Transform3D(0.809274, 0, -0.84333676, 0, 1.1688205, 0, 0.84333676, 0, 0.809274, 0.14272706, -0.05, -7.7077394)
+instance_shader_parameters/nuance = Color(1.0783567, 1.0815445, 1.0847323, 1)
+
+[node name="Rocher4" type="MeshInstance3D" parent="Rochers" unique_id=1124271788 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(-0.67528677, 0, -0.6188965, 0, 0.91599405, 0, 0.6188965, 0, -0.67528677, -7.590272, -0.049362004, -6.172658)
+instance_shader_parameters/nuance = Color(1.1016968, 1.0764232, 1.0511495, 1)
+
+[node name="Rocher5" type="MeshInstance3D" parent="Rochers" unique_id=580654324 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(-0.033704303, 0, -1.0886254, 0, 1.0891471, 0, 1.0886254, 0, -0.033704303, -1.9719592, -0.046401136, 9.774047)
+instance_shader_parameters/nuance = Color(1.0795447, 1.0863935, 1.0932423, 1)
+
+[node name="Rocher6" type="MeshInstance3D" parent="Rochers" unique_id=391528202 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(1.1358019, 0, 0.118574634, 0, 1.1419746, 0, -0.118574634, 0, 1.1358019, -5.8489447, -0.049998447, -6.858853)
+instance_shader_parameters/nuance = Color(0.93551385, 0.9703792, 1.0052445, 1)
+
+[node name="Rocher7" type="MeshInstance3D" parent="Rochers" unique_id=1674737726 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(1.1519272, 0, -0.95389026, 0, 1.4956079, 0, 0.95389026, 0, 1.1519272, -7.41475, -0.05037864, -5.699963)
+instance_shader_parameters/nuance = Color(0.9921345, 0.97855955, 0.9649846, 1)
+
+[node name="Rocher8" type="MeshInstance3D" parent="Rochers" unique_id=465417854 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(-0.22671708, 0, 1.1535205, 0, 1.1755893, 0, -1.1535205, 0, -0.22671708, 5.531452, -0.056973904, 8.623135)
+instance_shader_parameters/nuance = Color(1.031028, 1.0443786, 1.0577292, 1)
+
+[node name="Rocher9" type="MeshInstance3D" parent="Rochers" unique_id=587138362 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(-0.67713916, 0, 0.24613391, 0, 0.7204855, 0, -0.24613391, 0, -0.67713916, 2.1886597, -0.05, 7.895053)
+instance_shader_parameters/nuance = Color(1.0758166, 1.0406032, 1.0053897, 1)
+
+[node name="Rocher10" type="MeshInstance3D" parent="Rochers" unique_id=1988853121 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(1.0175278, 0, 0.28498894, 0, 1.0566843, 0, -0.28498894, 0, 1.0175278, 4.597367, -0.05, 7.571566)
+instance_shader_parameters/nuance = Color(1.0117615, 1.0326848, 1.0536081, 1)
+
+[node name="Rocher11" type="MeshInstance3D" parent="Rochers" unique_id=914418852 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-1.878633, 0, 0.62171036, 0, 1.9788344, 0, -0.62171036, 0, -1.878633, -14.22374, 2.3579788, -31.049063)
+instance_shader_parameters/nuance = Color(0.98688895, 0.9512557, 0.9156224, 1)
+
+[node name="Rocher12" type="MeshInstance3D" parent="Rochers" unique_id=1885476317 instance=ExtResource("20_avc4a")]
+transform = Transform3D(1.7081472, 0, 0.397814, 0, 1.7538594, 0, -0.397814, 0, 1.7081472, -29.741062, 3.0620947, -26.137587)
+instance_shader_parameters/nuance = Color(0.9609792, 0.9422128, 0.9234464, 1)
+
+[node name="Rocher13" type="MeshInstance3D" parent="Rochers" unique_id=1766539895 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(0.6661968, 0, -0.104198985, 0, 0.6742964, 0, 0.104198985, 0, 0.6661968, -7.8761663, 2.2659576, -17.49982)
+instance_shader_parameters/nuance = Color(0.9345187, 0.92389166, 0.91326463, 1)
+
+[node name="Rocher14" type="MeshInstance3D" parent="Rochers" unique_id=572580229 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(0.32332233, 0, -0.95591587, 0, 1.0091147, 0, 0.95591587, 0, 0.32332233, -1.0826669, -0.04420013, -11.263362)
+instance_shader_parameters/nuance = Color(0.9562285, 0.9679107, 0.9795929, 1)
+
+[node name="Rocher15" type="MeshInstance3D" parent="Rochers" unique_id=688990070 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(-1.2122269, 0, 1.0916485, 0, 1.6313155, 0, -1.0916485, 0, -1.2122269, -11.170121, 1.7880012, 14.708988)
+instance_shader_parameters/nuance = Color(0.96285313, 0.9572799, 0.9517067, 1)
+
+[node name="Rocher16" type="MeshInstance3D" parent="Rochers" unique_id=362799414 instance=ExtResource("20_avc4a")]
+transform = Transform3D(-0.54757863, 0, 0.4607288, 0, 0.715621, 0, -0.4607288, 0, -0.54757863, 6.6680465, 2.2978487, -20.283295)
+instance_shader_parameters/nuance = Color(1.0972638, 1.0575094, 1.017755, 1)
+
+[node name="Rocher17" type="MeshInstance3D" parent="Rochers" unique_id=1866465938 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(1.3000165, 0, -0.48132405, 0, 1.3862597, 0, 0.48132405, 0, 1.3000165, 7.497378, 1.9584391, -17.161514)
+instance_shader_parameters/nuance = Color(1.0907303, 1.0892366, 1.0877429, 1)
+
+[node name="Rocher18" type="MeshInstance3D" parent="Rochers" unique_id=969498815 instance=ExtResource("20_avc4a")]
+transform = Transform3D(0.6451315, 0, -0.47981885, 0, 0.804003, 0, 0.47981885, 0, 0.6451315, 16.732904, 1.9788101, 9.631302)
+instance_shader_parameters/nuance = Color(0.92358065, 0.9063884, 0.88919616, 1)
+
+[node name="Rocher19" type="MeshInstance3D" parent="Rochers" unique_id=171487532 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-0.50890416, 0, -0.7636646, 0, 0.9176966, 0, 0.7636646, 0, -0.50890416, 6.783539, 2.6091902, -27.053892)
+instance_shader_parameters/nuance = Color(0.9421089, 0.9468281, 0.9515473, 1)
+
+[node name="Rocher20" type="MeshInstance3D" parent="Rochers" unique_id=144669393 instance=ExtResource("20_avc4a")]
+transform = Transform3D(0.44292948, 0, 0.26649946, 0, 0.5169221, 0, -0.26649946, 0, 0.44292948, -18.521048, 1.0940807, -6.131663)
+instance_shader_parameters/nuance = Color(1.0737168, 1.0755901, 1.0774635, 1)
+
+[node name="Rocher21" type="MeshInstance3D" parent="Rochers" unique_id=1720196679 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-0.06708823, 0, 0.58266497, 0, 0.58651453, 0, -0.58266497, 0, -0.06708823, 24.516468, 3.9152167, 2.5306997)
+instance_shader_parameters/nuance = Color(0.9960888, 1.0343667, 1.0726446, 1)
+
+[node name="Rocher22" type="MeshInstance3D" parent="Rochers" unique_id=319781580 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-0.9698387, 0, -1.6392752, 0, 1.9046812, 0, 1.6392752, 0, -0.9698387, -18.812136, 2.5578961, 36.585022)
+instance_shader_parameters/nuance = Color(1.0128729, 0.9821582, 0.95144343, 1)
+
+[node name="Rocher23" type="MeshInstance3D" parent="Rochers" unique_id=438965329 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(1.1077372, 0, -0.082762204, 0, 1.1108246, 0, 0.082762204, 0, 1.1077372, -27.830402, 2.7964454, -28.573553)
+instance_shader_parameters/nuance = Color(0.9770124, 0.9788112, 0.98061, 1)
+
+[node name="Rocher24" type="MeshInstance3D" parent="Rochers" unique_id=2066784328 instance=ExtResource("20_avc4a")]
+transform = Transform3D(0.6424222, 0, 0.25804994, 0, 0.6923121, 0, -0.25804994, 0, 0.6424222, -8.598098, 1.6701394, 25.575527)
+instance_shader_parameters/nuance = Color(1.0167545, 1.0587265, 1.1006986, 1)
+
+[node name="Rocher25" type="MeshInstance3D" parent="Rochers" unique_id=42964792 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(0.5989104, 0, -0.7267349, 0, 0.94172037, 0, 0.7267349, 0, 0.5989104, -6.3529563, 0.9048277, 13.903752)
+instance_shader_parameters/nuance = Color(1.0786302, 1.0940579, 1.1094856, 1)
+
+[node name="Rocher26" type="MeshInstance3D" parent="Rochers" unique_id=846008747 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(0.17546478, 0, 1.5516403, 0, 1.5615298, 0, -1.5516403, 0, 0.17546478, 17.534052, 3.3638854, 17.283144)
+instance_shader_parameters/nuance = Color(1.0529476, 1.0908885, 1.1288294, 1)
+
+[node name="Rocher27" type="MeshInstance3D" parent="Rochers" unique_id=2059437556 instance=ExtResource("20_avc4a")]
+transform = Transform3D(-0.4638288, 0, 0.118318155, 0, 0.47868186, 0, -0.118318155, 0, -0.4638288, 33.508404, 2.2782626, -20.10283)
+instance_shader_parameters/nuance = Color(1.0287374, 1.0698576, 1.1109778, 1)
+
+[node name="Rocher28" type="MeshInstance3D" parent="Rochers" unique_id=1801243369 instance=ExtResource("20_avc4a")]
+transform = Transform3D(0.9360288, 0, -0.1727808, 0, 0.95184195, 0, 0.1727808, 0, 0.9360288, 9.349738, 2.160959, 32.853138)
+instance_shader_parameters/nuance = Color(0.88860023, 0.9141759, 0.9397516, 1)
+
+[node name="Rocher29" type="MeshInstance3D" parent="Rochers" unique_id=1913650787 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(0.35890588, 0, 0.20365655, 0, 0.4126614, 0, -0.20365655, 0, 0.35890588, 25.550104, 3.8893075, 9.49941)
+instance_shader_parameters/nuance = Color(1.0772989, 1.0872213, 1.0971437, 1)
+
+[node name="Rocher30" type="MeshInstance3D" parent="Rochers" unique_id=334911959 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(0.80344456, 0, 0.66777676, 0, 1.0447243, 0, -0.66777676, 0, 0.80344456, 1.523349, 2.0172155, 26.338303)
+instance_shader_parameters/nuance = Color(1.1366597, 1.0992194, 1.0617791, 1)
+
+[node name="Rocher31" type="MeshInstance3D" parent="Rochers" unique_id=461282128 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(0.5074004, 0, 0.18603194, 0, 0.5404286, 0, -0.18603194, 0, 0.5074004, -32.704037, 2.2854106, -19.210373)
+instance_shader_parameters/nuance = Color(1.0659782, 1.0827788, 1.0995795, 1)
+
+[node name="Rocher32" type="MeshInstance3D" parent="Rochers" unique_id=1666035904 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-0.61047345, 0, 1.1854405, 0, 1.3333968, 0, -1.1854405, 0, -0.61047345, 44.2246, 3.412454, -6.035082)
+instance_shader_parameters/nuance = Color(1.0377327, 1.033406, 1.0290793, 1)
+
+[node name="Rocher33" type="MeshInstance3D" parent="Rochers" unique_id=1671531655 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-0.11995671, 0, -1.2906365, 0, 1.2961992, 0, 1.2906365, 0, -0.11995671, -22.902145, 3.1912096, 36.573574)
+instance_shader_parameters/nuance = Color(0.95545775, 0.92360306, 0.89174837, 1)
+
+[node name="Rocher34" type="MeshInstance3D" parent="Rochers" unique_id=612918734 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(0.45601824, 0, 0.35658455, 0, 0.5788827, 0, -0.35658455, 0, 0.45601824, 15.16921, 2.4307077, -36.95991)
+instance_shader_parameters/nuance = Color(1.0785089, 1.0750257, 1.0715425, 1)
+
+[node name="Rocher35" type="MeshInstance3D" parent="Rochers" unique_id=205916347 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(0.17714342, 0, -0.3797492, 0, 0.4190337, 0, 0.3797492, 0, 0.17714342, 3.7625597, 4.111778, 36.17183)
+instance_shader_parameters/nuance = Color(0.9013454, 0.9380622, 0.974779, 1)
+
+[node name="Rocher36" type="MeshInstance3D" parent="Rochers" unique_id=1424772014 instance=ExtResource("20_avc4a")]
+transform = Transform3D(0.96145004, 0, 0.16336453, 0, 0.97523034, 0, -0.16336453, 0, 0.96145004, -17.153772, 1.6511363, -9.856832)
+instance_shader_parameters/nuance = Color(1.100754, 1.0693489, 1.0379438, 1)
+
+[node name="Rocher37" type="MeshInstance3D" parent="Rochers" unique_id=713792819 instance=ExtResource("20_avc4a")]
+transform = Transform3D(-0.8295853, 0, 1.3876747, 0, 1.6167414, 0, -1.3876747, 0, -0.8295853, 35.77674, 2.91021, 11.555713)
+instance_shader_parameters/nuance = Color(0.965624, 0.93167996, 0.89773595, 1)
+
+[node name="Rocher38" type="MeshInstance3D" parent="Rochers" unique_id=1555397310 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-0.48248187, 0, 0.5668487, 0, 0.7443831, 0, -0.5668487, 0, -0.48248187, 9.141443, 0.67509013, -11.757374)
+instance_shader_parameters/nuance = Color(1.0813528, 1.0881628, 1.0949727, 1)
+
+[node name="Rocher39" type="MeshInstance3D" parent="Rochers" unique_id=1226348969 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(1.3384448, 0, 1.1511055, 0, 1.765355, 0, -1.1511055, 0, 1.3384448, -1.891875, 0.40424037, -13.9770775)
+instance_shader_parameters/nuance = Color(0.98632544, 1.0060892, 1.0258529, 1)
+
+[node name="Rocher40" type="MeshInstance3D" parent="Rochers" unique_id=173645702 instance=ExtResource("20_avc4a")]
+transform = Transform3D(0.13041984, 0, -1.1219213, 0, 1.1294763, 0, 1.1219213, 0, 0.13041984, -28.202417, 2.1976023, -17.626554)
+instance_shader_parameters/nuance = Color(1.0944103, 1.0953903, 1.0963703, 1)
+
+[node name="Rocher41" type="MeshInstance3D" parent="Rochers" unique_id=1385236464 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-0.08103912, 0, 0.915734, 0, 0.91931283, 0, -0.915734, 0, -0.08103912, -8.094696, -0.01857529, 8.86994)
+instance_shader_parameters/nuance = Color(1.1041697, 1.0732656, 1.0423614, 1)
+
+[node name="Rocher42" type="MeshInstance3D" parent="Rochers" unique_id=235806327 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-1.2031785, 0, 1.5861354, 0, 1.9908451, 0, -1.5861354, 0, -1.2031785, -9.600435, 0.97454476, -12.894125)
+instance_shader_parameters/nuance = Color(1.0288473, 1.0613039, 1.0937604, 1)
+
+[node name="Rocher43" type="MeshInstance3D" parent="Rochers" unique_id=2132045810 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-0.36257455, 0, -0.7640297, 0, 0.845696, 0, 0.7640297, 0, -0.36257455, 16.477093, 0.9923264, -0.6375627)
+instance_shader_parameters/nuance = Color(1.0205852, 1.0613204, 1.1020557, 1)
+
+[node name="Rocher44" type="MeshInstance3D" parent="Rochers" unique_id=1547611800 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-0.065003, 0, -0.6509088, 0, 0.65414655, 0, 0.6509088, 0, -0.065003, 30.430737, 2.5520225, -17.754406)
+instance_shader_parameters/nuance = Color(1.046287, 1.0277101, 1.0091332, 1)
+
+[node name="Rocher45" type="MeshInstance3D" parent="Rochers" unique_id=449449039 instance=ExtResource("20_avc4a")]
+transform = Transform3D(0.10756272, 0, 0.4949535, 0, 0.5065064, 0, -0.4949535, 0, 0.10756272, 24.914034, 1.3764018, 23.445)
+instance_shader_parameters/nuance = Color(0.8991798, 0.9178811, 0.9365823, 1)
+
+[node name="Rocher46" type="MeshInstance3D" parent="Rochers" unique_id=1514647899 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-1.0466204, 0, -1.0923611, 0, 1.5128341, 0, 1.0923611, 0, -1.0466204, 14.530322, 1.6260461, 12.440233)
+instance_shader_parameters/nuance = Color(0.94422406, 0.9369539, 0.92968374, 1)
+
+[node name="Rocher47" type="MeshInstance3D" parent="Rochers" unique_id=1181086927 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-1.3399965, 0, -1.0431676, 0, 1.6981723, 0, 1.0431676, 0, -1.3399965, 6.4908056, 1.095789, 26.12534)
+instance_shader_parameters/nuance = Color(0.8996541, 0.9021008, 0.9045475, 1)
+
+[node name="Rocher48" type="MeshInstance3D" parent="Rochers" unique_id=1725920212 instance=ExtResource("20_avc4a")]
+transform = Transform3D(1.5026883, 0, 0.95007205, 0, 1.7778383, 0, -0.95007205, 0, 1.5026883, 12.4475765, 3.3730178, 42.0186)
+instance_shader_parameters/nuance = Color(0.9247708, 0.94589615, 0.9670215, 1)
+
+[node name="Rocher49" type="MeshInstance3D" parent="Rochers" unique_id=127243086 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-1.3945346, 0, -0.14780392, 0, 1.4023454, 0, 0.14780392, 0, -1.3945346, 23.966919, 1.2776586, 23.637308)
+instance_shader_parameters/nuance = Color(0.93920517, 0.91176087, 0.88431656, 1)
+
+[node name="Rocher50" type="MeshInstance3D" parent="Rochers" unique_id=547465057 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(1.1140031, 0, -1.4099649, 0, 1.796943, 0, 1.4099649, 0, 1.1140031, 11.55409, 0.46052176, -9.442998)
+instance_shader_parameters/nuance = Color(0.97922343, 0.98300385, 0.9867843, 1)
+
+[node name="Rocher51" type="MeshInstance3D" parent="Rochers" unique_id=1182307780 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-0.6116775, 0, 0.73877126, 0, 0.9591311, 0, -0.73877126, 0, -0.6116775, -18.756218, 1.2413133, 0.03522006)
+instance_shader_parameters/nuance = Color(1.0004411, 0.97839713, 0.95635325, 1)
+
+[node name="Rocher52" type="MeshInstance3D" parent="Rochers" unique_id=1013066755 instance=ExtResource("20_avc4a")]
+transform = Transform3D(-0.45622534, 0, -0.92720115, 0, 1.0333651, 0, 0.92720115, 0, -0.45622534, 3.6802018, 0.2501979, 13.330169)
+instance_shader_parameters/nuance = Color(0.9592099, 0.9614209, 0.96363187, 1)
+
+[node name="Rocher53" type="MeshInstance3D" parent="Rochers" unique_id=619385669 instance=ExtResource("20_avc4a")]
+transform = Transform3D(-0.869005, 0, -0.34590423, 0, 0.9353179, 0, 0.34590423, 0, -0.869005, -37.69007, 2.6865206, 11.945183)
+instance_shader_parameters/nuance = Color(1.010974, 1.0027153, 0.9944567, 1)
+
+[node name="Rocher54" type="MeshInstance3D" parent="Rochers" unique_id=872640296 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(-1.5802784, 0, 0.6372215, 0, 1.7039164, 0, -0.6372215, 0, -1.5802784, -6.39857, 1.8885478, 19.76888)
+instance_shader_parameters/nuance = Color(0.8783714, 0.91065717, 0.9429429, 1)
+
+[node name="Rocher55" type="MeshInstance3D" parent="Rochers" unique_id=1365305471 instance=ExtResource("20_avc4a")]
+transform = Transform3D(0.29361105, 0, 0.27284712, 0, 0.4008154, 0, -0.27284712, 0, 0.29361105, -21.453514, 3.6159425, -23.468498)
+instance_shader_parameters/nuance = Color(0.93642133, 0.94397205, 0.95152277, 1)
+
+[node name="Rocher56" type="MeshInstance3D" parent="Rochers" unique_id=105745930 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(0.05320159, 0, -0.72305757, 0, 0.7250122, 0, 0.72305757, 0, 0.05320159, -38.416374, 4.132093, 6.4239106)
+instance_shader_parameters/nuance = Color(0.9970701, 1.0157577, 1.0344453, 1)
+
+[node name="Rocher57" type="MeshInstance3D" parent="Rochers" unique_id=1812916731 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(0.3950144, 0, -0.19354174, 0, 0.43988043, 0, 0.19354174, 0, 0.3950144, -28.877459, 1.4859501, -32.26591)
+instance_shader_parameters/nuance = Color(1.0209285, 0.9991289, 0.9773293, 1)
+
+[node name="Rocher58" type="MeshInstance3D" parent="Rochers" unique_id=712033269 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(-0.4278936, 0, 0.44254902, 0, 0.6155831, 0, -0.44254902, 0, -0.4278936, 25.864277, 2.6815867, -17.295944)
+instance_shader_parameters/nuance = Color(0.9883851, 1.0036591, 1.0189332, 1)
+
+[node name="Rocher59" type="MeshInstance3D" parent="Rochers" unique_id=1629526861 instance=ExtResource("20_avc4a")]
+transform = Transform3D(0.014707856, 0, -1.3365978, 0, 1.3366787, 0, 1.3365978, 0, 0.014707856, -4.496876, 1.3100604, -16.613707)
+instance_shader_parameters/nuance = Color(1.0543789, 1.0689478, 1.0835167, 1)
+
+[node name="Rocher60" type="MeshInstance3D" parent="Rochers" unique_id=2061955972 instance=ExtResource("20_avc4a")]
+transform = Transform3D(1.6000596, 0, -0.06648252, 0, 1.6014402, 0, 0.06648252, 0, 1.6000596, 42.101276, 1.3297855, 9.246251)
+instance_shader_parameters/nuance = Color(1.0135947, 1.0226176, 1.0316404, 1)
+
+[node name="Rocher61" type="MeshInstance3D" parent="Rochers" unique_id=99650423 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(0.18638143, 0, -0.57099426, 0, 0.6006434, 0, 0.57099426, 0, 0.18638143, -11.383099, 0.06915486, -5.567919)
+instance_shader_parameters/nuance = Color(0.99079096, 0.97927165, 0.96775234, 1)
+
+[node name="Rocher62" type="MeshInstance3D" parent="Rochers" unique_id=345815566 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(0.7275519, 0, -0.07349645, 0, 0.7312547, 0, 0.07349645, 0, 0.7275519, -17.053698, 3.147656, -39.947094)
+instance_shader_parameters/nuance = Color(0.89723617, 0.91470456, 0.93217295, 1)
+
+[node name="Rocher63" type="MeshInstance3D" parent="Rochers" unique_id=20252700 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(1.198458, 0, -0.20907888, 0, 1.2165588, 0, 0.20907888, 0, 1.198458, 22.837198, 1.3838929, 24.925741)
+instance_shader_parameters/nuance = Color(1.0037286, 0.9776315, 0.95153445, 1)
+
+[node name="Rocher64" type="MeshInstance3D" parent="Rochers" unique_id=444801067 instance=ExtResource("20_avc4a")]
+transform = Transform3D(-1.013258, 0, 0.10002644, 0, 1.0181832, 0, -0.10002644, 0, -1.013258, -7.6978297, 0.4190559, -11.651511)
+instance_shader_parameters/nuance = Color(0.98368603, 0.9814162, 0.9791464, 1)
+
+[node name="Rocher65" type="MeshInstance3D" parent="Rochers" unique_id=1381368113 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(-0.84945995, 0, 0.90153456, 0, 1.2386875, 0, -0.90153456, 0, -0.84945995, -19.487148, 0.8660356, -6.1583657)
+instance_shader_parameters/nuance = Color(0.9979982, 0.9713079, 0.94461757, 1)
+
+[node name="Rocher66" type="MeshInstance3D" parent="Rochers" unique_id=1841320108 instance=ExtResource("20_avc4a")]
+transform = Transform3D(-0.4490315, 0, -0.21328986, 0, 0.49711353, 0, 0.21328986, 0, -0.4490315, -21.980942, 1.5930711, 3.726538)
+instance_shader_parameters/nuance = Color(0.9414571, 0.9365359, 0.9316147, 1)
+
+[node name="Rocher67" type="MeshInstance3D" parent="Rochers" unique_id=1543135021 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(0.7273572, 0, -1.6224937, 0, 1.7780704, 0, 1.6224937, 0, 0.7273572, 20.104378, 2.6179087, -0.43065503)
+instance_shader_parameters/nuance = Color(1.045258, 1.0573896, 1.0695212, 1)
+
+[node name="Rocher68" type="MeshInstance3D" parent="Rochers" unique_id=1415023098 instance=ExtResource("22_gwa3i")]
+transform = Transform3D(-0.197316, 0, -0.47682446, 0, 0.51603794, 0, 0.47682446, 0, -0.197316, 14.193916, 0.43147874, -6.303259)
+instance_shader_parameters/nuance = Color(1.1263725, 1.0931165, 1.0598606, 1)
+
+[node name="Rocher69" type="MeshInstance3D" parent="Rochers" unique_id=869295844 instance=ExtResource("18_1dw7t")]
+transform = Transform3D(0.4994946, 0, 1.781361, 0, 1.8500654, 0, -1.781361, 0, 0.4994946, 0.3197292, 1.8541664, 23.839882)
+instance_shader_parameters/nuance = Color(1.052614, 1.0793883, 1.1061625, 1)
+
+[node name="TroncCouche" type="MeshInstance3D" parent="." unique_id=1978698189 instance=ExtResource("24_rhecc")]
+transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, -5.6, 0, -2.4)
+
+[node name="Souche" type="MeshInstance3D" parent="." unique_id=165601954 instance=ExtResource("26_ucfrn")]
+transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, -3, 0, -6.2)
+
+[node name="Panneau" type="MeshInstance3D" parent="." unique_id=2040091050 instance=ExtResource("28_26fjg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0, -6.4)
+
+[node name="Champignons" type="Node3D" parent="." unique_id=1397277384]
+
+[node name="Amanite1" type="MeshInstance3D" parent="Champignons" unique_id=1940510703 instance=ExtResource("30_s0w7y")]
+transform = Transform3D(0.7259387, 0, 0.68775946, 0, 1, 0, -0.68775946, 0, 0.7259387, -2.25, 0, -5.8999996)
+
+[node name="Amanite2" type="MeshInstance3D" parent="Champignons" unique_id=721711467 instance=ExtResource("30_s0w7y")]
+transform = Transform3D(0.5755556, 0, 0.3984165, 0, 0.7, 0, -0.3984165, 0, 0.5755556, -2.05, 0, -6.35)
+
+[node name="Amanite3" type="MeshInstance3D" parent="Champignons" unique_id=477678931 instance=ExtResource("30_s0w7y")]
+transform = Transform3D(-0.63193744, 0, 0.4905661, 0, 0.8, 0, -0.4905661, 0, -0.63193744, -3.7, 0, -5.75)
+
+[node name="Amanite4" type="MeshInstance3D" parent="Champignons" unique_id=4289259 instance=ExtResource("30_s0w7y")]
+transform = Transform3D(0.49862486, 0, -0.23210615, 0, 0.55, 0, 0.23210615, 0, 0.49862486, -2.7, 0, -5.3999996)
+
+[node name="Amanite5" type="MeshInstance3D" parent="Champignons" unique_id=1732410339 instance=ExtResource("30_s0w7y")]
+transform = Transform3D(-0.8999999, 0, 0.00027050255, 0, 0.9, 0, -0.00027050255, 0, -0.8999999, 1, 0, -3.6999998)
+
+[node name="Amanite6" type="MeshInstance3D" parent="Champignons" unique_id=1264703585 instance=ExtResource("30_s0w7y")]
+transform = Transform3D(0.31742233, 0, -0.5091592, 0, 0.6, 0, 0.5091592, 0, 0.31742233, 1.4000001, 0, -3.9999998)
+
+[node name="Amanite7" type="MeshInstance3D" parent="Champignons" unique_id=2134931244 instance=ExtResource("30_s0w7y")]
+transform = Transform3D(0.26319554, 0, 0.80822533, 0, 0.85, 0, -0.80822533, 0, 0.26319554, -7.8, 0, -1.5999999)
+
+[node name="Herbe" type="MultiMeshInstance3D" parent="." unique_id=537549340]
+material_override = ExtResource("32_mk8gf")
+cast_shadow = 0
+multimesh = ExtResource("33_cplgx")
+
+[node name="Fleurs" type="MultiMeshInstance3D" parent="." unique_id=1853602599]
+material_override = ExtResource("34_q3boo")
+cast_shadow = 0
+multimesh = ExtResource("35_4v0fy")
+
+[node name="Lucioles" type="GPUParticles3D" parent="." unique_id=2043821166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+cast_shadow = 0
+amount = 60
+lifetime = 8.0
+preprocess = 8.0
+visibility_aabb = AABB(-16, -2, -16, 32, 6, 32)
+process_material = SubResource("ParticleProcessMaterial_nj2d4")
+draw_pass_1 = SubResource("QuadMesh_rno0t")

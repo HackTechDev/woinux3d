@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://decor/modeles/tronc_couche.res" id="1_mys0i"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h4nlc"]
+radius = 0.42
+height = 3.6
+
+[node name="TroncCouche" type="MeshInstance3D" unique_id=1978698189]
+mesh = ExtResource("1_mys0i")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1570676079]
+
+[node name="Forme" type="CollisionShape3D" parent="Collision" unique_id=572894940]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.34, 0)
+shape = SubResource("CapsuleShape3D_h4nlc")

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/eau.gdshader" id="1_0k8qj"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0k8qj")
+shader_parameter/couleur = Color(0.16, 0.36, 0.4, 1)
+shader_parameter/reflet = Color(0.62, 0.76, 0.86, 1)

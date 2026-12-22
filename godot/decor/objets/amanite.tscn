@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://decor/modeles/amanite.res" id="1_5v8gb"]
+
+[node name="Amanite" type="MeshInstance3D" unique_id=1940510703]
+mesh = ExtResource("1_5v8gb")

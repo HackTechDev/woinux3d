@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://decor/modeles/epicea_1.res" id="1_xlrxo"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_j1ej1"]
+radius = 0.4
+
+[node name="Epicea1" type="MeshInstance3D" unique_id=350350094]
+mesh = ExtResource("1_xlrxo")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=756183703]
+
+[node name="Forme" type="CollisionShape3D" parent="Collision" unique_id=676017703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_j1ej1")
