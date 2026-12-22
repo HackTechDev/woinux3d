@@ -24,8 +24,8 @@
 [ext_resource type="PackedScene" path="res://jeu/feuilles.tscn" id="21_feuilles"]
 [ext_resource type="Script" uid="uid://cuseao8nkbdjv" path="res://jeu/traces.gd" id="22_traces"]
 [ext_resource type="Script" uid="uid://dljawiqljhi0a" path="res://jeu/melange.gd" id="24_melange"]
-[ext_resource type="AnimationNodeBlendTree" path="res://jeu/melange.tres" id="25_arbre"]
-[ext_resource type="AnimationLibrary" path="res://personnage/animations/bibliotheque.tres" id="26_bib"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://lqilnytl2224" path="res://jeu/melange.tres" id="25_arbre"]
+[ext_resource type="AnimationLibrary" uid="uid://mufou1n3us52" path="res://personnage/animations/bibliotheque.tres" id="26_bib"]
 [ext_resource type="PackedScene" path="res://interface/garde_robe.tscn" id="27_garde_robe"]
 [ext_resource type="PackedScene" path="res://interface/menu.tscn" id="28_menu"]
 [ext_resource type="Script" uid="uid://cgnq6hnrnhlll" path="res://jeu/reglages.gd" id="29_reglages"]
@@ -72,10 +72,10 @@
 [ext_resource type="PackedScene" path="res://interface/tactile.tscn" id="71_tactile"]
 [ext_resource type="Script" uid="uid://b2dwcp0htbg58" path="res://jeu/deux_joueurs.gd" id="72_deux_joueurs"]
 [ext_resource type="PackedScene" path="res://interface/mode_photo.tscn" id="73_mode_photo"]
-[ext_resource type="PackedScene" path="res://jeu/ambiance.tscn" id="75_ambiance"]
-[ext_resource type="Script" path="res://jeu/musique.gd" id="76_musique"]
-[ext_resource type="AudioStream" path="res://sons/musique_promenade.ogg" id="77_promenade"]
 [ext_resource type="Shader" uid="uid://cr1e3t1s0jlua" path="res://shaders/filtre_photo.gdshader" id="74_filtre"]
+[ext_resource type="PackedScene" path="res://jeu/ambiance.tscn" id="75_ambiance"]
+[ext_resource type="Script" uid="uid://d4anxqtbg1fux" path="res://jeu/musique.gd" id="76_musique"]
+[ext_resource type="AudioStream" uid="uid://dvhf8upi0inwu" path="res://sons/musique_promenade.ogg" id="77_promenade"]
 [ext_resource type="Resource" path="res://jeu/carnet/amanite.tres" id="e_amanite"]
 [ext_resource type="Resource" path="res://jeu/carnet/chataigne.tres" id="e_chataigne"]
 [ext_resource type="Resource" path="res://jeu/carnet/chene.tres" id="e_chene"]
@@ -108,6 +108,13 @@
 [ext_resource type="Resource" path="res://jeu/succes/patauge.tres" id="s_patauge"]
 [ext_resource type="Resource" path="res://jeu/succes/pluie.tres" id="s_pluie"]
 [ext_resource type="Resource" path="res://jeu/succes/trufficulteur.tres" id="s_trufficulteur"]
+[ext_resource type="PackedScene" path="res://jeu/objets/coin_peche.tscn" id="80_coin_peche"]
+[ext_resource type="PackedScene" path="res://interface/peche.tscn" id="81_menu_peche"]
+[ext_resource type="Resource" path="res://jeu/carnet/gardon.tres" id="e_gardon"]
+[ext_resource type="Resource" path="res://jeu/carnet/carpe.tres" id="e_carpe"]
+[ext_resource type="Resource" path="res://jeu/carnet/brochet.tres" id="e_brochet"]
+[ext_resource type="Resource" path="res://jeu/carnet/truite.tres" id="e_truite"]
+[ext_resource type="Resource" path="res://jeu/carnet/chabot.tres" id="e_chabot"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -545,7 +552,7 @@ light_energy = 0.25
 stream = ExtResource("3_son")
 bus = &"Musique"
 
-[node name="Musique" type="AudioStreamPlayer" parent="."]
+[node name="Musique" type="AudioStreamPlayer" parent="." unique_id=1833576997]
 script = ExtResource("76_musique")
 stream = ExtResource("77_promenade")
 bus = &"Musique"
@@ -555,7 +562,7 @@ script = ExtResource("29_reglages")
 
 [node name="Carnet" type="Node" parent="." unique_id=1823795307]
 script = ExtResource("45_carnet")
-especes = Array[ExtResource("47_espece")]([ExtResource("e_papillon"), ExtResource("e_oiseau"), ExtResource("e_grenouille"), ExtResource("e_ecureuil"), ExtResource("e_tux"), ExtResource("e_luciole"), ExtResource("e_amanite"), ExtResource("e_truffe"), ExtResource("e_nenuphar"), ExtResource("e_fleurs"), ExtResource("e_chene"), ExtResource("e_epicea"), ExtResource("e_chataigne"), ExtResource("e_gland"), ExtResource("e_poisson"), ExtResource("e_libellule")])
+especes = Array[ExtResource("47_espece")]([ExtResource("e_papillon"), ExtResource("e_oiseau"), ExtResource("e_grenouille"), ExtResource("e_ecureuil"), ExtResource("e_tux"), ExtResource("e_luciole"), ExtResource("e_amanite"), ExtResource("e_truffe"), ExtResource("e_nenuphar"), ExtResource("e_fleurs"), ExtResource("e_chene"), ExtResource("e_epicea"), ExtResource("e_chataigne"), ExtResource("e_gland"), ExtResource("e_poisson"), ExtResource("e_libellule"), ExtResource("e_gardon"), ExtResource("e_carpe"), ExtResource("e_brochet"), ExtResource("e_truite"), ExtResource("e_chabot")])
 
 [node name="Succes" type="Node" parent="." unique_id=1938585348]
 script = ExtResource("54_succes")
@@ -564,7 +571,16 @@ liste = Array[ExtResource("55_succes_def")]([ExtResource("s_cueilleur"), ExtReso
 [node name="Photo" type="Node" parent="." unique_id=1229553637]
 script = ExtResource("30_photo")
 
-[node name="Ambiance" parent="." instance=ExtResource("75_ambiance")]
+[node name="Ambiance" parent="." unique_id=1716188036 instance=ExtResource("75_ambiance")]
+
+[node name="Peche" type="Node3D" parent="."]
+
+[node name="Mare" parent="Peche" instance=ExtResource("80_coin_peche")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5, 0, -1)
+
+[node name="Ruisseau" parent="Peche" instance=ExtResource("80_coin_peche")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.06, 38.6)
+lieu = "ruisseau"
 
 [node name="FiltrePhoto" type="CanvasLayer" parent="." unique_id=495743468]
 layer = 0
@@ -795,6 +811,8 @@ grow_vertical = 2
 [node name="Troc" parent="Interface" unique_id=1880952886 instance=ExtResource("49_menu_troc")]
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Peche" parent="Interface" instance=ExtResource("81_menu_peche")]
 
 [node name="Menu" parent="Interface" unique_id=2063299814 instance=ExtResource("28_menu")]
 anchors_preset = 15

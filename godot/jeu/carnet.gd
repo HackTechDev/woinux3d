@@ -2,7 +2,8 @@ class_name Carnet
 extends Node
 ## Carnet de nature : chaque photo (noeud Photo) ajoute au carnet les especes visibles a l'image,
 ## assez pres de la camera. Les especes sont les ressources « especes » (jeu/carnet/*.tres) ; ce
-## qui a ete photographie est garde dans Partie.carnet (et dans la sauvegarde).
+## qui a ete photographie est garde dans Partie.carnet (et dans la sauvegarde). Les especes sans
+## « prefixe » ne se photographient pas : elles entrent au carnet autrement (les poissons, a la peche).
 
 @export var especes: Array[Espece] = []
 @export var photo: NodePath = ^"../Photo"
@@ -23,7 +24,7 @@ func _partie() -> Node:
 
 
 func trouvees() -> int:
-	return especes.filter(func(e): return e.prefixe != "" and _partie().carnet.has(e.resource_path.get_file().get_basename())).size()
+	return especes.filter(func(e): return _partie().carnet.has(e.resource_path.get_file().get_basename())).size()
 
 
 ## Les especes a l'image ; les nouvelles sont ajoutees au carnet et annoncees. Renvoie leurs noms.

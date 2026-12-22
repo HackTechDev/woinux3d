@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://interface/theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://jeu/menu_peche.gd" id="2_peche"]
+
+[node name="Peche" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_peche")
+
+[node name="Panneau" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = -290.0
+offset_right = 230.0
+offset_bottom = -170.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Contenu" type="VBoxContainer" parent="Panneau"]
+layout_mode = 2
+
+[node name="Titre" type="Label" parent="Panneau/Contenu"]
+layout_mode = 2
+theme_type_variation = &"Titre"
+text = "Pêche"
+
+[node name="Texte" type="Label" parent="Panneau/Contenu"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Jauge" type="Control" parent="Panneau/Contenu"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2

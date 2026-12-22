@@ -308,6 +308,10 @@ msgstr "Take the photo"
 msgid "Quitter le mode photo"
 msgstr "Leave photo mode"
 
+#: interface/peche.tscn:35
+msgid "Pêche"
+msgstr "Fishing"
+
 #: interface/tactile.tscn:67 jeu/mode_photo.gd:15 main.gd:43 personnage/animations/sauter.tres:4
 msgid "Sauter"
 msgstr "Jump"
@@ -348,6 +352,10 @@ msgstr "roll in the mud"
 msgid "ouvrir le coffre"
 msgstr "open the chest"
 
+#: jeu/objets/coin_peche.tscn:69
+msgid "pêcher"
+msgstr "fish"
+
 #: jeu/quetes.tscn:26
 msgid "la casquette Arch Linux"
 msgstr "the Arch Linux cap"
@@ -368,23 +376,23 @@ msgstr "the NetHack tunic"
 msgid "le casque nain NetHack"
 msgstr "the NetHack dwarvish helmet"
 
-#: main.tscn:330
+#: main.tscn:337
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:729
+#: main.tscn:745
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:746
+#: main.tscn:762
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:753
+#: main.tscn:769
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:769 main.gd:65
+#: main.tscn:785 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
@@ -476,15 +484,15 @@ msgstr "Time's up: %d squirrel out of %d"
 msgid "Trouvé ! %d/%d"
 msgstr "Found! %d/%d"
 
-#: jeu/carnet.gd:45
+#: jeu/carnet.gd:46
 msgid " et "
 msgstr " and "
 
-#: jeu/carnet.gd:45
+#: jeu/carnet.gd:46
 msgid "%d nouvelles espèces"
 msgstr "%d new species"
 
-#: jeu/carnet.gd:46
+#: jeu/carnet.gd:47
 msgid "Carnet de nature : %s (%d/%d)"
 msgstr "Nature notebook: %s (%d/%d)"
 
@@ -707,6 +715,34 @@ msgstr "%s  (to be found)"
 #: jeu/menu_garde_robe.gd:94
 msgid "%s  (au troc)"
 msgstr "%s  (at the barter)"
+
+#: jeu/menu_peche.gd:65
+msgid "Le bouchon flotte… Attendez qu'il plonge, puis ferrez avec %s."
+msgstr "The float bobs… Wait for it to dip, then strike with %s."
+
+#: jeu/menu_peche.gd:103
+msgid "Ça mord ! Ferrez (%s) quand le curseur est dans le vert."
+msgstr "A bite! Strike (%s) when the cursor is in the green."
+
+#: jeu/menu_peche.gd:107
+msgid "Trop tard, le poisson a filé."
+msgstr "Too late, the fish got away."
+
+#: jeu/menu_peche.gd:126
+msgid "Trop tôt ! Le poisson a eu peur."
+msgstr "Too early! The fish took fright."
+
+#: jeu/menu_peche.gd:131
+msgid "Raté, le poisson s'est décroché."
+msgstr "Missed, the fish slipped off the hook."
+
+#: jeu/menu_peche.gd:141
+msgid "Woinux a pêché : %s, %d cm !"
+msgstr "Woinux caught: %s, %d cm!"
+
+#: jeu/menu_peche.gd:144
+msgid "(nouveau dans le carnet)"
+msgstr "(new in the notebook)"
 
 #: jeu/menu_troc.gd:7
 msgid "Déjà à vous"
@@ -1192,6 +1228,30 @@ msgstr "Amanita"
 msgid "Champignon rouge à points blancs, superbe et toxique : on le regarde, on le renifle, on ne le mange pas."
 msgstr "A red mushroom with white spots, splendid and poisonous: look at it, sniff it, but don't eat it."
 
+#: jeu/carnet/brochet.tres:7
+msgid "Brochet"
+msgstr "Pike"
+
+#: jeu/carnet/brochet.tres:8
+msgid "Le chasseur de la mare, long comme un bras, tapi dans les herbes. Il attaque d'un coup et se débat fort."
+msgstr "The pond's hunter, as long as an arm, lurking in the weeds. It strikes all at once and fights hard."
+
+#: jeu/carnet/carpe.tres:7
+msgid "Carpe"
+msgstr "Carp"
+
+#: jeu/carnet/carpe.tres:8
+msgid "Grosse et dorée, elle fouille la vase du fond avec ses barbillons. Patiente et méfiante, elle se laisse rarement prendre."
+msgstr "Big and golden, it roots through the mud with its barbels. Patient and wary, it is rarely caught."
+
+#: jeu/carnet/chabot.tres:7
+msgid "Chabot"
+msgstr "Bullhead"
+
+#: jeu/carnet/chabot.tres:8
+msgid "Petit poisson à grosse tête, caché sous les galets du ruisseau. Il ne sort que pour gober une larve."
+msgstr "A small big-headed fish hiding under the stream pebbles. It only comes out to gulp a larva."
+
 #: jeu/carnet/chataigne.tres:7
 msgid "Châtaigne"
 msgstr "Chestnut"
@@ -1247,6 +1307,14 @@ msgstr "Flowers"
 #: jeu/carnet/fleurs.tres:9
 msgid "Pâquerettes, boutons d'or et campanules colorent la clairière ; l'herbe et les fleurs se couchent sous les pas de Woinux."
 msgstr "Daisies, buttercups and bellflowers colour the clearing; grass and flowers bend under Woinux's steps."
+
+#: jeu/carnet/gardon.tres:7
+msgid "Gardon"
+msgstr "Roach"
+
+#: jeu/carnet/gardon.tres:8
+msgid "Petit poisson argenté aux yeux rouges, qui vit en bancs dans l'eau calme de la mare. Il mord souvent, et sans se méfier."
+msgstr "A small silvery fish with red eyes, living in shoals in the pond's still water. It bites often, without suspicion."
 
 #: jeu/carnet/gland.tres:7 jeu/carnet/gland.tres:8
 msgid "Gland"
@@ -1339,6 +1407,14 @@ msgstr "Truffle"
 #: jeu/carnet/truffe.tres:9
 msgid "Champignon qui pousse sous terre, au pied des chênes. Les sangliers la trouvent à l'odeur, groin au ras du sol."
 msgstr "A mushroom that grows underground at the foot of oaks. Boars find it by smell, snout to the ground."
+
+#: jeu/carnet/truite.tres:7
+msgid "Truite"
+msgstr "Trout"
+
+#: jeu/carnet/truite.tres:8
+msgid "Tachetée de rouge, elle aime l'eau froide et vive du ruisseau et remonte le courant en un éclair."
+msgstr "Speckled with red, it loves the stream's cold, lively water and darts upstream in a flash."
 
 #: jeu/carnet/tux.tres:7
 msgid "Tux, le manchot"

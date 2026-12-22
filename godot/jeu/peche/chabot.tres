@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Prise" format=3]
+
+[ext_resource type="Script" path="res://jeu/prise.gd" id="1_prise"]
+[ext_resource type="Resource" path="res://jeu/carnet/chabot.tres" id="2_espece"]
+
+[resource]
+script = ExtResource("1_prise")
+espece = ExtResource("2_espece")
+lieux = PackedStringArray("ruisseau")
+frequence = 1.5
+difficulte = 0.2
+taille_min = 6.0
+taille_max = 12.0

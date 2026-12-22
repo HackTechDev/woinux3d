@@ -12,6 +12,10 @@ extends Node
 @export var joueur: NodePath = ^"../Joueur"
 @export var meteo: NodePath = ^"../Meteo"
 @export var main: NodePath = ^".."
+## Proprietes de Partie (jeu/partie.gd) gardees dans la sauvegarde : en ajouter une ici suffit
+## pour qu'elle soit enregistree et reprise.
+@export var cles: PackedStringArray = ["panier", "ramasses", "pieces", "tenues_gagnees", "tenue", "chapeau",
+	"lucioles", "carnet", "objets", "succes", "plantations", "jour", "couleurs", "carte", "poissons"]
 
 var chargee := false  # une partie enregistree a ete reprise
 var _attente := -1.0
@@ -25,20 +29,9 @@ func _enter_tree() -> void:
 	if c.load(fichier) != OK:
 		return
 	var p := _partie()
-	p.panier = c.get_value("partie", "panier", p.panier)
-	p.ramasses = c.get_value("partie", "ramasses", p.ramasses)
-	p.pieces = c.get_value("partie", "pieces", p.pieces)
-	p.tenues_gagnees = c.get_value("partie", "tenues_gagnees", p.tenues_gagnees)
-	p.tenue = c.get_value("partie", "tenue", p.tenue)
-	p.chapeau = c.get_value("partie", "chapeau", p.chapeau)
-	p.lucioles = c.get_value("partie", "lucioles", p.lucioles)
-	p.carnet = c.get_value("partie", "carnet", p.carnet)
-	p.objets = c.get_value("partie", "objets", p.objets)
-	p.succes = c.get_value("partie", "succes", p.succes)
-	p.plantations = c.get_value("partie", "plantations", p.plantations)
-	p.jour = c.get_value("partie", "jour", p.jour)
-	p.couleurs = c.get_value("partie", "couleurs", p.couleurs)
-	p.carte = c.get_value("partie", "carte", p.carte)
+	for k in cles:
+		if k in p:
+			p.set(k, c.get_value("partie", k, p.get(k)))
 	p.heure = c.get_value("monde", "heure", p.heure)
 	for k in ["position", "lacet", "temps", "vitesse"]:
 		if c.has_section_key("monde", k):
@@ -79,20 +72,9 @@ func _restaurer() -> void:
 func enregistrer() -> void:
 	var p := _partie()
 	var c := ConfigFile.new()
-	c.set_value("partie", "panier", p.panier)
-	c.set_value("partie", "ramasses", p.ramasses)
-	c.set_value("partie", "pieces", p.pieces)
-	c.set_value("partie", "tenues_gagnees", p.tenues_gagnees)
-	c.set_value("partie", "tenue", p.tenue)
-	c.set_value("partie", "chapeau", p.chapeau)
-	c.set_value("partie", "lucioles", p.lucioles)
-	c.set_value("partie", "carnet", p.carnet)
-	c.set_value("partie", "objets", p.objets)
-	c.set_value("partie", "succes", p.succes)
-	c.set_value("partie", "plantations", p.plantations)
-	c.set_value("partie", "jour", p.jour)
-	c.set_value("partie", "couleurs", p.couleurs)
-	c.set_value("partie", "carte", p.carte)
+	for k in cles:
+		if k in p:
+			c.set_value("partie", k, p.get(k))
 	c.set_value("monde", "heure", p.heure)
 	var j := get_node_or_null(joueur) as Node3D
 	if j:

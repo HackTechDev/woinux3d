@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Prise" format=3]
+
+[ext_resource type="Script" path="res://jeu/prise.gd" id="1_prise"]
+[ext_resource type="Resource" path="res://jeu/carnet/brochet.tres" id="2_espece"]
+
+[resource]
+script = ExtResource("1_prise")
+espece = ExtResource("2_espece")
+lieux = PackedStringArray("mare")
+frequence = 0.4
+difficulte = 0.85
+taille_min = 40.0
+taille_max = 90.0
