@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://interface/theme.tres" id="1_sj848"]
+[ext_resource type="Script" path="res://jeu/menu_depart.gd" id="2_uwb57"]
+
+[sub_resource type="Gradient" id="Gradient_f3nrr"]
+colors = PackedColorArray(0.05, 0.03, 0.01, 0.75, 0.05, 0.03, 0.01, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hobu1"]
+gradient = SubResource("Gradient_f3nrr")
+width = 256
+height = 4
+
+[node name="Menu" type="Control" unique_id=1105380685]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_sj848")
+script = ExtResource("2_uwb57")
+commandes = Array[PackedStringArray]([PackedStringArray("avancer", "avancer"), PackedStringArray("reculer", "reculer"), PackedStringArray("tourner_gauche", "tourner à gauche"), PackedStringArray("tourner_droite", "tourner à droite"), PackedStringArray("courir", "courir (maintenir)"), PackedStringArray("sauter", "sauter"), PackedStringArray("interagir", "renifler, lire, s\'asseoir..."), PackedStringArray("fouiller", "fouiller la terre"), PackedStringArray("danser", "Spectacle en rythme"), PackedStringArray("meteo", "changer le temps"), PackedStringArray("garde_robe", "garde-robe"), PackedStringArray("mouvement_2", "saluer"), PackedStringArray("camera_gauche", "caméra à gauche"), PackedStringArray("camera_droite", "caméra à droite"), PackedStringArray("camera_monter", "caméra plus haut"), PackedStringArray("camera_baisser", "caméra plus bas"), PackedStringArray("camera_souris", "tourner la caméra (maintenir)"), PackedStringArray("camera_approcher", "zoom"), PackedStringArray("pause", "pause"), PackedStringArray("menu", "ce menu")])
+
+[node name="Voile" type="TextureRect" parent="." unique_id=841724555]
+layout_mode = 0
+anchor_right = 0.6
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_hobu1")
+expand_mode = 1
+
+[node name="Choix" type="VBoxContainer" parent="." unique_id=2113110631]
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 70.0
+offset_right = 70.0
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="Titre" type="Label" parent="Choix" unique_id=2069184232]
+layout_mode = 2
+theme_type_variation = &"GrandTitre"
+text = "Woinux"
+
+[node name="SousTitre" type="Label" parent="Choix" unique_id=1315233878]
+layout_mode = 2
+theme_type_variation = &"Discret"
+text = "Promenade dans la clairière"
+
+[node name="Espace" type="Control" parent="Choix" unique_id=1538117116]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Jouer" type="Button" parent="Choix" unique_id=416687453]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Jouer"
+
+[node name="Spectacle" type="Button" parent="Choix" unique_id=491176712]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Spectacle"
+
+[node name="Commandes" type="Button" parent="Choix" unique_id=260944725]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Commandes"
+
+[node name="Quitter" type="Button" parent="Choix" unique_id=121905864]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Quitter"
+
+[node name="Commandes" type="PanelContainer" parent="." unique_id=363573060]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Contenu" type="VBoxContainer" parent="Commandes" unique_id=782123142]
+layout_mode = 2
+
+[node name="Titre" type="Label" parent="Commandes/Contenu" unique_id=1502815031]
+layout_mode = 2
+theme_type_variation = &"Titre"
+text = "Commandes"
+
+[node name="Liste" type="GridContainer" parent="Commandes/Contenu" unique_id=1944029532]
+layout_mode = 2
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 4
+columns = 4
+
+[node name="Note" type="Label" parent="Commandes/Contenu" unique_id=613826004]
+layout_mode = 2
+theme_type_variation = &"Discret"
+text = "Toutes les touches se changent dans Projet > Paramètres du projet > Contrôles."
+
+[node name="Retour" type="Button" parent="Commandes/Contenu" unique_id=60536474]
+layout_mode = 2
+text = "Retour"

@@ -1,0 +1,138 @@
+extends Control
+## Menu de depart : Jouer, Spectacle, Commandes, Quitter. Il s'ouvre au lancement, le jeu
+## continuant derriere (Woinux enchaine ses mouvements), et revient avec la touche menu (Echap).
+## Tant qu'il est ouvert, Woinux n'obeit plus et l'affichage du jeu est cache.
+
+@export var main: NodePath = ^"../.."
+## Ouvert au lancement du jeu.
+@export var au_demarrage := true
+## Noeuds de l'interface caches tant que le menu est ouvert.
+@export var cacher: Array[NodePath] = [^"../Titre", ^"../Panier", ^"../Heure", ^"../Lucioles", ^"../Chrono", ^"../Invite", ^"../Aide", ^"../Annonce"]
+## Les autres menus, qui gardent la touche Echap pour eux quand ils sont ouverts.
+@export var autres_menus: Array[NodePath] = [^"../GardeRobe"]
+## Jeux en cours (propriete « actif ») pendant lesquels Echap ne fait rien.
+@export var jeux: Array[NodePath] = [^"../Rythme"]
+## Commandes affichees : action des Controles, puis ce qu'elle fait.
+@export var commandes: Array[PackedStringArray] = [
+	["avancer", "avancer"], ["reculer", "reculer"], ["tourner_gauche", "tourner à gauche"],
+	["tourner_droite", "tourner à droite"], ["courir", "courir (maintenir)"], ["sauter", "sauter"],
+	["interagir", "renifler, lire, s'asseoir..."], ["fouiller", "fouiller la terre"],
+	["danser", "Spectacle en rythme"], ["meteo", "changer le temps"], ["garde_robe", "garde-robe"],
+	["mouvement_2", "saluer"], ["camera_gauche", "caméra à gauche"], ["camera_droite", "caméra à droite"],
+	["camera_monter", "caméra plus haut"], ["camera_baisser", "caméra plus bas"],
+	["camera_souris", "tourner la caméra (maintenir)"], ["camera_approcher", "zoom"],
+	["pause", "pause"], ["menu", "ce menu"],
+]
+
+@onready var _choix: Control = $Choix
+@onready var _liste: GridContainer = $Commandes/Contenu/Liste
+
+
+func _ready() -> void:
+	$Choix/Jouer.pressed.connect(jouer)
+	$Choix/Spectacle.pressed.connect(spectacle)
+	$Choix/Commandes.pressed.connect(montrer_commandes)
+	$Choix/Quitter.pressed.connect(func(): get_tree().quit())
+	$Commandes/Contenu/Retour.pressed.connect(_retour)
+	visible = false
+	if au_demarrage:
+		ouvrir.call_deferred()
+
+
+func _main() -> Node:
+	return get_node_or_null(main)
+
+
+func ouvrir() -> void:
+	visible = true
+	_choix.visible = true
+	$Commandes.visible = false
+	_cacher(true)
+	var m := _main()
+	if m:
+		m.commandes_bloquees = true
+	$Choix/Jouer.grab_focus()
+
+
+func fermer() -> void:
+	visible = false
+	_cacher(false)
+	var m := _main()
+	if m:
+		m.commandes_bloquees = false
+
+
+func _cacher(oui: bool) -> void:
+	for c in cacher:
+		var n := get_node_or_null(c) as CanvasItem
+		if n:
+			n.visible = not oui
+
+
+## Jouer : Woinux est a vous, la ou il se trouve.
+func jouer() -> void:
+	fermer()
+	var m := _main()
+	if m and m.has_method("jouer_librement"):
+		m.jouer_librement()
+
+
+## Regarder le Spectacle avec sa musique ; Echap revient au menu.
+func spectacle() -> void:
+	fermer()
+	var m := _main()
+	if m and m.has_method("jouer_spectacle"):
+		m.jouer_spectacle()
+
+
+func montrer_commandes() -> void:
+	for c in _liste.get_children():
+		_liste.remove_child(c)
+		c.queue_free()
+	var m := _main()
+	for c in commandes:
+		if not InputMap.has_action(c[0]):
+			continue
+		var t := Label.new()
+		t.text = m._touche(c[0]) if m and m.has_method("_touche") else c[0]
+		t.theme_type_variation = "Titre"
+		t.add_theme_font_size_override("font_size", 20)
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		_liste.add_child(t)
+		var l := Label.new()
+		l.text = c[1]
+		_liste.add_child(l)
+	_choix.visible = false
+	$Commandes.visible = true
+	$Commandes/Contenu/Retour.grab_focus()
+
+
+func _retour() -> void:
+	$Commandes.visible = false
+	_choix.visible = true
+	$Choix/Commandes.grab_focus()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_echo() or not event.is_action_pressed("menu"):
+		return
+	for a in autres_menus:
+		var n := get_node_or_null(a) as CanvasItem
+		if n and n.visible:
+			return  # Echap ferme d'abord l'autre menu
+	for j in jeux:
+		var n := get_node_or_null(j)
+		if n and "actif" in n and n.actif:
+			return
+	if not visible:
+		var m := _main()
+		if m and m.commandes_bloquees and not (m.has_method("spectacle_en_cours") and m.spectacle_en_cours()):
+			return  # un autre jeu (Spectacle en rythme...) a la main
+		if m and m.has_method("arreter_spectacle") and m.spectacle_en_cours():
+			m.arreter_spectacle()
+		ouvrir()
+	elif $Commandes.visible:
+		_retour()
+	else:
+		jouer()
+	get_viewport().set_input_as_handled()

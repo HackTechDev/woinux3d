@@ -1,7 +1,8 @@
 extends SceneTree
 ## Cree les menus du jeu, a retoucher ensuite dans l'editeur :
 ##   interface/theme.tres       le theme commun (panneaux, boutons, textes) ;
-##   interface/garde_robe.tscn  la garde-robe (touche G) : tenues gagnees et chapeaux.
+##   interface/garde_robe.tscn  la garde-robe (touche G) : tenues gagnees et chapeaux ;
+##   interface/menu.tscn        le menu de depart (Jouer, Spectacle, Commandes, Quitter ; Echap).
 ##
 ##   godot --headless --path godot -s outils/creer_interface.gd
 ##
@@ -18,6 +19,7 @@ func _initialize() -> void:
 	var theme := _theme()
 	print("theme -> ", ResourceSaver.save(theme, D + "theme.tres"))
 	_enregistrer(_garde_robe(load(D + "theme.tres")), "garde_robe.tscn")
+	_enregistrer(_menu(load(D + "theme.tres")), "menu.tscn")
 	quit()
 
 
@@ -68,6 +70,12 @@ func _theme() -> Theme:
 	t.set_type_variation("Titre", "Label")
 	t.set_font_size("font_size", "Titre", 34)
 	t.set_color("font_color", "Titre", OR)
+	t.add_type("GrandTitre")
+	t.set_type_variation("GrandTitre", "Label")
+	t.set_font_size("font_size", "GrandTitre", 72)
+	t.set_color("font_color", "GrandTitre", OR)
+	t.set_color("font_outline_color", "GrandTitre", Color(0.15, 0.08, 0.03))
+	t.set_constant("outline_size", "GrandTitre", 10)
 	t.add_type("Discret")
 	t.set_type_variation("Discret", "Label")
 	t.set_font_size("font_size", "Discret", 17)
@@ -124,4 +132,74 @@ func _garde_robe(theme: Theme) -> Control:
 	f.name = "Fermer"
 	f.text = "Fermer"
 	v.add_child(f)
+	return r
+
+
+func _bouton(parent: Node, nom: String, texte: String) -> Button:
+	var b := Button.new()
+	b.name = nom
+	b.text = texte
+	parent.add_child(b)
+	return b
+
+
+## Menu de depart : le titre et les choix a gauche, le jeu qui continue derriere ; la liste des
+## commandes, cachee, s'ouvre au milieu.
+func _menu(theme: Theme) -> Control:
+	var r := Control.new()
+	r.name = "Menu"
+	r.theme = theme
+	r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	r.set_script(load("res://jeu/menu_depart.gd"))
+	var voile := TextureRect.new()  # assombrit le cote gauche, derriere le menu
+	voile.name = "Voile"
+	var g := Gradient.new()
+	g.colors = PackedColorArray([Color(0.05, 0.03, 0.01, 0.75), Color(0.05, 0.03, 0.01, 0.0)])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill_to = Vector2(1, 0)
+	gt.width = 256
+	gt.height = 4
+	voile.texture = gt
+	voile.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	voile.stretch_mode = TextureRect.STRETCH_SCALE
+	voile.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.add_child(voile)
+	voile.anchor_right = 0.6
+	voile.anchor_bottom = 1.0
+	var v := VBoxContainer.new()
+	v.name = "Choix"
+	r.add_child(v)
+	v.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	v.grow_vertical = Control.GROW_DIRECTION_BOTH
+	v.offset_left = 70.0
+	v.offset_right = 70.0
+	v.add_theme_constant_override("separation", 14)
+	_label(v, "Titre", "Woinux", "GrandTitre")
+	_label(v, "SousTitre", "Promenade dans la clairière", "Discret")
+	var espace := Control.new()
+	espace.name = "Espace"
+	espace.custom_minimum_size.y = 20
+	v.add_child(espace)
+	for b in [["Jouer", "Jouer"], ["Spectacle", "Spectacle"], ["Commandes", "Commandes"], ["Quitter", "Quitter"]]:
+		_bouton(v, b[0], b[1]).custom_minimum_size.x = 260
+	var p := PanelContainer.new()
+	p.name = "Commandes"
+	p.visible = false
+	r.add_child(p)
+	p.set_anchors_preset(Control.PRESET_CENTER)
+	p.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	p.grow_vertical = Control.GROW_DIRECTION_BOTH
+	var c := VBoxContainer.new()
+	c.name = "Contenu"
+	p.add_child(c)
+	_label(c, "Titre", "Commandes", "Titre")
+	var grille := GridContainer.new()
+	grille.name = "Liste"
+	grille.columns = 4
+	grille.add_theme_constant_override("h_separation", 18)
+	grille.add_theme_constant_override("v_separation", 4)
+	c.add_child(grille)
+	_label(c, "Note", "Toutes les touches se changent dans Projet > Paramètres du projet > Contrôles.", "Discret")
+	_bouton(c, "Retour", "Retour")
 	return r

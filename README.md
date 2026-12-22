@@ -76,6 +76,7 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | Espace | sauter (en courant, Woinux franchit le tronc couché) |
 | F | fouiller la terre avec le groin |
 | G | garde-robe : choisir une tenue gagnée et un chapeau (Échap pour fermer) |
+| Échap | menu : Jouer, Spectacle, Commandes, Quitter |
 | M | changer le temps : pluie, brume, neige, beau temps |
 | R | Spectacle en rythme (← ↓ ↑ → en mesure ; R de nouveau pour arrêter) |
 | E | agir, près d'un objet : renifler une amanite, s'asseoir sur la souche, lire le panneau, faire des ronds dans la mare |
@@ -88,7 +89,7 @@ Au lancement, Woinux enchaîne en boucle tous ses mouvements : `Repos`, `Saluer`
 | 0 | ramener Woinux au centre et relancer l'enchaînement |
 | P | pause |
 
-Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `tourner_gauche`, `tourner_droite`, `camera_*` (dont `camera_souris`, `camera_approcher` et `camera_eloigner` pour la souris), `sauter`, `interagir`, `fouiller`, `danser`, `rythme_*`, `meteo`, `garde_robe`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief : il ralentit en montée, accélère en descente et se penche avec la pente (réglages du groupe *Relief* du nœud `Scene`). Il bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux, ne passe pas sous les collines et se glisse devant un arbre qui le cacherait (les arbres sont sur la couche de collision 3 ; le réglage *camera_obstacles* du nœud `Scene` choisit les couches à éviter).
+Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme ailleurs) ; les chiffres marchent sans Maj, et aussi sur le pavé numérique. Toutes ces touches se changent dans *Projet > Paramètres du projet > Contrôles* (actions `avancer`, `reculer`, `courir`, `tourner_gauche`, `tourner_droite`, `camera_*` (dont `camera_souris`, `camera_approcher` et `camera_eloigner` pour la souris), `sauter`, `interagir`, `fouiller`, `danser`, `rythme_*`, `meteo`, `garde_robe`, `menu`, `mouvement_1` à `mouvement_4`, `enchainement`, `pause`) ; l'aide affichée à l'écran suit. Woinux suit le relief : il ralentit en montée, accélère en descente et se penche avec la pente (réglages du groupe *Relief* du nœud `Scene`). Il bute sur les arbres, les rochers, la mare, le tronc et le panneau. La caméra vise toujours Woinux, ne passe pas sous les collines et se glisse devant un arbre qui le cacherait (les arbres sont sur la couche de collision 3 ; le réglage *camera_obstacles* du nœud `Scene` choisit les couches à éviter).
 
 **Dans la partie :**
 
@@ -108,6 +109,7 @@ Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme aill
 - **Regard vivant** : Woinux tourne la tête vers ce qui est près de lui (glands, animaux, lucioles, endroits où agir), ou vers la caméra quand il ne fait rien, et cligne des yeux de lui-même. C'est le nœud `Regard` (un `SkeletonModifier3D`, sous le squelette de Woinux) : portée, angles maximaux, souplesse et fréquence des clignements se règlent dans l'inspecteur ; un nœud attire son regard s'il est dans le groupe `regardable`.
 - **Mélange des animations** : un `AnimationTree` (nœud `Melange`, arbre `jeu/melange.tres` créé par `outils/creer_melange.gd`) fond le repos dans la marche selon la vitesse, accélère la cadence des pas jusqu'à la course, fait saluer Woinux de l'aileron en marchant (touche 2, ou quand Tux le salue) et passe en fondu aux autres animations.
 - **Garde-robe** : la touche G ouvre un menu, sur le côté pour laisser voir Woinux, où il met l'une des tenues déjà gagnées (les autres sont grisées) ou aucune, et un chapeau ou aucun. La mise en page est `interface/garde_robe.tscn`, le style commun des menus `interface/theme.tres` (créés par `outils/creer_interface.gd`) ; les listes viennent du nœud `Joueur/GardeRobe`.
+- **Menu de départ** : au lancement, un menu propose de jouer, de regarder le Spectacle, de voir les commandes (lues dans les Contrôles, donc à jour si on les change) ou de quitter, pendant que Woinux enchaîne ses mouvements derrière ; Échap le rouvre en cours de jeu. Mise en page : `interface/menu.tscn` ; le nœud `Interface/Menu` règle s'il s'ouvre au lancement et la liste des commandes montrées.
 
 **Tout se modifie dans l'éditeur Godot :**
 

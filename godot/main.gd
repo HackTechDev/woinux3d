@@ -582,6 +582,20 @@ func jouer_spectacle() -> void:
 
 
 ## Fin d'un spectacle lance par jouer_spectacle : Woinux revient au repos, libre.
+## Le Spectacle (avec sa musique) est-il en train de se jouer ?
+func spectacle_en_cours() -> bool:
+	return anim.current_animation == animation_musicale and son.playing
+
+
+## Woinux est a vous : il s'arrete ou il est et attend vos commandes.
+func jouer_librement() -> void:
+	_reprendre()
+	son.stop()
+	mode = Mode.LIBRE
+	sens = 1.0
+	_jouer(animation_arret)
+
+
 func arreter_spectacle() -> void:
 	son.stop()
 	mode = Mode.LIBRE
