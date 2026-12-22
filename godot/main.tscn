@@ -71,6 +71,8 @@
 [ext_resource type="Script" path="res://jeu/sous_titres.gd" id="70_sous_titres"]
 [ext_resource type="PackedScene" path="res://interface/tactile.tscn" id="71_tactile"]
 [ext_resource type="Script" path="res://jeu/deux_joueurs.gd" id="72_deux_joueurs"]
+[ext_resource type="PackedScene" path="res://interface/mode_photo.tscn" id="73_mode_photo"]
+[ext_resource type="Shader" path="res://shaders/filtre_photo.gdshader" id="74_filtre"]
 [ext_resource type="Shader" path="res://shaders/arc_en_ciel.gdshader" id="62_arc"]
 [ext_resource type="Shader" path="res://shaders/etoile_filante.gdshader" id="63_etoile"]
 [ext_resource type="PackedScene" path="res://jeu/animaux/libellule.tscn" id="59_libellule"]
@@ -240,6 +242,11 @@ shader_parameter/intensite = 0.0
 shader_parameter/couleur = Color(0.85, 0.92, 1, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_etoile"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_filtre"]
+shader = ExtResource("74_filtre")
+shader_parameter/filtre = 0
+shader_parameter/vignette = 0.0
 
 [node name="Scene" type="Node3D"]
 script = ExtResource("1_main")
@@ -552,6 +559,19 @@ liste = Array[ExtResource("55_succes_def")]([ExtResource("s_cueilleur"), ExtReso
 [node name="Photo" type="Node" parent="."]
 script = ExtResource("30_photo")
 
+[node name="FiltrePhoto" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Ecran" type="ColorRect" parent="FiltrePhoto"]
+visible = false
+material = SubResource("ShaderMaterial_filtre")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="Titre" type="Label" parent="Interface"]
@@ -750,6 +770,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("69_carte")
+
+[node name="ModePhoto" parent="Interface" instance=ExtResource("73_mode_photo")]
 
 [node name="GardeRobe" parent="Interface" instance=ExtResource("27_garde_robe")]
 

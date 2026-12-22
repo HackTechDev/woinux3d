@@ -9,7 +9,7 @@ extends Control
 ## Noeuds de l'interface caches tant que le menu est ouvert.
 @export var cacher: Array[NodePath] = [^"../Titre", ^"../Panier", ^"../Heure", ^"../Lucioles", ^"../Chrono", ^"../Invite", ^"../Aide", ^"../Annonce", ^"../Vitesse", ^"../CacheCache", ^"../Boussole", ^"../SousTitres"]
 ## Les autres menus, qui gardent la touche Echap pour eux quand ils sont ouverts.
-@export var autres_menus: Array[NodePath] = [^"../GardeRobe", ^"../Carnet", ^"../Troc", ^"../Carte"]
+@export var autres_menus: Array[NodePath] = [^"../GardeRobe", ^"../Carnet", ^"../Troc", ^"../Carte", ^"../ModePhoto"]
 ## Noeud des succes (jeu/succes.gd), montres par le bouton Succes.
 @export var succes: NodePath = ^"../../Succes"
 ## Noeud du mode deux joueurs (bouton Deux joueurs / Un joueur).
@@ -28,7 +28,8 @@ extends Control
 	["glisser", "glisser sur le ventre"], ["planter", "planter un gland"],
 	["danser", "Spectacle en rythme"], ["meteo", "changer le temps"], ["garde_robe", "garde-robe"],
 	["carnet", "carnet de nature"], ["carte", "carte de la forêt"],
-	["mouvement_2", "saluer"], ["photo", "photo (sans l'interface)"], ["camera_gauche", "caméra à gauche"], ["camera_droite", "caméra à droite"],
+	["mouvement_2", "saluer"], ["photo", "photo (sans l'interface)"], ["mode_photo", "mode photo"], ["deux_joueurs", "deux joueurs"],
+	["camera_gauche", "caméra à gauche"], ["camera_droite", "caméra à droite"],
 	["camera_monter", "caméra plus haut"], ["camera_baisser", "caméra plus bas"],
 	["camera_souris", "tourner la caméra (maintenir)"], ["camera_approcher", "zoom"],
 	["pause", "pause"], ["menu", "ce menu"],
