@@ -122,7 +122,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 
 ## Mini-jeux
 
-- [ ] **70. Chasse aux trésors** : une carte déchirée en morceaux à réunir, une énigme par morceau.
+- [x] **70. Chasse aux trésors** : une carte déchirée en morceaux à réunir, une énigme par morceau.
 - [ ] **71. Course de luge** : en hiver, une pente enneigée avec chrono et fantôme.
 - [ ] **72. Concours de danse à deux** : le Spectacle en rythme en écran partagé, Woinux contre Tux.
 - [ ] **73. Tir aux pommes de pin** : renverser des cibles en bois au village.

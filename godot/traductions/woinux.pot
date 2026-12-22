@@ -360,6 +360,10 @@ msgstr ""
 msgid "se rouler dans la boue"
 msgstr ""
 
+#: jeu/objets/bouteille.tscn:78
+msgid "lire le vieux parchemin"
+msgstr ""
+
 #: jeu/objets/coffre.tscn:75 lieux/grotte.tscn:281
 msgid "ouvrir le coffre"
 msgstr ""
@@ -400,35 +404,51 @@ msgstr ""
 msgid "le casque nain NetHack"
 msgstr ""
 
-#: main.tscn:373
+#: main.tscn:383
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:691
+#: main.tscn:701
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:860
+#: main.tscn:719
+msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
+msgstr ""
+
+#: main.tscn:724
+msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
+msgstr ""
+
+#: main.tscn:729
+msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
+msgstr ""
+
+#: main.tscn:734
+msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
+msgstr ""
+
+#: main.tscn:899
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:877
+#: main.tscn:916
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:884
+#: main.tscn:923
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:900 main.gd:65
+#: main.tscn:939 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:916
+#: main.tscn:955
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:930
+#: main.tscn:969
 msgid "Forces"
 msgstr ""
 
@@ -556,11 +576,11 @@ msgstr ""
 msgid "Carnet de nature : %s (%d/%d)"
 msgstr ""
 
-#: jeu/carte.gd:181
+#: jeu/carte.gd:190
 msgid "Carte de la forêt"
 msgstr ""
 
-#: jeu/carte.gd:183
+#: jeu/carte.gd:192
 msgid "Tab ou Échap : fermer"
 msgstr ""
 
@@ -576,16 +596,52 @@ msgstr ""
 msgid "La nuit tombe : %d lucioles sur %d"
 msgstr ""
 
+#: jeu/chasse_tresor.gd:15
+msgid "Trésor"
+msgstr ""
+
+#: jeu/chasse_tresor.gd:49
+msgid "Un bout de carte déchirée ! Au dos, une énigme mène au morceau suivant."
+msgstr ""
+
+#: jeu/chasse_tresor.gd:53
+msgid "La carte est complète : une croix marque le trésor (Tab)."
+msgstr ""
+
+#: jeu/chasse_tresor.gd:55
+msgid "La bouteille est vide : le trésor est déjà trouvé."
+msgstr ""
+
+#: jeu/chasse_tresor.gd:71
+msgid "Un morceau de carte ! (%d/%d) Une nouvelle énigme est écrite au dos."
+msgstr ""
+
+#: jeu/chasse_tresor.gd:73
+msgid "Le dernier morceau ! La carte est complète : une croix marque le trésor (Tab)."
+msgstr ""
+
+#: jeu/chasse_tresor.gd:85 jeu/coffre.gd:41 jeu/offre.gd:21 jeu/offre.gd:23
+msgid "%d %s"
+msgstr ""
+
+#: jeu/chasse_tresor.gd:86
+msgid "Le trésor ! Un vieux coffre plein : %s."
+msgstr ""
+
+#: jeu/chasse_tresor.gd:111
+msgid "Énigme %d/%d :"
+msgstr ""
+
+#: jeu/chasse_tresor.gd:113
+msgid "Carte au trésor complète : la croix est sur la carte (Tab)."
+msgstr ""
+
 #: jeu/coffre.gd:5
 msgid "coffre de la grotte"
 msgstr ""
 
 #: jeu/coffre.gd:34
 msgid "Le coffre est vide."
-msgstr ""
-
-#: jeu/coffre.gd:41 jeu/offre.gd:21 jeu/offre.gd:23 jeu/offre.gd:25
-msgid "%d %s"
 msgstr ""
 
 #: jeu/coffre.gd:42
@@ -1622,6 +1678,14 @@ msgstr ""
 
 #: jeu/succes/cache_cache.tres:8
 msgid "Trouver tous les écureuils au cache-cache."
+msgstr ""
+
+#: jeu/succes/chasseur_tresor.tres:7
+msgid "Chasseur de trésor"
+msgstr ""
+
+#: jeu/succes/chasseur_tresor.tres:8
+msgid "Réunir les morceaux de la carte et déterrer le trésor."
 msgstr ""
 
 #: jeu/succes/commercant.tres:7

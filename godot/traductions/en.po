@@ -360,6 +360,10 @@ msgstr "sit on the bench"
 msgid "se rouler dans la boue"
 msgstr "roll in the mud"
 
+#: jeu/objets/bouteille.tscn:78
+msgid "lire le vieux parchemin"
+msgstr "read the old parchment"
+
 #: jeu/objets/coffre.tscn:75 lieux/grotte.tscn:281
 msgid "ouvrir le coffre"
 msgstr "open the chest"
@@ -400,35 +404,51 @@ msgstr "the NetHack tunic"
 msgid "le casque nain NetHack"
 msgstr "the NetHack dwarvish helmet"
 
-#: main.tscn:373
+#: main.tscn:383
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:691
+#: main.tscn:701
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:860
+#: main.tscn:719
+msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
+msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
+
+#: main.tscn:724
+msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
+msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
+
+#: main.tscn:729
+msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
+msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
+
+#: main.tscn:734
+msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
+msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
+
+#: main.tscn:899
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:877
+#: main.tscn:916
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:884
+#: main.tscn:923
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:900 main.gd:65
+#: main.tscn:939 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:916
+#: main.tscn:955
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:930
+#: main.tscn:969
 msgid "Forces"
 msgstr "Stamina"
 
@@ -556,11 +576,11 @@ msgstr "%d new species"
 msgid "Carnet de nature : %s (%d/%d)"
 msgstr "Nature notebook: %s (%d/%d)"
 
-#: jeu/carte.gd:181
+#: jeu/carte.gd:190
 msgid "Carte de la forêt"
 msgstr "Forest map"
 
-#: jeu/carte.gd:183
+#: jeu/carte.gd:192
 msgid "Tab ou Échap : fermer"
 msgstr "Tab or Esc: close"
 
@@ -576,6 +596,46 @@ msgstr "Well done: %d fireflies caught before nightfall!"
 msgid "La nuit tombe : %d lucioles sur %d"
 msgstr "Night falls: %d fireflies out of %d"
 
+#: jeu/chasse_tresor.gd:15
+msgid "Trésor"
+msgstr "Treasure"
+
+#: jeu/chasse_tresor.gd:49
+msgid "Un bout de carte déchirée ! Au dos, une énigme mène au morceau suivant."
+msgstr "A scrap of torn map! On the back, a riddle leads to the next piece."
+
+#: jeu/chasse_tresor.gd:53
+msgid "La carte est complète : une croix marque le trésor (Tab)."
+msgstr "The map is complete: a cross marks the treasure (Tab)."
+
+#: jeu/chasse_tresor.gd:55
+msgid "La bouteille est vide : le trésor est déjà trouvé."
+msgstr "The bottle is empty: the treasure has already been found."
+
+#: jeu/chasse_tresor.gd:71
+msgid "Un morceau de carte ! (%d/%d) Une nouvelle énigme est écrite au dos."
+msgstr "A piece of the map! (%d/%d) A new riddle is written on the back."
+
+#: jeu/chasse_tresor.gd:73
+msgid "Le dernier morceau ! La carte est complète : une croix marque le trésor (Tab)."
+msgstr "The last piece! The map is complete: a cross marks the treasure (Tab)."
+
+#: jeu/chasse_tresor.gd:85 jeu/coffre.gd:41 jeu/offre.gd:21 jeu/offre.gd:23
+msgid "%d %s"
+msgstr "%d %s"
+
+#: jeu/chasse_tresor.gd:86
+msgid "Le trésor ! Un vieux coffre plein : %s."
+msgstr "The treasure! An old chest full of: %s."
+
+#: jeu/chasse_tresor.gd:111
+msgid "Énigme %d/%d :"
+msgstr "Riddle %d/%d:"
+
+#: jeu/chasse_tresor.gd:113
+msgid "Carte au trésor complète : la croix est sur la carte (Tab)."
+msgstr "Treasure map complete: the cross is on the map (Tab)."
+
 #: jeu/coffre.gd:5
 msgid "coffre de la grotte"
 msgstr "cave chest"
@@ -583,10 +643,6 @@ msgstr "cave chest"
 #: jeu/coffre.gd:34
 msgid "Le coffre est vide."
 msgstr "The chest is empty."
-
-#: jeu/coffre.gd:41 jeu/offre.gd:21 jeu/offre.gd:23 jeu/offre.gd:25
-msgid "%d %s"
-msgstr "%d %s"
 
 #: jeu/coffre.gd:42
 msgid "Un trésor ! %s"
@@ -1623,6 +1679,14 @@ msgstr "Eagle eye"
 #: jeu/succes/cache_cache.tres:8
 msgid "Trouver tous les écureuils au cache-cache."
 msgstr "Find all the squirrels at hide-and-seek."
+
+#: jeu/succes/chasseur_tresor.tres:7
+msgid "Chasseur de trésor"
+msgstr "Treasure hunter"
+
+#: jeu/succes/chasseur_tresor.tres:8
+msgid "Réunir les morceaux de la carte et déterrer le trésor."
+msgstr "Put the map pieces together and dig up the treasure."
 
 #: jeu/succes/commercant.tres:7
 msgid "Bon commerçant"

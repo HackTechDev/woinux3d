@@ -20,6 +20,8 @@ extends Control
 @export var couleur_brume := Color(0.42, 0.36, 0.28, 0.96)
 @export var couleur_eau := Color(0.3, 0.5, 0.75)
 @export var couleur_chemin := Color(0.55, 0.38, 0.22)
+## Croix des reperes (tresor...), noeuds du groupe « repere_carte ».
+@export var couleur_croix := Color(0.8, 0.1, 0.05)
 @export var couleur_arbre := Color(0.3, 0.45, 0.22)
 
 var _image: Image
@@ -171,6 +173,13 @@ func _draw() -> void:
 				draw_string(police, p + Vector2(9, 5), noms[String(c.name)], HORIZONTAL_ALIGNMENT_LEFT, -1, t - 2, Color(0.25, 0.14, 0.06))
 	if _texture:  # la brume sur ce qui n'a pas ete vu
 		draw_texture_rect(_texture, r, false, couleur_brume)
+	for n in get_tree().get_nodes_in_group("repere_carte"):  # croix (tresor...), par-dessus la brume
+		var d: Dictionary = n.repere_carte() if n.has_method("repere_carte") else {}
+		if d.has("position"):
+			var q := _ecran(Vector2(d.position.x, d.position.z), r)
+			draw_line(q + Vector2(-8, -8), q + Vector2(8, 8), couleur_croix, 4.0)
+			draw_line(q + Vector2(-8, 8), q + Vector2(8, -8), couleur_croix, 4.0)
+			draw_string(police, q + Vector2(11, 5), d.get("texte", ""), HORIZONTAL_ALIGNMENT_LEFT, -1, t - 2, couleur_croix)
 	var j := get_node_or_null(joueur) as Node3D
 	if j:
 		var p := _ecran(Vector2(j.global_position.x, j.global_position.z), r)

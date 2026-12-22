@@ -133,6 +133,10 @@
 [ext_resource type="PackedScene" path="res://jeu/objets/chataigne.tscn" id="91_chataigne"]
 [ext_resource type="Script" path="res://jeu/endurance.gd" id="92_endurance"]
 [ext_resource type="Script" path="res://jeu/sommeil.gd" id="93_sommeil"]
+[ext_resource type="Script" path="res://jeu/chasse_tresor.gd" id="94_chasse_tresor"]
+[ext_resource type="Script" path="res://jeu/morceau_carte.gd" id="95_morceau"]
+[ext_resource type="PackedScene" path="res://jeu/objets/bouteille.tscn" id="96_bouteille"]
+[ext_resource type="Resource" path="res://jeu/succes/chasseur_tresor.tres" id="s_chasseur_tresor"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -289,6 +293,12 @@ corner_radius_bottom_left = 4
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_porte_cabane"]
 height = 2.0
 radius = 1.2
+
+[sub_resource type="LabelSettings" id="LabelSettings_enigme"]
+font_size = 17
+font_color = Color(0.25, 0.15, 0.06, 1)
+outline_size = 5
+outline_color = Color(1, 0.95, 0.85, 0.85)
 
 [node name="Scene" type="Node3D" unique_id=1202316339]
 script = ExtResource("1_main")
@@ -616,7 +626,7 @@ especes = Array[ExtResource("47_espece")]([ExtResource("e_papillon"), ExtResourc
 
 [node name="Succes" type="Node" parent="." unique_id=1938585348]
 script = ExtResource("54_succes")
-liste = Array[ExtResource("55_succes_def")]([ExtResource("s_cueilleur"), ExtResource("s_trufficulteur"), ExtResource("s_pluie"), ExtResource("s_belle_etoile"), ExtResource("s_boueux"), ExtResource("s_patauge"), ExtResource("s_manchot"), ExtResource("s_ami_tux"), ExtResource("s_naturaliste"), ExtResource("s_commercant"), ExtResource("s_elegant"), ExtResource("s_lucioles"), ExtResource("s_cache_cache")])
+liste = Array[ExtResource("55_succes_def")]([ExtResource("s_cueilleur"), ExtResource("s_trufficulteur"), ExtResource("s_pluie"), ExtResource("s_belle_etoile"), ExtResource("s_boueux"), ExtResource("s_patauge"), ExtResource("s_manchot"), ExtResource("s_ami_tux"), ExtResource("s_naturaliste"), ExtResource("s_commercant"), ExtResource("s_elegant"), ExtResource("s_lucioles"), ExtResource("s_cache_cache"), ExtResource("s_chasseur_tresor")])
 
 [node name="Photo" type="Node" parent="." unique_id=1229553637]
 script = ExtResource("30_photo")
@@ -696,6 +706,35 @@ shape = SubResource("CylinderShape3D_porte_cabane")
 
 [node name="Reveil" type="Marker3D" parent="Sommeil"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.6)
+
+[node name="ChasseTresor" type="Node3D" parent="."]
+script = ExtResource("94_chasse_tresor")
+
+[node name="Depart" parent="ChasseTresor" instance=ExtResource("96_bouteille")]
+transform = Transform3D(0.8, 0, 0.6, 0, 1, 0, -0.6, 0, 0.8, 2.8, 0, -5.4)
+
+[node name="Morceau1" type="Marker3D" parent="ChasseTresor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -2.4)
+script = ExtResource("95_morceau")
+enigme = "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
+
+[node name="Morceau2" type="Marker3D" parent="ChasseTresor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 4)
+script = ExtResource("95_morceau")
+enigme = "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
+
+[node name="Morceau3" type="Marker3D" parent="ChasseTresor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, 38.6)
+script = ExtResource("95_morceau")
+enigme = "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
+
+[node name="Morceau4" type="Marker3D" parent="ChasseTresor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -47)
+script = ExtResource("95_morceau")
+enigme = "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
+
+[node name="Tresor" type="Marker3D" parent="ChasseTresor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.9, 0, 16.7)
 
 [node name="FiltrePhoto" type="CanvasLayer" parent="." unique_id=495743468]
 layer = 0
@@ -952,6 +991,14 @@ grow_horizontal = 2
 grow_vertical = 0
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 1
+
+[node name="Enigme" type="Label" parent="Interface"]
+offset_left = 16.0
+offset_top = 200.0
+offset_right = 330.0
+offset_bottom = 340.0
+label_settings = SubResource("LabelSettings_enigme")
+autowrap_mode = 3
 
 [node name="Tactile" parent="Interface" unique_id=447027056 instance=ExtResource("71_tactile")]
 

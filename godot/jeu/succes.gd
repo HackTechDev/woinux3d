@@ -96,4 +96,7 @@ func atteint(i: String) -> bool:
 			return c != null and p.lucioles >= c.objectif
 		"cache_cache":
 			return p.records.get("cache_cache", 0.0) > 0.0
+		"chasseur_tresor":
+			var c := sc.get_node_or_null("ChasseTresor")
+			return c != null and p.tresor > c.morceaux.size()
 	return false
