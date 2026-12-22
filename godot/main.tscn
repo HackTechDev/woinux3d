@@ -131,6 +131,7 @@
 [ext_resource type="PackedScene" path="res://jeu/objets/grande_souche.tscn" id="89_grande_souche"]
 [ext_resource type="PackedScene" path="res://jeu/objets/truffe.tscn" id="90_truffe"]
 [ext_resource type="PackedScene" path="res://jeu/objets/chataigne.tscn" id="91_chataigne"]
+[ext_resource type="Script" path="res://jeu/endurance.gd" id="92_endurance"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -269,6 +270,20 @@ outline_color = Color(1, 1, 1, 0.8)
 font_size = 30
 outline_size = 8
 outline_color = Color(0.1, 0.08, 0.05, 0.85)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_forces_fond"]
+bg_color = Color(0.2, 0.13, 0.08, 0.6)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_forces"]
+bg_color = Color(0.95, 0.68, 0.25, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="Scene" type="Node3D" unique_id=1202316339]
 script = ExtResource("1_main")
@@ -533,6 +548,9 @@ omni_attenuation = 0.6
 
 [node name="Escalade" type="Node" parent="Joueur"]
 script = ExtResource("87_escalade")
+
+[node name="Endurance" type="Node" parent="Joueur"]
+script = ExtResource("92_endurance")
 
 [node name="GardeRobe" type="Node" parent="Joueur" unique_id=154029800]
 script = ExtResource("9_garde_robe")
@@ -856,6 +874,36 @@ value = 0.8999999999999999
 [node name="Valeur" type="Label" parent="Interface/Vitesse" unique_id=446426077]
 layout_mode = 2
 text = "Hérisson"
+label_settings = SubResource("LabelSettings_texte")
+horizontal_alignment = 1
+
+[node name="Endurance" type="ProgressBar" parent="Interface"]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = 126.0
+offset_right = -16.0
+offset_bottom = 140.0
+grow_horizontal = 0
+grow_vertical = 2
+tooltip_text = "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
+mouse_filter = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_forces_fond")
+theme_override_styles/fill = SubResource("StyleBoxFlat_forces")
+value = 100.0
+show_percentage = false
+
+[node name="Titre" type="Label" parent="Interface/Endurance"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 14.0
+offset_bottom = 42.0
+grow_horizontal = 2
+text = "Forces"
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 1
 

@@ -1,7 +1,8 @@
 extends Node
 ## Bonus du repas (recettes du feu de camp, jeu/recette.gd) : chacun dure un temps, et l'etiquette
 ## « affichage » montre ceux qui restent. « course » fait courir plus vite, « saut » sauter plus
-## haut, « nuit » eclaire autour de Woinux (lumiere « vue_nuit ») pour voir dans le noir.
+## haut, « nuit » eclaire autour de Woinux (lumiere « vue_nuit ») pour voir dans le noir,
+## « endurance » le laisse courir sans se fatiguer (jeu/endurance.gd).
 
 @export var main: NodePath = ^".."
 @export var affichage: NodePath = ^"../Interface/Bonus"
@@ -12,7 +13,7 @@ extends Node
 ## Lumiere de la vue de nuit, a pleine force.
 @export var energie_nuit := 1.4
 ## Nom affiche de chaque bonus.
-@export var noms: Dictionary[String, String] = {"course": "course rapide", "saut": "grands sauts", "nuit": "vue de nuit", "endurance": "infatigable"}
+@export var noms: Dictionary[String, String] = {"course": "course rapide", "saut": "grands sauts", "nuit": "vue de nuit", "endurance": "sans fatigue"}
 
 ## Bonus actifs : nom -> secondes restantes.
 var actifs := {}
@@ -38,6 +39,9 @@ func manger(r: Recette) -> void:
 	for b in r.bonus:
 		actifs[b] = maxf(actifs.get(b, 0.0), r.duree)
 	var p := get_tree().root.get_node("Partie")
+	var e := get_tree().get_first_node_in_group("endurance")
+	if e:
+		e.recuperer(r.energie)
 	p.annoncer(tr("Miam : %s !") % tr(r.nom))
 	_appliquer(0.0)
 

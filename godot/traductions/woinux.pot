@@ -400,47 +400,59 @@ msgstr ""
 msgid "le casque nain NetHack"
 msgstr ""
 
-#: main.tscn:353
+#: main.tscn:368
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:818
+#: main.tscn:836
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:835
+#: main.tscn:853
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:842
+#: main.tscn:860
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:858 main.gd:65
+#: main.tscn:876 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: interaction.gd:10 personnage/animations/renifler.tres:4
+#: main.tscn:892
+msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
+msgstr ""
+
+#: main.tscn:906
+msgid "Forces"
+msgstr ""
+
+#: interaction.gd:10 jeu/endurance.gd:23 personnage/animations/renifler.tres:4
 msgid "Renifler"
 msgstr ""
 
-#: jeu/bonus.gd:15
+#: jeu/bonus.gd:16
 msgid "course rapide"
 msgstr ""
 
-#: jeu/bonus.gd:15
+#: jeu/bonus.gd:16
 msgid "grands sauts"
 msgstr ""
 
-#: jeu/bonus.gd:15
+#: jeu/bonus.gd:16
 msgid "vue de nuit"
 msgstr ""
 
-#: jeu/bonus.gd:41
+#: jeu/bonus.gd:16
+msgid "sans fatigue"
+msgstr ""
+
+#: jeu/bonus.gd:45
 msgid "Miam : %s !"
 msgstr ""
 
-#: jeu/bonus.gd:75
+#: jeu/bonus.gd:79
 msgid "%s %d:%02d"
 msgstr ""
 
@@ -648,6 +660,18 @@ msgstr ""
 msgid "Un seul joueur."
 msgstr ""
 
+#: jeu/endurance.gd:72
+msgid "Woinux est à bout de souffle : il marche le temps de reprendre des forces."
+msgstr ""
+
+#: jeu/endurance.gd:96
+msgid "Woinux mange : %s (forces %d %%)"
+msgstr ""
+
+#: jeu/endurance.gd:98
+msgid "Le panier est vide : rien à manger."
+msgstr ""
+
 #: jeu/fantome.gd:118 jeu/melange.gd:15 main.gd:31 main.gd:31
 msgid "Marcher"
 msgstr ""
@@ -730,6 +754,10 @@ msgstr ""
 
 #: jeu/menu_depart.gd:30
 msgid "construire (objets du troc)"
+msgstr ""
+
+#: jeu/menu_depart.gd:30
+msgid "manger (reprendre des forces)"
 msgstr ""
 
 #: jeu/menu_depart.gd:84
@@ -1200,6 +1228,10 @@ msgstr ""
 msgid "construire"
 msgstr ""
 
+#: main.gd:25 main.gd:25
+msgid "manger"
+msgstr ""
+
 #: main.gd:27
 msgid "caméra"
 msgstr ""
@@ -1224,59 +1256,59 @@ msgstr ""
 msgid "Lièvre"
 msgstr ""
 
-#: main.gd:202
+#: main.gd:204
 msgid "clic"
 msgstr ""
 
-#: main.gd:202
+#: main.gd:204
 msgid "clic droit"
 msgstr ""
 
-#: main.gd:202
+#: main.gd:204
 msgid "clic milieu"
 msgstr ""
 
-#: main.gd:203 main.gd:203
+#: main.gd:205 main.gd:205
 msgid "molette"
 msgstr ""
 
-#: main.gd:209
+#: main.gd:211
 msgid "Espace"
 msgstr ""
 
-#: main.gd:210
+#: main.gd:212
 msgid "Entrée"
 msgstr ""
 
-#: main.gd:210
+#: main.gd:212
 msgid "Échap"
 msgstr ""
 
-#: main.gd:210
+#: main.gd:212
 msgid "Maj"
 msgstr ""
 
-#: main.gd:210
+#: main.gd:212
 msgid "Ctrl"
 msgstr ""
 
-#: main.gd:230
+#: main.gd:232
 msgid "%s Tout   %s pause   "
 msgstr ""
 
-#: main.gd:245
+#: main.gd:247
 msgid "%s : %s"
 msgstr ""
 
-#: main.gd:545
+#: main.gd:547
 msgid "Woinux : %s   (%d/%d)"
 msgstr ""
 
-#: main.gd:547 main.gd:549
+#: main.gd:549 main.gd:551
 msgid "Woinux : %s"
 msgstr ""
 
-#: main.gd:549
+#: main.gd:551
 msgid "Reculer"
 msgstr ""
 
@@ -1537,7 +1569,7 @@ msgid "Soupe de la forêt"
 msgstr ""
 
 #: jeu/recettes/soupe_foret.tres:10
-msgid "Glands, châtaignes et truffe mijotés : course rapide et grands sauts pendant trois minutes."
+msgid "Glands, châtaignes et truffe mijotés : course rapide, grands sauts et sans fatigue pendant trois minutes."
 msgstr ""
 
 #: jeu/recettes/truffe_braise.tres:9

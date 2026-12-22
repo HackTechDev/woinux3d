@@ -4,10 +4,11 @@
 
 [resource]
 script = ExtResource("1_recette")
-bonus = PackedStringArray("course", "saut")
+bonus = PackedStringArray("course", "saut", "endurance")
 duree = 180.0
 nom = "Soupe de la forêt"
-description = "Glands, châtaignes et truffe mijotés : course rapide et grands sauts pendant trois minutes."
+description = "Glands, châtaignes et truffe mijotés : course rapide, grands sauts et sans fatigue pendant trois minutes."
 glands = 2
 chataignes = 2
 truffes = 1
+energie = 1.0

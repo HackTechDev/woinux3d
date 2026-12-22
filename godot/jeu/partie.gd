@@ -41,6 +41,8 @@ var carnet: PackedStringArray = []
 var poissons := {}
 ## Objets poses dans la clairiere (jeu/construction.gd) : [nom, x, y, z, angle].
 var constructions: Array = []
+## Forces de Woinux, de 0 (a bout de souffle) a 1 (jeu/endurance.gd).
+var endurance := 1.0
 ## Records, gardes d'une partie a l'autre dans user://records.cfg : temps de la course aux fanions
 ## (en secondes, le plus petit gagne), points du Spectacle en rythme (le plus grand gagne). 0 : aucun.
 var records := {"course": 0.0, "rythme": 0.0, "cache_cache": 0.0}
@@ -68,6 +70,7 @@ func reinitialiser() -> void:
 	carnet = PackedStringArray()
 	poissons = {}
 	constructions = []
+	endurance = 1.0
 	objets = PackedStringArray()
 	succes = PackedStringArray()
 	plantations = []

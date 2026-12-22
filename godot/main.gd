@@ -22,7 +22,7 @@ const ACTIONS_MOUVEMENTS := ["mouvement_1", "mouvement_2", "mouvement_3", "mouve
 ## Libelles de l'aide, par action ; la touche est lue dans les Controles.
 const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "courir"], ["vitesse_moins", ""], ["vitesse_plus", "allure"],  # traduire
 	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["glisser", "glisser"], ["interagir", "agir"], ["fouiller", "fouiller"], ["planter", "planter"], ["carte", "carte"], ["mode_photo", "mode photo"], ["danser", "danser"],  # traduire
-	["garde_robe", "garde-robe"], ["photo", "photo"], ["carnet", "carnet"], ["construire", "construire"]]  # traduire
+	["garde_robe", "garde-robe"], ["photo", "photo"], ["carnet", "carnet"], ["construire", "construire"], ["manger", "manger"]]  # traduire
 const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_monter", ""], ["camera_baisser", ""],
 	["camera_souris", ""], ["camera_approcher", "caméra"]]  # traduire
 
@@ -175,6 +175,8 @@ var inactif := 0.0  # secondes sans commande, en mode libre
 var _prochain_geste := 0.0
 ## Un autre noeud (Spectacle en rythme, menu...) prend les touches : Woinux et la camera n'y obeissent plus.
 var commandes_bloquees := false
+## Woinux peut courir (faux quand il est a bout de souffle, noeud Joueur/Endurance).
+var course_permise := true
 
 
 func _ready() -> void:
@@ -239,7 +241,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var marche := 0.0 if commandes_bloquees else Input.get_axis("reculer", "avancer")
 	var tourne := 0.0 if commandes_bloquees else Input.get_axis("tourner_droite", "tourner_gauche")
-	var course := Input.is_action_pressed("courir") and marche > 0.0
+	var course := Input.is_action_pressed("courir") and marche > 0.0 and course_permise
 	_attendre(delta, marche != 0.0 or tourne != 0.0)
 	var proche := _proche() if zone == null and geste == "" and saut == Saut.AUCUN else null
 	invite.text = "%s : %s" % [_touche("interagir"), tr(proche.invite)] if proche else ""

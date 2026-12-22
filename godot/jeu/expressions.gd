@@ -100,7 +100,8 @@ func _process_modification_with_delta(delta: float) -> void:
 	if nom == "":
 		var h: float = get_tree().root.get_node("Partie").heure
 		var nuit := h >= fatigue_debut or (h >= 0.0 and h < fatigue_fin)
-		if (nuit or _course > course_fatigue) and not (m and m.has_method("endormi") and m.endormi()):
+		var e := get_tree().get_first_node_in_group("endurance")
+		if (nuit or _course > course_fatigue or (e and e.fatigue())) and not (m and m.has_method("endormi") and m.endormi()):
 			nom = "fatigue"
 	var cible: Vector3 = expressions.get(nom, Vector3.ZERO)
 	var k := clampf(souplesse * delta, 0.0, 1.0)

@@ -400,47 +400,59 @@ msgstr "the NetHack tunic"
 msgid "le casque nain NetHack"
 msgstr "the NetHack dwarvish helmet"
 
-#: main.tscn:353
+#: main.tscn:368
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:818
+#: main.tscn:836
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:835
+#: main.tscn:853
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:842
+#: main.tscn:860
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:858 main.gd:65
+#: main.tscn:876 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: interaction.gd:10 personnage/animations/renifler.tres:4
+#: main.tscn:892
+msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
+msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
+
+#: main.tscn:906
+msgid "Forces"
+msgstr "Stamina"
+
+#: interaction.gd:10 jeu/endurance.gd:23 personnage/animations/renifler.tres:4
 msgid "Renifler"
 msgstr "Sniff"
 
-#: jeu/bonus.gd:15
+#: jeu/bonus.gd:16
 msgid "course rapide"
 msgstr "fast running"
 
-#: jeu/bonus.gd:15
+#: jeu/bonus.gd:16
 msgid "grands sauts"
 msgstr "big jumps"
 
-#: jeu/bonus.gd:15
+#: jeu/bonus.gd:16
 msgid "vue de nuit"
 msgstr "night vision"
 
-#: jeu/bonus.gd:41
+#: jeu/bonus.gd:16
+msgid "sans fatigue"
+msgstr "tireless"
+
+#: jeu/bonus.gd:45
 msgid "Miam : %s !"
 msgstr "Yum: %s!"
 
-#: jeu/bonus.gd:75
+#: jeu/bonus.gd:79
 msgid "%s %d:%02d"
 msgstr "%s %d:%02d"
 
@@ -648,6 +660,18 @@ msgstr "Two players: Tux is controlled with I J K L and U (or the gamepad)."
 msgid "Un seul joueur."
 msgstr "Single player."
 
+#: jeu/endurance.gd:72
+msgid "Woinux est à bout de souffle : il marche le temps de reprendre des forces."
+msgstr "Woinux is out of breath: he walks until he gets his strength back."
+
+#: jeu/endurance.gd:96
+msgid "Woinux mange : %s (forces %d %%)"
+msgstr "Woinux eats: %s (stamina %d %%)"
+
+#: jeu/endurance.gd:98
+msgid "Le panier est vide : rien à manger."
+msgstr "The basket is empty: nothing to eat."
+
 #: jeu/fantome.gd:118 jeu/melange.gd:15 main.gd:31 main.gd:31
 msgid "Marcher"
 msgstr "Walk"
@@ -731,6 +755,10 @@ msgstr "Nature notebook (%d/%d)"
 #: jeu/menu_depart.gd:30
 msgid "construire (objets du troc)"
 msgstr "build (traded objects)"
+
+#: jeu/menu_depart.gd:30
+msgid "manger (reprendre des forces)"
+msgstr "eat (regain stamina)"
 
 #: jeu/menu_depart.gd:84
 msgid "Un joueur"
@@ -1200,6 +1228,10 @@ msgstr "notebook"
 msgid "construire"
 msgstr "build"
 
+#: main.gd:25 main.gd:25
+msgid "manger"
+msgstr "eat"
+
 #: main.gd:27
 msgid "caméra"
 msgstr "camera"
@@ -1224,59 +1256,59 @@ msgstr "Boar"
 msgid "Lièvre"
 msgstr "Hare"
 
-#: main.gd:202
+#: main.gd:204
 msgid "clic"
 msgstr "click"
 
-#: main.gd:202
+#: main.gd:204
 msgid "clic droit"
 msgstr "right click"
 
-#: main.gd:202
+#: main.gd:204
 msgid "clic milieu"
 msgstr "middle click"
 
-#: main.gd:203 main.gd:203
+#: main.gd:205 main.gd:205
 msgid "molette"
 msgstr "wheel"
 
-#: main.gd:209
+#: main.gd:211
 msgid "Espace"
 msgstr "Space"
 
-#: main.gd:210
+#: main.gd:212
 msgid "Entrée"
 msgstr "Enter"
 
-#: main.gd:210
+#: main.gd:212
 msgid "Échap"
 msgstr "Esc"
 
-#: main.gd:210
+#: main.gd:212
 msgid "Maj"
 msgstr "Shift"
 
-#: main.gd:210
+#: main.gd:212
 msgid "Ctrl"
 msgstr "Ctrl"
 
-#: main.gd:230
+#: main.gd:232
 msgid "%s Tout   %s pause   "
 msgstr "%s All   %s pause   "
 
-#: main.gd:245
+#: main.gd:247
 msgid "%s : %s"
 msgstr "%s: %s"
 
-#: main.gd:545
+#: main.gd:547
 msgid "Woinux : %s   (%d/%d)"
 msgstr "Woinux: %s   (%d/%d)"
 
-#: main.gd:547 main.gd:549
+#: main.gd:549 main.gd:551
 msgid "Woinux : %s"
 msgstr "Woinux: %s"
 
-#: main.gd:549
+#: main.gd:551
 msgid "Reculer"
 msgstr "Walk back"
 
@@ -1537,8 +1569,8 @@ msgid "Soupe de la forêt"
 msgstr "Forest soup"
 
 #: jeu/recettes/soupe_foret.tres:10
-msgid "Glands, châtaignes et truffe mijotés : course rapide et grands sauts pendant trois minutes."
-msgstr "Acorns, chestnuts and truffle, simmered: fast running and big jumps for three minutes."
+msgid "Glands, châtaignes et truffe mijotés : course rapide, grands sauts et sans fatigue pendant trois minutes."
+msgstr "Acorns, chestnuts and truffle, simmered: fast running, big jumps and no tiredness for three minutes."
 
 #: jeu/recettes/truffe_braise.tres:9
 msgid "Truffe sous la braise"

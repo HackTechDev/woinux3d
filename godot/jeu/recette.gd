@@ -8,3 +8,5 @@ extends Offre
 @export var bonus: PackedStringArray = []
 ## Duree des bonus, en secondes.
 @export var duree := 120.0
+## Forces rendues (endurance, fraction de la jauge).
+@export_range(0.0, 1.0) var energie := 0.3
