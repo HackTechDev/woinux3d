@@ -54,6 +54,8 @@
 [ext_resource type="Resource" path="res://jeu/troc/nichoir.tres" id="o_nichoir"]
 [ext_resource type="PackedScene" path="res://jeu/objets/nichoir.tscn" id="51_nichoir"]
 [ext_resource type="Script" path="res://jeu/lanterne.gd" id="52_lanterne"]
+[ext_resource type="Script" path="res://jeu/cache_cache.gd" id="53_cache_cache"]
+[ext_resource type="Script" path="res://interaction.gd" id="6_interaction_cc"]
 [ext_resource type="PackedScene" path="res://interface/carnet.tscn" id="46_menu_carnet"]
 [ext_resource type="Resource" path="res://jeu/carnet/papillon.tres" id="e_papillon"]
 [ext_resource type="Resource" path="res://jeu/carnet/oiseau.tres" id="e_oiseau"]
@@ -183,6 +185,10 @@ particles_anim_v_frames = 1
 size = Vector2(0.07, 0.07)
 material = SubResource("Materiau_flocon")
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cache_cache"]
+height = 2.0
+radius = 2.5
+
 [node name="Scene" type="Node3D"]
 script = ExtResource("1_main")
 
@@ -255,6 +261,21 @@ menu = NodePath("../Interface/Troc")
 
 [node name="Nichoir" parent="." instance=ExtResource("51_nichoir")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.51, 2.35, -13.07)
+
+[node name="CacheCache" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.95, 0, -2.6)
+script = ExtResource("53_cache_cache")
+
+[node name="Interaction" type="Area3D" parent="CacheCache"]
+collision_layer = 0
+monitorable = false
+script = ExtResource("6_interaction_cc")
+animation = "Saluer"
+invite = "jouer à cache-cache avec l'écureuil"
+
+[node name="Portee" type="CollisionShape3D" parent="CacheCache/Interaction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_cache_cache")
 
 [node name="Bauges" type="Node3D" parent="."]
 
@@ -456,6 +477,18 @@ offset_left = -460.0
 offset_top = 108.0
 offset_right = -16.0
 offset_bottom = 140.0
+grow_horizontal = 0
+label_settings = SubResource("LabelSettings_texte")
+horizontal_alignment = 2
+
+[node name="CacheCache" type="Label" parent="Interface"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -460.0
+offset_top = 140.0
+offset_right = -16.0
+offset_bottom = 172.0
 grow_horizontal = 0
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 2
