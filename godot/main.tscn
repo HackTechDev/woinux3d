@@ -26,6 +26,7 @@
 [ext_resource type="Script" path="res://jeu/melange.gd" id="24_melange"]
 [ext_resource type="AnimationNodeBlendTree" path="res://jeu/melange.tres" id="25_arbre"]
 [ext_resource type="AnimationLibrary" path="res://personnage/animations/bibliotheque.tres" id="26_bib"]
+[ext_resource type="PackedScene" path="res://interface/garde_robe.tscn" id="27_garde_robe"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -388,3 +389,5 @@ grow_vertical = 0
 label_settings = SubResource("LabelSettings_texte")
 text = "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra
 1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
+
+[node name="GardeRobe" parent="Interface" instance=ExtResource("27_garde_robe")]
