@@ -25,6 +25,8 @@ var heure := -1.0
 var lucioles := 0
 ## Objets obtenus au troc du village (Offre.objet).
 var objets: PackedStringArray = []
+## Succes releves (noms des fichiers de jeu/succes/).
+var succes: PackedStringArray = []
 ## Especes photographiees pour le carnet de nature (noms des fichiers de jeu/carnet/).
 var carnet: PackedStringArray = []
 ## Records, gardes d'une partie a l'autre dans user://records.cfg : temps de la course aux fanions
@@ -53,6 +55,7 @@ func reinitialiser() -> void:
 	lucioles = 0
 	carnet = PackedStringArray()
 	objets = PackedStringArray()
+	succes = PackedStringArray()
 	change.emit()
 
 

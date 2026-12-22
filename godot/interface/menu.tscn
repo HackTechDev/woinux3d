@@ -71,6 +71,11 @@ custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 text = "Commandes"
 
+[node name="Succes" type="Button" parent="Choix"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Succès"
+
 [node name="Reglages" type="Button" parent="Choix" unique_id=1282939570]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
@@ -111,6 +116,31 @@ theme_type_variation = &"Discret"
 text = "Toutes les touches se changent dans Projet > Paramètres du projet > Contrôles."
 
 [node name="Retour" type="Button" parent="Commandes/Contenu" unique_id=1559918263]
+layout_mode = 2
+text = "Retour"
+
+[node name="Succes" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Contenu" type="VBoxContainer" parent="Succes"]
+layout_mode = 2
+
+[node name="Titre" type="Label" parent="Succes/Contenu"]
+layout_mode = 2
+theme_type_variation = &"Titre"
+text = "Succès"
+
+[node name="Liste" type="VBoxContainer" parent="Succes/Contenu"]
+layout_mode = 2
+
+[node name="Retour" type="Button" parent="Succes/Contenu"]
 layout_mode = 2
 text = "Retour"
 

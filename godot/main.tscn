@@ -56,6 +56,21 @@
 [ext_resource type="Script" path="res://jeu/lanterne.gd" id="52_lanterne"]
 [ext_resource type="Script" path="res://jeu/cache_cache.gd" id="53_cache_cache"]
 [ext_resource type="Script" path="res://interaction.gd" id="6_interaction_cc"]
+[ext_resource type="Script" path="res://jeu/succes.gd" id="54_succes"]
+[ext_resource type="Script" path="res://jeu/succes_def.gd" id="55_succes_def"]
+[ext_resource type="Resource" path="res://jeu/succes/cueilleur.tres" id="s_cueilleur"]
+[ext_resource type="Resource" path="res://jeu/succes/trufficulteur.tres" id="s_trufficulteur"]
+[ext_resource type="Resource" path="res://jeu/succes/pluie.tres" id="s_pluie"]
+[ext_resource type="Resource" path="res://jeu/succes/belle_etoile.tres" id="s_belle_etoile"]
+[ext_resource type="Resource" path="res://jeu/succes/boueux.tres" id="s_boueux"]
+[ext_resource type="Resource" path="res://jeu/succes/patauge.tres" id="s_patauge"]
+[ext_resource type="Resource" path="res://jeu/succes/manchot.tres" id="s_manchot"]
+[ext_resource type="Resource" path="res://jeu/succes/ami_tux.tres" id="s_ami_tux"]
+[ext_resource type="Resource" path="res://jeu/succes/naturaliste.tres" id="s_naturaliste"]
+[ext_resource type="Resource" path="res://jeu/succes/commercant.tres" id="s_commercant"]
+[ext_resource type="Resource" path="res://jeu/succes/elegant.tres" id="s_elegant"]
+[ext_resource type="Resource" path="res://jeu/succes/lucioles.tres" id="s_lucioles"]
+[ext_resource type="Resource" path="res://jeu/succes/cache_cache.tres" id="s_cache_cache"]
 [ext_resource type="PackedScene" path="res://interface/carnet.tscn" id="46_menu_carnet"]
 [ext_resource type="Resource" path="res://jeu/carnet/papillon.tres" id="e_papillon"]
 [ext_resource type="Resource" path="res://jeu/carnet/oiseau.tres" id="e_oiseau"]
@@ -419,6 +434,10 @@ script = ExtResource("29_reglages")
 [node name="Carnet" type="Node" parent="."]
 script = ExtResource("45_carnet")
 especes = Array[ExtResource("47_espece")]([ExtResource("e_papillon"), ExtResource("e_oiseau"), ExtResource("e_grenouille"), ExtResource("e_ecureuil"), ExtResource("e_tux"), ExtResource("e_luciole"), ExtResource("e_amanite"), ExtResource("e_truffe"), ExtResource("e_nenuphar"), ExtResource("e_fleurs"), ExtResource("e_chene"), ExtResource("e_epicea"), ExtResource("e_chataigne"), ExtResource("e_gland")])
+
+[node name="Succes" type="Node" parent="."]
+script = ExtResource("54_succes")
+liste = Array[ExtResource("55_succes_def")]([ExtResource("s_cueilleur"), ExtResource("s_trufficulteur"), ExtResource("s_pluie"), ExtResource("s_belle_etoile"), ExtResource("s_boueux"), ExtResource("s_patauge"), ExtResource("s_manchot"), ExtResource("s_ami_tux"), ExtResource("s_naturaliste"), ExtResource("s_commercant"), ExtResource("s_elegant"), ExtResource("s_lucioles"), ExtResource("s_cache_cache")])
 
 [node name="Photo" type="Node" parent="."]
 script = ExtResource("30_photo")

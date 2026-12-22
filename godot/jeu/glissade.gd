@@ -20,6 +20,8 @@ extends Node
 ## Degres par seconde quand on tourne en glissant.
 @export var virage := 70.0
 
+## Distance parcourue depuis le debut de la glissade en cours (ou de la derniere).
+var distance := 0.0
 var _v := Vector3.ZERO
 var _lent := 0.0
 
@@ -44,6 +46,7 @@ func commencer() -> void:
 	var devant := Vector3(sin(corps.rotation.y), 0, cos(corps.rotation.y))
 	_v = devant * maxf(elan, absf(scene.allure))
 	_lent = 0.0
+	distance = 0.0
 	scene.pilote = self
 	scene.geste = animation
 	scene.anim.speed_scale = 1.0
@@ -82,7 +85,9 @@ func piloter(delta: float) -> void:
 	corps.velocity = Vector3(_v.x, corps.velocity.y - g * delta, _v.z)
 	if corps.is_on_floor():
 		corps.velocity.y = minf(corps.velocity.y, 0.0)
+	var avant := corps.global_position
 	corps.move_and_slide()
+	distance += Vector2(corps.global_position.x - avant.x, corps.global_position.z - avant.z).length()
 	# contre un obstacle, il perd son elan
 	var reelle := Vector3(corps.get_real_velocity().x, 0, corps.get_real_velocity().z)
 	if reelle.length() < _v.length() * 0.5:

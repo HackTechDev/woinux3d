@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SuccesDef" format=3]
+
+[ext_resource type="Script" path="res://jeu/succes_def.gd" id="1_succes"]
+
+[resource]
+script = ExtResource("1_succes")
+nom = "Bon commerçant"
+description = "Obtenir tous les objets du troc."

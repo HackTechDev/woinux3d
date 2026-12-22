@@ -182,7 +182,7 @@ func _menu(theme: Theme) -> Control:
 	espace.name = "Espace"
 	espace.custom_minimum_size.y = 20
 	v.add_child(espace)
-	for b in [["Jouer", "Jouer"], ["Nouvelle", "Nouvelle partie"], ["Spectacle", "Spectacle"], ["Commandes", "Commandes"], ["Reglages", "Réglages"], ["Quitter", "Quitter"]]:
+	for b in [["Jouer", "Jouer"], ["Nouvelle", "Nouvelle partie"], ["Spectacle", "Spectacle"], ["Commandes", "Commandes"], ["Succes", "Succès"], ["Reglages", "Réglages"], ["Quitter", "Quitter"]]:
 		_bouton(v, b[0], b[1]).custom_minimum_size.x = 260
 	var p := PanelContainer.new()
 	p.name = "Commandes"
@@ -203,8 +203,28 @@ func _menu(theme: Theme) -> Control:
 	c.add_child(grille)
 	_label(c, "Note", "Toutes les touches se changent dans Projet > Paramètres du projet > Contrôles.", "Discret")
 	_bouton(c, "Retour", "Retour")
+	_succes(r)
 	_reglages(r)
 	return r
+
+
+## Panneau des succes : la liste est remplie par jeu/menu_depart.gd.
+func _succes(r: Control) -> void:
+	var p := PanelContainer.new()
+	p.name = "Succes"
+	p.visible = false
+	r.add_child(p)
+	p.set_anchors_preset(Control.PRESET_CENTER)
+	p.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	p.grow_vertical = Control.GROW_DIRECTION_BOTH
+	var c := VBoxContainer.new()
+	c.name = "Contenu"
+	p.add_child(c)
+	_label(c, "Titre", "Succès", "Titre")
+	var liste := VBoxContainer.new()
+	liste.name = "Liste"
+	c.add_child(liste)
+	_bouton(c, "Retour", "Retour")
 
 
 func _reglages(r: Control) -> void:

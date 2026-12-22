@@ -9,7 +9,9 @@ extends Control
 ## Noeuds de l'interface caches tant que le menu est ouvert.
 @export var cacher: Array[NodePath] = [^"../Titre", ^"../Panier", ^"../Heure", ^"../Lucioles", ^"../Chrono", ^"../Invite", ^"../Aide", ^"../Annonce", ^"../Vitesse", ^"../CacheCache"]
 ## Les autres menus, qui gardent la touche Echap pour eux quand ils sont ouverts.
-@export var autres_menus: Array[NodePath] = [^"../GardeRobe"]
+@export var autres_menus: Array[NodePath] = [^"../GardeRobe", ^"../Carnet", ^"../Troc"]
+## Noeud des succes (jeu/succes.gd), montres par le bouton Succes.
+@export var succes: NodePath = ^"../../Succes"
 ## Noeud de la sauvegarde (jeu/sauvegarde.gd) : enregistree en quittant ; Nouvelle partie l'efface.
 @export var sauvegarde: NodePath = ^"../../Sauvegarde"
 ## Noeud des reglages (jeu/reglages.gd), modifie par le panneau Reglages.
@@ -40,6 +42,8 @@ func _ready() -> void:
 	$Choix/Nouvelle.pressed.connect(nouvelle_partie)
 	$Commandes/Contenu/Retour.pressed.connect(_retour)
 	$Choix/Reglages.pressed.connect(montrer_reglages)
+	$Choix/Succes.pressed.connect(montrer_succes)
+	$Succes/Contenu/Retour.pressed.connect(_retour)
 	$Reglages/Contenu/Retour.pressed.connect(_retour)
 	var g := $Reglages/Contenu/Grille
 	g.get_node("Volume").value_changed.connect(func(v): _regler("volume", v))
@@ -157,10 +161,33 @@ func _regler(cle: String, valeur: Variant) -> void:
 		r.regler(cle, valeur)
 
 
+## Les succes du noeud « succes », releves ou non.
+func montrer_succes() -> void:
+	var l := $Succes/Contenu/Liste
+	for n in l.get_children():
+		l.remove_child(n)
+		n.queue_free()
+	var s := get_node_or_null(succes)
+	if s:
+		var faits: PackedStringArray = get_tree().root.get_node("Partie").succes
+		$Succes/Contenu/Titre.text = "Succès (%d/%d)" % [s.releves(), s.liste.size()]
+		for d in s.liste:
+			var fait := faits.has(d.resource_path.get_file().get_basename())
+			var t := Label.new()
+			t.text = "%s %s — %s" % ["✓" if fait else "○", d.nom, d.description]
+			if not fait:
+				t.theme_type_variation = &"Discret"
+			l.add_child(t)
+	_choix.visible = false
+	$Succes.visible = true
+	$Succes/Contenu/Retour.grab_focus()
+
+
 func _retour() -> void:
-	var depuis := $Choix/Reglages if $Reglages.visible else $Choix/Commandes
+	var depuis := $Choix/Reglages if $Reglages.visible else ($Choix/Succes if $Succes.visible else $Choix/Commandes)
 	$Commandes.visible = false
 	$Reglages.visible = false
+	$Succes.visible = false
 	_choix.visible = true
 	depuis.grab_focus()
 
@@ -183,7 +210,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if m and m.has_method("arreter_spectacle") and m.spectacle_en_cours():
 			m.arreter_spectacle()
 		ouvrir()
-	elif $Commandes.visible or $Reglages.visible:
+	elif $Commandes.visible or $Reglages.visible or $Succes.visible:
 		_retour()
 	else:
 		jouer()
