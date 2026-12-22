@@ -147,3 +147,72 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 - [ ] **83. Version web plus légère** : contourner la limite WebGL de 4096 réglages par objet (teintes du décor dans les couleurs des sommets).
 - [ ] **84. Sauvegardes multiples** : trois emplacements de partie, avec une miniature et la date.
 - [ ] **85. Mods** : en plus des tenues, ajouter des quêtes et des offres de troc depuis des fichiers `.tres` de `user://`.
+
+# Nouvelles idées
+
+## Vie de la forêt
+
+- [ ] **86. Écosystème** : les glands non ramassés deviennent de jeunes chênes ; les écureuils enterrent des réserves que Woinux peut déterrer en hiver.
+- [ ] **87. Traces d'animaux** : des empreintes de renard, de cerf ou de blaireau à suivre jusqu'à l'animal, pour le photographier pour le carnet.
+- [ ] **88. Orage** : du tonnerre, des éclairs qui illuminent la forêt, et Woinux qui s'abrite sous un arbre ou dans la cabane, l'air inquiet.
+- [ ] **89. Feuilles qui tombent** : en automne, des tas de feuilles où Woinux saute, et qui s'envolent quand il fonce dedans.
+
+## Jeux et défis
+
+- [ ] **90. Courses contre Tux** : Tux défie Woinux sur le parcours de fanions ou sur la luge, avec un adversaire contrôlé par le jeu.
+- [ ] **91. Labyrinthe de haies** : un labyrinthe au village, avec un trésor au centre et un chrono.
+- [ ] **92. Cache-cache inversé** : Woinux se cache et un habitant le cherche ; il faut rester immobile dans les buissons.
+- [ ] **93. Défis du jour** : chaque jour de jeu, trois petites tâches (pêcher deux gardons, offrir une truffe à Mirabelle…) contre des récompenses.
+
+## Woinux
+
+- [ ] **94. Humeur** : une jauge de bonne humeur (manger, danser, se rouler dans la boue, voir des amis) qui change ses expressions et ses animations.
+- [ ] **95. Nouveaux mouvements** : nager sous l'eau dans le bassin de la cascade, grimper aux échelles, se suspendre aux branches.
+- [ ] **96. Sac d'objets** : un inventaire pour emporter une lanterne la nuit, un parapluie sous la pluie ou une canne à pêche.
+
+## Village et habitants
+
+- [ ] **97. Commandes du village** : l'étal reçoit des commandes (cinq poissons, dix châtaignes) qui rapportent des pièces pour des objets rares.
+- [ ] **98. Liens d'amitié** : chaque habitant a un niveau d'amitié qui débloque de nouveaux dialogues, des cadeaux et une petite histoire.
+- [ ] **99. Lettres** : une boîte aux lettres à la cabane, où les habitants laissent des invitations, des remerciements ou des indices.
+
+## Présentation
+
+- [ ] **100. Album de fin de saison** : à chaque changement de saison, un petit diaporama des photos du journal sur la musique de promenade.
+- [ ] **101. Photo-finish** : aux arrivées de course ou de luge, un arrêt sur image façon photo de journal, à garder dans le journal.
+- [ ] **102. Menu vivant** : derrière le menu de départ, la forêt en direct à l'heure et à la saison de la partie, avec Woinux qui s'y promène.
+
+# Linux et logiciels libres
+
+Woinux est la mascotte d'une association qui fait la promotion de Linux et des logiciels libres : ces idées font du jeu un outil de découverte. Les illustrations sont originales, dans le style du jeu, plutôt que des copies des logos (souvent des marques déposées), et les textes restent vérifiables et relus par l'association.
+
+## Cartes à collectionner
+
+- [ ] **103. Cartes des logiciels libres** : des cartes cachées dans la forêt, gagnées aux défis ou échangées au village. Chacune présente un logiciel (Firefox, LibreOffice, GIMP, Inkscape, Blender, VLC, Godot…) avec une illustration, ce qu'il sait faire et à quel logiciel propriétaire il peut se substituer.
+- [ ] **104. Cartes des distributions** : Debian, Ubuntu, Fedora, Arch, Linux Mint, openSUSE… avec une famille, un public (débutant, curieux, expert), une date et un trait marquant. Une série « famille » (Debian → Ubuntu → Mint) se complète en arbre généalogique.
+- [ ] **105. Cartes d'histoire** : les grandes dates (le projet GNU en 1983, la licence GPL en 1989, le premier message de Linus Torvalds en 1991, Tux dessiné par Larry Ewing en 1996, Wikipédia), rangées sur une frise dans le journal.
+- [ ] **106. Cartes des commandes** : `ls`, `cd`, `cp`, `grep`, `man`… avec un exemple, et un niveau d'étoiles selon la difficulté.
+- [ ] **107. Album de cartes** : un classeur dans le menu, par séries, avec les cartes manquantes en silhouette et une récompense par série complète (une tenue, un chapeau…).
+- [ ] **108. Bataille de cartes** : un petit jeu de cartes contre les habitants ou Tux ; chaque carte a des valeurs (âge, nombre de contributeurs, poids…) et on joue la meilleure, comme au jeu des 7 familles ou au Top Trumps.
+
+## Apprendre en jouant
+
+- [ ] **109. Le terminal de la cabane** : un vieil ordinateur où taper de vraies commandes, avec un système de fichiers imaginaire (`ls` pour voir les objets cachés, `cat lettre.txt` pour lire un indice, `cd grotte`).
+- [ ] **110. Quête des quatre libertés** : quatre gardiens dans la forêt, chacun pour une liberté du logiciel libre (utiliser, étudier, partager, modifier), avec une petite énigme et une explication simple.
+- [ ] **111. Quiz du village** : un habitant pose des questions (vrai ou faux, QCM) sur Linux et le libre, avec une réponse expliquée et des glands à gagner. Les questions sont des ressources `.tres` que l'association peut enrichir.
+- [ ] **112. Le partage fait grandir** : partager (donner une recette, prêter un outil à un habitant) rapporte plus que garder, pour illustrer l'idée du logiciel libre sans discours.
+- [ ] **113. Atelier de réparation** : un objet cassé au village (une horloge, un moulin) dont on peut « ouvrir le code », c'est-à-dire voir l'intérieur et le réparer, alors qu'un autre objet scellé ne se répare pas : la différence entre code ouvert et fermé.
+
+## Monde et personnages
+
+- [ ] **114. Le manchot libraire** : Tux tient une bibliothèque au village où l'on emprunte librement cartes et livres, face à un marchand qui vend des objets « sous licence » qu'on n'a pas le droit de prêter.
+- [ ] **115. Install party** : un événement au village où les habitants apportent leurs vieux ordinateurs ; Woinux les aide à installer Linux par un petit jeu de tri et de branchement, et les machines reprennent vie.
+- [ ] **116. Tenues de distributions** : en plus d'Arch, FreeBSD et NetHack, des tenues inspirées d'autres projets libres, gagnées en complétant les séries de cartes correspondantes.
+- [ ] **117. Panneaux d'information** : le long des sentiers, des panneaux qui expliquent une notion (open source, licence, communauté, format ouvert) en deux phrases, avec une carte à gagner en les lisant tous.
+
+## Pour l'association
+
+- [ ] **118. Mode salon** : pour les stands et les événements, la partie repart du début après quelques minutes sans joueur, les menus de sortie sont masqués et une démo tourne en attente.
+- [ ] **119. Page de l'association** : un panneau dans le menu avec le nom, le site et les prochaines rencontres de l'association, réglables dans un fichier sans toucher au code.
+- [ ] **120. Contenus ajoutés par les membres** : cartes, questions du quiz et panneaux sont de simples fichiers `.tres` (ou texte) que les bénévoles écrivent eux-mêmes, avec un modèle documenté.
+- [ ] **121. Diplôme de fin** : quand toutes les séries sont complètes, un diplôme imprimable « Explorateur du libre » avec le nom du joueur, à distribuer sur les stands.
