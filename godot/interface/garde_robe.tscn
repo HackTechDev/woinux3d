@@ -86,6 +86,11 @@ theme_type_variation = &"Discret"
 text = "Les tenues se gagnent en trouvant leurs pièces dans la forêt."
 autowrap_mode = 3
 
+[node name="MesTenues" type="Button" parent="Panneau/Contenu"]
+layout_mode = 2
+tooltip_text = "Ouvre le dossier où ajouter ses tenues (.glb, .gltf, .tscn) et les recharge."
+text = "Mes tenues (dossier)"
+
 [node name="Fermer" type="Button" parent="Panneau/Contenu" unique_id=562111414]
 layout_mode = 2
 text = "Fermer"

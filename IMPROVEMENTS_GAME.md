@@ -107,4 +107,4 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 - [x] **60. Deux joueurs** : un deuxième Woinux (ou Tux) en écran partagé sur le même clavier ou à la manette.
 - [x] **61. Mode photo avancé** : caméra libre, poses de Woinux, filtres et flou de profondeur avant la capture.
 - [x] **62. Fantôme de la course** : rejouer le meilleur parcours de la course contre la montre sous la forme d'un Woinux transparent.
-- [ ] **63. Tenues ajoutées par les joueurs** : charger des tenues et chapeaux depuis un dossier `user://tenues`, en `.glb` ou en scène Godot.
+- [x] **63. Tenues ajoutées par les joueurs** : charger des tenues et chapeaux depuis un dossier `user://tenues`, en `.glb` ou en scène Godot.

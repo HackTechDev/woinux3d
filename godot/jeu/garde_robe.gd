@@ -1,6 +1,7 @@
 extends Node
 ## Montre sur Woinux la tenue et le chapeau choisis (Partie.tenue, Partie.chapeau).
 ## Les maillages des tenues sont dans personnage/woinux.tscn, caches (noeuds Tenue_*).
+## S'y ajoutent les tenues des joueurs, lues dans « dossier » (voir jeu/tenues_joueurs.gd).
 
 ## Personnage habille.
 @export var personnage: NodePath = ^"../Woinux"
@@ -18,15 +19,71 @@ extends Node
 }
 ## Chapeaux qu'il faut d'abord obtenir au troc du village (Partie.objets).
 @export var chapeaux_a_gagner: PackedStringArray = ["Chapeau de paille"]
+## Dossier des tenues ajoutees par les joueurs (vide : aucune).
+@export var dossier := "user://tenues"
+
+## Noms des tenues et chapeaux ajoutes par les joueurs (toujours permis).
+var ajoutees: PackedStringArray = []
 
 
 ## Le chapeau peut-il etre porte ?
 func chapeau_permis(c: String) -> bool:
-	return not chapeaux_a_gagner.has(c) or Partie.objets.has(c)
+	return ajoutees.has(c) or not chapeaux_a_gagner.has(c) or Partie.objets.has(c)
+
+
+## La tenue peut-elle etre portee ?
+func tenue_permise(t: String) -> bool:
+	return ajoutees.has(t) or t in Partie.tenues_gagnees
 
 
 func _ready() -> void:
+	tenues = tenues.duplicate(true)
+	chapeaux = chapeaux.duplicate(true)
+	charger_ajoutees()
 	Partie.change.connect(habiller)
+	habiller()
+
+
+## (Re)lit le dossier des tenues des joueurs et les accroche aux os de Woinux, cachees.
+func charger_ajoutees() -> void:
+	var p := get_node_or_null(personnage)
+	for n in ajoutees:
+		tenues.erase(n)
+		chapeaux.erase(n)
+	ajoutees.clear()
+	if p:
+		for n in p.find_children("Ajout_*", "", true, false):
+			n.get_parent().remove_child(n)
+			n.queue_free()
+	if dossier == "" or not p:
+		return
+	DirAccess.make_dir_recursive_absolute(dossier)
+	var squelette := p.find_child("Skeleton3D", true, false) as Skeleton3D
+	for t in TenuesJoueurs.lister(dossier):
+		if tenues.has(t["nom"]) or chapeaux.has(t["nom"]) or squelette == null:
+			continue
+		var os_i := squelette.find_bone(t["os"])
+		if os_i < 0:
+			push_warning("Tenue %s : os inconnu « %s »" % [t["nom"], t["os"]])
+			continue
+		var modele := TenuesJoueurs.charger(t["chemin"])
+		if modele == null:
+			continue
+		var accroche := BoneAttachment3D.new()
+		accroche.bone_name = t["os"]
+		accroche.name = "Ajout_" + str(t["nom"]).validate_node_name()
+		squelette.add_child(accroche)
+		var piece := Node3D.new()
+		piece.name = "Piece"
+		piece.position = t["position"]
+		piece.rotation_degrees = t["rotation"]
+		piece.scale = Vector3.ONE * t["echelle"]
+		accroche.add_child(piece)
+		piece.add_child(modele)
+		accroche.visible = false
+		var liste := tenues if t["genre"] == "tenue" else chapeaux
+		liste[t["nom"]] = [accroche.name]
+		ajoutees.append(t["nom"])
 	habiller()
 
 

@@ -149,6 +149,11 @@ func _garde_robe(theme: Theme) -> Control:
 	cc.add_child(g)
 	_label(v, "Indice", "Les tenues se gagnent en trouvant leurs pièces dans la forêt.", "Discret").autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	(v.get_node("Indice") as Label).custom_minimum_size.x = 300
+	var a := Button.new()
+	a.name = "MesTenues"
+	a.text = "Mes tenues (dossier)"
+	a.tooltip_text = "Ouvre le dossier où ajouter ses tenues (.glb, .gltf, .tscn) et les recharge."
+	v.add_child(a)
 	var f := Button.new()
 	f.name = "Fermer"
 	f.text = "Fermer"

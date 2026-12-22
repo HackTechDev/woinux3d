@@ -19,6 +19,7 @@ extends Control
 func _ready() -> void:
 	visible = false
 	$Panneau/Contenu/Fermer.pressed.connect(fermer)
+	$Panneau/Contenu/MesTenues.pressed.connect(_mes_tenues)
 	Partie.change.connect(func(): if visible: _remplir())
 
 
@@ -60,6 +61,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+## Ouvre le dossier des tenues des joueurs et les recharge (pour voir tout de suite un ajout).
+func _mes_tenues() -> void:
+	var g := get_node_or_null(garde_robe)
+	if g == null or g.dossier == "":
+		return
+	g.charger_ajoutees()
+	_remplir()
+	var chemin := ProjectSettings.globalize_path(g.dossier)
+	OS.shell_open(chemin)
+	Partie.annoncer("%d tenue(s) ajoutée(s), dans %s" % [g.ajoutees.size(), chemin])
+
+
 func _remplir() -> void:
 	var g := get_node_or_null(garde_robe)
 	if not g:
@@ -72,7 +85,7 @@ func _remplir() -> void:
 			c.queue_free()
 	_bouton(_tenues, "", sans_tenue, Partie.tenue == "", true, func(): Partie.porter(""))
 	for t in g.tenues:
-		var gagnee: bool = t in Partie.tenues_gagnees
+		var gagnee: bool = g.tenue_permise(t) if g.has_method("tenue_permise") else t in Partie.tenues_gagnees
 		var texte: String = t if gagnee else "%s  (à trouver)" % t
 		_bouton(_tenues, t, texte, Partie.tenue == t, gagnee, func(): Partie.porter(t))
 	_bouton(_chapeaux, "", sans_chapeau, Partie.chapeau == "", true, func(): Partie.coiffer(""))
