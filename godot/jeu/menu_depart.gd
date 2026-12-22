@@ -60,6 +60,7 @@ func _ready() -> void:
 	g.get_node("Sensibilite").value_changed.connect(func(v): _regler("sensibilite", v))
 	g.get_node("PleinEcran").toggled.connect(func(v): _regler("plein_ecran", v))
 	g.get_node("TailleTexte").item_selected.connect(func(i): _regler("taille_texte", i))
+	g.get_node("Langue").item_selected.connect(func(i): _regler("langue", i))
 	g.get_node("SousTitres").toggled.connect(func(v): _regler("sous_titres", v))
 	g.get_node("Daltoniens").toggled.connect(func(v): _regler("daltoniens", v))
 	visible = false
@@ -221,6 +222,7 @@ func montrer_reglages() -> void:
 		g.get_node("Sensibilite").set_value_no_signal(r.sensibilite)
 		g.get_node("PleinEcran").set_pressed_no_signal(r.plein_ecran)
 		g.get_node("TailleTexte").select(r.taille_texte)
+		g.get_node("Langue").select(r.langue)
 		g.get_node("SousTitres").set_pressed_no_signal(r.sous_titres)
 		g.get_node("Daltoniens").set_pressed_no_signal(r.daltoniens)
 	_choix.visible = false
@@ -243,11 +245,11 @@ func montrer_succes() -> void:
 	var s := get_node_or_null(succes)
 	if s:
 		var faits: PackedStringArray = get_tree().root.get_node("Partie").succes
-		$Succes/Contenu/Titre.text = "Succès (%d/%d)" % [s.releves(), s.liste.size()]
+		$Succes/Contenu/Titre.text = tr("Succès (%d/%d)") % [s.releves(), s.liste.size()]
 		for d in s.liste:
 			var fait := faits.has(d.resource_path.get_file().get_basename())
 			var t := Label.new()
-			t.text = "%s %s — %s" % ["✓" if fait else "○", d.nom, d.description]
+			t.text = "%s %s — %s" % ["✓" if fait else "○", tr(d.nom), tr(d.description)]
 			if not fait:
 				t.theme_type_variation = &"Discret"
 			l.add_child(t)

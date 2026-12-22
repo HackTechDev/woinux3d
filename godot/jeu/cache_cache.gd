@@ -70,7 +70,7 @@ func commencer() -> void:
 	_trouves = 0
 	temps = 0.0
 	en_cours = true
-	_partie().annoncer("Cache-cache : trouvez les %d écureuils cachés derrière les arbres !" % _caches.size())
+	_partie().annoncer(tr("Cache-cache : trouvez les %d écureuils cachés derrière les arbres !") % _caches.size())
 
 
 func _process(delta: float) -> void:
@@ -88,15 +88,15 @@ func _process(delta: float) -> void:
 			c.rotation.z = 0.5 * maxf(0.0, sin(_t * 1.3 + e.get_index())) ** 4
 		if j and Vector2(e.global_position.x - j.global_position.x, e.global_position.z - j.global_position.z).length() < distance_trouve:
 			_trouver(e)
-	_afficher("Cache-cache : %d/%d   %d s" % [_trouves, _caches.size(), maxi(0, ceili(duree - temps))])
+	_afficher(tr("Cache-cache : %d/%d   %d s") % [_trouves, _caches.size(), maxi(0, ceili(duree - temps))])
 	if _trouves >= _caches.size():
 		en_cours = false
 		var record: bool = _partie().battre_record("cache_cache", temps)
-		_partie().annoncer("Bravo ! Tous trouvés en %d s%s" % [roundi(temps), " : nouveau record !" if record else ""])
+		_partie().annoncer(tr("Bravo ! Tous trouvés en %d s%s") % [roundi(temps), tr(" : nouveau record !") if record else ""])
 		_afficher("")
 	elif temps >= duree:
 		en_cours = false
-		_partie().annoncer("Temps écoulé : %d écureuil%s sur %d" % [_trouves, "s" if _trouves > 1 else "", _caches.size()])
+		_partie().annoncer((tr("Temps écoulé : %d écureuils sur %d") if _trouves > 1 else tr("Temps écoulé : %d écureuil sur %d")) % [_trouves, _caches.size()])
 		_afficher("")
 		for e in _caches:
 			if not e.get_meta("trouve", false):
@@ -107,7 +107,7 @@ func _trouver(e: Node3D) -> void:
 	e.set_meta("trouve", true)
 	_trouves += 1
 	if _trouves < _caches.size():
-		_partie().annoncer("Trouvé ! %d/%d" % [_trouves, _caches.size()])
+		_partie().annoncer(tr("Trouvé ! %d/%d") % [_trouves, _caches.size()])
 	_fuir(e)
 
 

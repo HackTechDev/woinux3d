@@ -79,7 +79,7 @@ func _process(delta: float) -> void:
 	for l in _lignes:
 		l[1] -= delta
 	_lignes = _lignes.filter(func(l): return l[1] > 0.0)
-	text = "\n".join(_lignes.map(func(l): return l[0]))
+	text = "\n".join(_lignes.map(func(l): return tr(l[0])))
 	visible = actifs and text != ""
 	var a := get_node_or_null(aide) as Control
 	if visible and a and a.visible and a.text != "":

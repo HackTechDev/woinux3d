@@ -27,7 +27,10 @@ func _entrer(oui: bool) -> void:
 	dedans = oui
 	if oui:
 		var n: int = _partie().lucioles
-		_partie().annoncer("Il fait tout noir… Des lucioles attrapées éclaireraient la grotte." if n == 0 else "%d luciole%s éclaire%s la grotte." % [n, "s" if n > 1 else "", "nt" if n > 1 else ""])
+		if n == 0:
+			_partie().annoncer(tr("Il fait tout noir… Des lucioles attrapées éclaireraient la grotte."))
+		else:
+			_partie().annoncer((tr("%d lucioles éclairent la grotte.") if n > 1 else tr("%d luciole éclaire la grotte.")) % n)
 
 
 func _process(delta: float) -> void:

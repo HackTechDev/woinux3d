@@ -140,9 +140,9 @@ func finir() -> void:
 	s.arreter_spectacle()
 	var r: float = Partie.records["rythme"]
 	if Partie.battre_record("rythme", score, false):
-		Partie.annoncer("Spectacle : %d points (%d/%d notes), nouveau record !" % [score, reussies, temps.size()])
+		Partie.annoncer(tr("Spectacle : %d points (%d/%d notes), nouveau record !") % [score, reussies, temps.size()])
 	else:
-		Partie.annoncer("Spectacle : %d points (%d/%d notes), record %d" % [score, reussies, temps.size(), int(r)])
+		Partie.annoncer(tr("Spectacle : %d points (%d/%d notes), record %d") % [score, reussies, temps.size(), int(r)])
 
 
 func _draw() -> void:
@@ -171,8 +171,8 @@ func _draw() -> void:
 		draw_circle(p, 26.0, pal[c % pal.size()] if pal.size() else couleur_note)
 		_symbole(police, p, couloirs[c][1], Color(0.2, 0.1, 0.0))
 	var xc := size.x * position_couloirs
-	draw_string_outline(police, Vector2(xc - 150, haut - 40), "%d points   série %d" % [score, serie], HORIZONTAL_ALIGNMENT_CENTER, 300, 24, 6, Color(0, 0, 0, 0.6))
-	draw_string(police, Vector2(xc - 150, haut - 40), "%d points   série %d" % [score, serie], HORIZONTAL_ALIGNMENT_CENTER, 300, 24)
+	draw_string_outline(police, Vector2(xc - 150, haut - 40), tr("%d points   série %d") % [score, serie], HORIZONTAL_ALIGNMENT_CENTER, 300, 24, 6, Color(0, 0, 0, 0.6))
+	draw_string(police, Vector2(xc - 150, haut - 40), tr("%d points   série %d") % [score, serie], HORIZONTAL_ALIGNMENT_CENTER, 300, 24)
 	if _verdict_t > 0.0:
 		draw_string_outline(police, Vector2(xc - 150, ligne + 60), verdict, HORIZONTAL_ALIGNMENT_CENTER, 300, 32, 6, Color(0, 0, 0, 0.6))
 		draw_string(police, Vector2(xc - 150, ligne + 60), verdict, HORIZONTAL_ALIGNMENT_CENTER, 300, 32)

@@ -1,0 +1,1473 @@
+# Textes du jeu Woinux (Godot). Fichier mis a jour par scripts/traductions.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: \n"
+
+#: interface/carnet.tscn:31
+msgid "Carnet de nature"
+msgstr ""
+
+#: interface/carnet.tscn:37
+msgid "Prenez en photo (F12) les animaux, les plantes et les champignons de la forêt pour remplir le carnet."
+msgstr ""
+
+#: interface/carnet.tscn:51 interface/garde_robe.tscn:96 interface/troc.tscn:44
+msgid "Fermer"
+msgstr ""
+
+#: interface/garde_robe.tscn:34
+msgid "Garde-robe"
+msgstr ""
+
+#: interface/garde_robe.tscn:52
+msgid "Tenue"
+msgstr ""
+
+#: interface/garde_robe.tscn:63
+msgid "Chapeau"
+msgstr ""
+
+#: interface/garde_robe.tscn:74
+msgid "Couleurs"
+msgstr ""
+
+#: interface/garde_robe.tscn:86
+msgid "Les tenues se gagnent en trouvant leurs pièces dans la forêt."
+msgstr ""
+
+#: interface/garde_robe.tscn:92
+msgid "Mes tenues (dossier)"
+msgstr ""
+
+#: interface/menu.tscn:21 main.gd:23 main.gd:23
+msgid "avancer"
+msgstr ""
+
+#: interface/menu.tscn:21 main.gd:23 main.gd:23
+msgid "reculer"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:25
+msgid "tourner à gauche"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:26
+msgid "tourner à droite"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:26
+msgid "courir (maintenir)"
+msgstr ""
+
+#: interface/menu.tscn:21 main.gd:24 main.gd:24
+msgid "sauter"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:27
+msgid "renifler, lire, s'asseoir..."
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:27
+msgid "fouiller la terre"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:28
+msgid "glisser sur le ventre"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:28
+msgid "planter un gland"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:29 jeu/spectacle_rythme.gd:81 jeu/spectacle_rythme.gd:95
+msgid "Spectacle en rythme"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:29
+msgid "changer le temps"
+msgstr ""
+
+#: interface/menu.tscn:21 main.gd:25
+msgid "garde-robe"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:30
+msgid "carnet de nature"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:30
+msgid "carte de la forêt"
+msgstr ""
+
+#: interface/menu.tscn:21
+msgid "saluer"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:31
+msgid "photo (sans l'interface)"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:31 main.gd:24
+msgid "mode photo"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:31
+msgid "deux joueurs"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:32
+msgid "caméra à gauche"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:32
+msgid "caméra à droite"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:33
+msgid "caméra plus haut"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:33
+msgid "caméra plus bas"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:34
+msgid "tourner la caméra (maintenir)"
+msgstr ""
+
+#: interface/menu.tscn:21
+msgid "zoom"
+msgstr ""
+
+#: interface/menu.tscn:21
+msgid "pause"
+msgstr ""
+
+#: interface/menu.tscn:21 jeu/menu_depart.gd:35
+msgid "ce menu"
+msgstr ""
+
+#: interface/menu.tscn:48
+msgid "Promenade dans la clairière"
+msgstr ""
+
+#: interface/menu.tscn:57 jeu/menu_depart.gd:92
+msgid "Jouer"
+msgstr ""
+
+#: interface/menu.tscn:62
+msgid "Nouvelle partie"
+msgstr ""
+
+#: interface/menu.tscn:67 jeu/menu_depart.gd:84
+msgid "Deux joueurs"
+msgstr ""
+
+#: interface/menu.tscn:72 jeu/mode_photo.gd:17 main.gd:31 main.gd:33
+msgid "Spectacle"
+msgstr ""
+
+#: interface/menu.tscn:77 interface/menu.tscn:110
+msgid "Commandes"
+msgstr ""
+
+#: interface/menu.tscn:82 interface/menu.tscn:154
+msgid "Succès"
+msgstr ""
+
+#: interface/menu.tscn:87 interface/menu.tscn:179
+msgid "Réglages"
+msgstr ""
+
+#: interface/menu.tscn:92
+msgid "Quitter"
+msgstr ""
+
+#: interface/menu.tscn:127
+msgid "Cliquez sur une touche puis appuyez sur la nouvelle (Échap : annuler).\nCelles d'origine sont dans Projet > Paramètres du projet > Contrôles."
+msgstr ""
+
+#: interface/menu.tscn:132
+msgid "Rétablir les touches"
+msgstr ""
+
+#: interface/menu.tscn:136 interface/menu.tscn:161 interface/menu.tscn:308
+msgid "Retour"
+msgstr ""
+
+#: interface/menu.tscn:189
+msgid "Volume"
+msgstr ""
+
+#: interface/menu.tscn:200 jeu/reglages.gd:191
+msgid "Musique"
+msgstr ""
+
+#: interface/menu.tscn:211
+msgid "Bruits de la forêt"
+msgstr ""
+
+#: interface/menu.tscn:222
+msgid "Qualité de l'image"
+msgstr ""
+
+#: interface/menu.tscn:228 jeu/reglages.gd:15 jeu/reglages.gd:16 jeu/reglages.gd:51
+msgid "Basse"
+msgstr ""
+
+#: interface/menu.tscn:230 jeu/reglages.gd:15 jeu/reglages.gd:16 jeu/reglages.gd:51
+msgid "Moyenne"
+msgstr ""
+
+#: interface/menu.tscn:232 jeu/reglages.gd:15 jeu/reglages.gd:16 jeu/reglages.gd:51
+msgid "Haute"
+msgstr ""
+
+#: interface/menu.tscn:237
+msgid "Sensibilité de la caméra"
+msgstr ""
+
+#: interface/menu.tscn:250
+msgid "Plein écran"
+msgstr ""
+
+#: interface/menu.tscn:257
+msgid "Taille du texte"
+msgstr ""
+
+#: interface/menu.tscn:263 jeu/reglages.gd:25
+msgid "Normale"
+msgstr ""
+
+#: interface/menu.tscn:265 jeu/reglages.gd:25
+msgid "Grande"
+msgstr ""
+
+#: interface/menu.tscn:267 jeu/reglages.gd:25
+msgid "Très grande"
+msgstr ""
+
+#: interface/menu.tscn:272
+msgid "Langue"
+msgstr ""
+
+#: interface/menu.tscn:278 jeu/reglages.gd:20
+msgid "Automatique"
+msgstr ""
+
+#: interface/menu.tscn:280 jeu/reglages.gd:20
+msgid "Français"
+msgstr ""
+
+#: interface/menu.tscn:283 jeu/reglages.gd:20
+msgid "English"
+msgstr ""
+
+#: interface/menu.tscn:289
+msgid "Sous-titres des bruits"
+msgstr ""
+
+#: interface/menu.tscn:296
+msgid "Couleurs pour daltoniens"
+msgstr ""
+
+#: interface/menu.tscn:304
+msgid "Les réglages sont gardés pour les prochaines parties."
+msgstr ""
+
+#: interface/mode_photo.tscn:36
+msgid "Mode photo"
+msgstr ""
+
+#: interface/mode_photo.tscn:45
+msgid "Pose"
+msgstr ""
+
+#: interface/mode_photo.tscn:53
+msgid "Filtre"
+msgstr ""
+
+#: interface/mode_photo.tscn:60
+msgid "Flou de profondeur"
+msgstr ""
+
+#: interface/mode_photo.tscn:71
+msgid "Coins sombres"
+msgstr ""
+
+#: interface/mode_photo.tscn:84
+msgid "Z Q S D : avancer et se décaler, A et E : descendre et monter, clic droit maintenu : regarder."
+msgstr ""
+
+#: interface/mode_photo.tscn:89
+msgid "Prendre la photo"
+msgstr ""
+
+#: interface/mode_photo.tscn:93
+msgid "Quitter le mode photo"
+msgstr ""
+
+#: interface/tactile.tscn:67 jeu/mode_photo.gd:15 main.gd:43 personnage/animations/sauter.tres:4
+msgid "Sauter"
+msgstr ""
+
+#: interface/tactile.tscn:83
+msgid "Agir"
+msgstr ""
+
+#: interface/tactile.tscn:99 jeu/fouille.gd:6 jeu/jardin.gd:10 personnage/animations/fouiller.tres:4
+msgid "Fouiller"
+msgstr ""
+
+#: interface/tactile.tscn:115
+msgid "Courir"
+msgstr ""
+
+#: interface/tactile.tscn:131 jeu/glissade.gd:11 jeu/mode_photo.gd:20 personnage/animations/glisser.tres:4
+msgid "Glisser"
+msgstr ""
+
+#: interface/tactile.tscn:147
+msgid "Menu"
+msgstr ""
+
+#: interface/troc.tscn:30
+msgid "Troc du village"
+msgstr ""
+
+#: interface/troc.tscn:36
+msgid "Échangez ce que vous avez ramassé dans la forêt."
+msgstr ""
+
+#: jeu/objets/bauge.tscn:49
+msgid "se rouler dans la boue"
+msgstr ""
+
+#: jeu/objets/coffre.tscn:75 lieux/grotte.tscn:281
+msgid "ouvrir le coffre"
+msgstr ""
+
+#: jeu/quetes.tscn:26
+msgid "la casquette Arch Linux"
+msgstr ""
+
+#: jeu/quetes.tscn:39
+msgid "le t-shirt FreeBSD"
+msgstr ""
+
+#: jeu/quetes.tscn:50
+msgid "les cornes FreeBSD"
+msgstr ""
+
+#: jeu/quetes.tscn:64
+msgid "la tunique NetHack"
+msgstr ""
+
+#: jeu/quetes.tscn:75
+msgid "le casque nain NetHack"
+msgstr ""
+
+#: main.tscn:330
+msgid "jouer à cache-cache avec l'écureuil"
+msgstr ""
+
+#: main.tscn:729
+msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
+msgstr ""
+
+#: main.tscn:746
+msgid "Vitesse de marche de Woinux (touches A et W)"
+msgstr ""
+
+#: main.tscn:753
+msgid "Vitesse"
+msgstr ""
+
+#: main.tscn:769 main.gd:65
+msgid "Hérisson"
+msgstr ""
+
+#: interaction.gd:10 personnage/animations/renifler.tres:4
+msgid "Renifler"
+msgstr ""
+
+#: jeu/boue.gd:53 jeu/patauger.gd:16 jeu/pelage.gd:157 main.gd:49
+msgid "Ebrouer"
+msgstr ""
+
+#: jeu/boussole.gd:11 jeu/boussole.gd:11 jeu/carte.gd:11 jeu/carte.gd:11
+msgid "Ruisseau"
+msgstr ""
+
+#: jeu/boussole.gd:11 jeu/boussole.gd:11 jeu/carte.gd:11 jeu/carte.gd:11
+msgid "Cabane"
+msgstr ""
+
+#: jeu/boussole.gd:11 jeu/boussole.gd:11 jeu/carte.gd:11 jeu/carte.gd:11
+msgid "Rochers"
+msgstr ""
+
+#: jeu/boussole.gd:11 jeu/boussole.gd:11 jeu/carte.gd:11 jeu/carte.gd:11
+msgid "Grotte"
+msgstr ""
+
+#: jeu/boussole.gd:11 jeu/boussole.gd:11 jeu/carte.gd:11 jeu/carte.gd:11
+msgid "Village"
+msgstr ""
+
+#: jeu/boussole.gd:57
+msgctxt "boussole"
+msgid "N"
+msgstr ""
+
+#: jeu/boussole.gd:57
+msgctxt "boussole"
+msgid "E"
+msgstr ""
+
+#: jeu/boussole.gd:57
+msgctxt "boussole"
+msgid "S"
+msgstr ""
+
+#: jeu/boussole.gd:57
+msgctxt "boussole"
+msgid "O"
+msgstr ""
+
+#: jeu/boussole.gd:85
+msgid "%s %d m"
+msgstr ""
+
+#: jeu/boussole.gd:85
+msgid "★ %d m"
+msgstr ""
+
+#: jeu/bruit_pas.gd:156 jeu/fouille.gd:14 jeu/carnet/chene.tres:8
+msgid "Feuillu"
+msgstr ""
+
+#: jeu/cache_cache.gd:73
+msgid "Cache-cache : trouvez les %d écureuils cachés derrière les arbres !"
+msgstr ""
+
+#: jeu/cache_cache.gd:91
+msgid "Cache-cache : %d/%d   %d s"
+msgstr ""
+
+#: jeu/cache_cache.gd:95
+msgid "Bravo ! Tous trouvés en %d s%s"
+msgstr ""
+
+#: jeu/cache_cache.gd:95
+msgid " : nouveau record !"
+msgstr ""
+
+#: jeu/cache_cache.gd:99
+msgid "Temps écoulé : %d écureuils sur %d"
+msgstr ""
+
+#: jeu/cache_cache.gd:99
+msgid "Temps écoulé : %d écureuil sur %d"
+msgstr ""
+
+#: jeu/cache_cache.gd:110
+msgid "Trouvé ! %d/%d"
+msgstr ""
+
+#: jeu/carnet.gd:45
+msgid " et "
+msgstr ""
+
+#: jeu/carnet.gd:45
+msgid "%d nouvelles espèces"
+msgstr ""
+
+#: jeu/carnet.gd:46
+msgid "Carnet de nature : %s (%d/%d)"
+msgstr ""
+
+#: jeu/carte.gd:181
+msgid "Carte de la forêt"
+msgstr ""
+
+#: jeu/carte.gd:183
+msgid "Tab ou Échap : fermer"
+msgstr ""
+
+#: jeu/chasse_lucioles.gd:56
+msgid "Lucioles %d/%d"
+msgstr ""
+
+#: jeu/chasse_lucioles.gd:64
+msgid "Bravo : %d lucioles attrapées avant la nuit !"
+msgstr ""
+
+#: jeu/chasse_lucioles.gd:66
+msgid "La nuit tombe : %d lucioles sur %d"
+msgstr ""
+
+#: jeu/coffre.gd:5
+msgid "coffre de la grotte"
+msgstr ""
+
+#: jeu/coffre.gd:34
+msgid "Le coffre est vide."
+msgstr ""
+
+#: jeu/coffre.gd:41 jeu/offre.gd:21 jeu/offre.gd:23 jeu/offre.gd:25
+msgid "%d %s"
+msgstr ""
+
+#: jeu/coffre.gd:42
+msgid "Un trésor ! %s"
+msgstr ""
+
+#: jeu/course.gd:22
+msgid "Départ"
+msgstr ""
+
+#: jeu/course.gd:26
+msgid "Arrivée"
+msgstr ""
+
+#: jeu/course.gd:51
+msgid "Partez ! Fanion suivant : 2"
+msgstr ""
+
+#: jeu/course.gd:54
+msgid "Le fantôme du record court avec toi !"
+msgstr ""
+
+#: jeu/course.gd:73
+msgid "Nouveau record : %s !"
+msgstr ""
+
+#: jeu/course.gd:75
+msgid "Arrivée en %s (record %s)"
+msgstr ""
+
+#: jeu/course.gd:84
+msgid "Course %s"
+msgstr ""
+
+#: jeu/course.gd:84
+msgid "Course : au fanion Départ"
+msgstr ""
+
+#: jeu/course.gd:86
+msgid "   record %s"
+msgstr ""
+
+#: jeu/curseur_vitesse.gd:32
+msgid "%s m/s (touches A et W)"
+msgstr ""
+
+#: jeu/curseur_vitesse.gd:32
+msgid ","
+msgstr ""
+
+#: jeu/deux_joueurs.gd:60
+msgid "Deux joueurs : Tux se mène avec I J K L et U (ou la manette)."
+msgstr ""
+
+#: jeu/deux_joueurs.gd:69
+msgid "Un seul joueur."
+msgstr ""
+
+#: jeu/fantome.gd:118 jeu/melange.gd:15 main.gd:31 main.gd:31
+msgid "Marcher"
+msgstr ""
+
+#: jeu/fantome.gd:118 jeu/melange.gd:14 jeu/mode_photo.gd:114 main.gd:31
+msgid "Repos"
+msgstr ""
+
+#: jeu/fouille.gd:84
+msgid "Woinux : une truffe !"
+msgstr ""
+
+#: jeu/fouille.gd:84
+msgid "Woinux : rien ici…"
+msgstr ""
+
+#: jeu/garde_robe.gd:10 jeu/piece_tenue.gd:7
+msgid "Arch Linux"
+msgstr ""
+
+#: jeu/garde_robe.gd:16
+msgid "Casque gaulois"
+msgstr ""
+
+#: jeu/garde_robe.gd:17 jeu/meteo.gd:25
+msgid "Bonnet de Noël"
+msgstr ""
+
+#: jeu/garde_robe.gd:18 jeu/garde_robe.gd:21 jeu/troc/chapeau_paille.tres:7 jeu/troc/chapeau_paille.tres:9
+msgid "Chapeau de paille"
+msgstr ""
+
+#: jeu/grotte.gd:18 jeu/grotte.gd:19
+msgid "Joueur"
+msgstr ""
+
+#: jeu/grotte.gd:31
+msgid "Il fait tout noir… Des lucioles attrapées éclaireraient la grotte."
+msgstr ""
+
+#: jeu/grotte.gd:33
+msgid "%d lucioles éclairent la grotte."
+msgstr ""
+
+#: jeu/grotte.gd:33
+msgid "%d luciole éclaire la grotte."
+msgstr ""
+
+#: jeu/jardin.gd:54
+msgid "Il faut un gland pour planter un chêne."
+msgstr ""
+
+#: jeu/jardin.gd:56
+msgid "Trop loin de la clairière pour planter."
+msgstr ""
+
+#: jeu/jardin.gd:62
+msgid "Trop près d'un autre arbre."
+msgstr ""
+
+#: jeu/jardin.gd:64
+msgid "Pas sur le chemin !"
+msgstr ""
+
+#: jeu/jardin.gd:77
+msgid "Un gland planté : un chêne poussera ici."
+msgstr ""
+
+#: jeu/journee.gd:45
+msgid "%d h %02d"
+msgstr ""
+
+#: jeu/menu_carnet.gd:9
+msgid "Pas encore photographiée."
+msgstr ""
+
+#: jeu/menu_carnet.gd:60
+msgid "Carnet de nature (%d/%d)"
+msgstr ""
+
+#: jeu/menu_depart.gd:84
+msgid "Un joueur"
+msgstr ""
+
+#: jeu/menu_depart.gd:92
+msgid "Continuer"
+msgstr ""
+
+#: jeu/menu_depart.gd:171
+msgid "Changer la touche"
+msgstr ""
+
+#: jeu/menu_depart.gd:248
+msgid "Succès (%d/%d)"
+msgstr ""
+
+#: jeu/menu_depart.gd:252
+msgid "%s %s — %s"
+msgstr ""
+
+#: jeu/menu_garde_robe.gd:8
+msgid "Sans tenue"
+msgstr ""
+
+#: jeu/menu_garde_robe.gd:9
+msgid "Sans chapeau"
+msgstr ""
+
+#: jeu/menu_garde_robe.gd:12 jeu/pelage.gd:13 jeu/pelage.gd:37
+msgid "Pelage"
+msgstr ""
+
+#: jeu/menu_garde_robe.gd:12 jeu/pelage.gd:38
+msgid "Groin"
+msgstr ""
+
+#: jeu/menu_garde_robe.gd:12
+msgid "Défenses"
+msgstr ""
+
+#: jeu/menu_garde_robe.gd:73
+msgid "%d tenue(s) ajoutée(s), dans %s"
+msgstr ""
+
+#: jeu/menu_garde_robe.gd:89
+msgid "%s  (à trouver)"
+msgstr ""
+
+#: jeu/menu_garde_robe.gd:94
+msgid "%s  (au troc)"
+msgstr ""
+
+#: jeu/menu_troc.gd:7
+msgid "Déjà à vous"
+msgstr ""
+
+#: jeu/menu_troc.gd:51
+msgid "Troc : %s !"
+msgstr ""
+
+#: jeu/menu_troc.gd:64
+msgid "%s — %s"
+msgstr ""
+
+#: jeu/menu_troc.gd:78
+msgid "Échanger"
+msgstr ""
+
+#: jeu/menu_troc.gd:78
+msgid "Pas assez dans le panier"
+msgstr ""
+
+#: jeu/meteo.gd:7
+msgid "Beau temps"
+msgstr ""
+
+#: jeu/meteo.gd:7
+msgid "Pluie"
+msgstr ""
+
+#: jeu/meteo.gd:7
+msgid "Brume"
+msgstr ""
+
+#: jeu/meteo.gd:7
+msgid "Neige"
+msgstr ""
+
+#: jeu/mode_photo.gd:13
+msgid "Comme il est"
+msgstr ""
+
+#: jeu/mode_photo.gd:14
+msgid "Salut"
+msgstr ""
+
+#: jeu/mode_photo.gd:14 main.gd:31 main.gd:33 main.gd:41
+msgid "Saluer"
+msgstr ""
+
+#: jeu/mode_photo.gd:15
+msgid "Saut"
+msgstr ""
+
+#: jeu/mode_photo.gd:16 jeu/mode_photo.gd:16 jeu/reactions.gd:10 personnage/animations/rire.tres:4
+msgid "Rire"
+msgstr ""
+
+#: jeu/mode_photo.gd:17
+msgid "Danse"
+msgstr ""
+
+#: jeu/mode_photo.gd:18
+msgid "Lecture"
+msgstr ""
+
+#: jeu/mode_photo.gd:18 personnage/animations/lire.tres:4
+msgid "Lire"
+msgstr ""
+
+#: jeu/mode_photo.gd:19
+msgid "Sieste"
+msgstr ""
+
+#: jeu/mode_photo.gd:19 main.gd:54 personnage/animations/dormir.tres:4
+msgid "Dormir"
+msgstr ""
+
+#: jeu/mode_photo.gd:20
+msgid "Glissade"
+msgstr ""
+
+#: jeu/mode_photo.gd:22
+msgid "Sépia"
+msgstr ""
+
+#: jeu/mode_photo.gd:22
+msgid "Noir et blanc"
+msgstr ""
+
+#: jeu/mode_photo.gd:22
+msgid "Ancien"
+msgstr ""
+
+#: jeu/mode_photo.gd:22
+msgid "Couleurs vives"
+msgstr ""
+
+#: jeu/offre.gd:26
+msgid "gratuit"
+msgstr ""
+
+#: jeu/panier.gd:17
+msgid "%d %s   "
+msgstr ""
+
+#: jeu/partie.gd:13 jeu/partie.gd:13
+msgid "gland"
+msgstr ""
+
+#: jeu/partie.gd:13
+msgid "glands"
+msgstr ""
+
+#: jeu/partie.gd:13
+msgid "chataigne"
+msgstr ""
+
+#: jeu/partie.gd:13
+msgid "châtaigne"
+msgstr ""
+
+#: jeu/partie.gd:13
+msgid "châtaignes"
+msgstr ""
+
+#: jeu/partie.gd:13 jeu/partie.gd:13
+msgid "truffe"
+msgstr ""
+
+#: jeu/partie.gd:13
+msgid "truffes"
+msgstr ""
+
+#: jeu/pelage.gd:13
+msgid "Ventre"
+msgstr ""
+
+#: jeu/pelage.gd:13 jeu/pelage.gd:37
+msgid "Queue"
+msgstr ""
+
+#: jeu/pelage.gd:17 jeu/pelage.gd:26
+msgid "Brun"
+msgstr ""
+
+#: jeu/pelage.gd:18
+msgid "Roux"
+msgstr ""
+
+#: jeu/pelage.gd:19
+msgid "Sanglier noir"
+msgstr ""
+
+#: jeu/pelage.gd:20
+msgid "Gris cendré"
+msgstr ""
+
+#: jeu/pelage.gd:21
+msgid "Blond"
+msgstr ""
+
+#: jeu/pelage.gd:24 jeu/pelage.gd:32
+msgid "Or"
+msgstr ""
+
+#: jeu/pelage.gd:25
+msgid "Rose"
+msgstr ""
+
+#: jeu/pelage.gd:27
+msgid "Gris"
+msgstr ""
+
+#: jeu/pelage.gd:30
+msgid "Ivoire"
+msgstr ""
+
+#: jeu/pelage.gd:31
+msgid "Blanc"
+msgstr ""
+
+#: jeu/photo.gd:56
+msgid "Photo enregistrée : %s"
+msgstr ""
+
+#: jeu/piece_tenue.gd:8
+msgid "le t-shirt Arch Linux"
+msgstr ""
+
+#: jeu/quetes.gd:22
+msgid "Woinux a trouvé %s (%d/%d)"
+msgstr ""
+
+#: jeu/quetes.gd:25
+msgid "Tenue %s complète : Woinux la porte !"
+msgstr ""
+
+#: jeu/reactions.gd:9 personnage/animations/sursauter.tres:4
+msgid "Sursauter"
+msgstr ""
+
+#: jeu/reactions.gd:11 personnage/animations/frissonner.tres:4
+msgid "Frissonner"
+msgstr ""
+
+#: jeu/reglages.gd:190
+msgid "Ambiance"
+msgstr ""
+
+#: jeu/saisons.gd:8
+msgid "printemps"
+msgstr ""
+
+#: jeu/saisons.gd:8
+msgid "été"
+msgstr ""
+
+#: jeu/saisons.gd:8
+msgid "automne"
+msgstr ""
+
+#: jeu/saisons.gd:8
+msgid "hiver"
+msgstr ""
+
+#: jeu/saisons.gd:9
+msgid "C'est le printemps !"
+msgstr ""
+
+#: jeu/saisons.gd:9
+msgid "C'est l'été !"
+msgstr ""
+
+#: jeu/saisons.gd:9
+msgid "C'est l'automne !"
+msgstr ""
+
+#: jeu/saisons.gd:9
+msgid "C'est l'hiver !"
+msgstr ""
+
+#: jeu/sous_titres.gd:14
+msgid "[Woinux grogne de plaisir]"
+msgstr ""
+
+#: jeu/sous_titres.gd:15
+msgid "[petit grognement]"
+msgstr ""
+
+#: jeu/sous_titres.gd:16
+msgid "[Woinux pousse un cri de surprise]"
+msgstr ""
+
+#: jeu/sous_titres.gd:17
+msgid "[grognement déçu]"
+msgstr ""
+
+#: jeu/sous_titres.gd:18
+msgid "[Woinux pousse un petit cri joyeux]"
+msgstr ""
+
+#: jeu/sous_titres.gd:19
+msgid "[Woinux renifle et grogne dans la terre]"
+msgstr ""
+
+#: jeu/sous_titres.gd:20
+msgid "[Woinux ronfle]"
+msgstr ""
+
+#: jeu/sous_titres.gd:22
+msgid "[un oiseau s'envole]"
+msgstr ""
+
+#: jeu/sous_titres.gd:24
+msgid "[le vent se calme]"
+msgstr ""
+
+#: jeu/sous_titres.gd:24
+msgid "[la pluie se met à tomber]"
+msgstr ""
+
+#: jeu/sous_titres.gd:24
+msgid "[la brume se lève]"
+msgstr ""
+
+#: jeu/sous_titres.gd:24
+msgid "[il neige sans bruit]"
+msgstr ""
+
+#: jeu/spectacle_rythme.gd:79
+msgid "Prêt ?"
+msgstr ""
+
+#: jeu/spectacle_rythme.gd:120
+msgid "Raté"
+msgstr ""
+
+#: jeu/spectacle_rythme.gd:127
+msgid "Parfait !"
+msgstr ""
+
+#: jeu/spectacle_rythme.gd:127
+msgid "Bien"
+msgstr ""
+
+#: jeu/spectacle_rythme.gd:143
+msgid "Spectacle : %d points (%d/%d notes), nouveau record !"
+msgstr ""
+
+#: jeu/spectacle_rythme.gd:145
+msgid "Spectacle : %d points (%d/%d notes), record %d"
+msgstr ""
+
+#: jeu/spectacle_rythme.gd:174 jeu/spectacle_rythme.gd:175
+msgid "%d points   série %d"
+msgstr ""
+
+#: jeu/succes.gd:50
+msgid "Succès : %s !"
+msgstr ""
+
+#: jeu/tux.gd:63
+msgid "Tux vous accompagne !"
+msgstr ""
+
+#: jeu/tux.gd:122
+msgid "Tux rentre au village. Bonne nuit !"
+msgstr ""
+
+#: jeu/tux.gd:172
+msgid "Tux a flairé une truffe : fouillez là où il vous fait signe !"
+msgstr ""
+
+#: main.gd:23 main.gd:23
+msgid "courir"
+msgstr ""
+
+#: main.gd:23
+msgid "allure"
+msgstr ""
+
+#: main.gd:24
+msgid "tourner"
+msgstr ""
+
+#: main.gd:24 main.gd:24
+msgid "glisser"
+msgstr ""
+
+#: main.gd:24
+msgid "interagir"
+msgstr ""
+
+#: main.gd:24
+msgid "agir"
+msgstr ""
+
+#: main.gd:24 main.gd:24
+msgid "fouiller"
+msgstr ""
+
+#: main.gd:24 main.gd:24
+msgid "planter"
+msgstr ""
+
+#: main.gd:24 main.gd:24
+msgid "carte"
+msgstr ""
+
+#: main.gd:24 main.gd:24
+msgid "danser"
+msgstr ""
+
+#: main.gd:25 main.gd:25
+msgid "photo"
+msgstr ""
+
+#: main.gd:25 main.gd:25
+msgid "carnet"
+msgstr ""
+
+#: main.gd:27
+msgid "caméra"
+msgstr ""
+
+#: main.gd:49 personnage/animations/gratter.tres:4
+msgid "Gratter"
+msgstr ""
+
+#: main.gd:49 personnage/animations/bailler.tres:4
+msgid "Bailler"
+msgstr ""
+
+#: main.gd:65
+msgid "Tortue"
+msgstr ""
+
+#: main.gd:65
+msgid "Sanglier"
+msgstr ""
+
+#: main.gd:65
+msgid "Lièvre"
+msgstr ""
+
+#: main.gd:202
+msgid "clic"
+msgstr ""
+
+#: main.gd:202
+msgid "clic droit"
+msgstr ""
+
+#: main.gd:202
+msgid "clic milieu"
+msgstr ""
+
+#: main.gd:203 main.gd:203
+msgid "molette"
+msgstr ""
+
+#: main.gd:209
+msgid "Espace"
+msgstr ""
+
+#: main.gd:210
+msgid "Entrée"
+msgstr ""
+
+#: main.gd:210
+msgid "Échap"
+msgstr ""
+
+#: main.gd:210
+msgid "Maj"
+msgstr ""
+
+#: main.gd:210
+msgid "Ctrl"
+msgstr ""
+
+#: main.gd:230
+msgid "%s Tout   %s pause   "
+msgstr ""
+
+#: main.gd:245
+msgid "%s : %s"
+msgstr ""
+
+#: main.gd:545
+msgid "Woinux : %s   (%d/%d)"
+msgstr ""
+
+#: main.gd:547 main.gd:549
+msgid "Woinux : %s"
+msgstr ""
+
+#: main.gd:549
+msgid "Reculer"
+msgstr ""
+
+#: personnage/animations/assis.tres:4
+msgid "Assis"
+msgstr ""
+
+#: personnage/animations/eclabousser.tres:4
+msgid "Eclabousser"
+msgstr ""
+
+#: personnage/animations/rouler.tres:4
+msgid "Rouler"
+msgstr ""
+
+#: jeu/carnet/amanite.tres:7
+msgid "Amanite tue-mouches"
+msgstr ""
+
+#: jeu/carnet/amanite.tres:8
+msgid "Amanite"
+msgstr ""
+
+#: jeu/carnet/amanite.tres:9
+msgid "Champignon rouge à points blancs, superbe et toxique : on le regarde, on le renifle, on ne le mange pas."
+msgstr ""
+
+#: jeu/carnet/chataigne.tres:7
+msgid "Châtaigne"
+msgstr ""
+
+#: jeu/carnet/chataigne.tres:8
+msgid "Chataigne"
+msgstr ""
+
+#: jeu/carnet/chataigne.tres:9
+msgid "Fruit du châtaignier, caché dans une bogue piquante. Grillé, c'est un régal d'hiver."
+msgstr ""
+
+#: jeu/carnet/chene.tres:7
+msgid "Chêne"
+msgstr ""
+
+#: jeu/carnet/chene.tres:9
+msgid "Grand arbre aux feuilles lobées qui donne des glands en automne. Les truffes poussent à son pied."
+msgstr ""
+
+#: jeu/carnet/ecureuil.tres:7
+msgid "Écureuil roux"
+msgstr ""
+
+#: jeu/carnet/ecureuil.tres:8
+msgid "Ecureuil"
+msgstr ""
+
+#: jeu/carnet/ecureuil.tres:9
+msgid "Grimpeur agile qui cache des noisettes et des glands pour l'hiver, et en oublie une partie : ils deviennent des arbres."
+msgstr ""
+
+#: jeu/carnet/epicea.tres:7
+msgid "Épicéa"
+msgstr ""
+
+#: jeu/carnet/epicea.tres:8
+msgid "Epicea"
+msgstr ""
+
+#: jeu/carnet/epicea.tres:9
+msgid "Conifère des Ardennes, toujours vert, aux aiguilles piquantes ; ses pommes de pin tombent à son pied et roulent sous le sabot."
+msgstr ""
+
+#: jeu/carnet/fleurs.tres:7
+msgid "Fleurs des prés"
+msgstr ""
+
+#: jeu/carnet/fleurs.tres:8
+msgid "Fleurs"
+msgstr ""
+
+#: jeu/carnet/fleurs.tres:9
+msgid "Pâquerettes, boutons d'or et campanules colorent la clairière ; l'herbe et les fleurs se couchent sous les pas de Woinux."
+msgstr ""
+
+#: jeu/carnet/gland.tres:7 jeu/carnet/gland.tres:8
+msgid "Gland"
+msgstr ""
+
+#: jeu/carnet/gland.tres:9
+msgid "Fruit du chêne, coiffé de sa cupule. Les écureuils, les geais et les sangliers en raffolent."
+msgstr ""
+
+#: jeu/carnet/grenouille.tres:7
+msgid "Grenouille verte"
+msgstr ""
+
+#: jeu/carnet/grenouille.tres:8
+msgid "Grenouille"
+msgstr ""
+
+#: jeu/carnet/grenouille.tres:9
+msgid "Elle se chauffe au soleil au bord de la mare et plonge au moindre bruit. On l'entend coasser le soir."
+msgstr ""
+
+#: jeu/carnet/libellule.tres:7 jeu/carnet/libellule.tres:8
+msgid "Libellule"
+msgstr ""
+
+#: jeu/carnet/libellule.tres:9
+msgid "Elle fait du sur-place au-dessus de la mare, puis file d'un coup. Ses quatre ailes battent trop vite pour qu'on les voie."
+msgstr ""
+
+#: jeu/carnet/luciole.tres:7 jeu/carnet/luciole.tres:8
+msgid "Luciole"
+msgstr ""
+
+#: jeu/carnet/luciole.tres:9
+msgid "Petit coléoptère dont le ventre s'allume la nuit pour trouver un compagnon. On en voit danser au-dessus de l'herbe après le coucher du soleil."
+msgstr ""
+
+#: jeu/carnet/nenuphar.tres:7
+msgid "Nénuphar"
+msgstr ""
+
+#: jeu/carnet/nenuphar.tres:8
+msgid "Nenuphar"
+msgstr ""
+
+#: jeu/carnet/nenuphar.tres:9
+msgid "Plante d'eau dont les larges feuilles flottent sur la mare ; les grenouilles s'en servent de radeau."
+msgstr ""
+
+#: jeu/carnet/oiseau.tres:7
+msgid "Rouge-gorge"
+msgstr ""
+
+#: jeu/carnet/oiseau.tres:8
+msgid "Oiseau"
+msgstr ""
+
+#: jeu/carnet/oiseau.tres:9
+msgid "Petit passereau à la gorge orangée, curieux et peu farouche. Il picore au sol et s'envole quand on approche trop."
+msgstr ""
+
+#: jeu/carnet/papillon.tres:7
+msgid "Paon-du-jour"
+msgstr ""
+
+#: jeu/carnet/papillon.tres:8
+msgid "Papillon"
+msgstr ""
+
+#: jeu/carnet/papillon.tres:9
+msgid "Papillon aux quatre ocelles bleus, comme des yeux qui effraient les oiseaux. Il butine les fleurs de la clairière aux heures chaudes."
+msgstr ""
+
+#: jeu/carnet/poisson.tres:7
+msgid "Poisson rouge"
+msgstr ""
+
+#: jeu/carnet/poisson.tres:8
+msgid "Poisson"
+msgstr ""
+
+#: jeu/carnet/poisson.tres:9
+msgid "Il nage sous les nénuphars et file au fond dès qu'une ombre approche. De temps en temps, il saute gober un insecte."
+msgstr ""
+
+#: jeu/carnet/truffe.tres:7 jeu/carnet/truffe.tres:8
+msgid "Truffe"
+msgstr ""
+
+#: jeu/carnet/truffe.tres:9
+msgid "Champignon qui pousse sous terre, au pied des chênes. Les sangliers la trouvent à l'odeur, groin au ras du sol."
+msgstr ""
+
+#: jeu/carnet/tux.tres:7
+msgid "Tux, le manchot"
+msgstr ""
+
+#: jeu/carnet/tux.tres:9
+msgid "Manchot venu de loin, qui habite au village. Il salue tout le monde et a un flair étonnant pour les truffes."
+msgstr ""
+
+#: jeu/succes/ami_tux.tres:7
+msgid "Un ami fidèle"
+msgstr ""
+
+#: jeu/succes/ami_tux.tres:8
+msgid "Se faire accompagner par Tux."
+msgstr ""
+
+#: jeu/succes/belle_etoile.tres:7
+msgid "À la belle étoile"
+msgstr ""
+
+#: jeu/succes/belle_etoile.tres:8
+msgid "S'endormir dehors en pleine nuit."
+msgstr ""
+
+#: jeu/succes/boueux.tres:7
+msgid "Bain de beauté"
+msgstr ""
+
+#: jeu/succes/boueux.tres:8
+msgid "Être couvert de boue de la tête aux pieds."
+msgstr ""
+
+#: jeu/succes/cache_cache.tres:7
+msgid "Œil de lynx"
+msgstr ""
+
+#: jeu/succes/cache_cache.tres:8
+msgid "Trouver tous les écureuils au cache-cache."
+msgstr ""
+
+#: jeu/succes/commercant.tres:7
+msgid "Bon commerçant"
+msgstr ""
+
+#: jeu/succes/commercant.tres:8
+msgid "Obtenir tous les objets du troc."
+msgstr ""
+
+#: jeu/succes/cueilleur.tres:7
+msgid "Grand cueilleur"
+msgstr ""
+
+#: jeu/succes/cueilleur.tres:8
+msgid "Ramasser tous les glands, châtaignes et truffes cachés dans la clairière."
+msgstr ""
+
+#: jeu/succes/elegant.tres:7
+msgid "Élégant"
+msgstr ""
+
+#: jeu/succes/elegant.tres:8
+msgid "Gagner les trois tenues."
+msgstr ""
+
+#: jeu/succes/lucioles.tres:7
+msgid "Attrape-lumière"
+msgstr ""
+
+#: jeu/succes/lucioles.tres:8
+msgid "Réussir la chasse aux lucioles."
+msgstr ""
+
+#: jeu/succes/manchot.tres:7
+msgid "Manchot des neiges"
+msgstr ""
+
+#: jeu/succes/manchot.tres:8
+msgid "Glisser sur le ventre plus de 10 m dans la neige."
+msgstr ""
+
+#: jeu/succes/naturaliste.tres:7
+msgid "Naturaliste"
+msgstr ""
+
+#: jeu/succes/naturaliste.tres:8
+msgid "Remplir tout le carnet de nature."
+msgstr ""
+
+#: jeu/succes/patauge.tres:7
+msgid "Les pieds dans l'eau"
+msgstr ""
+
+#: jeu/succes/patauge.tres:8
+msgid "Patauger dans la mare ou le ruisseau."
+msgstr ""
+
+#: jeu/succes/pluie.tres:7
+msgid "Chanter sous la pluie"
+msgstr ""
+
+#: jeu/succes/pluie.tres:8
+msgid "Courir sous la pluie."
+msgstr ""
+
+#: jeu/succes/trufficulteur.tres:7
+msgid "Nez fin"
+msgstr ""
+
+#: jeu/succes/trufficulteur.tres:8
+msgid "Avoir 5 truffes dans le panier."
+msgstr ""
+
+#: jeu/troc/chapeau_paille.tres:8
+msgid "Un chapeau de paille au ruban rouge, pour les promenades au soleil. Il se porte depuis la garde-robe."
+msgstr ""
+
+#: jeu/troc/lanterne.tres:7
+msgid "Lanterne"
+msgstr ""
+
+#: jeu/troc/lanterne.tres:8
+msgid "Une petite lanterne qui éclaire Woinux la nuit, de 20 h à l'aube."
+msgstr ""
+
+#: jeu/troc/nichoir.tres:7
+msgid "Nichoir"
+msgstr ""
+
+#: jeu/troc/nichoir.tres:8
+msgid "Un nichoir à accrocher au chêne près de la mare : un couple de rouges-gorges viendra s'y installer."
+msgstr ""

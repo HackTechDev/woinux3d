@@ -18,9 +18,9 @@ func prix() -> Dictionary:
 func prix_texte() -> String:
 	var t: PackedStringArray = []
 	if glands:
-		t.append("%d gland%s" % [glands, "s" if glands > 1 else ""])
+		t.append("%d %s" % [glands, Partie.nom("gland", glands)])
 	if chataignes:
-		t.append("%d châtaigne%s" % [chataignes, "s" if chataignes > 1 else ""])
+		t.append("%d %s" % [chataignes, Partie.nom("chataigne", chataignes)])
 	if truffes:
-		t.append("%d truffe%s" % [truffes, "s" if truffes > 1 else ""])
-	return ", ".join(t) if t.size() else "gratuit"
+		t.append("%d %s" % [truffes, Partie.nom("truffe", truffes)])
+	return ", ".join(t) if t.size() else TranslationServer.translate("gratuit")  # traduire

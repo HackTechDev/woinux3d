@@ -16,6 +16,10 @@ signal change
 @export_enum("Basse", "Moyenne", "Haute") var qualite_integre := 1
 @export_range(0.25, 3.0, 0.05) var sensibilite := 1.0
 @export var plein_ecran := false
+## Langue : Automatique (celle du systeme), Francais ou English (traductions/*.po).
+@export_enum("Automatique", "Français", "English") var langue := 0
+## Code de chaque langue choisie (la premiere : automatique).
+@export var codes_langues := PackedStringArray(["", "fr", "en"])
 @export_group("Accessibilite")
 ## Taille du texte et des menus : Normale, Grande, Tres grande (facteurs ci-dessous).
 @export_enum("Normale", "Grande", "Très grande") var taille_texte := 0
@@ -72,6 +76,7 @@ func charger() -> void:
 	plein_ecran = c.get_value("image", "plein_ecran", plein_ecran)
 	sensibilite = c.get_value("camera", "sensibilite", sensibilite)
 	taille_texte = c.get_value("accessibilite", "taille_texte", taille_texte)
+	langue = c.get_value("interface", "langue", langue)
 	sous_titres = c.get_value("accessibilite", "sous_titres", sous_titres)
 	daltoniens = c.get_value("accessibilite", "daltoniens", daltoniens)
 	touches = {}
@@ -89,6 +94,7 @@ func enregistrer() -> void:
 	c.set_value("image", "plein_ecran", plein_ecran)
 	c.set_value("camera", "sensibilite", sensibilite)
 	c.set_value("accessibilite", "taille_texte", taille_texte)
+	c.set_value("interface", "langue", langue)
 	c.set_value("accessibilite", "sous_titres", sous_titres)
 	c.set_value("accessibilite", "daltoniens", daltoniens)
 	for a in touches:
@@ -143,7 +149,18 @@ static func _code(e: InputEventKey) -> Key:
 	return e.keycode if e.keycode != KEY_NONE else e.physical_keycode
 
 
-## Change un reglage (volume, musique, ambiance, qualite, sensibilite, plein_ecran, taille_texte, sous_titres,
+## Langue choisie, ou celle du systeme si elle est traduite (sinon le francais, langue du jeu).
+func _appliquer_langue() -> void:
+	var code := codes_langues[clampi(langue, 0, codes_langues.size() - 1)]
+	if code == "":
+		code = OS.get_locale_language()
+		if not code in TranslationServer.get_loaded_locales():
+			code = "fr"
+	if TranslationServer.get_locale() != code:
+		TranslationServer.set_locale(code)
+
+
+## Change un reglage (langue, volume, musique, ambiance, qualite, sensibilite, plein_ecran, taille_texte, sous_titres,
 ## daltoniens), l'applique et l'enregistre.
 func regler(cle: String, valeur: Variant) -> void:
 	set(cle, valeur)
@@ -159,6 +176,7 @@ func _volume_bus(nom: String, v: float) -> void:
 
 
 func appliquer() -> void:
+	_appliquer_langue()
 	get_window().content_scale_factor = facteurs_texte[clampi(taille_texte, 0, facteurs_texte.size() - 1)]
 	var st := get_node_or_null(noeud_sous_titres)
 	if st and "actifs" in st:

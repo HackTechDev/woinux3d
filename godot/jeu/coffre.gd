@@ -39,5 +39,5 @@ func ouvrir() -> void:
 		if s[1] > 0:
 			p.ramasser(null, s[0], s[1])
 			t.append("%d %s" % [s[1], p.nom(s[0], s[1])])
-	p.annoncer("Un trésor ! " + ", ".join(t))
+	p.annoncer(tr("Un trésor ! %s") % ", ".join(t))
 	create_tween().tween_method(_couvercle, 0.0, 1.0, 0.8).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

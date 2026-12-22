@@ -57,7 +57,7 @@ func _remplir() -> void:
 		_liste.remove_child(n)
 		n.queue_free()
 	var vus: PackedStringArray = get_tree().root.get_node("Partie").carnet
-	_titre.text = "Carnet de nature (%d/%d)" % [c.trouvees(), c.especes.size()]
+	_titre.text = tr("Carnet de nature (%d/%d)") % [c.trouvees(), c.especes.size()]
 	for e in c.especes:
 		var connue := vus.has(e.resource_path.get_file().get_basename())
 		var nom := Label.new()

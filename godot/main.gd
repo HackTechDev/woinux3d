@@ -20,11 +20,11 @@ enum Saut { AUCUN, ELAN, VOL, RECEPTION }
 ## Noms des actions des touches 1 a 4 (Controles), dans l'ordre de « mouvements ».
 const ACTIONS_MOUVEMENTS := ["mouvement_1", "mouvement_2", "mouvement_3", "mouvement_4"]
 ## Libelles de l'aide, par action ; la touche est lue dans les Controles.
-const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "courir"], ["vitesse_moins", ""], ["vitesse_plus", "allure"],
-	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["glisser", "glisser"], ["interagir", "agir"], ["fouiller", "fouiller"], ["planter", "planter"], ["carte", "carte"], ["mode_photo", "mode photo"], ["danser", "danser"],
-	["garde_robe", "garde-robe"], ["photo", "photo"], ["carnet", "carnet"]]
+const AIDE := [["avancer", "avancer"], ["reculer", "reculer"], ["courir", "courir"], ["vitesse_moins", ""], ["vitesse_plus", "allure"],  # traduire
+	["tourner_gauche", ""], ["tourner_droite", "tourner"], ["sauter", "sauter"], ["glisser", "glisser"], ["interagir", "agir"], ["fouiller", "fouiller"], ["planter", "planter"], ["carte", "carte"], ["mode_photo", "mode photo"], ["danser", "danser"],  # traduire
+	["garde_robe", "garde-robe"], ["photo", "photo"], ["carnet", "carnet"]]  # traduire
 const AIDE_CAMERA := [["camera_gauche", ""], ["camera_droite", ""], ["camera_monter", ""], ["camera_baisser", ""],
-	["camera_souris", ""], ["camera_approcher", "caméra"]]
+	["camera_souris", ""], ["camera_approcher", "caméra"]]  # traduire
 
 @export_group("Animations")
 ## Animations jouees en boucle au lancement, dans l'ordre ; repeter un nom le rejoue.
@@ -186,14 +186,21 @@ func _ready() -> void:
 	_etape(0)
 
 
+func _notification(what: int) -> void:
+	# langue changee (Reglages) : l'aide est refaite dans la nouvelle langue
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		if aide_automatique and aide:
+			aide.text = _aide()
+
+
 func _touche(action: String) -> String:
 	var e := InputMap.action_get_events(action)
 	if e.is_empty():
 		return "?"
 	var b := e[0] as InputEventMouseButton
 	if b:
-		return {MOUSE_BUTTON_LEFT: "clic", MOUSE_BUTTON_RIGHT: "clic droit", MOUSE_BUTTON_MIDDLE: "clic milieu",
-			MOUSE_BUTTON_WHEEL_UP: "molette", MOUSE_BUTTON_WHEEL_DOWN: "molette"}.get(b.button_index, b.as_text())
+		return tr({MOUSE_BUTTON_LEFT: "clic", MOUSE_BUTTON_RIGHT: "clic droit", MOUSE_BUTTON_MIDDLE: "clic milieu",  # traduire
+			MOUSE_BUTTON_WHEEL_UP: "molette", MOUSE_BUTTON_WHEEL_DOWN: "molette"}.get(b.button_index, b.as_text()))  # traduire
 	var k := e[0] as InputEventKey
 	if not k:
 		return e[0].as_text()
@@ -201,7 +208,7 @@ func _touche(action: String) -> String:
 	var code := k.keycode if k.keycode != KEY_NONE else k.physical_keycode
 	var noms := {KEY_LEFT: "←", KEY_RIGHT: "→", KEY_UP: "↑", KEY_DOWN: "↓", KEY_SPACE: "Espace",
 		KEY_ENTER: "Entrée", KEY_ESCAPE: "Échap", KEY_SHIFT: "Maj", KEY_CTRL: "Ctrl"}
-	return noms.get(code, OS.get_keycode_string(code))
+	return tr(noms[code]) if noms.has(code) else OS.get_keycode_string(code)
 
 
 ## Une action sans libelle partage celui de la suivante : « Q D tourner ».
@@ -211,7 +218,7 @@ func _ligne(actions: Array) -> String:
 	for a in actions:
 		touches += _touche(a[0]) + "\u00a0"  # insecable : une touche reste avec son action
 		if a[1] != "":
-			l += "%s%s   " % [touches, a[1].replace(" ", "\u00a0")]
+			l += "%s%s   " % [touches, tr(a[1]).replace(" ", "\u00a0")]
 			touches = ""
 	return l
 
@@ -219,8 +226,8 @@ func _ligne(actions: Array) -> String:
 func _aide() -> String:
 	var l2 := ""
 	for i in mouvements.size():
-		l2 += "%s\u00a0%s   " % [_touche(ACTIONS_MOUVEMENTS[i]), mouvements[i]]
-	l2 += "%s Tout   %s pause   " % [_touche("enchainement"), _touche("pause")]
+		l2 += "%s\u00a0%s   " % [_touche(ACTIONS_MOUVEMENTS[i]), tr(mouvements[i])]
+	l2 += tr("%s Tout   %s pause   ") % [_touche("enchainement"), _touche("pause")]
 	return (_ligne(AIDE) + "\n" + l2 + _ligne(AIDE_CAMERA)).strip_edges()
 
 
@@ -235,7 +242,7 @@ func _physics_process(delta: float) -> void:
 	var course := Input.is_action_pressed("courir") and marche > 0.0
 	_attendre(delta, marche != 0.0 or tourne != 0.0)
 	var proche := _proche() if zone == null and geste == "" and saut == Saut.AUCUN else null
-	invite.text = "%s : %s" % [_touche("interagir"), proche.invite] if proche else ""
+	invite.text = "%s : %s" % [_touche("interagir"), tr(proche.invite)] if proche else ""
 	if zone or geste != "":
 		if (marche != 0.0 or tourne != 0.0) and not en_pause:
 			_finir_interaction()  # il se releve et repart
@@ -535,11 +542,11 @@ func _jouer(nom: String) -> void:
 		son.stop()
 	match mode:
 		Mode.ENCHAINEMENT:
-			titre.text = "Woinux : %s   (%d/%d)" % [nom, etape + 1, enchainement.size()]
+			titre.text = "Woinux : %s   (%d/%d)" % [tr(nom), etape + 1, enchainement.size()]
 		Mode.SEUL:
-			titre.text = "Woinux : %s" % nom
+			titre.text = "Woinux : %s" % tr(nom)
 		Mode.LIBRE:
-			titre.text = "Woinux : %s" % ("Reculer" if nom == animation_marche and sens < 0.0 else nom)
+			titre.text = "Woinux : %s" % tr("Reculer" if nom == animation_marche and sens < 0.0 else nom)
 
 
 func _fini(nom: StringName) -> void:

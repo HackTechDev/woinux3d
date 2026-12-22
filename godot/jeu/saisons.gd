@@ -5,7 +5,8 @@ extends Node
 ## nombreuses. Le jour et la saison sont gardes dans Partie (et dans la sauvegarde).
 
 enum Saison { PRINTEMPS, ETE, AUTOMNE, HIVER }
-const NOMS := ["printemps", "été", "automne", "hiver"]
+const NOMS := ["printemps", "été", "automne", "hiver"]  # traduire
+const ANNONCES := ["C'est le printemps !", "C'est l'été !", "C'est l'automne !", "C'est l'hiver !"]
 
 ## Saison d'une nouvelle partie.
 @export var saison_depart := Saison.ETE
@@ -67,7 +68,7 @@ func _process(delta: float) -> void:
 		if saison() != _saison:  # le jour (compte par Journee) a fait changer la saison
 			_saison = saison()
 			_melange = 0.0
-			p.annoncer("C'est %s !" % ("le " + nom() if saison() == Saison.PRINTEMPS else "l'" + nom()))
+			p.annoncer(tr(ANNONCES[saison()]))
 			var m := get_node_or_null(meteo)
 			if neige_en_hiver and saison() == Saison.HIVER and m and m.has_method("_changer"):
 				m._changer(3, false)

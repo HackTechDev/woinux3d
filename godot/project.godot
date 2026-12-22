@@ -28,6 +28,11 @@ Partie="*res://jeu/partie.gd"
 window/size/viewport_width=960
 window/size/viewport_height=720
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://traductions/en.po")
+locale/fallback="fr"
+
 [input]
 
 avancer={

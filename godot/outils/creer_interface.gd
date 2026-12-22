@@ -307,6 +307,14 @@ func _reglages(r: Control) -> void:
 	for q in ["Normale", "Grande", "Très grande"]:
 		t.add_item(q)
 	g.add_child(t)
+	_label(g, "TexteLangue", "Langue")
+	var la := OptionButton.new()
+	la.name = "Langue"
+	for q in ["Automatique", "Français", "English"]:
+		la.add_item(q)
+	for i in [1, 2]:  # les noms des langues restent dans leur langue
+		la.set_item_auto_translate_mode(i, Node.AUTO_TRANSLATE_MODE_DISABLED)
+	g.add_child(la)
 	for c2 in [["SousTitres", "Sous-titres des bruits"], ["Daltoniens", "Couleurs pour daltoniens"]]:
 		_label(g, "Texte" + c2[0], c2[1])
 		var cb := CheckButton.new()

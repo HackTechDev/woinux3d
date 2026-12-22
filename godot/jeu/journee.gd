@@ -38,8 +38,8 @@ func _afficher() -> void:
 	var l := get_node_or_null(affichage) as Label
 	if l:
 		var s := get_node_or_null(saisons)
-		l.text = (s.nom().capitalize() + " · " if s else "") + texte(Partie.heure)
+		l.text = (tr(s.nom()).capitalize() + " · " if s else "") + texte(Partie.heure)
 
 
 static func texte(h: float) -> String:
-	return "%d h %02d" % [int(h), int(fmod(h, 1.0) * 60.0)]
+	return TranslationServer.translate("%d h %02d") % [int(h), int(fmod(h, 1.0) * 60.0)]  # traduire

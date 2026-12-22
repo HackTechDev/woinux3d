@@ -70,9 +70,9 @@ func _arrivee() -> void:
 	if fantome:
 		fantome.arrivee(bat)
 	if bat:
-		Partie.annoncer("Nouveau record : %s !" % temps(chrono))
+		Partie.annoncer(tr("Nouveau record : %s !") % temps(chrono))
 	else:
-		Partie.annoncer("Arrivée en %s (record %s)" % [temps(chrono), temps(record)])
+		Partie.annoncer(tr("Arrivée en %s (record %s)") % [temps(chrono), temps(record)])
 	_afficher()
 	get_tree().create_timer(4.0).timeout.connect(_reinitialiser)
 
@@ -81,11 +81,16 @@ func _afficher() -> void:
 	var l := get_node_or_null(affichage) as Label
 	if not l:
 		return
-	var t := "Course %s" % temps(chrono) if en_course else "Course : au fanion Départ"
+	var t := tr("Course %s") % temps(chrono) if en_course else tr("Course : au fanion Départ")
 	if Partie.records["course"] > 0.0:
-		t += "   record %s" % temps(Partie.records["course"])
+		t += tr("   record %s") % temps(Partie.records["course"])
 	l.text = t
 
 
 static func temps(s: float) -> String:
 	return "%d:%04.1f" % [int(s / 60.0), fmod(s, 60.0)]
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():  # langue changee
+		_afficher()

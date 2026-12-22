@@ -47,7 +47,7 @@ func _process(delta: float) -> void:
 		if not _partie().succes.has(i) and atteint(i):
 			_partie().succes.append(i)
 			_partie().change.emit()
-			_partie().annoncer("Succès : %s !" % s.nom)
+			_partie().annoncer(tr("Succès : %s !") % tr(s.nom))
 			break  # un a la fois, pour que chaque annonce se lise
 
 

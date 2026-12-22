@@ -54,7 +54,7 @@ func _draw() -> void:
 			continue
 		var x := _x(a)
 		if i % 6 == 0:
-			var lettre: String = ["N", "E", "S", "O"][i / 6]
+			var lettre: String = tr(["N", "E", "S", "O"][i / 6], "boussole")
 			var l := police.get_string_size(lettre, HORIZONTAL_ALIGNMENT_LEFT, -1, t).x
 			draw_string(police, Vector2(x - l * 0.5, size.y * 0.5 + t * 0.35), lettre, HORIZONTAL_ALIGNMENT_LEFT, -1, t, Color.WHITE if i else Color(1, 0.45, 0.35))
 		else:
@@ -82,7 +82,7 @@ func _draw() -> void:
 			continue
 		var x := _x(a)
 		var dist := Vector2(d.x, d.z).length()
-		var texte := "%s %d m" % [r[1], roundi(dist)] if r[1] != "★" else "★ %d m" % roundi(dist)
+		var texte := "%s %d m" % [tr(r[1]), roundi(dist)] if r[1] != "★" else "★ %d m" % roundi(dist)
 		var ts := t - 4
 		var w := police.get_string_size(texte, HORIZONTAL_ALIGNMENT_LEFT, -1, ts).x
 		draw_circle(Vector2(x, size.y - 3), 3.0, r[2])

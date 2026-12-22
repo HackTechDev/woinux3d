@@ -10,7 +10,7 @@ signal annonce(texte: String)
 signal piece_trouvee(tenue: String, piece: String, libelle: String)
 
 ## Noms affiches des sortes d'objets a ramasser, au singulier et au pluriel.
-const NOMS := {"gland": ["gland", "glands"], "chataigne": ["châtaigne", "châtaignes"], "truffe": ["truffe", "truffes"]}
+const NOMS := {"gland": ["gland", "glands"], "chataigne": ["châtaigne", "châtaignes"], "truffe": ["truffe", "truffes"]}  # traduire
 
 var panier := {"gland": 0, "chataigne": 0, "truffe": 0}
 ## Chemins des objets deja ramasses (/root/Scene/Cueillette/Gland1...) : ils ne reviennent pas.
@@ -93,7 +93,7 @@ func ramasser(objet: Node, sorte: String, nombre := 1) -> void:
 
 func nom(sorte: String, nombre: int) -> String:
 	var n: Array = NOMS.get(sorte, [sorte, sorte + "s"])
-	return n[0] if nombre == 1 else n[1]
+	return tr(n[0] if nombre == 1 else n[1])
 
 
 func trouver_piece(objet: Node, nom_tenue: String, piece: String, libelle := "") -> void:

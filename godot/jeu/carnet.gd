@@ -39,11 +39,11 @@ func photographier() -> PackedStringArray:
 			continue
 		if _en_vue(r, e.prefixe, cam):
 			_partie().carnet.append(id)
-			nouvelles.append(e.nom)
+			nouvelles.append(tr(e.nom))
 	if not nouvelles.is_empty():
 		_partie().change.emit()
-		var quoi := " et ".join(nouvelles) if nouvelles.size() <= 2 else "%d nouvelles espèces" % nouvelles.size()
-		_partie().annoncer("Carnet de nature : %s (%d/%d)" % [quoi, trouvees(), especes.size()])
+		var quoi := tr(" et ").join(nouvelles) if nouvelles.size() <= 2 else tr("%d nouvelles espèces") % nouvelles.size()
+		_partie().annoncer(tr("Carnet de nature : %s (%d/%d)") % [quoi, trouvees(), especes.size()])
 	return nouvelles
 
 

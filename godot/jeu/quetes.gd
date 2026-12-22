@@ -19,8 +19,8 @@ func _trouvee(tenue: String, _piece: String, libelle: String) -> void:
 	var n: int = Partie.pieces.get(tenue, []).size()
 	var t: int = total.get(tenue, n)
 	if n < t:
-		Partie.annoncer("Woinux a trouvé %s (%d/%d)" % [libelle, n, t])
+		Partie.annoncer(tr("Woinux a trouvé %s (%d/%d)") % [tr(libelle), n, t])
 	elif not tenue in Partie.tenues_gagnees:
 		Partie.tenues_gagnees.append(tenue)
-		Partie.annoncer("Tenue %s complète : Woinux la porte !" % tenue)
+		Partie.annoncer(tr("Tenue %s complète : Woinux la porte !") % tr(tenue))
 		Partie.porter(tenue)

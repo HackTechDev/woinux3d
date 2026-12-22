@@ -48,7 +48,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 - [x] **27. Réglages** : volume, qualité graphique (ombres, herbe, résolution), sensibilité de la caméra, enregistrés entre deux parties.
 - [x] **28. Photo** : une touche qui masque l'interface et enregistre une capture dans un dossier d'images.
 - [x] **29. Sauvegarde** : position de Woinux, objets ramassés, quêtes et tenue portée.
-- [ ] **30. Traduction** : textes de l'interface en français et en anglais, avec les outils de traduction de Godot.
+- [x] **30. Traduction** : textes de l'interface en français et en anglais, avec les outils de traduction de Godot.
 
 ## Technique
 

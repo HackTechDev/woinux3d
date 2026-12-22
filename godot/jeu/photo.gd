@@ -53,7 +53,7 @@ func prendre() -> String:
 	_flash()
 	var vrai := ProjectSettings.globalize_path(chemin)
 	if Engine.has_singleton("Partie") or get_tree().root.has_node("Partie"):
-		get_tree().root.get_node("Partie").annoncer("Photo enregistrée : %s" % vrai)
+		get_tree().root.get_node("Partie").annoncer(tr("Photo enregistrée : %s") % vrai)
 	prise.emit(vrai)
 	_en_cours = false
 	return vrai

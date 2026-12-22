@@ -70,7 +70,7 @@ func _mes_tenues() -> void:
 	_remplir()
 	var chemin := ProjectSettings.globalize_path(g.dossier)
 	OS.shell_open(chemin)
-	Partie.annoncer("%d tenue(s) ajoutée(s), dans %s" % [g.ajoutees.size(), chemin])
+	Partie.annoncer(tr("%d tenue(s) ajoutée(s), dans %s") % [g.ajoutees.size(), chemin])
 
 
 func _remplir() -> void:
@@ -86,17 +86,17 @@ func _remplir() -> void:
 	_bouton(_tenues, "", sans_tenue, Partie.tenue == "", true, func(): Partie.porter(""))
 	for t in g.tenues:
 		var gagnee: bool = g.tenue_permise(t) if g.has_method("tenue_permise") else t in Partie.tenues_gagnees
-		var texte: String = t if gagnee else "%s  (à trouver)" % t
+		var texte: String = tr(t) if gagnee else tr("%s  (à trouver)") % tr(t)
 		_bouton(_tenues, t, texte, Partie.tenue == t, gagnee, func(): Partie.porter(t))
 	_bouton(_chapeaux, "", sans_chapeau, Partie.chapeau == "", true, func(): Partie.coiffer(""))
 	for c in g.chapeaux:
 		var permis: bool = g.chapeau_permis(c) if g.has_method("chapeau_permis") else true
-		_bouton(_chapeaux, c, c if permis else "%s  (au troc)" % c, Partie.chapeau == c, permis, func(): Partie.coiffer(c))
+		_bouton(_chapeaux, c, tr(c) if permis else tr("%s  (au troc)") % tr(c), Partie.chapeau == c, permis, func(): Partie.coiffer(c))
 	var pe := get_node_or_null(pelage)
 	if pe:
 		for pc in parties_teintes:
 			var titre := Label.new()
-			titre.text = parties_teintes[pc]
+			titre.text = tr(parties_teintes[pc])
 			_couleurs.add_child(titre)
 			var ligne := HBoxContainer.new()
 			ligne.add_theme_constant_override("separation", 6)
@@ -134,7 +134,7 @@ func _pastille(pc: String, nom: String, c: Color, choisie: bool) -> Button:
 func _bouton(liste: Node, cle: String, texte: String, porte: bool, permis: bool, choisir: Callable) -> void:
 	var b := Button.new()
 	b.name = ("Choix_" + cle.validate_node_name()) if cle != "" else "Aucun"
-	b.text = ("✓ " if porte else "    ") + texte
+	b.text = ("✓ " if porte else "    ") + tr(texte)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.disabled = not permis
 	b.toggle_mode = true

@@ -48,7 +48,7 @@ func echanger(o: Offre) -> bool:
 		return false
 	p.objets.append(o.objet)
 	p.change.emit()
-	p.annoncer("Troc : %s !" % o.nom)
+	p.annoncer(tr("Troc : %s !") % tr(o.nom))
 	if visible:
 		_remplir()
 	return true
@@ -61,7 +61,7 @@ func _remplir() -> void:
 	var p := _partie()
 	for o in _offres:
 		var titre := Label.new()
-		titre.text = "%s — %s" % [o.nom, o.prix_texte()]
+		titre.text = "%s — %s" % [tr(o.nom), o.prix_texte()]
 		_liste.add_child(titre)
 		var d := Label.new()
 		d.text = o.description

@@ -28,5 +28,5 @@ func _ready() -> void:
 func _montrer(v: float) -> void:
 	curseur.set_value_no_signal(v)
 	if valeur:
-		valeur.text = format % _scene.nom_vitesse(v)
-	curseur.tooltip_text = "%s m/s (touches A et W)" % String.num(v, 2).replace(".", ",")
+		valeur.text = tr(format) % tr(_scene.nom_vitesse(v))
+	curseur.tooltip_text = tr("%s m/s (touches A et W)") % String.num(v, 2).replace(".", tr(","))

@@ -53,7 +53,7 @@ func _lacher() -> void:
 func _afficher() -> void:
 	var l := get_node_or_null(affichage) as Label
 	if l:
-		l.text = "Lucioles %d/%d" % [Partie.lucioles, objectif]
+		l.text = tr("Lucioles %d/%d") % [Partie.lucioles, objectif]
 	if not finie and Partie.lucioles >= objectif:
 		_finir(true)
 
@@ -61,6 +61,11 @@ func _afficher() -> void:
 func _finir(reussie: bool) -> void:
 	finie = true
 	if reussie:
-		Partie.annoncer("Bravo : %d lucioles attrapées avant la nuit !" % Partie.lucioles)
+		Partie.annoncer(tr("Bravo : %d lucioles attrapées avant la nuit !") % Partie.lucioles)
 	else:
-		Partie.annoncer("La nuit tombe : %d lucioles sur %d" % [Partie.lucioles, objectif])
+		Partie.annoncer(tr("La nuit tombe : %d lucioles sur %d") % [Partie.lucioles, objectif])
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():  # langue changee
+		_afficher()

@@ -22,3 +22,8 @@ func _maj() -> void:
 		var tw := create_tween()
 		tw.tween_property(self, "scale", Vector2.ONE * 1.15, 0.1)
 		tw.tween_property(self, "scale", Vector2.ONE, 0.2)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():  # langue changee
+		_maj()
