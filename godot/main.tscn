@@ -262,6 +262,7 @@
 [ext_resource type="AudioStream" path="res://sons/musique_nuit.ogg" id="m_nuit"]
 [ext_resource type="AudioStream" path="res://sons/musique_hiver.ogg" id="m_hiver"]
 [ext_resource type="AudioStream" path="res://sons/musique_grotte.ogg" id="m_grotte"]
+[ext_resource type="PackedScene" path="res://interface/parties.tscn" id="146_parties"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -478,6 +479,14 @@ script = ExtResource("1_main")
 
 [node name="Sauvegarde" type="Node" parent="." unique_id=1668903445]
 script = ExtResource("31_sauvegarde")
+
+[node name="Vue" type="SubViewport" parent="Sauvegarde"]
+size = Vector2i(256, 144)
+render_target_update_mode = 0
+
+[node name="Camera" type="Camera3D" parent="Sauvegarde/Vue"]
+current = true
+fov = 40.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=234722930]
 environment = SubResource("Environment_clairiere")
@@ -1749,3 +1758,5 @@ grow_vertical = 2
 [node name="Librairie" parent="Interface" instance=ExtResource("138_librairie")]
 
 [node name="InstallParty" parent="Interface" instance=ExtResource("141_menu_install")]
+
+[node name="Parties" parent="Interface" instance=ExtResource("146_parties")]

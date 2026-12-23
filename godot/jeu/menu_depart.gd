@@ -12,6 +12,8 @@ extends Control
 @export var autres_menus: Array[NodePath] = [^"../CielEtoile", ^"../Journal", ^"../GardeRobe", ^"../Carnet", ^"../Troc", ^"../Carte", ^"../ModePhoto", ^"../Peche", ^"../Cuisine"]
 ## Album de cartes (jeu/menu_album.gd), ouvert par le bouton Album.
 @export var album: NodePath = ^"../Album"
+## Emplacements de sauvegarde (jeu/menu_parties.gd), ouverts par le bouton Parties.
+@export var parties: NodePath = ^"../Parties"
 ## Noeud des succes (jeu/succes.gd), montres par le bouton Succes.
 @export var succes: NodePath = ^"../../Succes"
 ## Noeud du mode deux joueurs (bouton Deux joueurs / Un joueur).
@@ -54,6 +56,7 @@ func _ready() -> void:
 	$Choix/Reglages.pressed.connect(montrer_reglages)
 	$Choix/Succes.pressed.connect(montrer_succes)
 	$Choix/Album.pressed.connect(montrer_album)
+	$Choix/Parties.pressed.connect(montrer_parties)
 	$Choix/DeuxJoueurs.pressed.connect(_deux_joueurs)
 	$Succes/Contenu/Retour.pressed.connect(_retour)
 	$Reglages/Contenu/Retour.pressed.connect(_retour)
@@ -254,6 +257,13 @@ func montrer_album() -> void:
 	var a := get_node_or_null(album)
 	if a:
 		a.ouvrir()
+
+
+## Les trois emplacements de partie, par-dessus le menu.
+func montrer_parties() -> void:
+	var p := get_node_or_null(parties)
+	if p:
+		p.ouvrir()
 
 
 ## Les succes du noeud « succes », releves ou non.

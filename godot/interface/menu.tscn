@@ -61,6 +61,11 @@ custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 text = "Nouvelle partie"
 
+[node name="Parties" type="Button" parent="Choix"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+text = "Parties"
+
 [node name="DeuxJoueurs" type="Button" parent="Choix"]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2

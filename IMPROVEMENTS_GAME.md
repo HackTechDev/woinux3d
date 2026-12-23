@@ -145,7 +145,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 ## Technique
 
 - [x] **83. Version web plus légère** : contourner la limite WebGL de 4096 réglages par objet (teintes du décor dans les couleurs des sommets).
-- [ ] **84. Sauvegardes multiples** : trois emplacements de partie, avec une miniature et la date.
+- [x] **84. Sauvegardes multiples** : trois emplacements de partie, avec une miniature et la date.
 - [ ] **85. Mods** : en plus des tenues, ajouter des quêtes et des offres de troc depuis des fichiers `.tres` de `user://`.
 
 # Nouvelles idées
