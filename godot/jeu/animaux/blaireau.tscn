@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/animal_discret.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="m_gris"]
+albedo_color = Color(0.55, 0.53, 0.5, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="m_blanc"]
+albedo_color = Color(0.94, 0.93, 0.9, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="m_noir"]
+albedo_color = Color(0.07, 0.07, 0.07, 1)
+roughness = 0.8
+
+[sub_resource type="CapsuleMesh" id="g0"]
+radius = 0.16
+height = 0.6
+radial_segments = 10
+rings = 4
+material = SubResource("m_gris")
+
+[sub_resource type="CylinderMesh" id="g1"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.12
+radial_segments = 8
+rings = 1
+material = SubResource("m_noir")
+
+[sub_resource type="CylinderMesh" id="g2"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.12
+radial_segments = 8
+rings = 1
+material = SubResource("m_noir")
+
+[sub_resource type="CylinderMesh" id="g3"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.12
+radial_segments = 8
+rings = 1
+material = SubResource("m_noir")
+
+[sub_resource type="CylinderMesh" id="g4"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.12
+radial_segments = 8
+rings = 1
+material = SubResource("m_noir")
+
+[sub_resource type="SphereMesh" id="g5"]
+radius = 0.05
+height = 0.1
+radial_segments = 10
+rings = 5
+material = SubResource("m_gris")
+
+[sub_resource type="CylinderMesh" id="g6"]
+top_radius = 0.025
+bottom_radius = 0.1
+height = 0.24
+radial_segments = 8
+rings = 1
+material = SubResource("m_blanc")
+
+[sub_resource type="CylinderMesh" id="g7"]
+top_radius = 0.012
+bottom_radius = 0.04
+height = 0.25
+radial_segments = 8
+rings = 1
+material = SubResource("m_noir")
+
+[sub_resource type="CylinderMesh" id="g8"]
+top_radius = 0.012
+bottom_radius = 0.04
+height = 0.25
+radial_segments = 8
+rings = 1
+material = SubResource("m_noir")
+
+[sub_resource type="SphereMesh" id="g9"]
+radius = 0.024
+height = 0.048
+radial_segments = 10
+rings = 5
+material = SubResource("m_noir")
+
+[sub_resource type="SphereMesh" id="g10"]
+radius = 0.025
+height = 0.05
+radial_segments = 10
+rings = 5
+material = SubResource("m_blanc")
+
+[sub_resource type="SphereMesh" id="g11"]
+radius = 0.025
+height = 0.05
+radial_segments = 10
+rings = 5
+material = SubResource("m_blanc")
+
+[node name="Blaireau" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Tete" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.3)
+
+[node name="Corps" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.25, 0, 0, 0, 6.123e-17, 1, 0, -0.85, 5.205e-17, 0, 0.2, 0)
+mesh = SubResource("g0")
+
+[node name="PatteAG" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.06, 0.17)
+mesh = SubResource("g1")
+
+[node name="PatteAD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.06, 0.17)
+mesh = SubResource("g2")
+
+[node name="PatteRG" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.06, -0.17)
+mesh = SubResource("g3")
+
+[node name="PatteRD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.06, -0.17)
+mesh = SubResource("g4")
+
+[node name="Queue" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, -0.34)
+mesh = SubResource("g5")
+
+[node name="Crane" type="MeshInstance3D" parent="Tete"]
+transform = Transform3D(1, 0, 0, 0, 6.123e-17, 1, 0, -1, 6.123e-17, 0, 0, 0.08)
+mesh = SubResource("g6")
+
+[node name="BandeG" type="MeshInstance3D" parent="Tete"]
+transform = Transform3D(1, 0, 0, 0, 6.123e-17, 1, 0, -1, 6.123e-17, 0.045, 0.03, 0.08)
+mesh = SubResource("g7")
+
+[node name="BandeD" type="MeshInstance3D" parent="Tete"]
+transform = Transform3D(1, 0, 0, 0, 6.123e-17, 1, 0, -1, 6.123e-17, -0.045, 0.03, 0.08)
+mesh = SubResource("g8")
+
+[node name="Truffe" type="MeshInstance3D" parent="Tete"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.21)
+mesh = SubResource("g9")
+
+[node name="OreilleG" type="MeshInstance3D" parent="Tete"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.06, -0.02)
+mesh = SubResource("g10")
+
+[node name="OreilleD" type="MeshInstance3D" parent="Tete"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.06, -0.02)
+mesh = SubResource("g11")

@@ -265,6 +265,16 @@
 [ext_resource type="PackedScene" path="res://interface/parties.tscn" id="146_parties"]
 [ext_resource type="Script" path="res://jeu/mods.gd" id="147_mods"]
 [ext_resource type="Script" path="res://jeu/ecosysteme.gd" id="148_ecosysteme"]
+[ext_resource type="Script" path="res://jeu/piste_animal.gd" id="149_piste_animal"]
+[ext_resource type="PackedScene" path="res://jeu/animaux/renard.tscn" id="150_renard"]
+[ext_resource type="PackedScene" path="res://jeu/animaux/cerf.tscn" id="151_cerf"]
+[ext_resource type="PackedScene" path="res://jeu/animaux/blaireau.tscn" id="152_blaireau"]
+[ext_resource type="PackedScene" path="res://jeu/objets/empreinte_renard.tscn" id="153_emp_renard"]
+[ext_resource type="PackedScene" path="res://jeu/objets/empreinte_cerf.tscn" id="154_emp_cerf"]
+[ext_resource type="PackedScene" path="res://jeu/objets/empreinte_blaireau.tscn" id="155_emp_blaireau"]
+[ext_resource type="Resource" path="res://jeu/carnet/renard.tres" id="e_renard"]
+[ext_resource type="Resource" path="res://jeu/carnet/cerf.tres" id="e_cerf"]
+[ext_resource type="Resource" path="res://jeu/carnet/blaireau.tres" id="e_blaireau"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -476,6 +486,27 @@ corner_radius_bottom_left = 10
 shader = ExtResource("145_gouttes_shader")
 shader_parameter/intensite = 0.0
 
+[sub_resource type="Curve3D" id="Curve3D_piste_renard"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 2.8, 3, 16, 0, 0, 0, 0, 0, 0, 6, 3, 18.5, 0, 0, 0, 0, 0, 0, 9.5, 3, 17.5, 0, 0, 0, 0, 0, 0, 13, 3, 20.5),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_piste_cerf"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 24.5, 3, -13.5, 0, 0, 0, 0, 0, 0, 25.5, 3, -18, 0, 0, 0, 0, 0, 0, 23.5, 3, -23, 0, 0, 0, 0, 0, 0, 27, 3, -28),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_piste_blaireau"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -24.5, 3, -13.5, 0, 0, 0, 0, 0, 0, -22, 3, -17.5, 0, 0, 0, 0, 0, 0, -23.5, 3, -21.5, 0, 0, 0, 0, 0, 0, -20.5, 3, -25),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
 [node name="Scene" type="Node3D" unique_id=1202316339]
 script = ExtResource("1_main")
 
@@ -612,6 +643,41 @@ script = ExtResource("57_saisons")
 
 [node name="Jardin" type="Node3D" parent="." unique_id=724442251]
 script = ExtResource("56_jardin")
+
+[node name="Pistes" type="Node3D" parent="."]
+
+[node name="PisteRenard" type="Path3D" parent="Pistes"]
+curve = SubResource("Curve3D_piste_renard")
+script = ExtResource("149_piste_animal")
+empreinte = ExtResource("153_emp_renard")
+pas = 0.6
+ecart = 0.08
+animal = NodePath("Renard")
+texte = "Des empreintes de renard ! Suis-les sans courir…"
+
+[node name="Renard" parent="Pistes/PisteRenard" instance=ExtResource("150_renard")]
+
+[node name="PisteCerf" type="Path3D" parent="Pistes"]
+curve = SubResource("Curve3D_piste_cerf")
+script = ExtResource("149_piste_animal")
+empreinte = ExtResource("154_emp_cerf")
+pas = 1.1
+ecart = 0.14
+animal = NodePath("Cerf")
+texte = "Des empreintes de cerf ! Suis-les sans courir…"
+
+[node name="Cerf" parent="Pistes/PisteCerf" instance=ExtResource("151_cerf")]
+
+[node name="PisteBlaireau" type="Path3D" parent="Pistes"]
+curve = SubResource("Curve3D_piste_blaireau")
+script = ExtResource("149_piste_animal")
+empreinte = ExtResource("155_emp_blaireau")
+pas = 0.45
+ecart = 0.1
+animal = NodePath("Blaireau")
+texte = "Des empreintes de blaireau ! Suis-les sans courir…"
+
+[node name="Blaireau" parent="Pistes/PisteBlaireau" instance=ExtResource("152_blaireau")]
 
 [node name="Ecosysteme" type="Node3D" parent="."]
 script = ExtResource("148_ecosysteme")
@@ -866,7 +932,7 @@ script = ExtResource("29_reglages")
 
 [node name="Carnet" type="Node" parent="." unique_id=1823795307]
 script = ExtResource("45_carnet")
-especes = Array[ExtResource("47_espece")]([ExtResource("e_papillon"), ExtResource("e_oiseau"), ExtResource("e_grenouille"), ExtResource("e_ecureuil"), ExtResource("e_tux"), ExtResource("e_luciole"), ExtResource("e_amanite"), ExtResource("e_truffe"), ExtResource("e_nenuphar"), ExtResource("e_fleurs"), ExtResource("e_chene"), ExtResource("e_epicea"), ExtResource("e_chataigne"), ExtResource("e_gland"), ExtResource("e_poisson"), ExtResource("e_libellule"), ExtResource("e_gardon"), ExtResource("e_carpe"), ExtResource("e_brochet"), ExtResource("e_truite"), ExtResource("e_chabot"), ExtResource("e_linaigrette"), ExtResource("e_drosera")])
+especes = Array[ExtResource("47_espece")]([ExtResource("e_papillon"), ExtResource("e_oiseau"), ExtResource("e_grenouille"), ExtResource("e_ecureuil"), ExtResource("e_tux"), ExtResource("e_luciole"), ExtResource("e_amanite"), ExtResource("e_truffe"), ExtResource("e_nenuphar"), ExtResource("e_fleurs"), ExtResource("e_chene"), ExtResource("e_epicea"), ExtResource("e_chataigne"), ExtResource("e_gland"), ExtResource("e_poisson"), ExtResource("e_libellule"), ExtResource("e_gardon"), ExtResource("e_carpe"), ExtResource("e_brochet"), ExtResource("e_truite"), ExtResource("e_chabot"), ExtResource("e_linaigrette"), ExtResource("e_drosera"), ExtResource("e_renard"), ExtResource("e_cerf"), ExtResource("e_blaireau")])
 
 [node name="Succes" type="Node" parent="." unique_id=1938585348]
 script = ExtResource("54_succes")

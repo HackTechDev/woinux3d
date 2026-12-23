@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Espece" format=3]
+
+[ext_resource type="Script" path="res://jeu/espece.gd" id="1_espece"]
+
+[resource]
+script = ExtResource("1_espece")
+nom = "Renard"
+prefixe = "Renard"
+fiche = "Le renard roux chasse surtout à l'aube et au crépuscule : souris, campagnols, insectes, fruits. Ses empreintes ressemblent à celles d'un petit chien, mais en ligne presque droite, comme s'il marchait sur un fil."

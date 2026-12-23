@@ -452,11 +452,11 @@ msgstr ""
 msgid "Gaston"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1034 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1100 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1043 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1109 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
@@ -524,7 +524,7 @@ msgstr ""
 msgid "utiliser l'ordinateur"
 msgstr ""
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1309 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1375 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr ""
 
@@ -608,135 +608,147 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:567
+#: main.tscn:598
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:945
+#: main.tscn:656
+msgid "Des empreintes de renard ! Suis-les sans courir…"
+msgstr ""
+
+#: main.tscn:667
+msgid "Des empreintes de cerf ! Suis-les sans courir…"
+msgstr ""
+
+#: main.tscn:678
+msgid "Des empreintes de blaireau ! Suis-les sans courir…"
+msgstr ""
+
+#: main.tscn:1011
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:963
+#: main.tscn:1029
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:968
+#: main.tscn:1034
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:973
+#: main.tscn:1039
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:978
+#: main.tscn:1044
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:1027
+#: main.tscn:1093
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:1035
+#: main.tscn:1101
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:1045
+#: main.tscn:1111
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1067
+#: main.tscn:1133
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1081
+#: main.tscn:1147
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1082
+#: main.tscn:1148
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1251
+#: main.tscn:1317
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1258
+#: main.tscn:1324
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1265
+#: main.tscn:1331
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1272
+#: main.tscn:1338
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1293
+#: main.tscn:1359
 msgid "Le marchand de licences"
 msgstr ""
 
-#: main.tscn:1299
+#: main.tscn:1365
 msgid "© Licences ©"
 msgstr ""
 
-#: main.tscn:1310
+#: main.tscn:1376
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr ""
 
-#: main.tscn:1314
+#: main.tscn:1380
 msgid "Licence"
 msgstr ""
 
-#: main.tscn:1315
+#: main.tscn:1381
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr ""
 
-#: main.tscn:1319
+#: main.tscn:1385
 msgid "Communauté"
 msgstr ""
 
-#: main.tscn:1320
+#: main.tscn:1386
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr ""
 
-#: main.tscn:1324
+#: main.tscn:1390
 msgid "Format ouvert"
 msgstr ""
 
-#: main.tscn:1325
+#: main.tscn:1391
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr ""
 
-#: main.tscn:1329
+#: main.tscn:1395
 msgid "Libre ou gratuit ?"
 msgstr ""
 
-#: main.tscn:1330
+#: main.tscn:1396
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr ""
 
-#: main.tscn:1536
+#: main.tscn:1602
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1553
+#: main.tscn:1619
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1560
+#: main.tscn:1626
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1576 main.gd:65
+#: main.tscn:1642 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1592
+#: main.tscn:1658
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1606
+#: main.tscn:1672
 msgid "Forces"
 msgstr ""
 
@@ -2000,6 +2012,10 @@ msgstr ""
 msgid "Les étoiles ne se montrent que la nuit, après %d h."
 msgstr ""
 
+#: jeu/piste_animal.gd:22
+msgid "Des empreintes ! Suis-les sans courir…"
+msgstr ""
+
 #: jeu/piste_luge.gd:31
 msgid "La piste de luge attend la neige de l'hiver."
 msgstr ""
@@ -2492,6 +2508,14 @@ msgstr ""
 msgid "Champignon rouge à points blancs, superbe et toxique : on le regarde, on le renifle, on ne le mange pas."
 msgstr ""
 
+#: jeu/carnet/blaireau.tres:7 jeu/carnet/blaireau.tres:8
+msgid "Blaireau"
+msgstr ""
+
+#: jeu/carnet/blaireau.tres:9
+msgid "Le blaireau vit en famille dans un terrier creusé sous les arbres, et sort la nuit pour manger des vers de terre et des racines. Ses empreintes montrent cinq doigts terminés par de longues griffes de fouisseur."
+msgstr ""
+
 #: jeu/carnet/brochet.tres:7
 msgid "Brochet"
 msgstr ""
@@ -2506,6 +2530,14 @@ msgstr ""
 
 #: jeu/carnet/carpe.tres:8
 msgid "Grosse et dorée, elle fouille la vase du fond avec ses barbillons. Patiente et méfiante, elle se laisse rarement prendre."
+msgstr ""
+
+#: jeu/carnet/cerf.tres:7 jeu/carnet/cerf.tres:8
+msgid "Cerf"
+msgstr ""
+
+#: jeu/carnet/cerf.tres:9
+msgid "Le cerf élaphe est le plus grand animal sauvage de nos forêts. Ses bois tombent chaque fin d'hiver et repoussent au printemps, plus grands d'année en année. Ses empreintes ont la forme de deux gouttes allongées."
 msgstr ""
 
 #: jeu/carnet/chabot.tres:7
@@ -2678,6 +2710,14 @@ msgstr ""
 
 #: jeu/carnet/poisson.tres:9
 msgid "Il nage sous les nénuphars et file au fond dès qu'une ombre approche. De temps en temps, il saute gober un insecte."
+msgstr ""
+
+#: jeu/carnet/renard.tres:7 jeu/carnet/renard.tres:8
+msgid "Renard"
+msgstr ""
+
+#: jeu/carnet/renard.tres:9
+msgid "Le renard roux chasse surtout à l'aube et au crépuscule : souris, campagnols, insectes, fruits. Ses empreintes ressemblent à celles d'un petit chien, mais en ligne presque droite, comme s'il marchait sur un fil."
 msgstr ""
 
 #: jeu/carnet/truffe.tres:7 jeu/carnet/truffe.tres:8
