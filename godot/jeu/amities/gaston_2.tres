@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Amitie" format=3]
+
+[ext_resource type="Script" path="res://jeu/amitie.gd" id="1_amitie"]
+
+[resource]
+script = ExtResource("1_amitie")
+niveau = 2
+texte = "Je vais te confier un secret : ma recette de pain, je l'ai apprise de ma grand-mère, et je la donne à qui la demande. Une recette, ça se partage !"
+cadeau = "chataigne"
+cadeau_nombre = 3
+titre = "Gaston, le boulanger (2)"
+detail = "Gaston donne sa recette de pain à qui la veut : il dit qu'une recette partagée ne se perd jamais, comme le code d'un logiciel libre qu'on peut lire, copier et améliorer."

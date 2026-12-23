@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Amitie" format=3]
+
+[ext_resource type="Script" path="res://jeu/amitie.gd" id="1_amitie"]
+
+[resource]
+script = ExtResource("1_amitie")
+niveau = 1
+texte = "Ces fleurs ? Je les ai semées l'an dernier avec des graines que Barnabé m'avait données."
+cadeau = "chataigne"
+cadeau_nombre = 2
+titre = "Mirabelle, la jardinière (1)"
+detail = "Mirabelle cultive le jardin du village. Ses graines viennent de partout : on se les échange d'une saison à l'autre."

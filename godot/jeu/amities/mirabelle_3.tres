@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Amitie" format=3]
+
+[ext_resource type="Script" path="res://jeu/amitie.gd" id="1_amitie"]
+
+[resource]
+script = ExtResource("1_amitie")
+niveau = 3
+texte = "Viens, Woinux : je te réserve une parcelle rien qu'à toi, juste à côté de la mienne."
+cadeau = "gland"
+cadeau_nombre = 6
+titre = "Mirabelle, la jardinière (3)"
+detail = "Mirabelle et Woinux jardinent ensemble. Elle lui a appris à reconnaître les fleurs qui attirent les abeilles."

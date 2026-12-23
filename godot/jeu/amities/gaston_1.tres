@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Amitie" format=3]
+
+[ext_resource type="Script" path="res://jeu/amitie.gd" id="1_amitie"]
+
+[resource]
+script = ExtResource("1_amitie")
+niveau = 1
+texte = "Tu sais, Woinux, je me lève à quatre heures pour pétrir. Ça fait du bien d'avoir de la visite !"
+cadeau = "gland"
+cadeau_nombre = 4
+titre = "Gaston, le boulanger (1)"
+detail = "Gaston tient le four du village depuis vingt ans. Il se lève avant le soleil, et il aime qu'on passe lui dire bonjour."

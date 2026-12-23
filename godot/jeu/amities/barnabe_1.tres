@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Amitie" format=3]
+
+[ext_resource type="Script" path="res://jeu/amitie.gd" id="1_amitie"]
+
+[resource]
+script = ExtResource("1_amitie")
+niveau = 1
+texte = "Quand j'étais jeune, ce village n'avait qu'une maison. Tout le monde a aidé à construire les autres."
+cadeau = "gland"
+cadeau_nombre = 3
+titre = "Barnabé, l'ancien (1)"
+detail = "Barnabé est le plus vieux du village. Il se souvient du temps où il n'y avait qu'une seule maison au bord de la forêt."

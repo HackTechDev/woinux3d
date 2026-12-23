@@ -84,6 +84,9 @@ func livrer(c: Commande) -> bool:
 	p.commandes["livrees"].append(_id(c))
 	p.panier["piece"] = p.panier.get("piece", 0) + c.pieces
 	p.compter("commande")
+	for h in get_tree().get_nodes_in_group("habitants"):  # l'habitant servi est content
+		if h.nom == c.habitant and h.has_method("gagner_amitie"):
+			h.gagner_amitie(h.points_commande)
 	p.change.emit()
 	p.annoncer(tr(texte_livree) % [c.habitant, c.pieces, p.nom("piece", c.pieces)])
 	return true

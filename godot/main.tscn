@@ -303,6 +303,16 @@
 [ext_resource type="Resource" path="res://jeu/troc/fontaine.tres" id="o_fontaine"]
 [ext_resource type="Resource" path="res://jeu/constructions/statue_tux.tres" id="c_statue_tux"]
 [ext_resource type="Resource" path="res://jeu/constructions/fontaine.tres" id="c_fontaine"]
+[ext_resource type="Script" path="res://jeu/amitie.gd" id="178_amitie"]
+[ext_resource type="Resource" path="res://jeu/amities/gaston_1.tres" id="179_am_gaston1"]
+[ext_resource type="Resource" path="res://jeu/amities/gaston_2.tres" id="180_am_gaston2"]
+[ext_resource type="Resource" path="res://jeu/amities/gaston_3.tres" id="181_am_gaston3"]
+[ext_resource type="Resource" path="res://jeu/amities/mirabelle_1.tres" id="182_am_mirabelle1"]
+[ext_resource type="Resource" path="res://jeu/amities/mirabelle_2.tres" id="183_am_mirabelle2"]
+[ext_resource type="Resource" path="res://jeu/amities/mirabelle_3.tres" id="184_am_mirabelle3"]
+[ext_resource type="Resource" path="res://jeu/amities/barnabe_1.tres" id="185_am_barnabe1"]
+[ext_resource type="Resource" path="res://jeu/amities/barnabe_2.tres" id="186_am_barnabe2"]
+[ext_resource type="Resource" path="res://jeu/amities/barnabe_3.tres" id="187_am_barnabe3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -1237,6 +1247,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 2.2, -49.9)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 2.2, -49.9)
 
 [node name="Gaston" parent="Habitants" unique_id=1658376656 instance=ExtResource("100_habitant")]
+amities = Array[ExtResource("178_amitie")]([ExtResource("179_am_gaston1"), ExtResource("180_am_gaston2"), ExtResource("181_am_gaston3")])
 metier = "le boulanger"
 couleur_habit = Color(0.92, 0.9, 0.84, 1)
 horaires = Array[ExtResource("102_horaire")]([ExtResource("h_gaston_matin"), ExtResource("h_gaston_apres_midi"), ExtResource("h_gaston_nuit")])
@@ -1244,6 +1255,7 @@ partages = Array[ExtResource("136_partage")]([ExtResource("p_gaston_glands")])
 demandes = Array[ExtResource("103_demande")]([ExtResource("h_gaston_glands"), ExtResource("h_gaston_chataignes")])
 
 [node name="Mirabelle" parent="Habitants" unique_id=2033081644 instance=ExtResource("100_habitant")]
+amities = Array[ExtResource("178_amitie")]([ExtResource("182_am_mirabelle1"), ExtResource("183_am_mirabelle2"), ExtResource("184_am_mirabelle3")])
 nom = "Mirabelle"
 metier = "la jardinière"
 couleur = Color(0.62, 0.44, 0.32, 1)
@@ -1253,6 +1265,7 @@ partages = Array[ExtResource("136_partage")]([ExtResource("p_mirabelle_truffe")]
 demandes = Array[ExtResource("103_demande")]([ExtResource("h_mirabelle_truffes"), ExtResource("h_mirabelle_glands")])
 
 [node name="Barnabe" parent="Habitants" unique_id=416908682 instance=ExtResource("100_habitant")]
+amities = Array[ExtResource("178_amitie")]([ExtResource("185_am_barnabe1"), ExtResource("186_am_barnabe2"), ExtResource("187_am_barnabe3")])
 nom = "Barnabé"
 quiz = NodePath("../../Quiz")
 metier = "l'ancien du village"

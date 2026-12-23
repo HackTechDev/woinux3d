@@ -464,11 +464,11 @@ msgstr ""
 msgid "Gaston"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1247 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1259 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1256 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1269 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
@@ -536,7 +536,7 @@ msgstr ""
 msgid "utiliser l'ordinateur"
 msgstr ""
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1522 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1535 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr ""
 
@@ -624,159 +624,159 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:639
+#: main.tscn:649
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:697
+#: main.tscn:707
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:708
+#: main.tscn:718
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:719
+#: main.tscn:729
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:767
+#: main.tscn:777
 msgid "jouer à cache-cache"
 msgstr ""
 
-#: main.tscn:1153
+#: main.tscn:1163
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:1171
+#: main.tscn:1181
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:1176
+#: main.tscn:1186
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:1181
+#: main.tscn:1191
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:1186
+#: main.tscn:1196
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:1240
+#: main.tscn:1251
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:1248
+#: main.tscn:1260
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:1258
+#: main.tscn:1271
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1280
+#: main.tscn:1293
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1294
+#: main.tscn:1307
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1295
+#: main.tscn:1308
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1464
+#: main.tscn:1477
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1471
+#: main.tscn:1484
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1478
+#: main.tscn:1491
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1485
+#: main.tscn:1498
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1506
+#: main.tscn:1519
 msgid "Le marchand de licences"
 msgstr ""
 
-#: main.tscn:1512
+#: main.tscn:1525
 msgid "© Licences ©"
 msgstr ""
 
-#: main.tscn:1523
+#: main.tscn:1536
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr ""
 
-#: main.tscn:1527
+#: main.tscn:1540
 msgid "Licence"
 msgstr ""
 
-#: main.tscn:1528
+#: main.tscn:1541
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr ""
 
-#: main.tscn:1532
+#: main.tscn:1545
 msgid "Communauté"
 msgstr ""
 
-#: main.tscn:1533
+#: main.tscn:1546
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr ""
 
-#: main.tscn:1537
+#: main.tscn:1550
 msgid "Format ouvert"
 msgstr ""
 
-#: main.tscn:1538
+#: main.tscn:1551
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr ""
 
-#: main.tscn:1542
+#: main.tscn:1555
 msgid "Libre ou gratuit ?"
 msgstr ""
 
-#: main.tscn:1543
+#: main.tscn:1556
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr ""
 
-#: main.tscn:1771
+#: main.tscn:1784
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1788
+#: main.tscn:1801
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1795
+#: main.tscn:1808
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1811 main.gd:65
+#: main.tscn:1824 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1827
+#: main.tscn:1840
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1841
+#: main.tscn:1854
 msgid "Forces"
 msgstr ""
 
-#: main.tscn:1857
+#: main.tscn:1870
 msgid "Humeur de Woinux : manger, danser, se rouler dans la boue et voir ses amis la font monter"
 msgstr ""
 
-#: main.tscn:1871
+#: main.tscn:1884
 msgid "Humeur"
 msgstr ""
 
@@ -1512,27 +1512,31 @@ msgstr ""
 msgid "%d luciole éclaire la grotte."
 msgstr ""
 
-#: jeu/habitant.gd:159
+#: jeu/habitant.gd:157
+msgid "Amitié avec %s : %s"
+msgstr ""
+
+#: jeu/habitant.gd:211
 msgid "Le partage fait grandir"
 msgstr ""
 
-#: jeu/habitant.gd:171 jeu/habitant.gd:191
+#: jeu/habitant.gd:223 jeu/habitant.gd:250
 msgid "%s donne %d %s à Woinux."
 msgstr ""
 
-#: jeu/habitant.gd:194
+#: jeu/habitant.gd:253
 msgid "Tu m'apportes %d %s ? Tu en as %d."
 msgstr ""
 
-#: jeu/habitant.gd:204
+#: jeu/habitant.gd:266
 msgid "Bonjour, Woinux !"
 msgstr ""
 
-#: jeu/habitant.gd:206
+#: jeu/habitant.gd:268
 msgid "Je %s."
 msgstr ""
 
-#: jeu/habitant.gd:209
+#: jeu/habitant.gd:271
 msgid "%s, %s"
 msgstr ""
 
@@ -2698,6 +2702,114 @@ msgstr ""
 
 #: personnage/animations/assis.tres:4
 msgid "Assis"
+msgstr ""
+
+#: jeu/amities/barnabe_1.tres:8
+msgid "Quand j'étais jeune, ce village n'avait qu'une maison. Tout le monde a aidé à construire les autres."
+msgstr ""
+
+#: jeu/amities/barnabe_1.tres:11
+msgid "Barnabé, l'ancien (1)"
+msgstr ""
+
+#: jeu/amities/barnabe_1.tres:12
+msgid "Barnabé est le plus vieux du village. Il se souvient du temps où il n'y avait qu'une seule maison au bord de la forêt."
+msgstr ""
+
+#: jeu/amities/barnabe_2.tres:8
+msgid "Mon vieil ordinateur, je l'ai réparé moi-même grâce aux plans qu'un ami avait publiés. Quand on peut ouvrir les choses, on peut les faire durer."
+msgstr ""
+
+#: jeu/amities/barnabe_2.tres:11
+msgid "Barnabé, l'ancien (2)"
+msgstr ""
+
+#: jeu/amities/barnabe_2.tres:12
+msgid "Barnabé répare tout ce qui lui tombe sous la main. Il préfère les objets et les logiciels qu'on peut ouvrir, comprendre et réparer, plutôt que jeter."
+msgstr ""
+
+#: jeu/amities/barnabe_3.tres:8
+msgid "Un jour, c'est toi qui raconteras l'histoire du village, Woinux. Prends soin de ce qu'on a construit ensemble."
+msgstr ""
+
+#: jeu/amities/barnabe_3.tres:11
+msgid "Barnabé, l'ancien (3)"
+msgstr ""
+
+#: jeu/amities/barnabe_3.tres:12
+msgid "Barnabé a offert à Woinux son vieux carnet. Dedans, l'histoire du village, page après page, écrite à plusieurs mains."
+msgstr ""
+
+#: jeu/amities/gaston_1.tres:8
+msgid "Tu sais, Woinux, je me lève à quatre heures pour pétrir. Ça fait du bien d'avoir de la visite !"
+msgstr ""
+
+#: jeu/amities/gaston_1.tres:11
+msgid "Gaston, le boulanger (1)"
+msgstr ""
+
+#: jeu/amities/gaston_1.tres:12
+msgid "Gaston tient le four du village depuis vingt ans. Il se lève avant le soleil, et il aime qu'on passe lui dire bonjour."
+msgstr ""
+
+#: jeu/amities/gaston_2.tres:8
+msgid "Je vais te confier un secret : ma recette de pain, je l'ai apprise de ma grand-mère, et je la donne à qui la demande. Une recette, ça se partage !"
+msgstr ""
+
+#: jeu/amities/gaston_2.tres:11
+msgid "Gaston, le boulanger (2)"
+msgstr ""
+
+#: jeu/amities/gaston_2.tres:12
+msgid "Gaston donne sa recette de pain à qui la veut : il dit qu'une recette partagée ne se perd jamais, comme le code d'un logiciel libre qu'on peut lire, copier et améliorer."
+msgstr ""
+
+#: jeu/amities/gaston_3.tres:8
+msgid "Woinux, tu es devenu un vrai ami. Tiens, la première fournée de demain est pour toi."
+msgstr ""
+
+#: jeu/amities/gaston_3.tres:11
+msgid "Gaston, le boulanger (3)"
+msgstr ""
+
+#: jeu/amities/gaston_3.tres:12
+msgid "Gaston a appris à Woinux à pétrir. Chaque matin, une petite miche l'attend sur le rebord de la fenêtre."
+msgstr ""
+
+#: jeu/amities/mirabelle_1.tres:8
+msgid "Ces fleurs ? Je les ai semées l'an dernier avec des graines que Barnabé m'avait données."
+msgstr ""
+
+#: jeu/amities/mirabelle_1.tres:11
+msgid "Mirabelle, la jardinière (1)"
+msgstr ""
+
+#: jeu/amities/mirabelle_1.tres:12
+msgid "Mirabelle cultive le jardin du village. Ses graines viennent de partout : on se les échange d'une saison à l'autre."
+msgstr ""
+
+#: jeu/amities/mirabelle_2.tres:8
+msgid "Je garde toujours des graines de mes plus belles plantes, et je les offre au printemps. Comme ça, le jardin de chacun s'enrichit de celui des autres."
+msgstr ""
+
+#: jeu/amities/mirabelle_2.tres:11
+msgid "Mirabelle, la jardinière (2)"
+msgstr ""
+
+#: jeu/amities/mirabelle_2.tres:12
+msgid "Mirabelle tient une grainothèque : chacun prend des graines, les fait pousser et en rapporte. Un jardin qui grandit en commun, comme une communauté du libre."
+msgstr ""
+
+#: jeu/amities/mirabelle_3.tres:8
+msgid "Viens, Woinux : je te réserve une parcelle rien qu'à toi, juste à côté de la mienne."
+msgstr ""
+
+#: jeu/amities/mirabelle_3.tres:11
+msgid "Mirabelle, la jardinière (3)"
+msgstr ""
+
+#: jeu/amities/mirabelle_3.tres:12
+msgid "Mirabelle et Woinux jardinent ensemble. Elle lui a appris à reconnaître les fleurs qui attirent les abeilles."
 msgstr ""
 
 #: jeu/atelier/horloge.tres:7

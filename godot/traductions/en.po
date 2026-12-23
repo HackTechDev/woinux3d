@@ -464,11 +464,11 @@ msgstr "It is summer: install party in the village! The villagers bring their ol
 msgid "Gaston"
 msgstr "Gaston"
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1247 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1259 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1256 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1269 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr "Barnabé"
 
@@ -536,7 +536,7 @@ msgstr "borrow a book"
 msgid "utiliser l'ordinateur"
 msgstr "use the computer"
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1522 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1535 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr "Open source"
 
@@ -624,159 +624,159 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:639
+#: main.tscn:649
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:697
+#: main.tscn:707
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr "Fox tracks! Follow them without running…"
 
-#: main.tscn:708
+#: main.tscn:718
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr "Red deer tracks! Follow them without running…"
 
-#: main.tscn:719
+#: main.tscn:729
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr "Badger tracks! Follow them without running…"
 
-#: main.tscn:767
+#: main.tscn:777
 msgid "jouer à cache-cache"
 msgstr "play hide-and-seek"
 
-#: main.tscn:1153
+#: main.tscn:1163
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:1171
+#: main.tscn:1181
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:1176
+#: main.tscn:1186
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:1181
+#: main.tscn:1191
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:1186
+#: main.tscn:1196
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:1240
+#: main.tscn:1251
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:1248
+#: main.tscn:1260
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:1258
+#: main.tscn:1271
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:1280
+#: main.tscn:1293
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:1294
+#: main.tscn:1307
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:1295
+#: main.tscn:1308
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1464
+#: main.tscn:1477
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr "Guardian of freedom 0: use"
 
-#: main.tscn:1471
+#: main.tscn:1484
 msgid "Gardien de la liberté 1 : étudier"
 msgstr "Guardian of freedom 1: study"
 
-#: main.tscn:1478
+#: main.tscn:1491
 msgid "Gardienne de la liberté 2 : partager"
 msgstr "Guardian of freedom 2: share"
 
-#: main.tscn:1485
+#: main.tscn:1498
 msgid "Gardien de la liberté 3 : modifier"
 msgstr "Guardian of freedom 3: modify"
 
-#: main.tscn:1506
+#: main.tscn:1519
 msgid "Le marchand de licences"
 msgstr "The licence merchant"
 
-#: main.tscn:1512
+#: main.tscn:1525
 msgid "© Licences ©"
 msgstr "© Licences ©"
 
-#: main.tscn:1523
+#: main.tscn:1536
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr "A program's source code is its recipe, written by humans. \"Open source\" means this recipe is open: everyone can read and study it."
 
-#: main.tscn:1527
+#: main.tscn:1540
 msgid "Licence"
 msgstr "Licence"
 
-#: main.tscn:1528
+#: main.tscn:1541
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr "A licence says what you may do with software or a creative work. A free licence lets you use it, study it, modify it and share it."
 
-#: main.tscn:1532
+#: main.tscn:1545
 msgid "Communauté"
 msgstr "Community"
 
-#: main.tscn:1533
+#: main.tscn:1546
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr "Free software is often made by a community: people from all over the world helping one another. Reporting a bug, translating or drawing is already taking part!"
 
-#: main.tscn:1537
+#: main.tscn:1550
 msgid "Format ouvert"
 msgstr "Open format"
 
-#: main.tscn:1538
+#: main.tscn:1551
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr "An open format is a way of saving a file whose rules are public, like PNG, ODT or SVG. Your files stay readable, whatever software you use."
 
-#: main.tscn:1542
+#: main.tscn:1555
 msgid "Libre ou gratuit ?"
 msgstr "Free as in freedom, or free of charge?"
 
-#: main.tscn:1543
+#: main.tscn:1556
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr "Software that costs nothing is not necessarily free software. Free software gives you freedoms: to use it, study it, modify it and share it."
 
-#: main.tscn:1771
+#: main.tscn:1784
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1788
+#: main.tscn:1801
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1795
+#: main.tscn:1808
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1811 main.gd:65
+#: main.tscn:1824 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1827
+#: main.tscn:1840
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1841
+#: main.tscn:1854
 msgid "Forces"
 msgstr "Stamina"
 
-#: main.tscn:1857
+#: main.tscn:1870
 msgid "Humeur de Woinux : manger, danser, se rouler dans la boue et voir ses amis la font monter"
 msgstr "Woinux's mood: eating, dancing, rolling in mud and seeing friends lift it"
 
-#: main.tscn:1871
+#: main.tscn:1884
 msgid "Humeur"
 msgstr "Mood"
 
@@ -1512,27 +1512,31 @@ msgstr "%d fireflies light up the cave."
 msgid "%d luciole éclaire la grotte."
 msgstr "%d firefly lights up the cave."
 
-#: jeu/habitant.gd:159
+#: jeu/habitant.gd:157
+msgid "Amitié avec %s : %s"
+msgstr "Friendship with %s: %s"
+
+#: jeu/habitant.gd:211
 msgid "Le partage fait grandir"
 msgstr "Sharing makes things grow"
 
-#: jeu/habitant.gd:171 jeu/habitant.gd:191
+#: jeu/habitant.gd:223 jeu/habitant.gd:250
 msgid "%s donne %d %s à Woinux."
 msgstr "%s gives Woinux %d %s."
 
-#: jeu/habitant.gd:194
+#: jeu/habitant.gd:253
 msgid "Tu m'apportes %d %s ? Tu en as %d."
 msgstr "Will you bring me %d %s? You have %d."
 
-#: jeu/habitant.gd:204
+#: jeu/habitant.gd:266
 msgid "Bonjour, Woinux !"
 msgstr "Hello, Woinux!"
 
-#: jeu/habitant.gd:206
+#: jeu/habitant.gd:268
 msgid "Je %s."
 msgstr "I %s."
 
-#: jeu/habitant.gd:209
+#: jeu/habitant.gd:271
 msgid "%s, %s"
 msgstr "%s, %s"
 
@@ -2699,6 +2703,114 @@ msgstr "Walk back"
 #: personnage/animations/assis.tres:4
 msgid "Assis"
 msgstr "Sitting"
+
+#: jeu/amities/barnabe_1.tres:8
+msgid "Quand j'étais jeune, ce village n'avait qu'une maison. Tout le monde a aidé à construire les autres."
+msgstr "When I was young, this village had only one house. Everyone helped build the others."
+
+#: jeu/amities/barnabe_1.tres:11
+msgid "Barnabé, l'ancien (1)"
+msgstr "Barnabé, the elder (1)"
+
+#: jeu/amities/barnabe_1.tres:12
+msgid "Barnabé est le plus vieux du village. Il se souvient du temps où il n'y avait qu'une seule maison au bord de la forêt."
+msgstr "Barnabé is the oldest in the village. He remembers when there was only one house at the edge of the forest."
+
+#: jeu/amities/barnabe_2.tres:8
+msgid "Mon vieil ordinateur, je l'ai réparé moi-même grâce aux plans qu'un ami avait publiés. Quand on peut ouvrir les choses, on peut les faire durer."
+msgstr "I repaired my old computer myself, thanks to plans a friend had published. When you can open things up, you can make them last."
+
+#: jeu/amities/barnabe_2.tres:11
+msgid "Barnabé, l'ancien (2)"
+msgstr "Barnabé, the elder (2)"
+
+#: jeu/amities/barnabe_2.tres:12
+msgid "Barnabé répare tout ce qui lui tombe sous la main. Il préfère les objets et les logiciels qu'on peut ouvrir, comprendre et réparer, plutôt que jeter."
+msgstr "Barnabé repairs everything he can lay his hands on. He prefers objects and software that can be opened, understood and repaired, rather than thrown away."
+
+#: jeu/amities/barnabe_3.tres:8
+msgid "Un jour, c'est toi qui raconteras l'histoire du village, Woinux. Prends soin de ce qu'on a construit ensemble."
+msgstr "One day, you will be the one telling the village's story, Woinux. Take care of what we built together."
+
+#: jeu/amities/barnabe_3.tres:11
+msgid "Barnabé, l'ancien (3)"
+msgstr "Barnabé, the elder (3)"
+
+#: jeu/amities/barnabe_3.tres:12
+msgid "Barnabé a offert à Woinux son vieux carnet. Dedans, l'histoire du village, page après page, écrite à plusieurs mains."
+msgstr "Barnabé gave Woinux his old notebook. Inside is the village's story, page after page, written by many hands."
+
+#: jeu/amities/gaston_1.tres:8
+msgid "Tu sais, Woinux, je me lève à quatre heures pour pétrir. Ça fait du bien d'avoir de la visite !"
+msgstr "You know, Woinux, I get up at four to knead the dough. It's nice to have a visitor!"
+
+#: jeu/amities/gaston_1.tres:11
+msgid "Gaston, le boulanger (1)"
+msgstr "Gaston, the baker (1)"
+
+#: jeu/amities/gaston_1.tres:12
+msgid "Gaston tient le four du village depuis vingt ans. Il se lève avant le soleil, et il aime qu'on passe lui dire bonjour."
+msgstr "Gaston has run the village oven for twenty years. He gets up before the sun, and he likes people to drop by and say hello."
+
+#: jeu/amities/gaston_2.tres:8
+msgid "Je vais te confier un secret : ma recette de pain, je l'ai apprise de ma grand-mère, et je la donne à qui la demande. Une recette, ça se partage !"
+msgstr "Here's a secret: I learned my bread recipe from my grandmother, and I give it to anyone who asks. A recipe is meant to be shared!"
+
+#: jeu/amities/gaston_2.tres:11
+msgid "Gaston, le boulanger (2)"
+msgstr "Gaston, the baker (2)"
+
+#: jeu/amities/gaston_2.tres:12
+msgid "Gaston donne sa recette de pain à qui la veut : il dit qu'une recette partagée ne se perd jamais, comme le code d'un logiciel libre qu'on peut lire, copier et améliorer."
+msgstr "Gaston gives his bread recipe to anyone who wants it: he says a shared recipe is never lost, like the code of free software that anyone can read, copy and improve."
+
+#: jeu/amities/gaston_3.tres:8
+msgid "Woinux, tu es devenu un vrai ami. Tiens, la première fournée de demain est pour toi."
+msgstr "Woinux, you've become a real friend. Here, tomorrow's first batch is for you."
+
+#: jeu/amities/gaston_3.tres:11
+msgid "Gaston, le boulanger (3)"
+msgstr "Gaston, the baker (3)"
+
+#: jeu/amities/gaston_3.tres:12
+msgid "Gaston a appris à Woinux à pétrir. Chaque matin, une petite miche l'attend sur le rebord de la fenêtre."
+msgstr "Gaston taught Woinux to knead. Every morning, a little loaf waits for him on the windowsill."
+
+#: jeu/amities/mirabelle_1.tres:8
+msgid "Ces fleurs ? Je les ai semées l'an dernier avec des graines que Barnabé m'avait données."
+msgstr "These flowers? I sowed them last year with seeds Barnabé gave me."
+
+#: jeu/amities/mirabelle_1.tres:11
+msgid "Mirabelle, la jardinière (1)"
+msgstr "Mirabelle, the gardener (1)"
+
+#: jeu/amities/mirabelle_1.tres:12
+msgid "Mirabelle cultive le jardin du village. Ses graines viennent de partout : on se les échange d'une saison à l'autre."
+msgstr "Mirabelle tends the village garden. Her seeds come from everywhere: people swap them from one season to the next."
+
+#: jeu/amities/mirabelle_2.tres:8
+msgid "Je garde toujours des graines de mes plus belles plantes, et je les offre au printemps. Comme ça, le jardin de chacun s'enrichit de celui des autres."
+msgstr "I always keep seeds from my finest plants and give them away in spring. That way, everyone's garden grows richer from the others'."
+
+#: jeu/amities/mirabelle_2.tres:11
+msgid "Mirabelle, la jardinière (2)"
+msgstr "Mirabelle, the gardener (2)"
+
+#: jeu/amities/mirabelle_2.tres:12
+msgid "Mirabelle tient une grainothèque : chacun prend des graines, les fait pousser et en rapporte. Un jardin qui grandit en commun, comme une communauté du libre."
+msgstr "Mirabelle runs a seed library: everyone takes seeds, grows them and brings some back. A garden that grows together, like a free software community."
+
+#: jeu/amities/mirabelle_3.tres:8
+msgid "Viens, Woinux : je te réserve une parcelle rien qu'à toi, juste à côté de la mienne."
+msgstr "Come, Woinux: I'm keeping a plot just for you, right next to mine."
+
+#: jeu/amities/mirabelle_3.tres:11
+msgid "Mirabelle, la jardinière (3)"
+msgstr "Mirabelle, the gardener (3)"
+
+#: jeu/amities/mirabelle_3.tres:12
+msgid "Mirabelle et Woinux jardinent ensemble. Elle lui a appris à reconnaître les fleurs qui attirent les abeilles."
+msgstr "Mirabelle and Woinux garden together. She taught him to recognise the flowers that attract bees."
 
 #: jeu/atelier/horloge.tres:7
 msgid "Tu ouvres l'horloge : son plan est écrit à l'intérieur, lisible par tous.\n1. Le ressort fait tourner la grande roue.\n2. La grande roue fait tourner la petite roue.\n3. La petite roue fait tourner les aiguilles… à l'envers !\nQuelle étape faut-il corriger ?"

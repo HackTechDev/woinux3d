@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Amitie" format=3]
+
+[ext_resource type="Script" path="res://jeu/amitie.gd" id="1_amitie"]
+
+[resource]
+script = ExtResource("1_amitie")
+niveau = 3
+texte = "Un jour, c'est toi qui raconteras l'histoire du village, Woinux. Prends soin de ce qu'on a construit ensemble."
+cadeau = "truffe"
+cadeau_nombre = 3
+titre = "Barnabé, l'ancien (3)"
+detail = "Barnabé a offert à Woinux son vieux carnet. Dedans, l'histoire du village, page après page, écrite à plusieurs mains."

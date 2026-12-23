@@ -17,6 +17,14 @@ extends Animal
 @export var demandes: Array[Demande] = []
 ## Partages (jeu/partage.gd) qu'il propose une fois ses demandes faites.
 @export var partages: Array[Partage] = []
+## Paliers d'amitie (jeu/amitie.gd) : dialogues, cadeaux et chapitres de son histoire.
+@export var amities: Array[Amitie] = []
+## Points d'amitie pour atteindre chaque niveau (1, 2, 3, 4).
+@export var seuils: PackedInt32Array = [3, 8, 15, 25]
+## Points gagnes : premiere conversation du jour, demande faite, commande livree.
+@export var points_bonjour := 1
+@export var points_demande := 3
+@export var points_commande := 2
 ## Quiz (jeu/quiz.gd) qu'il propose quand il n'a rien a demander (vide : aucun).
 @export var quiz: NodePath
 @export var vitesse := 0.9
@@ -32,6 +40,7 @@ var _parle := 0.0  # il regarde Woinux pendant qu'il parle
 
 
 func _ready() -> void:
+	add_to_group("habitants")
 	super()
 	var m := get_node_or_null("Modele/Corps") as MeshInstance3D
 	if m:
@@ -126,6 +135,49 @@ func etape() -> int:
 	return Partie.habitants.get(nom, 0)
 
 
+func points() -> int:
+	return int(Partie.amitie.get(nom, {}).get("points", 0))
+
+
+func niveau() -> int:
+	var n := 0
+	for s in seuils:
+		if points() >= s:
+			n += 1
+	return n
+
+
+## Ajoute des points d'amitie (et annonce un nouveau niveau).
+func gagner_amitie(n: int) -> void:
+	var avant := niveau()
+	var a: Dictionary = Partie.amitie.get(nom, {})
+	a["points"] = int(a.get("points", 0)) + n
+	Partie.amitie[nom] = a
+	if niveau() > avant:
+		Partie.annoncer(tr("Amitié avec %s : %s") % [nom, coeurs()])
+
+
+func coeurs() -> String:
+	return "♥".repeat(niveau()) + "♡".repeat(seuils.size() - niveau())
+
+
+## Le premier palier d'amitie atteint et pas encore vu : son dialogue, son cadeau, son chapitre.
+func _amitie() -> String:
+	var a: Dictionary = Partie.amitie.get(nom, {})
+	var vus: Array = a.get("vus", [])
+	for am in amities:
+		if am.niveau <= niveau() and not vus.has(am.niveau):
+			vus.append(am.niveau)
+			a["vus"] = vus
+			Partie.amitie[nom] = a
+			if am.cadeau_nombre > 0:
+				_recevoir(am.cadeau, am.cadeau_nombre)
+			if am.titre != "":
+				Partie.decouvrir("amitie_%s_%d" % [name, am.niveau], tr(am.titre), tr(am.detail))
+			return tr(am.texte)
+	return ""
+
+
 ## Le partage en cours (le premier pas fini) : propose, recoit, rend plus tard, puis chaque jour.
 ## Renvoie [texte, en_attente].
 func _partager() -> Array:
@@ -174,6 +226,12 @@ func _recevoir(sorte: String, n: int) -> void:
 ## Woinux lui parle : il demande, recoit ce qu'il a demande, ou dit une replique.
 func parler() -> void:
 	_parle = 4.0
+	var a: Dictionary = Partie.amitie.get(nom, {})
+	if int(a.get("jour", -99)) != int(Partie.jour):  # premiere conversation du jour
+		gagner_amitie(points_bonjour)
+		a = Partie.amitie[nom]
+		a["jour"] = int(Partie.jour)
+		Partie.amitie[nom] = a
 	var e := etape()
 	var k := e / 2
 	var texte := ""
@@ -187,11 +245,15 @@ func parler() -> void:
 			Partie.panier[d.recompense] = Partie.panier.get(d.recompense, 0) + d.recompense_nombre
 			Partie.habitants[nom] = e + 1
 			Partie.change.emit()
+			gagner_amitie(points_demande)
 			texte = tr(d.merci)
 			Partie.annoncer(tr("%s donne %d %s à Woinux.") % [nom, d.recompense_nombre, Partie.nom(d.recompense, d.recompense_nombre)])
 		else:
 			en_attente = true
 			texte = tr("Tu m'apportes %d %s ? Tu en as %d.") % [d.nombre, Partie.nom(d.objet, d.nombre), Partie.panier.get(d.objet, 0)]
+	var moment := _amitie() if not en_attente else ""
+	if moment != "":
+		texte = moment  # un moment d'amitie passe avant le reste
 	if texte == "":
 		var r := _partager()
 		texte = r[0]
@@ -207,6 +269,8 @@ func parler() -> void:
 	var dl := get_node_or_null(dialogue)
 	if dl:
 		var titre := nom if metier == "" else "%s, %s" % [nom, tr(metier)]
+		if seuils.size():
+			titre += "  " + coeurs()
 		dl.dire(titre, texte, self)
 	if qz and en_attente:  # en attendant ce qu'il a demande, une petite question
 		qz.lancer(nom)
