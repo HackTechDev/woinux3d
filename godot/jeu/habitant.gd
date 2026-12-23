@@ -20,6 +20,8 @@ extends Animal
 ## Quiz (jeu/quiz.gd) qu'il propose quand il n'a rien a demander (vide : aucun).
 @export var quiz: NodePath
 @export var vitesse := 0.9
+## Jeu qui le deplace (jeu/cache_cache_inverse.gd) ; nul : il suit ses horaires.
+var conduit: Node = null
 ## Reperes des horaires, et noeuds Journee et Dialogue.
 @export var lieux: NodePath = ^"../Lieux"
 @export var dialogue: NodePath = ^"../../Interface/Dialogue"
@@ -84,6 +86,8 @@ func _visible(oui: bool) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if conduit:
+		return  # un jeu le deplace lui-meme (cache-cache inverse)
 	var h := _horaire_courant()
 	if h != horaire:
 		var avant := horaire

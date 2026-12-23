@@ -452,11 +452,11 @@ msgstr ""
 msgid "Gaston"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1155 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1200 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1164 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1209 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
@@ -524,7 +524,7 @@ msgstr ""
 msgid "utiliser l'ordinateur"
 msgstr ""
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1430 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1475 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr ""
 
@@ -612,147 +612,151 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:607
+#: main.tscn:614
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:665
+#: main.tscn:672
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:676
+#: main.tscn:683
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:687
+#: main.tscn:694
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:1061
+#: main.tscn:742
+msgid "jouer à cache-cache"
+msgstr ""
+
+#: main.tscn:1106
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:1079
+#: main.tscn:1124
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:1084
+#: main.tscn:1129
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:1089
+#: main.tscn:1134
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:1094
+#: main.tscn:1139
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:1148
+#: main.tscn:1193
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:1156
+#: main.tscn:1201
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:1166
+#: main.tscn:1211
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1188
+#: main.tscn:1233
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1202
+#: main.tscn:1247
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1203
+#: main.tscn:1248
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1372
+#: main.tscn:1417
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1379
+#: main.tscn:1424
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1386
+#: main.tscn:1431
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1393
+#: main.tscn:1438
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1414
+#: main.tscn:1459
 msgid "Le marchand de licences"
 msgstr ""
 
-#: main.tscn:1420
+#: main.tscn:1465
 msgid "© Licences ©"
 msgstr ""
 
-#: main.tscn:1431
+#: main.tscn:1476
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr ""
 
-#: main.tscn:1435
+#: main.tscn:1480
 msgid "Licence"
 msgstr ""
 
-#: main.tscn:1436
+#: main.tscn:1481
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr ""
 
-#: main.tscn:1440
+#: main.tscn:1485
 msgid "Communauté"
 msgstr ""
 
-#: main.tscn:1441
+#: main.tscn:1486
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr ""
 
-#: main.tscn:1445
+#: main.tscn:1490
 msgid "Format ouvert"
 msgstr ""
 
-#: main.tscn:1446
+#: main.tscn:1491
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr ""
 
-#: main.tscn:1450
+#: main.tscn:1495
 msgid "Libre ou gratuit ?"
 msgstr ""
 
-#: main.tscn:1451
+#: main.tscn:1496
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr ""
 
-#: main.tscn:1658
+#: main.tscn:1703
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1675
+#: main.tscn:1720
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1682
+#: main.tscn:1727
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1698 main.gd:65
+#: main.tscn:1743 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1714
+#: main.tscn:1759
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1728
+#: main.tscn:1773
 msgid "Forces"
 msgstr ""
 
@@ -1074,6 +1078,34 @@ msgstr ""
 
 #: jeu/cache_cache.gd:110
 msgid "Trouvé ! %d/%d"
+msgstr ""
+
+#: jeu/cache_cache_inverse.gd:20
+msgid "%s compte jusqu'à 10… Cache-toi dans un buisson et ne bouge plus !"
+msgstr ""
+
+#: jeu/cache_cache_inverse.gd:21
+msgid "« Prêt ou pas, j'arrive ! »"
+msgstr ""
+
+#: jeu/cache_cache_inverse.gd:22
+msgid "« Je te vois, Woinux ! » Trouvé…"
+msgstr ""
+
+#: jeu/cache_cache_inverse.gd:23
+msgid "« Ce buisson a bougé… Trouvé ! »"
+msgstr ""
+
+#: jeu/cache_cache_inverse.gd:24
+msgid "%s ne t'a pas trouvé ! +%d glands."
+msgstr ""
+
+#: jeu/cache_cache_inverse.gd:25
+msgid "Cache-cache : %s compte… %d"
+msgstr ""
+
+#: jeu/cache_cache_inverse.gd:26
+msgid "Cache-cache : reste caché ! %d s"
 msgstr ""
 
 #: jeu/carnet.gd:47
@@ -1436,27 +1468,27 @@ msgstr ""
 msgid "%d luciole éclaire la grotte."
 msgstr ""
 
-#: jeu/habitant.gd:155
+#: jeu/habitant.gd:159
 msgid "Le partage fait grandir"
 msgstr ""
 
-#: jeu/habitant.gd:167 jeu/habitant.gd:187
+#: jeu/habitant.gd:171 jeu/habitant.gd:191
 msgid "%s donne %d %s à Woinux."
 msgstr ""
 
-#: jeu/habitant.gd:190
+#: jeu/habitant.gd:194
 msgid "Tu m'apportes %d %s ? Tu en as %d."
 msgstr ""
 
-#: jeu/habitant.gd:200
+#: jeu/habitant.gd:204
 msgid "Bonjour, Woinux !"
 msgstr ""
 
-#: jeu/habitant.gd:202
+#: jeu/habitant.gd:206
 msgid "Je %s."
 msgstr ""
 
-#: jeu/habitant.gd:205
+#: jeu/habitant.gd:209
 msgid "%s, %s"
 msgstr ""
 

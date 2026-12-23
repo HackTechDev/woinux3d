@@ -282,6 +282,9 @@
 [ext_resource type="PackedScene" path="res://jeu/objets/tas_feuilles.tscn" id="160_tas_feuilles"]
 [ext_resource type="PackedScene" path="res://jeu/objets/tux_coureur.tscn" id="161_tux_coureur"]
 [ext_resource type="PackedScene" path="res://jeu/objets/labyrinthe.tscn" id="162_labyrinthe"]
+[ext_resource type="Script" path="res://jeu/cache_cache_inverse.gd" id="163_cache_inverse"]
+[ext_resource type="PackedScene" path="res://jeu/objets/buisson.tscn" id="164_buisson"]
+[ext_resource type="Script" path="res://interaction.gd" id="165_interaction_ci"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -514,6 +517,10 @@ _data = {
 }
 point_count = 4
 
+[sub_resource type="CylinderShape3D" id="Shape_cache_inverse"]
+height = 2.0
+radius = 1.6
+
 [node name="Scene" type="Node3D" unique_id=1202316339]
 script = ExtResource("1_main")
 
@@ -722,6 +729,44 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.66, 3, -11.36)
 
 [node name="Labyrinthe" parent="." instance=ExtResource("162_labyrinthe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 2, -53)
+
+[node name="CacheCacheInverse" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 2.2, -45.6)
+script = ExtResource("163_cache_inverse")
+
+[node name="Interaction" type="Area3D" parent="CacheCacheInverse"]
+collision_layer = 0
+monitorable = false
+script = ExtResource("165_interaction_ci")
+animation = "Saluer"
+invite = "jouer à cache-cache"
+
+[node name="Portee" type="CollisionShape3D" parent="CacheCacheInverse/Interaction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Shape_cache_inverse")
+
+[node name="Buissons" type="Node3D" parent="CacheCacheInverse"]
+
+[node name="Buisson1" parent="CacheCacheInverse/Buissons" instance=ExtResource("164_buisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.00, 0, 5.60)
+
+[node name="Buisson2" parent="CacheCacheInverse/Buissons" instance=ExtResource("164_buisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.00, 0, -1.90)
+
+[node name="Buisson3" parent="CacheCacheInverse/Buissons" instance=ExtResource("164_buisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.50, 0, -9.90)
+
+[node name="Buisson4" parent="CacheCacheInverse/Buissons" instance=ExtResource("164_buisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.00, 0, 6.10)
+
+[node name="Buisson5" parent="CacheCacheInverse/Buissons" instance=ExtResource("164_buisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.00, 0, 0.60)
+
+[node name="Buisson6" parent="CacheCacheInverse/Buissons" instance=ExtResource("164_buisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.50, 0, -10.40)
+
+[node name="Buisson7" parent="CacheCacheInverse/Buissons" instance=ExtResource("164_buisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.50, 0, -12.90)
 
 [node name="Ecosysteme" type="Node3D" parent="."]
 script = ExtResource("148_ecosysteme")
