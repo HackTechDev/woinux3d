@@ -275,6 +275,8 @@
 [ext_resource type="Resource" path="res://jeu/carnet/renard.tres" id="e_renard"]
 [ext_resource type="Resource" path="res://jeu/carnet/cerf.tres" id="e_cerf"]
 [ext_resource type="Resource" path="res://jeu/carnet/blaireau.tres" id="e_blaireau"]
+[ext_resource type="Script" path="res://jeu/regard.gd" id="156_regard"]
+[ext_resource type="Script" path="res://jeu/expressions.gd" id="157_expressions"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -752,6 +754,12 @@ script = ExtResource("24_melange")
 
 [node name="Bouche" type="Node" parent="Joueur" unique_id=242063498]
 script = ExtResource("122_bouche")
+
+[node name="Regard" type="SkeletonModifier3D" parent="Joueur/Woinux/Squelette/Skeleton3D"]
+script = ExtResource("156_regard")
+
+[node name="Expressions" type="SkeletonModifier3D" parent="Joueur/Woinux/Squelette/Skeleton3D"]
+script = ExtResource("157_expressions")
 
 [node name="Pas" type="AudioStreamPlayer3D" parent="Joueur" unique_id=2073255887 node_paths=PackedStringArray("squelette", "corps", "muet_pendant")]
 stream = ExtResource("33_pas_herbe")
