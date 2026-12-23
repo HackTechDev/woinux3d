@@ -12,6 +12,8 @@ extends Control
 @export var autres_menus: Array[NodePath] = [^"../CielEtoile", ^"../Journal", ^"../GardeRobe", ^"../Carnet", ^"../Troc", ^"../Carte", ^"../ModePhoto", ^"../Peche", ^"../Cuisine"]
 ## Album de cartes (jeu/menu_album.gd), ouvert par le bouton Album.
 @export var album: NodePath = ^"../Album"
+## Parcours de cinq minutes (jeu/parcours.gd), lance par le bouton Decouverte.
+@export var parcours: NodePath = ^"../../Parcours"
 ## Page de l'association (jeu/menu_association.gd), ouverte par le bouton L'association.
 @export var association: NodePath = ^"../Association"
 ## Emplacements de sauvegarde (jeu/menu_parties.gd), ouverts par le bouton Parties.
@@ -60,6 +62,7 @@ func _ready() -> void:
 	$Choix/Album.pressed.connect(montrer_album)
 	$Choix/Parties.pressed.connect(montrer_parties)
 	$Choix/Association.pressed.connect(montrer_association)
+	$Choix/Decouverte.pressed.connect(decouvrir)
 	$Choix/DeuxJoueurs.pressed.connect(_deux_joueurs)
 	$Succes/Contenu/Retour.pressed.connect(_retour)
 	$Reglages/Contenu/Retour.pressed.connect(_retour)
@@ -138,6 +141,17 @@ func jouer() -> void:
 	fermer()
 	if m and m.has_method("jouer_librement"):
 		m.jouer_librement()
+
+
+## Lance le parcours de decouverte (sans la cinematique d'ouverture).
+func decouvrir() -> void:
+	fermer()
+	var m := _main()
+	if m and m.has_method("jouer_librement"):
+		m.jouer_librement()
+	var p := get_node_or_null(parcours)
+	if p:
+		p.commencer()
 
 
 func quitter() -> void:

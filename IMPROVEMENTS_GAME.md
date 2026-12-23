@@ -241,7 +241,7 @@ Woinux est la mascotte d'une association qui fait la promotion de Linux et des l
 ## Pour l'association
 
 - [ ] **132. Mode animateur** : un menu caché (raccourci réglable) pour donner des cartes, avancer l'heure, régler la difficulté ou relancer une démonstration pendant un atelier.
-- [ ] **133. Parcours de cinq minutes** : une version guidée et courte pour les stands (une carte, une question, un panneau), qui se termine par un petit diplôme.
+- [x] **133. Parcours de cinq minutes** : une version guidée et courte pour les stands (une carte, une question, un panneau), qui se termine par un petit diplôme.
 - [ ] **134. QR code de l'association** : un QR code vers le site de l'association, généré à partir d'`association.cfg`, sur la page de l'association et sur le diplôme.
 - [ ] **135. Compteur de stand** : un compte local et anonyme (parties lancées, questions réussies, diplômes remis), sans donnée personnelle, pour le bilan de l'événement.
 - [ ] **136. Vérifier les contenus des membres** : un outil qui relit les fichiers de `contenus/` avant de les ajouter (champs manquants, série inconnue, texte trop long, carte en double) et explique chaque erreur.

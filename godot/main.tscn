@@ -321,6 +321,8 @@
 [ext_resource type="Script" path="res://jeu/salon.gd" id="193_salon"]
 [ext_resource type="PackedScene" path="res://interface/association.tscn" id="194_association"]
 [ext_resource type="PackedScene" path="res://interface/diplome.tscn" id="195_diplome"]
+[ext_resource type="Script" path="res://jeu/parcours.gd" id="196_parcours"]
+[ext_resource type="PackedScene" path="res://interface/parcours.tscn" id="197_parcours_hud"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -2113,4 +2115,19 @@ visible = false
 visible = false
 
 [node name="Diplome" parent="Interface" instance=ExtResource("195_diplome")]
+visible = false
+
+[node name="Parcours" type="Node3D" parent="."]
+script = ExtResource("196_parcours")
+
+[node name="Fleche" type="Label3D" parent="Parcours"]
+pixel_size = 0.005
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.78, 0.25, 1)
+text = "▼"
+font_size = 96
+outline_size = 18
+
+[node name="Parcours" parent="Interface" instance=ExtResource("197_parcours_hud")]
 visible = false

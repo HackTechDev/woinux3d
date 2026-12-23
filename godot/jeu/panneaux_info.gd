@@ -2,6 +2,9 @@ extends Node3D
 ## Panneaux d'information des sentiers (enfants : jeu/panneau_info.gd). Lire un panneau montre son
 ## texte et ajoute une page au journal ; les lire tous donne la carte speciale.
 
+## Emis a chaque lecture d'un panneau (deja lu ou non).
+signal lu(panneau: Node)
+
 @export var dialogue: NodePath = ^"../Interface/Dialogue"
 @export var collection: NodePath = ^"../Cartes"
 @export var carte: CarteInfo
@@ -29,6 +32,7 @@ func lire(pa: Node) -> void:
 	var d := get_node_or_null(dialogue)
 	if d and d.has_method("dire"):
 		d.dire(tr(pa.titre), tr(pa.texte), pa)
+	lu.emit(pa)
 	var p := _partie()
 	if p.ramasses.has(pa.cle()):
 		return

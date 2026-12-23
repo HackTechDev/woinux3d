@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://interface/theme.tres" id="1_theme"]
+
+[node name="Parcours" type="PanelContainer"]
+offset_left = 16.0
+offset_top = 200.0
+offset_right = 396.0
+offset_bottom = 280.0
+mouse_filter = 2
+theme = ExtResource("1_theme")
+
+[node name="Contenu" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Textes" type="VBoxContainer" parent="Contenu"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Etape" type="Label" parent="Contenu/Textes"]
+layout_mode = 2
+theme_type_variation = &"Discret"
+
+[node name="Consigne" type="Label" parent="Contenu/Textes"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Temps" type="Label" parent="Contenu"]
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"Titre"
+vertical_alignment = 1

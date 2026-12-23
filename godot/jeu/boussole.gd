@@ -75,6 +75,9 @@ func _draw() -> void:
 					meilleur = p
 		if meilleur:
 			reperes.append([meilleur.global_position, "★", couleur_quete])
+	for o in get_tree().get_nodes_in_group("objectif"):  # but du parcours de decouverte...
+		if o is Node3D and o.is_visible_in_tree():
+			reperes.append([o.global_position, "★", couleur_quete])
 	for r in reperes:
 		var d: Vector3 = r[0] - j.global_position
 		var a := _angle(cam, d)

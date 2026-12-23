@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+texte = "Un logiciel libre, c'est un logiciel…"
+reponses = PackedStringArray("que l'on peut utiliser, étudier, modifier et partager", "qui coûte forcément zéro euro", "qu'on n'a pas le droit de copier")
+bonne = 0
+explication = "Un logiciel libre te donne quatre libertés : l'utiliser, l'étudier, le modifier et le partager. Il est souvent gratuit, mais « libre » parle de libertés, pas de prix."
+id = "parcours"
