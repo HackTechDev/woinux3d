@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Le lexique du libre"
+serie = "logiciels"
+texte = "Open source, licence, communauté, format ouvert, libre ou gratuit : tu connais maintenant les mots du logiciel libre. De quoi expliquer à tes amis pourquoi Woinux aime tant partager !"
+detail = "Carte gagnée en lisant tous les panneaux des sentiers"
+etoiles = 3
+force = 6
+couleur = Color(0.2, 0.45, 0.8, 1)
+symbole = "ABC"
+speciale = true

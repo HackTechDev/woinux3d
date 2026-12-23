@@ -253,6 +253,9 @@
 [ext_resource type="Resource" path="res://jeu/licences/musique_licence.tres" id="o_musique_licence"]
 [ext_resource type="PackedScene" path="res://jeu/evenements/install_party.tscn" id="140_install_party"]
 [ext_resource type="PackedScene" path="res://interface/install_party.tscn" id="141_menu_install"]
+[ext_resource type="Script" path="res://jeu/panneaux_info.gd" id="142_panneaux_info"]
+[ext_resource type="PackedScene" path="res://jeu/objets/panneau_info.tscn" id="143_panneau_info"]
+[ext_resource type="Resource" path="res://jeu/cartes/lexique_libre.tres" id="c_lexique_libre"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -1262,9 +1265,38 @@ text = "© Licences ©"
 font_size = 64
 outline_size = 14
 
+[node name="PanneauxInfo" type="Node3D" parent="."]
+script = ExtResource("142_panneaux_info")
+carte = ExtResource("c_lexique_libre")
+
+[node name="OpenSource" parent="PanneauxInfo" instance=ExtResource("143_panneau_info")]
+transform = Transform3D(-0.9191, 0, 0.3939, 0, 1, 0, -0.3939, 0, -0.9191, -13.28, 3, -4.38)
+titre = "Open source"
+texte = "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
+
+[node name="Licence" parent="PanneauxInfo" instance=ExtResource("143_panneau_info")]
+transform = Transform3D(0.8580, 0, 0.5136, 0, 1, 0, -0.5136, 0, 0.8580, 12.68, 3, -8.47)
+titre = "Licence"
+texte = "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
+
+[node name="Communaute" parent="PanneauxInfo" instance=ExtResource("143_panneau_info")]
+transform = Transform3D(0.2070, 0, 0.9783, 0, 1, 0, -0.9783, 0, 0.2070, -1.26, 3, 13.5)
+titre = "Communauté"
+texte = "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
+
+[node name="FormatOuvert" parent="PanneauxInfo" instance=ExtResource("143_panneau_info")]
+transform = Transform3D(-0.3312, 0, 0.9436, 0, 1, 0, -0.9436, 0, -0.3312, 0.12, 3, 28.03)
+titre = "Format ouvert"
+texte = "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
+
+[node name="LibreGratuit" parent="PanneauxInfo" instance=ExtResource("143_panneau_info")]
+transform = Transform3D(-0.7495, 0, 0.6620, 0, 1, 0, -0.6620, 0, -0.7495, -23.76, 3, -10.2)
+titre = "Libre ou gratuit ?"
+texte = "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
+
 [node name="Cartes" type="Node" parent="."]
 script = ExtResource("123_collection")
-cartes = Array[ExtResource("124_carte_info")]([ExtResource("c_audacity"), ExtResource("c_blender"), ExtResource("c_firefox"), ExtResource("c_gimp"), ExtResource("c_godot"), ExtResource("c_inkscape"), ExtResource("c_libreoffice"), ExtResource("c_vlc"), ExtResource("c_debian"), ExtResource("c_ubuntu"), ExtResource("c_mint"), ExtResource("c_raspberry_pi_os"), ExtResource("c_fedora"), ExtResource("c_arch"), ExtResource("c_manjaro"), ExtResource("c_opensuse"), ExtResource("c_slackware"), ExtResource("c_unix"), ExtResource("c_gnu"), ExtResource("c_fsf"), ExtResource("c_gpl"), ExtResource("c_linux"), ExtResource("c_tux"), ExtResource("c_open_source"), ExtResource("c_wikipedia"), ExtResource("c_creative_commons"), ExtResource("c_openstreetmap"), ExtResource("c_git"), ExtResource("c_pwd"), ExtResource("c_ls"), ExtResource("c_cd"), ExtResource("c_mkdir"), ExtResource("c_cp"), ExtResource("c_mv"), ExtResource("c_cat"), ExtResource("c_man"), ExtResource("c_echo"), ExtResource("c_grep"), ExtResource("c_rm"), ExtResource("c_chmod"), ExtResource("c_quatre_libertes")])
+cartes = Array[ExtResource("124_carte_info")]([ExtResource("c_audacity"), ExtResource("c_blender"), ExtResource("c_firefox"), ExtResource("c_gimp"), ExtResource("c_godot"), ExtResource("c_inkscape"), ExtResource("c_libreoffice"), ExtResource("c_vlc"), ExtResource("c_debian"), ExtResource("c_ubuntu"), ExtResource("c_mint"), ExtResource("c_raspberry_pi_os"), ExtResource("c_fedora"), ExtResource("c_arch"), ExtResource("c_manjaro"), ExtResource("c_opensuse"), ExtResource("c_slackware"), ExtResource("c_unix"), ExtResource("c_gnu"), ExtResource("c_fsf"), ExtResource("c_gpl"), ExtResource("c_linux"), ExtResource("c_tux"), ExtResource("c_open_source"), ExtResource("c_wikipedia"), ExtResource("c_creative_commons"), ExtResource("c_openstreetmap"), ExtResource("c_git"), ExtResource("c_pwd"), ExtResource("c_ls"), ExtResource("c_cd"), ExtResource("c_mkdir"), ExtResource("c_cp"), ExtResource("c_mv"), ExtResource("c_cat"), ExtResource("c_man"), ExtResource("c_echo"), ExtResource("c_grep"), ExtResource("c_rm"), ExtResource("c_chmod"), ExtResource("c_quatre_libertes"), ExtResource("c_lexique_libre")])
 
 [node name="CartesCachees" type="Node3D" parent="."]
 

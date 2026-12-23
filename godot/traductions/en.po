@@ -436,11 +436,11 @@ msgstr "It is summer: install party in the village! The villagers bring their ol
 msgid "Gaston"
 msgstr "Gaston"
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:999 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1002 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1008 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1011 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr "Barnabé"
 
@@ -507,6 +507,14 @@ msgstr "borrow a book"
 #: jeu/objets/ordinateur.tscn:101
 msgid "utiliser l'ordinateur"
 msgstr "use the computer"
+
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1274 jeu/panneau_info.gd:6
+msgid "Open source"
+msgstr "Open source"
+
+#: jeu/objets/panneau_info.tscn:99
+msgid "lire le panneau"
+msgstr "read the sign"
 
 #: jeu/objets/pierre_plate.tscn:44
 msgid "regarder les étoiles"
@@ -584,99 +592,135 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:543
+#: main.tscn:546
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:910
+#: main.tscn:913
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:928
+#: main.tscn:931
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:933
+#: main.tscn:936
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:938
+#: main.tscn:941
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:943
+#: main.tscn:946
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:992
+#: main.tscn:995
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:1000
+#: main.tscn:1003
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:1010
+#: main.tscn:1013
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:1032
+#: main.tscn:1035
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:1046
+#: main.tscn:1049
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:1047
+#: main.tscn:1050
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1216
+#: main.tscn:1219
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr "Guardian of freedom 0: use"
 
-#: main.tscn:1223
+#: main.tscn:1226
 msgid "Gardien de la liberté 1 : étudier"
 msgstr "Guardian of freedom 1: study"
 
-#: main.tscn:1230
+#: main.tscn:1233
 msgid "Gardienne de la liberté 2 : partager"
 msgstr "Guardian of freedom 2: share"
 
-#: main.tscn:1237
+#: main.tscn:1240
 msgid "Gardien de la liberté 3 : modifier"
 msgstr "Guardian of freedom 3: modify"
 
-#: main.tscn:1255
+#: main.tscn:1258
 msgid "Le marchand de licences"
 msgstr "The licence merchant"
 
-#: main.tscn:1261
+#: main.tscn:1264
 msgid "© Licences ©"
 msgstr "© Licences ©"
 
-#: main.tscn:1455
+#: main.tscn:1275
+msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
+msgstr "A program's source code is its recipe, written by humans. \"Open source\" means this recipe is open: everyone can read and study it."
+
+#: main.tscn:1279
+msgid "Licence"
+msgstr "Licence"
+
+#: main.tscn:1280
+msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
+msgstr "A licence says what you may do with software or a creative work. A free licence lets you use it, study it, modify it and share it."
+
+#: main.tscn:1284
+msgid "Communauté"
+msgstr "Community"
+
+#: main.tscn:1285
+msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
+msgstr "Free software is often made by a community: people from all over the world helping one another. Reporting a bug, translating or drawing is already taking part!"
+
+#: main.tscn:1289
+msgid "Format ouvert"
+msgstr "Open format"
+
+#: main.tscn:1290
+msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
+msgstr "An open format is a way of saving a file whose rules are public, like PNG, ODT or SVG. Your files stay readable, whatever software you use."
+
+#: main.tscn:1294
+msgid "Libre ou gratuit ?"
+msgstr "Free as in freedom, or free of charge?"
+
+#: main.tscn:1295
+msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
+msgstr "Software that costs nothing is not necessarily free software. Free software gives you freedoms: to use it, study it, modify it and share it."
+
+#: main.tscn:1487
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1472
+#: main.tscn:1504
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1479
+#: main.tscn:1511
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1495 main.gd:65
+#: main.tscn:1527 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1511
+#: main.tscn:1543
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1525
+#: main.tscn:1557
 msgid "Forces"
 msgstr "Stamina"
 
@@ -1780,6 +1824,10 @@ msgstr "free"
 msgid "%d %s   "
 msgstr "%d %s   "
 
+#: jeu/panneaux_info.gd:8
+msgid "Panneaux lus : %d/%d"
+msgstr "Signs read: %d/%d"
+
 #: jeu/partie.gd:16 jeu/partie.gd:16
 msgid "gland"
 msgstr "acorn"
@@ -2811,6 +2859,18 @@ msgstr "Can replace: Adobe Illustrator"
 #: jeu/cartes/inkscape.tres:15
 msgid "Vec"
 msgstr "Vec"
+
+#: jeu/cartes/lexique_libre.tres:7
+msgid "Le lexique du libre"
+msgstr "The free software glossary"
+
+#: jeu/cartes/lexique_libre.tres:9
+msgid "Open source, licence, communauté, format ouvert, libre ou gratuit : tu connais maintenant les mots du logiciel libre. De quoi expliquer à tes amis pourquoi Woinux aime tant partager !"
+msgstr "Open source, licence, community, open format, free or free of charge: you now know the words of free software. Enough to explain to your friends why Woinux loves sharing so much!"
+
+#: jeu/cartes/lexique_libre.tres:10
+msgid "Carte gagnée en lisant tous les panneaux des sentiers"
+msgstr "Card earned by reading all the signs along the paths"
 
 #: jeu/cartes/libreoffice.tres:9
 msgid "Une suite bureautique libre : traitement de texte, tableur, présentations, dessins. Elle utilise le format ouvert ODF et sait aussi ouvrir les fichiers de Microsoft Office."

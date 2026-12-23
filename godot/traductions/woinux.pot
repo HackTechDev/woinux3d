@@ -436,11 +436,11 @@ msgstr ""
 msgid "Gaston"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:999 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1002 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1008 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1011 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
@@ -506,6 +506,14 @@ msgstr ""
 
 #: jeu/objets/ordinateur.tscn:101
 msgid "utiliser l'ordinateur"
+msgstr ""
+
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1274 jeu/panneau_info.gd:6
+msgid "Open source"
+msgstr ""
+
+#: jeu/objets/panneau_info.tscn:99
+msgid "lire le panneau"
 msgstr ""
 
 #: jeu/objets/pierre_plate.tscn:44
@@ -584,99 +592,135 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:543
+#: main.tscn:546
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:910
+#: main.tscn:913
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:928
+#: main.tscn:931
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:933
+#: main.tscn:936
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:938
+#: main.tscn:941
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:943
+#: main.tscn:946
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:992
+#: main.tscn:995
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:1000
+#: main.tscn:1003
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:1010
+#: main.tscn:1013
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1032
+#: main.tscn:1035
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1046
+#: main.tscn:1049
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1047
+#: main.tscn:1050
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1216
+#: main.tscn:1219
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1223
+#: main.tscn:1226
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1230
+#: main.tscn:1233
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1237
+#: main.tscn:1240
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1255
+#: main.tscn:1258
 msgid "Le marchand de licences"
 msgstr ""
 
-#: main.tscn:1261
+#: main.tscn:1264
 msgid "© Licences ©"
 msgstr ""
 
-#: main.tscn:1455
+#: main.tscn:1275
+msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
+msgstr ""
+
+#: main.tscn:1279
+msgid "Licence"
+msgstr ""
+
+#: main.tscn:1280
+msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
+msgstr ""
+
+#: main.tscn:1284
+msgid "Communauté"
+msgstr ""
+
+#: main.tscn:1285
+msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
+msgstr ""
+
+#: main.tscn:1289
+msgid "Format ouvert"
+msgstr ""
+
+#: main.tscn:1290
+msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
+msgstr ""
+
+#: main.tscn:1294
+msgid "Libre ou gratuit ?"
+msgstr ""
+
+#: main.tscn:1295
+msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
+msgstr ""
+
+#: main.tscn:1487
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1472
+#: main.tscn:1504
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1479
+#: main.tscn:1511
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1495 main.gd:65
+#: main.tscn:1527 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1511
+#: main.tscn:1543
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1525
+#: main.tscn:1557
 msgid "Forces"
 msgstr ""
 
@@ -1780,6 +1824,10 @@ msgstr ""
 msgid "%d %s   "
 msgstr ""
 
+#: jeu/panneaux_info.gd:8
+msgid "Panneaux lus : %d/%d"
+msgstr ""
+
 #: jeu/partie.gd:16 jeu/partie.gd:16
 msgid "gland"
 msgstr ""
@@ -2810,6 +2858,18 @@ msgstr ""
 
 #: jeu/cartes/inkscape.tres:15
 msgid "Vec"
+msgstr ""
+
+#: jeu/cartes/lexique_libre.tres:7
+msgid "Le lexique du libre"
+msgstr ""
+
+#: jeu/cartes/lexique_libre.tres:9
+msgid "Open source, licence, communauté, format ouvert, libre ou gratuit : tu connais maintenant les mots du logiciel libre. De quoi expliquer à tes amis pourquoi Woinux aime tant partager !"
+msgstr ""
+
+#: jeu/cartes/lexique_libre.tres:10
+msgid "Carte gagnée en lisant tous les panneaux des sentiers"
 msgstr ""
 
 #: jeu/cartes/libreoffice.tres:9
