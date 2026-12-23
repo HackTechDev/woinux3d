@@ -263,6 +263,7 @@
 [ext_resource type="AudioStream" path="res://sons/musique_hiver.ogg" id="m_hiver"]
 [ext_resource type="AudioStream" path="res://sons/musique_grotte.ogg" id="m_grotte"]
 [ext_resource type="PackedScene" path="res://interface/parties.tscn" id="146_parties"]
+[ext_resource type="Script" path="res://jeu/mods.gd" id="147_mods"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -1270,6 +1271,9 @@ couleur = Color(0.95, 0.45, 0.6, 1)
 
 [node name="Quiz" type="Node" parent="."]
 script = ExtResource("135_quiz")
+
+[node name="Mods" type="Node" parent="."]
+script = ExtResource("147_mods")
 
 [node name="Atelier" parent="." instance=ExtResource("137_atelier")]
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -5.5, 2.2, -45.5)

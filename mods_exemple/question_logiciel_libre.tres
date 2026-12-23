@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+texte = "Peut-on vendre un logiciel libre ?"
+reponses = PackedStringArray("Oui", "Non")
+bonne = 0
+explication = "Oui : « libre » parle de libertés, pas de prix. On peut vendre un logiciel libre, et celui qui l'achète garde le droit de le partager."

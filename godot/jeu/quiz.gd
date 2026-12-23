@@ -36,7 +36,8 @@ func toutes() -> Array[Question]:
 
 
 func cle(q: Question) -> String:
-	return "quiz:" + q.resource_path.get_file().get_basename()
+	var b := q.resource_path.get_file().get_basename()
+	return "quiz:" + ("mod_" + b if q.resource_path.begins_with("user://") else b)
 
 
 func reussie(q: Question) -> bool:

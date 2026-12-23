@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Demande" format=3]
+
+[ext_resource type="Script" path="res://jeu/demande.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+habitant = "Mirabelle"
+texte = "Woinux, je voudrais faire une tarte aux châtaignes pour la fête du logiciel libre. Tu m'en apportes deux ?"
+merci = "Merci ! Je partagerai la recette avec tout le village : une recette, ça se partage, comme un logiciel libre."
+objet = "chataigne"
+nombre = 2
+recompense = "truffe"
+recompense_nombre = 1

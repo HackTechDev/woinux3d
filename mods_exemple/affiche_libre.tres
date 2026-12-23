@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Offre" format=3]
+
+[ext_resource type="Script" path="res://jeu/offre.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nom = "Affiche du libre"
+description = "Une affiche à accrocher dans la cabane : « Utiliser, étudier, modifier, partager »."
+objet = "affiche_libre"
+glands = 4

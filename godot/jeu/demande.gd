@@ -10,3 +10,5 @@ extends Resource
 @export var nombre := 3
 @export_enum("gland", "chataigne", "truffe") var recompense := "truffe"
 @export var recompense_nombre := 1
+## Pour un mod (jeu/mods.gd) : l'habitant qui demande (son nom ; vide : Gaston).
+@export var habitant := ""
