@@ -16,7 +16,11 @@ msgstr "Series reward"
 msgid "Q D : changer de série"
 msgstr "Q D: change series"
 
-#: interface/album.tscn:109 interface/association.tscn:90 interface/bataille.tscn:100 interface/carnet.tscn:51
+#: interface/album.tscn:110
+msgid "Diplôme"
+msgstr "Diploma"
+
+#: interface/album.tscn:114 interface/association.tscn:90 interface/bataille.tscn:100 interface/carnet.tscn:51
 msgid "Fermer"
 msgstr "Close"
 
@@ -55,6 +59,26 @@ msgstr "Campfire"
 #: interface/cuisine.tscn:37
 msgid "Cuisinez ce que vous avez ramassé : chaque plat donne un bonus pour un moment."
 msgstr "Cook what you have gathered: each dish gives a bonus for a while."
+
+#: interface/diplome.tscn:56
+msgid "Ton diplôme d'explorateur du libre"
+msgstr "Your free software explorer diploma"
+
+#: interface/diplome.tscn:74
+msgid "Ton nom :"
+msgstr "Your name:"
+
+#: interface/diplome.tscn:80
+msgid "Prénom"
+msgstr "First name"
+
+#: interface/diplome.tscn:84
+msgid "Créer le diplôme"
+msgstr "Create the diploma"
+
+#: interface/diplome.tscn:100
+msgid "Ouvrir pour imprimer"
+msgstr "Open to print"
 
 #: interface/garde_robe.tscn:34
 msgid "Garde-robe"
@@ -240,7 +264,7 @@ msgstr "Two players"
 msgid "Spectacle"
 msgstr "Show"
 
-#: interface/menu.tscn:82 interface/menu.tscn:125 jeu/menu_album.gd:10
+#: interface/menu.tscn:82 interface/menu.tscn:125 jeu/menu_album.gd:12
 msgid "Commandes"
 msgstr "Controls"
 
@@ -388,6 +412,22 @@ msgstr "Leave photo mode"
 msgid "Nouvelle carte !"
 msgstr "New card!"
 
+#: interface/page_diplome.tscn:102
+msgid "100 %\nlibre"
+msgstr "100 %\nfree"
+
+#: interface/page_diplome.tscn:123
+msgid "DIPLÔME"
+msgstr "DIPLOMA"
+
+#: interface/page_diplome.tscn:130
+msgid "Explorateur du libre"
+msgstr "Free software explorer"
+
+#: interface/page_diplome.tscn:137
+msgid "décerné à"
+msgstr "awarded to"
+
 #: interface/parties.tscn:59
 msgid "Partie 1"
 msgstr "Game 1"
@@ -488,11 +528,11 @@ msgstr "It is summer: install party in the village! The villagers bring their ol
 msgid "Gaston"
 msgstr "Gaston"
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1295 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1296 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1305 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1306 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr "Barnabé"
 
@@ -564,7 +604,7 @@ msgstr "borrow a book"
 msgid "utiliser l'ordinateur"
 msgstr "use the computer"
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1571 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1572 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr "Open source"
 
@@ -652,159 +692,159 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:659
+#: main.tscn:660
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:717
+#: main.tscn:718
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr "Fox tracks! Follow them without running…"
 
-#: main.tscn:728
+#: main.tscn:729
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr "Red deer tracks! Follow them without running…"
 
-#: main.tscn:739
+#: main.tscn:740
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr "Badger tracks! Follow them without running…"
 
-#: main.tscn:787
+#: main.tscn:788
 msgid "jouer à cache-cache"
 msgstr "play hide-and-seek"
 
-#: main.tscn:1199
+#: main.tscn:1200
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:1217
+#: main.tscn:1218
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:1222
+#: main.tscn:1223
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:1227
+#: main.tscn:1228
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:1232
+#: main.tscn:1233
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:1287
+#: main.tscn:1288
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:1296
+#: main.tscn:1297
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:1307
+#: main.tscn:1308
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:1329
+#: main.tscn:1330
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:1343
+#: main.tscn:1344
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:1344
+#: main.tscn:1345
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1513
+#: main.tscn:1514
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr "Guardian of freedom 0: use"
 
-#: main.tscn:1520
+#: main.tscn:1521
 msgid "Gardien de la liberté 1 : étudier"
 msgstr "Guardian of freedom 1: study"
 
-#: main.tscn:1527
+#: main.tscn:1528
 msgid "Gardienne de la liberté 2 : partager"
 msgstr "Guardian of freedom 2: share"
 
-#: main.tscn:1534
+#: main.tscn:1535
 msgid "Gardien de la liberté 3 : modifier"
 msgstr "Guardian of freedom 3: modify"
 
-#: main.tscn:1555
+#: main.tscn:1556
 msgid "Le marchand de licences"
 msgstr "The licence merchant"
 
-#: main.tscn:1561
+#: main.tscn:1562
 msgid "© Licences ©"
 msgstr "© Licences ©"
 
-#: main.tscn:1572
+#: main.tscn:1573
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr "A program's source code is its recipe, written by humans. \"Open source\" means this recipe is open: everyone can read and study it."
 
-#: main.tscn:1576
+#: main.tscn:1577
 msgid "Licence"
 msgstr "Licence"
 
-#: main.tscn:1577
+#: main.tscn:1578
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr "A licence says what you may do with software or a creative work. A free licence lets you use it, study it, modify it and share it."
 
-#: main.tscn:1581
+#: main.tscn:1582
 msgid "Communauté"
 msgstr "Community"
 
-#: main.tscn:1582
+#: main.tscn:1583
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr "Free software is often made by a community: people from all over the world helping one another. Reporting a bug, translating or drawing is already taking part!"
 
-#: main.tscn:1586
+#: main.tscn:1587
 msgid "Format ouvert"
 msgstr "Open format"
 
-#: main.tscn:1587
+#: main.tscn:1588
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr "An open format is a way of saving a file whose rules are public, like PNG, ODT or SVG. Your files stay readable, whatever software you use."
 
-#: main.tscn:1591
+#: main.tscn:1592
 msgid "Libre ou gratuit ?"
 msgstr "Free as in freedom, or free of charge?"
 
-#: main.tscn:1592
+#: main.tscn:1593
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr "Software that costs nothing is not necessarily free software. Free software gives you freedoms: to use it, study it, modify it and share it."
 
-#: main.tscn:1820
+#: main.tscn:1821
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1837
+#: main.tscn:1838
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1844
+#: main.tscn:1845
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1860 main.gd:65
+#: main.tscn:1861 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1876
+#: main.tscn:1877
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1890
+#: main.tscn:1891
 msgid "Forces"
 msgstr "Stamina"
 
-#: main.tscn:1906
+#: main.tscn:1907
 msgid "Humeur de Woinux : manger, danser, se rouler dans la boue et voir ses amis la font monter"
 msgstr "Woinux's mood: eating, dancing, rolling in mud and seeing friends lift it"
 
-#: main.tscn:1920
+#: main.tscn:1921
 msgid "Humeur"
 msgstr "Mood"
 
@@ -1224,7 +1264,7 @@ msgstr "Free software"
 msgid "Distribution"
 msgstr "Distribution"
 
-#: jeu/carte_vue.gd:21 jeu/menu_album.gd:10
+#: jeu/carte_vue.gd:21 jeu/menu_album.gd:12
 msgid "Histoire"
 msgstr "History"
 
@@ -1368,7 +1408,7 @@ msgstr "Arch Linux"
 msgid "Série complète ! Récompense : %s"
 msgstr "Series complete! Reward: %s"
 
-#: jeu/collection.gd:150
+#: jeu/collection.gd:155
 msgid "%s (%d)"
 msgstr "%s (%d)"
 
@@ -1463,6 +1503,14 @@ msgstr "Two players: Tux is controlled with I J K L and U (or the gamepad)."
 #: jeu/deux_joueurs.gd:71
 msgid "Un seul joueur."
 msgstr "Single player."
+
+#: jeu/diplome.gd:12
+msgid "Diplôme enregistré : %s"
+msgstr "Diploma saved: %s"
+
+#: jeu/diplome.gd:13
+msgid "Toutes les séries sont complètes : voici ton diplôme d'explorateur du libre !"
+msgstr "Every series is complete: here is your free software explorer diploma!"
 
 #: jeu/ecosysteme.gd:11 jeu/carnet/gland.tres:7 jeu/carnet/gland.tres:8
 msgid "Gland"
@@ -1752,35 +1800,35 @@ msgstr "Tux lets you keep a copy of the card \"%s\": copying deprives no one!"
 msgid "Sous licence"
 msgstr "Licensed"
 
-#: jeu/menu_album.gd:10
+#: jeu/menu_album.gd:12
 msgid "Logiciels"
 msgstr "Software"
 
-#: jeu/menu_album.gd:10
+#: jeu/menu_album.gd:12
 msgid "Distributions"
 msgstr "Distributions"
 
-#: jeu/menu_album.gd:12
+#: jeu/menu_album.gd:14
 msgid "Carte pas encore trouvée : cherche dans la forêt, remporte des succès ou passe au troc du village."
 msgstr "Card not found yet: search the forest, earn achievements or visit the village barter stall."
 
-#: jeu/menu_album.gd:13
+#: jeu/menu_album.gd:15
 msgid "Récompense de la série : %s"
 msgstr "Series reward: %s"
 
-#: jeu/menu_album.gd:14
+#: jeu/menu_album.gd:16
 msgid "Récompense obtenue : %s (dans la garde-robe)"
 msgstr "Reward earned: %s (in the wardrobe)"
 
-#: jeu/menu_album.gd:83
+#: jeu/menu_album.gd:96
 msgid "Album de cartes — %s (%d/%d)"
 msgstr "Card album — %s (%d/%d)"
 
-#: jeu/menu_album.gd:111 jeu/nouvelle_carte.gd:5
+#: jeu/menu_album.gd:124 jeu/nouvelle_carte.gd:5
 msgid "Dérive de : %s"
 msgstr "Derived from: %s"
 
-#: jeu/menu_album.gd:113 jeu/nouvelle_carte.gd:6
+#: jeu/menu_album.gd:126 jeu/nouvelle_carte.gd:6
 msgid "Pour : %s"
 msgstr "For: %s"
 
@@ -2171,6 +2219,66 @@ msgstr "What to do during a thunderstorm?"
 #: jeu/orage.gd:30
 msgid "La foudre tombe souvent sur ce qui dépasse : un arbre isolé, un poteau, une personne au milieu d'un champ. Ne t'abrite donc jamais sous un arbre : rentre dans une maison ou une voiture, et éloigne-toi de l'eau. Pour savoir si l'orage approche, compte les secondes entre l'éclair et le tonnerre, puis divise par trois : tu as la distance en kilomètres."
 msgstr "Lightning often strikes whatever sticks up: a lone tree, a pole, a person in the middle of a field. So never shelter under a tree: go into a house or a car, and keep away from water. To know whether the storm is coming closer, count the seconds between the lightning and the thunder, then divide by three: that is the distance in kilometres."
+
+#: jeu/page_diplome.gd:5
+msgid "pour avoir réuni les %d cartes du libre (logiciels, distributions, histoire et commandes) en explorant la forêt avec Woinux."
+msgstr "for collecting the %d free software cards (software, distributions, history and commands) while exploring the forest with Woinux."
+
+#: jeu/page_diplome.gd:6
+msgid "Le %s"
+msgstr "On %s"
+
+#: jeu/page_diplome.gd:7
+msgid "Pour l'association %s"
+msgstr "For the association %s"
+
+#: jeu/page_diplome.gd:8
+msgid "janvier"
+msgstr "January"
+
+#: jeu/page_diplome.gd:8
+msgid "février"
+msgstr "February"
+
+#: jeu/page_diplome.gd:8
+msgid "mars"
+msgstr "March"
+
+#: jeu/page_diplome.gd:8
+msgid "avril"
+msgstr "April"
+
+#: jeu/page_diplome.gd:8
+msgid "mai"
+msgstr "May"
+
+#: jeu/page_diplome.gd:8
+msgid "juin"
+msgstr "June"
+
+#: jeu/page_diplome.gd:8
+msgid "juillet"
+msgstr "July"
+
+#: jeu/page_diplome.gd:8
+msgid "août"
+msgstr "August"
+
+#: jeu/page_diplome.gd:8
+msgid "septembre"
+msgstr "September"
+
+#: jeu/page_diplome.gd:8
+msgid "octobre"
+msgstr "October"
+
+#: jeu/page_diplome.gd:8
+msgid "novembre"
+msgstr "November"
+
+#: jeu/page_diplome.gd:8
+msgid "décembre"
+msgstr "December"
 
 #: jeu/panier.gd:22
 msgid "%d %s   "

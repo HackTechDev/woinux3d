@@ -104,6 +104,11 @@ layout_mode = 2
 theme_type_variation = &"Discret"
 text = "Q D : changer de série"
 
+[node name="Diplome" type="Button" parent="Classeur/Contenu/Bas"]
+visible = false
+layout_mode = 2
+text = "Diplôme"
+
 [node name="Fermer" type="Button" parent="Classeur/Contenu/Bas"]
 layout_mode = 2
 text = "Fermer"

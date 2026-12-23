@@ -320,6 +320,7 @@
 [ext_resource type="Script" path="res://jeu/menu_vivant.gd" id="192_menu_vivant"]
 [ext_resource type="Script" path="res://jeu/salon.gd" id="193_salon"]
 [ext_resource type="PackedScene" path="res://interface/association.tscn" id="194_association"]
+[ext_resource type="PackedScene" path="res://interface/diplome.tscn" id="195_diplome"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -2109,4 +2110,7 @@ visible = false
 visible = false
 
 [node name="Association" parent="Interface" instance=ExtResource("194_association")]
+visible = false
+
+[node name="Diplome" parent="Interface" instance=ExtResource("195_diplome")]
 visible = false

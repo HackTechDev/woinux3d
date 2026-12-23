@@ -113,6 +113,11 @@ func _accorder(nom: String) -> void:
 	Partie.annoncer(tr(annonce_serie) % tr(nom))
 
 
+## Toutes les series sont-elles completes (chaque carte de chaque serie trouvee) ?
+func toutes_completes() -> bool:
+	return not cartes.is_empty() and trouvees() == cartes.size()
+
+
 func recompense_obtenue(serie: String) -> bool:
 	var nom: String = recompenses.get(serie, "")
 	return nom != "" and (nom in Partie.tenues_gagnees or nom in Partie.objets)

@@ -215,4 +215,4 @@ Woinux est la mascotte d'une association qui fait la promotion de Linux et des l
 - [x] **118. Mode salon** : pour les stands et les événements, la partie repart du début après quelques minutes sans joueur, les menus de sortie sont masqués et une démo tourne en attente.
 - [x] **119. Page de l'association** : un panneau dans le menu avec le nom, le site et les prochaines rencontres de l'association, réglables dans un fichier sans toucher au code.
 - [x] **120. Contenus ajoutés par les membres** : cartes, questions du quiz et panneaux sont de simples fichiers `.tres` (ou texte) que les bénévoles écrivent eux-mêmes, avec un modèle documenté.
-- [ ] **121. Diplôme de fin** : quand toutes les séries sont complètes, un diplôme imprimable « Explorateur du libre » avec le nom du joueur, à distribuer sur les stands.
+- [x] **121. Diplôme de fin** : quand toutes les séries sont complètes, un diplôme imprimable « Explorateur du libre » avec le nom du joueur, à distribuer sur les stands.

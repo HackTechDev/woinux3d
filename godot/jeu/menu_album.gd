@@ -5,6 +5,8 @@ extends Control
 
 @export var collection: NodePath = ^"../../Cartes"
 @export var main: NodePath = ^"../.."
+## Diplome d'explorateur du libre (jeu/diplome.gd), propose quand toutes les series sont completes.
+@export var diplome: NodePath = ^"../Diplome"
 ## Series dans l'ordre des onglets, et leur nom.
 @export var series: PackedStringArray = ["logiciels", "distributions", "histoire", "commandes"]
 @export var noms: PackedStringArray = ["Logiciels", "Distributions", "Histoire", "Commandes"]
@@ -25,6 +27,13 @@ func _ready() -> void:
 		for n in noms:
 			o.add_tab(n)
 		o.tab_changed.connect(func(i): montrer_serie(i))
+	var bd := find_child("Diplome") as Button
+	if bd:
+		bd.pressed.connect(func():
+			var d := get_node_or_null(diplome)
+			if d:
+				fermer()
+				d.ouvrir())
 	var f := find_child("Fermer") as Button
 	if f:
 		f.pressed.connect(fermer)
@@ -41,6 +50,10 @@ func ouvrir() -> void:
 		_bloquees_avant = m.commandes_bloquees
 		m.commandes_bloquees = true
 	montrer_serie(serie)
+	var d := get_node_or_null(diplome)
+	var b := find_child("Diplome") as Button
+	if b:
+		b.visible = d != null and d.merite()
 
 
 func fermer() -> void:
