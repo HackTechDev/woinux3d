@@ -10,6 +10,8 @@ extends Control
 @export var cacher: Array[NodePath] = [^"../Titre", ^"../Panier", ^"../Heure", ^"../Lucioles", ^"../Chrono", ^"../Invite", ^"../Aide", ^"../Annonce", ^"../Vitesse", ^"../CacheCache", ^"../Boussole", ^"../SousTitres", ^"../Bonus", ^"../Construction", ^"../Endurance", ^"../Enigme", ^"../Luge", ^"../Tir", ^"../Dialogue"]
 ## Les autres menus, qui gardent la touche Echap pour eux quand ils sont ouverts.
 @export var autres_menus: Array[NodePath] = [^"../CielEtoile", ^"../Journal", ^"../GardeRobe", ^"../Carnet", ^"../Troc", ^"../Carte", ^"../ModePhoto", ^"../Peche", ^"../Cuisine"]
+## Album de cartes (jeu/menu_album.gd), ouvert par le bouton Album.
+@export var album: NodePath = ^"../Album"
 ## Noeud des succes (jeu/succes.gd), montres par le bouton Succes.
 @export var succes: NodePath = ^"../../Succes"
 ## Noeud du mode deux joueurs (bouton Deux joueurs / Un joueur).
@@ -51,6 +53,7 @@ func _ready() -> void:
 	$Commandes/Contenu/Retablir.pressed.connect(retablir_touches)
 	$Choix/Reglages.pressed.connect(montrer_reglages)
 	$Choix/Succes.pressed.connect(montrer_succes)
+	$Choix/Album.pressed.connect(montrer_album)
 	$Choix/DeuxJoueurs.pressed.connect(_deux_joueurs)
 	$Succes/Contenu/Retour.pressed.connect(_retour)
 	$Reglages/Contenu/Retour.pressed.connect(_retour)
@@ -244,6 +247,13 @@ func _regler(cle: String, valeur: Variant) -> void:
 	var r := get_node_or_null(reglages)
 	if r:
 		r.regler(cle, valeur)
+
+
+## L'album de cartes, par-dessus le menu (qui reste ouvert derriere).
+func montrer_album() -> void:
+	var a := get_node_or_null(album)
+	if a:
+		a.ouvrir()
 
 
 ## Les succes du noeud « succes », releves ou non.

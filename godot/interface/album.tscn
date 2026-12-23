@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://interface/theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://jeu/menu_album.gd" id="2_album"]
+[ext_resource type="Script" path="res://jeu/carte_vue.gd" id="3_vue"]
+
+[node name="Album" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_theme")
+script = ExtResource("2_album")
+
+[node name="Fond" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.5)
+
+[node name="Classeur" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -320.0
+offset_right = 460.0
+offset_bottom = 320.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Contenu" type="VBoxContainer" parent="Classeur"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Titre" type="Label" parent="Classeur/Contenu"]
+layout_mode = 2
+theme_type_variation = &"Titre"
+text = "Album de cartes"
+horizontal_alignment = 1
+
+[node name="Onglets" type="TabBar" parent="Classeur/Contenu"]
+layout_mode = 2
+focus_mode = 0
+tab_alignment = 1
+
+[node name="Corps" type="HBoxContainer" parent="Classeur/Contenu"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Defilement" type="ScrollContainer" parent="Classeur/Contenu/Corps"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Grille" type="GridContainer" parent="Classeur/Contenu/Corps/Defilement"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="Fiche" type="VBoxContainer" parent="Classeur/Contenu/Corps"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Grande" type="Control" parent="Classeur/Contenu/Corps/Fiche"]
+custom_minimum_size = Vector2(170, 238)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("3_vue")
+
+[node name="Texte" type="Label" parent="Classeur/Contenu/Corps/Fiche"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_type_variation = &"Discret"
+autowrap_mode = 3
+
+[node name="Detail" type="Label" parent="Classeur/Contenu/Corps/Fiche"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Bas" type="HBoxContainer" parent="Classeur/Contenu"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Recompense" type="Label" parent="Classeur/Contenu/Bas"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Récompense de la série"
+
+[node name="Aide" type="Label" parent="Classeur/Contenu/Bas"]
+layout_mode = 2
+theme_type_variation = &"Discret"
+text = "Q D : changer de série"
+
+[node name="Fermer" type="Button" parent="Classeur/Contenu/Bas"]
+layout_mode = 2
+text = "Fermer"

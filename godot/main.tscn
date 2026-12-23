@@ -228,6 +228,7 @@
 [ext_resource type="Resource" path="res://jeu/cartes/inkscape.tres" id="c_inkscape"]
 [ext_resource type="Resource" path="res://jeu/cartes/libreoffice.tres" id="c_libreoffice"]
 [ext_resource type="Resource" path="res://jeu/cartes/vlc.tres" id="c_vlc"]
+[ext_resource type="PackedScene" path="res://interface/album.tscn" id="127_album"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -1577,3 +1578,5 @@ grow_vertical = 2
 anchors_preset = 15
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Album" parent="Interface" instance=ExtResource("127_album")]

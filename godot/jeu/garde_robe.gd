@@ -16,9 +16,12 @@ extends Node
 	"Casque gaulois": ["Tenue_Casque_gaulois"],
 	"Bonnet de Noël": ["Tenue_Bonnet_Noel"],
 	"Chapeau de paille": ["Tenue_Chapeau_paille"],
+	"Casque de chantier": ["Tenue_Casque_chantier"],
+	"Bonnet du terminal": ["Tenue_Bonnet_terminal"],
+	"Couronne de laurier": ["Tenue_Couronne_laurier"],
 }
-## Chapeaux qu'il faut d'abord obtenir au troc du village (Partie.objets).
-@export var chapeaux_a_gagner: PackedStringArray = ["Chapeau de paille"]
+## Chapeaux qu'il faut d'abord obtenir (troc du village, series de cartes completes : Partie.objets).
+@export var chapeaux_a_gagner: PackedStringArray = ["Chapeau de paille", "Casque de chantier", "Bonnet du terminal", "Couronne de laurier"]
 ## Dossier des tenues ajoutees par les joueurs (vide : aucune).
 @export var dossier := "user://tenues"
 

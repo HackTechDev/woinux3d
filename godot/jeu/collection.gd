@@ -16,6 +16,13 @@ signal carte_obtenue(carte: CarteInfo)
 ## Annonce et page du journal quand toutes les distributions d'une famille sont trouvees.
 @export var annonce_famille := "Arbre de la famille %s complété !"
 @export var titre_famille := "Famille %s"
+## Recompense de chaque serie complete : un chapeau ou une tenue de la garde-robe (par son nom).
+@export var recompenses: Dictionary[String, String] = {
+	"logiciels": "Casque de chantier", "distributions": "Arch Linux",
+	"histoire": "Couronne de laurier", "commandes": "Bonnet du terminal",
+}
+@export var garde_robe: NodePath = ^"../Joueur/GardeRobe"
+@export var annonce_serie := "Série complète ! Récompense : %s"
 
 
 func _ready() -> void:
@@ -75,11 +82,32 @@ func donner(c: CarteInfo) -> bool:
 		a.montrer(c)
 	Partie.decouvrir("carte_" + c.id(), c.titre, c.texte)
 	carte_obtenue.emit(c)
+	if trouvees(c.serie) == de_serie(c.serie).size():
+		recompenser(c.serie)
 	var r := racine(c)
 	if not enfants(r).is_empty() and famille_complete(r):
 		Partie.annoncer(tr(annonce_famille) % tr(r.titre))
 		Partie.decouvrir("famille_" + r.id(), tr(titre_famille) % tr(r.titre), arbre(r))
 	return true
+
+
+## Donne la recompense d'une serie (une seule fois) : chapeau (Partie.objets) ou tenue.
+func recompenser(serie: String) -> void:
+	var nom: String = recompenses.get(serie, "")
+	if nom == "" or recompense_obtenue(serie):
+		return
+	var g := get_node_or_null(garde_robe)
+	if g and g.tenues.has(nom):
+		Partie.tenues_gagnees.append(nom)
+	else:
+		Partie.objets.append(nom)
+	Partie.change.emit()
+	Partie.annoncer(tr(annonce_serie) % tr(nom))
+
+
+func recompense_obtenue(serie: String) -> bool:
+	var nom: String = recompenses.get(serie, "")
+	return nom != "" and (nom in Partie.tenues_gagnees or nom in Partie.objets)
 
 
 ## Ancetre le plus lointain d'une carte (elle-meme si elle ne derive de rien).
