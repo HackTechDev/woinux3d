@@ -29,6 +29,8 @@ extends SkeletonModifier3D
 @export var course_fatigue := 25.0
 
 var actuelle := ""
+## Expression montree en ce moment (vide : visage neutre), y compris la fatigue ; lue par Bouche.
+var affichee := ""
 var _reste := 0.0
 var _poids := 0.0  # 0 : visage neutre, 1 : expression pleine
 var _vise := Vector3.ZERO
@@ -103,6 +105,7 @@ func _process_modification_with_delta(delta: float) -> void:
 		var e := get_tree().get_first_node_in_group("endurance")
 		if (nuit or _course > course_fatigue or (e and e.fatigue())) and not (m and m.has_method("endormi") and m.endormi()):
 			nom = "fatigue"
+	affichee = nom
 	var cible: Vector3 = expressions.get(nom, Vector3.ZERO)
 	var k := clampf(souplesse * delta, 0.0, 1.0)
 	_vise = _vise.lerp(cible, k)

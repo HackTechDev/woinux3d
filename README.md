@@ -1,6 +1,6 @@
 # Woinux
 
-Woinux est une mascotte mi-manchot, mi-sanglier : la silhouette de Tux, avec un groin, des défenses, des sabots fendus et une queue en bataille.
+Woinux est une mascotte mi-manchot, mi-sanglier : la silhouette de Tux, avec un groin, des défenses, une bouche aux crocs pointus, des sabots fendus et une queue en bataille.
 
 **Jouer** : [dans le navigateur](https://hacktechdev.github.io/woinux3d/) · [télécharger pour Linux ou Windows](https://github.com/HackTechDev/woinux3d/releases/latest) (une promenade en forêt avec Woinux, voir [Godot](#godot)).
 
@@ -52,6 +52,8 @@ Chaque image renvoie au fichier correspondant.
 | <img src="images/woinux_profil.png" width="380" alt="Woinux vu de côté"> | <img src="images/woinux_dos.png" width="380" alt="Woinux vu de dos"> |
 
 Le modèle a été créé avec Blender 5.2.1. Chaque partie du corps est un objet séparé, rattaché à l'objet `Woinux` : il suffit de déplacer celui-ci pour bouger tout le personnage. La scène est prête pour un rendu (F12).
+
+La bouche, creusée sous le groin, est ouverte par défaut. Les pièces de la bouche (ventre, paroi, lèvres, langue et dents) ont une clé de forme `Fermee` : à 1, les lèvres se rejoignent en un trait souriant (panneau *Données de l'objet* > *Clés de forme*, ou dans une animation).
 
 ### Animations
 
@@ -143,6 +145,7 @@ Les lettres suivent le clavier (Z est la touche marquée Z, en AZERTY comme aill
 - **Pas selon le sol** : en plus de l'herbe, des planches et de l'eau, les sabots de Woinux sonnent sur la terre des chemins et des sentiers, crissent dans la neige, font floc dans les flaques, roulent sur les cailloux (rochers, place du village, grotte) et froissent les feuilles mortes sous les feuillus (à l'automne et l'hiver, et toujours tout près des troncs). Les sons sont créés par `scripts/bruits_pas.py` ; sons, zones de cailloux, largeur des chemins et rayons des feuilles se règlent sur `Joueur/Pas`, groupe *Sols*.
 - **Voix de Woinux** : il grogne selon son humeur : content en trouvant une truffe, un petit grognement pour un gland ou une châtaigne, déçu quand il fouille pour rien, surpris quand un oiseau s'envole près de lui, et il ronfle en dormant. Il pousse aussi un petit cri joyeux quand il salue (touche 2) et renifle et grogne en fouillant la terre. Les grognements sont synthétisés par `scripts/voix.py` (`sons/voix_*.tres`) ; le nœud `Joueur/Voix` associe un son à chaque humeur et règle la distance de surprise et le rythme des ronflements.
 - **Expressions** : par-dessus les animations, Woinux hausse les sourcils de joie quand il est content, les lève très haut quand il est surpris, fronce les sourcils quand il boude après une fouille ratée, et a les paupières lourdes quand il est fatigué (tard le soir, ou après une longue course). Le nœud `Expressions`, sous le squelette après `Regard`, règle chaque expression (hausse et inclinaison des sourcils, fermeture des paupières) ; d'autres nœuds peuvent appeler `exprimer(nom, durée)`.
+- **Bouche** : Woinux garde la bouche fermée au repos et l'ouvre quand il grogne (elle bat au rythme de la voix), quand il est content ou surpris, quand il bâille, rit ou danse ; il mâche quand il mange et la ferme pour dormir. Le nœud `Joueur/Bouche` (`jeu/bouche.gd`) règle l'ouverture au repos, l'ouverture pour chaque animation et chaque expression, la cadence de la voix et de la mastication ; d'autres nœuds peuvent appeler `ouvrir(valeur, durée)` ou `macher(durée)`. Il pilote la clé de forme `Fermee` des pièces de la bouche.
 - **Pelage mouillé** : sous la pluie, ou en sortant de la mare ou du ruisseau, le pelage de Woinux devient plus sombre et brillant, puis sèche peu à peu, plus vite au soleil ; s'ébrouer en chasse une partie. Le nœud `Joueur/Pelage` travaille sur des copies des matériaux du pelage (les fichiers de `personnage/materiaux/` ne changent pas) et règle l'assombrissement, la brillance et les durées.
 - **Couleurs du pelage** : dans la garde-robe (G), des pastilles changent la couleur du pelage (brun, roux, sanglier noir, gris cendré, blond), du groin (or, rose, brun, gris) et des défenses (ivoire, blanc, or) ; le choix est sauvegardé. Les palettes, et les matériaux teints par chacune, se règlent sur le nœud `Joueur/Pelage` ; le panneau de la garde-robe défile s'il ne tient pas à l'écran.
 - **Réactions** : Woinux sursaute quand un oiseau s'envole tout près de lui ; quand il reste immobile, un papillon vient parfois se poser sur son groin et le fait rire ; sous la neige, il frissonne de temps en temps. Animations, distances, délais et point du groin se règlent sur le nœud `Joueur/Reactions`.
@@ -254,13 +257,13 @@ Les tenues partagent le t-shirt, la bulle et l'animation de [`scripts/tenue.py`]
 Le fichier STL contient un seul volume étanche, à plat en dessous.
 
 - **Dimensions :** 111,7 × 72,3 × 100 mm (largeur × profondeur × hauteur)
-- **Supports :** nécessaires sous les ailerons, le groin, les défenses, les yeux et la queue
+- **Supports :** nécessaires sous les ailerons, le groin, les défenses, les yeux et la queue, et dans le haut de la bouche
 - **Remplissage conseillé :** 10 à 15 %
 - **Couleurs :** absentes du STL ; à peindre, ou à attribuer dans le slicer
 
 ### En couleurs
 
-`woinux2_multicolore.3mf` contient sept pièces déjà assemblées et emboîtées sans chevauchement, pour les imprimantes multicolores. Si le slicer propose de les traiter comme un seul objet à plusieurs parties, acceptez, puis attribuez un filament à chacune : brun, beige, blanc (yeux et reflets), noir, doré et brun foncé.
+`woinux2_multicolore.3mf` contient onze pièces déjà assemblées et emboîtées sans chevauchement, pour les imprimantes multicolores. Si le slicer propose de les traiter comme un seul objet à plusieurs parties, acceptez, puis attribuez un filament à chacune : brun, beige, blanc (yeux, reflets et dents), noir, rouge sombre (intérieur de la bouche), rose (langue), brun rosé (lèvres), doré et brun foncé. La bouche reste ouverte dans les versions à imprimer.
 
 ### Variantes
 

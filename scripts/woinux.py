@@ -41,6 +41,12 @@ def obj(n,vs,fs,m,smooth=True):
     for x in(m if isinstance(m,list) else [m]):me.materials.append(M[x])
     me.shade_smooth()
     return o
+def cle(o,vs,nom='Fermee'):
+    """Ajoute a o une cle de forme : vs, en px, donne la nouvelle place de chaque sommet."""
+    if o.data.shape_keys is None:o.shape_key_add(name='Base',from_mix=False)
+    k=o.shape_key_add(name=nom,from_mix=False)
+    for d,v in zip(k.data,vs):d.co=Vector(v)*S
+    return k
 def loft(n,rings,m):
     k=len(rings[0]);vs=[tuple(p) for r in rings for p in r];fs=[]
     for i in range(len(rings)-1):
@@ -76,7 +82,7 @@ def construire(imp=False,renfort=1):
     loft('Corps',rings,'body')
     # --- plaque epousant une surface
     global patch
-    def patch(n,poly,f,m,off,thick,step,dome=0,trou=None):
+    def patch(n,poly,f,m,off,thick,step,dome=0,trou=None,ferme=None):
         poly=[tuple(p) for p in poly];q=[poly[0]]
         for p in poly[1:]:
             if math.dist(p,q[-1])>step*.3:q.append(p)
@@ -103,7 +109,11 @@ def construire(imp=False,renfort=1):
         V=np.array([tuple(v) for v in V]);D=[dist_ext(v) for v in V]
         ht=[off+thick*math.sqrt(max(0,1-(1-min(1,d/(dome or 1e-6)))**2)) for d in D]
         vs=[(v[0]-CX,f(*v)-h,GY-v[1]) for v,h in zip(V,ht)];N=len(vs)
-        if not imp:return obj(n,vs,F,m)
+        if not imp:
+            o=obj(n,vs,F,m)
+            if ferme:  # cle de forme Fermee : ferme(x,y) deplace chaque point de la plaque
+                cle(o,[(v[0]-CX,f(v[0],y2)-h,GY-y2) for v,h in zip(V,ht) for y2 in [ferme(v[0],v[1])]])
+            return o
         # impression : on ferme la plaque en l'enfoncant dans le corps
         vs+=[(v[0]-CX,f(*v)+2.2,GY-v[1]) for v in V]
         E=Counter(tuple(sorted((t[i],t[(i+1)%len(t)]))) for t in F for i in range(len(t)))
@@ -188,6 +198,28 @@ def construire(imp=False,renfort=1):
     outil=loft('outil',[creux(1.04,-4)]+[creux(k*1.04 if i==0 else k,d+.15) for i,(k,d) in enumerate(niv)],'mouth')
     c_=o_=bpy.data.objects['Corps'];b=c_.modifiers.new('Bouche','BOOLEAN');b.object=outil;b.operation='DIFFERENCE';b.solver='MANIFOLD'
     bpy.context.view_layer.objects.active=c_;bpy.ops.object.modifier_apply(modifier='Bouche');bpy.data.objects.remove(outil)
+    XB=(min(p[0] for p in Bd)+1e-3,max(p[0] for p in Bd)-1e-3)
+    BA,BB=np.array(Bd),np.roll(np.array(Bd),-1,0)
+    def levre(x,bas):  # bord de la bouche a l'abscisse x : croisement le plus bas (bas) ou le plus haut
+        x=min(max(x,XB[0]),XB[1]);m=(BA[:,0]-x)*(BB[:,0]-x)<=0;A,B_=BA[m],BB[m]
+        dx=np.where(B_[:,0]==A[:,0],1e-9,B_[:,0]-A[:,0]);ys=A[:,1]+(B_[:,1]-A[:,1])*(x-A[:,0])/dx
+        return float(ys.max() if bas else ys.min())
+    # bouche fermee (cle de forme Fermee, sauf a l'impression) : les deux bords se rejoignent sur une
+    # ligne un peu souriante ; le ventre suit au-dessus (sur HF px) et au-dessous (sur BF px)
+    HF,BF=3.0,7.0
+    def ligne(x):h,b=levre(x,False),levre(x,True);return h+.2*(b-h)
+    def ferme(x,y):
+        if not XB[0]<x<XB[1]:return y
+        h,b,c=levre(x,False),levre(x,True),ligne(x)
+        if y<=h:return y if y<=h-HF else h-HF+(y-(h-HF))*(c-(h-HF))/HF
+        if y>=b:return y if y>=b+BF else c+(y-b)*(b+BF-c)/BF
+        return c
+    def rentrer(o,prof):  # cle : chaque sommet sur la ligne de fermeture, au moins prof px derriere le ventre
+        V=[]
+        for v in o.data.vertices:
+            x,y,Y=v.co.x/S+CX,v.co.y/S,GY-v.co.z/S;d=y-(front(x,Y)-BEL);Y2=ligne(min(max(x,XB[0]),XB[1]))
+            V.append((x-CX,front(x,Y2)-BEL+max(d,prof),GY-Y2))
+        cle(o,V)
     # paroi de la bouche : surface vue de l'avant (fermee en coque pour l'impression)
     R=[creux(k,d) for k,d in niv];k_=len(R[0])
     vs=[p for r in R for p in r];fs=[(i*k_+j,i*k_+(j+1)%k_,(i+1)*k_+(j+1)%k_,(i+1)*k_+j) for i in range(len(R)-1) for j in range(k_)]
@@ -201,22 +233,41 @@ def construire(imp=False,renfort=1):
     if not imp:  # faces tournees vers l'avant (elles ne se voient que de face)
         if sum(p.normal.y for p in o.data.polygons)>0:
             o.data.flip_normals()
-    ellipsoid('Langue',(MX+.3-CX,front(MX,MC)-BEL+MD*(.75 if imp else .62),GY-(MB-2.6)),(4.6,2.6,2.1),'tongue')
+        V=[]  # fermee : la paroi s'aplatit en une lame sous la ligne de fermeture
+        for k,d in niv:
+            for x,y in Bd:
+                qx=MX+(x-MX)*k;Y2=ligne(qx);V.append((qx-CX,front(qx,Y2)-BEL+d,GY-Y2))
+        V.append(tuple(np.mean(V[-k_:],0)));cle(o,V)
+    o=ellipsoid('Langue',(MX+.3-CX,front(MX,MC)-BEL+MD*(.75 if imp else .62),GY-(MB-2.6)),(4.6,2.6,2.1),'tongue')
+    if not imp:rentrer(o,1.0)
     L=np.array(creux(1.0,-.25))
     for _ in range(24):L=(np.roll(L,1,0)+2*L+np.roll(L,-1,0))/4  # coins plus doux pour le bourrelet epais
-    tube('Levres',L,[min(.55*renfort,.8) if imp else .5]*NB,'lip',True,16,axe=(0,1,0))
+    o=tube('Levres',L,[min(.55*renfort,.8) if imp else .5]*NB,'lip',True,16,axe=(0,1,0))
+    if not imp:  # fermee : les deux levres se rejoignent en un trait
+        P=np.array([(p[0]+CX,GY-p[2]) for p in L]);r=.6;x0,x1=P[:,0].min()+r,P[:,0].max()-r
+        xs=np.linspace(x1,x0,60);ls=[ligne(x) for x in xs]  # ovale allonge sur la ligne, bouts arrondis de rayon r
+        St=[(x,l-r) for x,l in zip(xs,ls)]+[(x0-r*math.sin(a),ls[-1]-r*math.cos(a)) for a in np.linspace(0,math.pi,24)[1:-1]]
+        St+=[(x,l+r) for x,l in zip(xs[::-1],ls[::-1])]+[(x1+r*math.sin(a),ls[0]+r*math.cos(a)) for a in np.linspace(0,math.pi,24)[1:-1]]
+        St=np.array(St)
+        def aire(Q):return np.sum(Q[:,0]*np.roll(Q[:,1],-1)-np.roll(Q[:,0],-1)*Q[:,1])
+        if aire(St)*aire(P)<0:St=St[::-1]
+        St=np.roll(St,-int(np.argmax(St[:,0])),0);i0=int(np.argmax(P[:,0]));Pr=np.roll(P,-i0,0)
+        def abs_(Q):d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(np.vstack([Q,Q[:1]]),axis=0),axis=1))];return d/d[-1]
+        fP,fS=abs_(Pr)[:-1],abs_(St);Sx=np.r_[St[:,0],St[0,0]];Sy=np.r_[St[:,1],St[0,1]]
+        Q=np.stack([np.interp(fP,fS,Sx),np.interp(fP,fS,Sy)],1);Q=np.roll(Q,i0,0)
+        Lf=[(x-CX,front(x,Y)-BEL-.25,GY-Y) for x,Y in Q]
+        t_=tube('tmp',Lf,[.5]*NB,'lip',True,16,axe=(0,1,0));cle(o,[tuple(v.co/S) for v in t_.data.vertices])
+        me_=t_.data;bpy.data.objects.remove(t_);bpy.data.meshes.remove(me_)
     def croc(n,x,y,long,dz):  # cone qui part de la levre vers l'interieur de la bouche
         y0=front(x,y)-BEL+1.2;ts=np.linspace(-.2,1,14)  # part du bord, derriere la levre ; racine dans la paroi
         pts=[(x-CX,y0+.6*t,GY-(y+dz*t)) for t in ts]
         rad=[max(.95*(1-max(t,0))**.9,.45*min(renfort,1.3) if imp else .06) for t in ts]
-        tube(n,pts,rad,'tooth',seg=16)
-    def levre(x,bas):  # hauteur du contour de la bouche a l'abscisse x, en haut ou en bas
-        A=np.array(Bd);A=A[(A[:,1]>MC) if bas else (A[:,1]<MC)];A=A[np.argsort(A[:,0])]
-        return float(np.interp(x,A[:,0],A[:,1]))
+        o=tube(n,pts,rad,'tooth',seg=16)
+        if not imp:rentrer(o,1.5)
     for s_,sg in(('G',-1),('D',1)):
         x=MX+sg*3.6;croc('Dent_haut_'+s_,x,levre(x,False)+.3,3,3.0)
         x=MX+sg*4.2;croc('Dent_bas_'+s_,x,levre(x,True)-.6,3,-2.6)
-    patch('Ventre',ell(55.9,72.95,24,27.4,120),front,'belly',.06,1.3,1.0,dome=5,trou=Bd)
+    patch('Ventre',ell(55.9,72.95,24,27.4,120),front,'belly',.06,1.3,1.0,dome=5,trou=Bd,ferme=ferme)
     # --- courbes effilees
     def smooth(ctrl,n):
         c=np.array(ctrl,float);u=np.linspace(0,1,len(c));return np.stack([cr(u,c[:,k],np.linspace(0,1,n)) for k in range(c.shape[1])],1)

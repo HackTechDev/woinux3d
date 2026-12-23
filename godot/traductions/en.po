@@ -176,7 +176,7 @@ msgstr "New game"
 msgid "Deux joueurs"
 msgstr "Two players"
 
-#: interface/menu.tscn:72 jeu/mode_photo.gd:17 jeu/reve.gd:9 main.gd:31
+#: interface/menu.tscn:72 jeu/bouche.gd:17 jeu/mode_photo.gd:17 jeu/reve.gd:9
 msgid "Spectacle"
 msgstr "Show"
 
@@ -476,123 +476,83 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:476
+#: main.tscn:475
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:840
+#: main.tscn:848
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:858
+#: main.tscn:866
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:863
+#: main.tscn:871
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:868
+#: main.tscn:876
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:873
+#: main.tscn:881
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:922 jeu/habitant.gd:8
-msgid "Gaston"
-msgstr "Gaston"
-
-#: main.tscn:923
+#: main.tscn:930
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:927
-msgid "Le pain aux châtaignes, c'est ma spécialité."
-msgstr "Chestnut bread is my speciality."
-
-#: main.tscn:927
-msgid "Tu as vu Tux ce matin ? Il cherchait des truffes."
-msgstr "Did you see Tux this morning? He was looking for truffles."
-
-#: main.tscn:927
-msgid "Le four est chaud dès six heures !"
-msgstr "The oven is hot from six o'clock!"
-
-#: main.tscn:931
+#: main.tscn:936
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: main.tscn:932
+#: main.tscn:937
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:936
-msgid "Les lucioles sortent quand il fait nuit, tu le savais ?"
-msgstr "Fireflies come out at night, did you know?"
-
-#: main.tscn:936
-msgid "Mes salades poussent mieux quand il pleut."
-msgstr "My lettuces grow better when it rains."
-
-#: main.tscn:936
-msgid "Il paraît qu'un trésor dort quelque part dans la forêt..."
-msgstr "They say a treasure sleeps somewhere in the forest..."
-
-#: main.tscn:940
+#: main.tscn:944
 msgid "Barnabé"
 msgstr "Barnabé"
 
-#: main.tscn:941
+#: main.tscn:945
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:946
-msgid "De mon temps, on grimpait aux rochers sans prise !"
-msgstr "In my day, we climbed rocks without holds!"
-
-#: main.tscn:946
-msgid "En hiver, toute la jeunesse fait de la luge à l'ouest."
-msgstr "In winter, all the youngsters go sledding in the west."
-
-#: main.tscn:946
-msgid "Le stand de tir ? J'ai le record depuis quarante ans."
-msgstr "The shooting stand? I've held the record for forty years."
-
-#: main.tscn:960
+#: main.tscn:963
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:975
+#: main.tscn:977
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:976
+#: main.tscn:978
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1293
+#: main.tscn:1292
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1310
+#: main.tscn:1309
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1317
+#: main.tscn:1316
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1333 main.gd:65
+#: main.tscn:1332 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1349
+#: main.tscn:1348
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1363
+#: main.tscn:1362
 msgid "Forces"
 msgstr "Stamina"
 
@@ -683,6 +643,30 @@ msgstr "Yum: %s!"
 #: jeu/bonus.gd:79
 msgid "%s %d:%02d"
 msgstr "%s %d:%02d"
+
+#: jeu/bouche.gd:17 main.gd:49 personnage/animations/bailler.tres:4
+msgid "Bailler"
+msgstr "Yawn"
+
+#: jeu/bouche.gd:17 jeu/mode_photo.gd:16 jeu/mode_photo.gd:16 jeu/reactions.gd:10
+msgid "Rire"
+msgstr "Laugh"
+
+#: jeu/bouche.gd:17 jeu/reactions.gd:9 personnage/animations/sursauter.tres:4
+msgid "Sursauter"
+msgstr "Startle"
+
+#: jeu/bouche.gd:17 jeu/mode_photo.gd:14 jeu/reve.gd:9 jeu/tir.gd:25
+msgid "Saluer"
+msgstr "Wave"
+
+#: jeu/bouche.gd:18 personnage/animations/eclabousser.tres:4
+msgid "Eclabousser"
+msgstr "Splash"
+
+#: jeu/bouche.gd:18 jeu/bouche.gd:92 jeu/mode_photo.gd:19 main.gd:54
+msgid "Dormir"
+msgstr "Sleep"
 
 #: jeu/boue.gd:53 jeu/patauger.gd:16 jeu/pelage.gd:157 jeu/sommeil.gd:18
 msgid "Ebrouer"
@@ -1000,15 +984,15 @@ msgstr "Two players: Tux is controlled with I J K L and U (or the gamepad)."
 msgid "Un seul joueur."
 msgstr "Single player."
 
-#: jeu/endurance.gd:72
+#: jeu/endurance.gd:74
 msgid "Woinux est à bout de souffle : il marche le temps de reprendre des forces."
 msgstr "Woinux is out of breath: he walks until he gets his strength back."
 
-#: jeu/endurance.gd:96
+#: jeu/endurance.gd:101
 msgid "Woinux mange : %s (forces %d %%)"
 msgstr "Woinux eats: %s (stamina %d %%)"
 
-#: jeu/endurance.gd:98
+#: jeu/endurance.gd:103
 msgid "Le panier est vide : rien à manger."
 msgstr "The basket is empty: nothing to eat."
 
@@ -1059,6 +1043,10 @@ msgstr "%d fireflies light up the cave."
 #: jeu/grotte.gd:33
 msgid "%d luciole éclaire la grotte."
 msgstr "%d firefly lights up the cave."
+
+#: jeu/habitant.gd:8
+msgid "Gaston"
+msgstr "Gaston"
 
 #: jeu/habitant.gd:137
 msgid "%s donne %d %s à Woinux."
@@ -1336,17 +1324,9 @@ msgstr "As he is"
 msgid "Salut"
 msgstr "Wave"
 
-#: jeu/mode_photo.gd:14 jeu/reve.gd:9 jeu/tir.gd:25 main.gd:31
-msgid "Saluer"
-msgstr "Wave"
-
 #: jeu/mode_photo.gd:15
 msgid "Saut"
 msgstr "Jump"
-
-#: jeu/mode_photo.gd:16 jeu/mode_photo.gd:16 jeu/reactions.gd:10 jeu/reve.gd:9
-msgid "Rire"
-msgstr "Laugh"
 
 #: jeu/mode_photo.gd:17
 msgid "Danse"
@@ -1363,10 +1343,6 @@ msgstr "Read"
 #: jeu/mode_photo.gd:19
 msgid "Sieste"
 msgstr "Nap"
-
-#: jeu/mode_photo.gd:19 main.gd:54 personnage/animations/dormir.tres:4
-msgid "Dormir"
-msgstr "Sleep"
 
 #: jeu/mode_photo.gd:20
 msgid "Glissade"
@@ -1495,10 +1471,6 @@ msgstr "Woinux found %s (%d/%d)"
 #: jeu/quetes.gd:25
 msgid "Tenue %s complète : Woinux la porte !"
 msgstr "%s outfit complete: Woinux is wearing it!"
-
-#: jeu/reactions.gd:9 personnage/animations/sursauter.tres:4
-msgid "Sursauter"
-msgstr "Startle"
 
 #: jeu/reactions.gd:11 personnage/animations/frissonner.tres:4
 msgid "Frissonner"
@@ -1744,10 +1716,6 @@ msgstr "journal"
 msgid "caméra"
 msgstr "camera"
 
-#: main.gd:49 personnage/animations/bailler.tres:4
-msgid "Bailler"
-msgstr "Yawn"
-
 #: main.gd:65
 msgid "Tortue"
 msgstr "Tortoise"
@@ -1819,10 +1787,6 @@ msgstr "Walk back"
 #: personnage/animations/assis.tres:4
 msgid "Assis"
 msgstr "Sitting"
-
-#: personnage/animations/eclabousser.tres:4
-msgid "Eclabousser"
-msgstr "Splash"
 
 #: personnage/animations/rouler.tres:4
 msgid "Rouler"

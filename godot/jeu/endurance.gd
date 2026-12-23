@@ -21,6 +21,8 @@ extends Node
 @export var aliments: Dictionary[String, float] = {"gland": 0.15, "chataigne": 0.25, "truffe": 0.5}
 ## Geste joue en mangeant (dans personnage/animations/).
 @export var animation_manger := "Renifler"
+## Secondes pendant lesquelles Woinux mache (noeud Bouche).
+@export var duree_macher := 2.0
 
 var essouffle := false
 @onready var _scene: Node = get_node(scene)
@@ -93,6 +95,9 @@ func manger() -> String:
 			p.change.emit()
 			recuperer(aliments[sorte])
 			_scene.faire_geste(animation_manger)
+			var b := get_tree().get_first_node_in_group("bouche")
+			if b:
+				b.macher(duree_macher)
 			p.annoncer(tr("Woinux mange : %s (forces %d %%)") % [p.nom(sorte, 1), roundi(p.endurance * 100.0)])
 			return sorte
 	p.annoncer(tr("Le panier est vide : rien à manger."))
