@@ -26,7 +26,7 @@ window/size/viewport_height=720
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/peintre_decor/plugin.cfg")
+enabled=PackedStringArray("res://addons/peintre_decor/plugin.cfg", "res://addons/version_web/plugin.cfg")
 
 [input]
 

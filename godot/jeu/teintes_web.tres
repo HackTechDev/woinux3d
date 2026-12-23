@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="TeintesWeb" format=3]
+
+[ext_resource type="Script" path="res://jeu/teintes_web.gd" id="1_teintes"]
+
+[resource]
+script = ExtResource("1_teintes")
