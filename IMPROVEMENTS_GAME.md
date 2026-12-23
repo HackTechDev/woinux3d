@@ -193,7 +193,7 @@ Woinux est la mascotte d'une association qui fait la promotion de Linux et des l
 - [x] **105. Cartes d'histoire** : les grandes dates (le projet GNU en 1983, la licence GPL en 1989, le premier message de Linus Torvalds en 1991, Tux dessiné par Larry Ewing en 1996, Wikipédia), rangées sur une frise dans le journal.
 - [x] **106. Cartes des commandes** : `ls`, `cd`, `cp`, `grep`, `man`… avec un exemple, et un niveau d'étoiles selon la difficulté.
 - [x] **107. Album de cartes** : un classeur dans le menu, par séries, avec les cartes manquantes en silhouette et une récompense par série complète (une tenue, un chapeau…).
-- [ ] **108. Bataille de cartes** : un petit jeu de cartes contre les habitants ou Tux ; chaque carte a des valeurs (âge, nombre de contributeurs, poids…) et on joue la meilleure, comme au jeu des 7 familles ou au Top Trumps.
+- [x] **108. Bataille de cartes** : un petit jeu de cartes contre les habitants ou Tux ; chaque carte a des valeurs (âge, nombre de contributeurs, poids…) et on joue la meilleure, comme au jeu des 7 familles ou au Top Trumps.
 
 ## Apprendre en jouant
 

@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/table_cartes.gd" id="1_table"]
+[ext_resource type="Script" path="res://interaction.gd" id="2_interaction"]
+
+[sub_resource type="StandardMaterial3D" id="Material_bois"]
+albedo_color = Color(0.5, 0.35, 0.22, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Material_tapis"]
+albedo_color = Color(0.15, 0.42, 0.25, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Material_dos"]
+albedo_color = Color(0.25, 0.4, 0.7, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_face"]
+albedo_color = Color(0.97, 0.94, 0.86, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_plateau"]
+material = SubResource("Material_bois")
+top_radius = 0.7
+bottom_radius = 0.7
+height = 0.06
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_tapis"]
+material = SubResource("Material_tapis")
+top_radius = 0.6
+bottom_radius = 0.6
+height = 0.01
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_pied"]
+material = SubResource("Material_bois")
+top_radius = 0.07
+bottom_radius = 0.12
+height = 0.72
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_tabouret"]
+material = SubResource("Material_bois")
+top_radius = 0.22
+bottom_radius = 0.25
+height = 0.45
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_paquet"]
+material = SubResource("Material_dos")
+size = Vector3(0.14, 0.05, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_carte"]
+material = SubResource("Material_face")
+size = Vector3(0.14, 0.005, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_table"]
+size = Vector3(1.4, 0.8, 1.4)
+
+[sub_resource type="CylinderShape3D" id="Shape_portee"]
+height = 2.0
+radius = 2.2
+
+[node name="TableCartes" type="Node3D"]
+script = ExtResource("1_table")
+
+[node name="Plateau" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("Mesh_plateau")
+
+[node name="Tapis" type="MeshInstance3D" parent="Plateau"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+mesh = SubResource("Mesh_tapis")
+
+[node name="Pied" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+mesh = SubResource("Mesh_pied")
+
+[node name="Tabouret1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.22, 0)
+mesh = SubResource("Mesh_tabouret")
+
+[node name="Tabouret2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.22, 0)
+mesh = SubResource("Mesh_tabouret")
+
+[node name="Paquet1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.966, 0, 0.259, 0, 1, 0, -0.259, 0, 0.966, 0.3, 0.815, 0.1)
+mesh = SubResource("Mesh_paquet")
+
+[node name="Paquet2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.94, 0, -0.342, 0, 1, 0, 0.342, 0, 0.94, -0.3, 0.815, -0.1)
+mesh = SubResource("Mesh_paquet")
+
+[node name="Carte1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 0.05, 0.795, -0.18)
+mesh = SubResource("Mesh_carte")
+
+[node name="Carte2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.985, 0, -0.174, 0, 1, 0, 0.174, 0, 0.985, -0.08, 0.795, 0.2)
+mesh = SubResource("Mesh_carte")
+
+[node name="Corps" type="StaticBody3D" parent="."]
+
+[node name="Forme" type="CollisionShape3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("Shape_table")
+
+[node name="Interaction" type="Area3D" parent="."]
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_interaction")
+animation = "Saluer"
+invite = "jouer aux cartes"
+
+[node name="Portee" type="CollisionShape3D" parent="Interaction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Shape_portee")

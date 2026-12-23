@@ -16,8 +16,16 @@ msgstr ""
 msgid "Q D : changer de série"
 msgstr ""
 
-#: interface/album.tscn:109 interface/carnet.tscn:51 interface/cuisine.tscn:51 interface/garde_robe.tscn:96
+#: interface/album.tscn:109 interface/bataille.tscn:100 interface/carnet.tscn:51 interface/cuisine.tscn:51
 msgid "Fermer"
+msgstr ""
+
+#: interface/bataille.tscn:43
+msgid "Bataille de cartes"
+msgstr ""
+
+#: interface/bataille.tscn:96
+msgid "Suivant"
 msgstr ""
 
 #: interface/carnet.tscn:31
@@ -448,6 +456,10 @@ msgstr ""
 msgid "jouer au tir aux pommes de pin"
 msgstr ""
 
+#: jeu/objets/table_cartes.tscn:117
+msgid "jouer aux cartes"
+msgstr ""
+
 #: jeu/ouverture.tscn:127
 msgid "Une nouvelle journée commence dans la forêt"
 msgstr ""
@@ -500,83 +512,83 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:519
+#: main.tscn:521
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:886
+#: main.tscn:888
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:904
+#: main.tscn:906
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:909
+#: main.tscn:911
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:914
+#: main.tscn:916
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:919
+#: main.tscn:921
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:968
+#: main.tscn:970
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:974
+#: main.tscn:976 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: main.tscn:975
+#: main.tscn:977
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:982
+#: main.tscn:984 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
-#: main.tscn:983
+#: main.tscn:985
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1001
+#: main.tscn:1003
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1015
+#: main.tscn:1017
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1016
+#: main.tscn:1018
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1360
+#: main.tscn:1366
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1377
+#: main.tscn:1383
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1384
+#: main.tscn:1390
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1400 main.gd:65
+#: main.tscn:1406 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1416
+#: main.tscn:1422
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1430
+#: main.tscn:1436
 msgid "Forces"
 msgstr ""
 
@@ -622,6 +634,86 @@ msgstr ""
 
 #: jeu/apprivoisable.gd:84
 msgid "%s croque le cadeau (%d/%d)."
+msgstr ""
+
+#: jeu/bataille.gd:16
+msgid "Ancienneté"
+msgstr ""
+
+#: jeu/bataille.gd:16
+msgid "Force"
+msgstr ""
+
+#: jeu/bataille.gd:16
+msgid "Rareté"
+msgstr ""
+
+#: jeu/bataille.gd:90
+msgid "Il te faut au moins %d cartes pour jouer (tu en as %d). Cherche-les dans la forêt !"
+msgstr ""
+
+#: jeu/bataille.gd:117
+msgid "À toi de choisir un critère pour ta carte."
+msgstr ""
+
+#: jeu/bataille.gd:124
+msgid "%s choisit : %s."
+msgstr ""
+
+#: jeu/bataille.gd:131
+msgid "Tu choisis : %s."
+msgstr ""
+
+#: jeu/bataille.gd:138
+msgid "Égalité !"
+msgstr ""
+
+#: jeu/bataille.gd:141
+msgid "Tu gagnes la manche !"
+msgstr ""
+
+#: jeu/bataille.gd:144
+msgid "%s gagne la manche."
+msgstr ""
+
+#: jeu/bataille.gd:146 jeu/course.gd:110
+msgid "%s %s"
+msgstr ""
+
+#: jeu/bataille.gd:158
+msgid "Match nul, %d à %d."
+msgstr ""
+
+#: jeu/bataille.gd:160
+msgid "Tu remportes la partie, %d à %d !"
+msgstr ""
+
+#: jeu/bataille.gd:165
+msgid "%s te donne une carte : %s."
+msgstr ""
+
+#: jeu/bataille.gd:170
+msgid "%s te donne %d glands."
+msgstr ""
+
+#: jeu/bataille.gd:172
+msgid "%s remporte la partie, %d à %d. Une revanche ?"
+msgstr ""
+
+#: jeu/bataille.gd:179
+msgid "Bataille contre %s"
+msgstr ""
+
+#: jeu/bataille.gd:182
+msgid "Manche %d / %d — Woinux %d, %s %d"
+msgstr ""
+
+#: jeu/bataille.gd:198
+msgid "%s : %s / %s"
+msgstr ""
+
+#: jeu/bataille.gd:223
+msgid "sans date"
 msgstr ""
 
 #: jeu/bonhomme_neige.gd:7 main.gd:49 personnage/animations/gratter.tres:4
@@ -1044,10 +1136,6 @@ msgstr ""
 msgid "%s : au fanion Départ"
 msgstr ""
 
-#: jeu/course.gd:110
-msgid "%s %s"
-msgstr ""
-
 #: jeu/course.gd:112
 msgid "   record %s"
 msgstr ""
@@ -1124,7 +1212,7 @@ msgstr ""
 msgid "%d luciole éclaire la grotte."
 msgstr ""
 
-#: jeu/habitant.gd:8
+#: jeu/habitant.gd:8 jeu/table_cartes.gd:5
 msgid "Gaston"
 msgstr ""
 
