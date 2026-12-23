@@ -380,6 +380,14 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
+#: interface/terminal.tscn:86
+msgid "tape une commande, puis Entrée"
+msgstr ""
+
+#: interface/terminal.tscn:98
+msgid "↑ ↓ : commandes précédentes · Échap : quitter"
+msgstr ""
+
 #: interface/troc.tscn:30
 msgid "Troc du village"
 msgstr ""
@@ -442,6 +450,10 @@ msgstr ""
 
 #: jeu/objets/grande_souche.tscn:87
 msgid "grimper sur la souche"
+msgstr ""
+
+#: jeu/objets/ordinateur.tscn:101
+msgid "utiliser l'ordinateur"
 msgstr ""
 
 #: jeu/objets/pierre_plate.tscn:44
@@ -512,83 +524,83 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:521
+#: main.tscn:523
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:888
+#: main.tscn:890
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:906
+#: main.tscn:908
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:911
+#: main.tscn:913
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:916
+#: main.tscn:918
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:921
+#: main.tscn:923
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:970
+#: main.tscn:972
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:976 jeu/table_cartes.gd:5
+#: main.tscn:978 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: main.tscn:977
+#: main.tscn:979
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:984 jeu/table_cartes.gd:5
+#: main.tscn:986 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
-#: main.tscn:985
+#: main.tscn:987
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1003
+#: main.tscn:1005
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1017
+#: main.tscn:1019
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1018
+#: main.tscn:1020
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1366
+#: main.tscn:1372
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1383
+#: main.tscn:1389
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1390
+#: main.tscn:1396
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1406 main.gd:65
+#: main.tscn:1412 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1422
+#: main.tscn:1428
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1436
+#: main.tscn:1442
 msgid "Forces"
 msgstr ""
 
@@ -1816,6 +1828,62 @@ msgstr ""
 msgid "Succès : %s !"
 msgstr ""
 
+#: jeu/terminal.gd:14
+msgid "Woinux GNU/Linux — terminal de la cabane.\nTape « aide » pour voir les commandes, « exit » pour quitter."
+msgstr ""
+
+#: jeu/terminal.gd:15
+msgid "Commandes : ls (voir les fichiers ; ls -a montre les fichiers cachés), cd (changer de dossier ; cd .. pour remonter), pwd (où suis-je ?), cat (lire un fichier), echo (répéter un texte), man (le manuel d'une commande), whoami (qui suis-je ?), clear (effacer l'écran), exit (quitter)."
+msgstr ""
+
+#: jeu/terminal.gd:165
+msgid "ls : impossible d'accéder à « %s » : aucun fichier ou dossier de ce nom"
+msgstr ""
+
+#: jeu/terminal.gd:178
+msgid "cd : « %s » n'est pas un dossier"
+msgstr ""
+
+#: jeu/terminal.gd:180
+msgid "cd : « %s » : aucun fichier ou dossier de ce nom"
+msgstr ""
+
+#: jeu/terminal.gd:183
+msgid "cat : quel fichier ? Exemple : cat lettre.txt"
+msgstr ""
+
+#: jeu/terminal.gd:190
+msgid "cat : « %s » est un dossier"
+msgstr ""
+
+#: jeu/terminal.gd:192
+msgid "cat : « %s » : aucun fichier ou dossier de ce nom"
+msgstr ""
+
+#: jeu/terminal.gd:196
+msgid "man : quelle commande ? Exemple : man ls"
+msgstr ""
+
+#: jeu/terminal.gd:200
+msgid "man : pas de manuel pour « %s »"
+msgstr ""
+
+#: jeu/terminal.gd:202
+msgid "%s : ce vieil ordinateur est en lecture seule. Pour essayer cette commande, il faudra un vrai Linux !"
+msgstr ""
+
+#: jeu/terminal.gd:204
+msgid "sudo : Woinux n'est pas administrateur de cette machine. Et c'est très bien comme ça !"
+msgstr ""
+
+#: jeu/terminal.gd:206
+msgid "%s : commande introuvable. Tape « aide » pour la liste."
+msgstr ""
+
+#: jeu/terminal.gd:243
+msgid "Trésor du terminal : %s !"
+msgstr ""
+
 #: jeu/tir.gd:92
 msgid "Renverse les %d cibles avec %d pommes de pin (%s) !"
 msgstr ""
@@ -2970,6 +3038,38 @@ msgstr ""
 
 #: jeu/succes/trufficulteur.tres:8
 msgid "Avoir 5 truffes dans le panier."
+msgstr ""
+
+#: jeu/terminal/cabane.tres:8
+msgid "Bienvenue sur le vieil ordinateur de la cabane ! Il tourne sous Linux, comme beaucoup de serveurs, de box internet et de téléphones. Tape « aide » pour voir les commandes, et « man » suivi d'une commande pour lire son manuel."
+msgstr ""
+
+#: jeu/terminal/cabane.tres:9
+msgid "Cher Woinux,\nUn trésor dort dans la grotte. Va dans le dossier avec « cd grotte », puis regarde avec « ls -a » : sous Linux, les fichiers dont le nom commence par un point sont cachés.\nSigné : un ami à plumes"
+msgstr ""
+
+#: jeu/terminal/cabane.tres:10
+msgid "Tarte aux glands de la cabane\n- 12 glands grillés\n- 3 châtaignes écrasées\n- une pincée de truffe\nMélanger, cuire au feu de bois, partager avec les voisins. Une recette, c'est comme un logiciel libre : on peut la copier, l'améliorer et la redonner."
+msgstr ""
+
+#: jeu/terminal/cabane.tres:11
+msgid "Les chauves-souris dorment ici tout l'hiver. Chut !"
+msgstr ""
+
+#: jeu/terminal/cabane.tres:12
+msgid "Bravo, tu as trouvé le fichier caché ! Voici deux truffes. Astuce : « ls -a » montre aussi « . » (le dossier où tu es) et « .. » (le dossier parent)."
+msgstr ""
+
+#: jeu/terminal/cabane.tres:13
+msgid "Chênes, hêtres, sapins et châtaigniers. Les glands viennent des chênes !"
+msgstr ""
+
+#: jeu/terminal/cabane.tres:14
+msgid "Les cèpes poussent à l'automne, après la pluie. Ne mange jamais un champignon que tu ne connais pas."
+msgstr ""
+
+#: jeu/terminal/cabane.tres:17
+msgid "Woinux GNU/Linux — un système libre, fait par et pour tout le monde."
 msgstr ""
 
 #: jeu/troc/banc.tres:7

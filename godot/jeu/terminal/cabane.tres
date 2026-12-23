@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SystemeFichiers" format=3]
+
+[ext_resource type="Script" path="res://jeu/systeme_fichiers.gd" id="1_sf"]
+
+[resource]
+script = ExtResource("1_sf")
+fichiers = Dictionary[String, String]({
+"/home/woinux/LISEZMOI.txt": "Bienvenue sur le vieil ordinateur de la cabane ! Il tourne sous Linux, comme beaucoup de serveurs, de box internet et de téléphones. Tape « aide » pour voir les commandes, et « man » suivi d'une commande pour lire son manuel.",
+"/home/woinux/lettre.txt": "Cher Woinux,\nUn trésor dort dans la grotte. Va dans le dossier avec « cd grotte », puis regarde avec « ls -a » : sous Linux, les fichiers dont le nom commence par un point sont cachés.\nSigné : un ami à plumes",
+"/home/woinux/recette.txt": "Tarte aux glands de la cabane\n- 12 glands grillés\n- 3 châtaignes écrasées\n- une pincée de truffe\nMélanger, cuire au feu de bois, partager avec les voisins. Une recette, c'est comme un logiciel libre : on peut la copier, l'améliorer et la redonner.",
+"/home/woinux/grotte/chauve-souris.txt": "Les chauves-souris dorment ici tout l'hiver. Chut !",
+"/home/woinux/grotte/.tresor.txt": "Bravo, tu as trouvé le fichier caché ! Voici deux truffes. Astuce : « ls -a » montre aussi « . » (le dossier où tu es) et « .. » (le dossier parent).",
+"/home/woinux/foret/arbres.txt": "Chênes, hêtres, sapins et châtaigniers. Les glands viennent des chênes !",
+"/home/woinux/foret/champignons/cepes.txt": "Les cèpes poussent à l'automne, après la pluie. Ne mange jamais un champignon que tu ne connais pas.",
+"/home/woinux/photos/": "",
+"/etc/hostname": "cabane",
+"/etc/motd": "Woinux GNU/Linux — un système libre, fait par et pour tout le monde."
+})
+recompenses = Dictionary[String, String]({
+"/home/woinux/grotte/.tresor.txt": "truffe:2"
+})

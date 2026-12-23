@@ -95,9 +95,13 @@ def collecter():
         r=os.path.relpath(f,RACINE)
         for i,l in enumerate(open(f,encoding='utf-8')):
             m=re.match(r'^(nom|description|fiche|prefixe|objet|titre|texte|libelle|merci|activite|detail|symbole|public) = "(.*)"$',l.strip())
-            if m and francais(m.group(2)):ajouter(d,m.group(2),'%s:%d'%(r,i+1))
+            if m and francais(m.group(2)):ajouter(d,deschapper(m.group(2)),'%s:%d'%(r,i+1))
+            # contenu des fichiers du terminal (SystemeFichiers) : "/chemin": "texte"
+            m=re.match(r'^"/[^"]*": "(.*)",?$',l.strip())
+            if m and francais(m.group(1)):ajouter(d,deschapper(m.group(1)),'%s:%d'%(r,i+1))
     return d
 
+def deschapper(s):return re.sub(r'\\(.)',lambda m:{'n':'\n','t':'\t'}.get(m.group(1),m.group(1)),s)
 def echapper(s):return s.replace('\\','\\\\').replace('"','\\"').replace('\n','\\n')
 def lire_po(chemin):
     t={}
