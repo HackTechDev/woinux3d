@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Offre" format=3]
+
+[ext_resource type="Script" path="res://jeu/offre.gd" id="1_offre"]
+
+[resource]
+script = ExtResource("1_offre")
+nom = "Fontaine"
+description = "Une fontaine de pierre qui chante doucement, à poser dans la clairière (B). Objet rare."
+objet = "fontaine"
+pieces = 10

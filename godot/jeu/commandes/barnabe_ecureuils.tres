@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Commande" format=3]
+
+[ext_resource type="Script" path="res://jeu/commande.gd" id="1_commande"]
+
+[resource]
+script = ExtResource("1_commande")
+habitant = "Barnabé"
+texte = "Barnabé nourrit les écureuils du village pendant l'hiver."
+glands = 8
+chataignes = 0
+truffes = 0
+pieces = 2

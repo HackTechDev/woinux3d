@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_pierre"]
+albedo_color = Color(0.7, 0.7, 0.68, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_sombre"]
+albedo_color = Color(0.32, 0.33, 0.35, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_bec"]
+albedo_color = Color(0.85, 0.65, 0.3, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="Mesh_socle"]
+material = SubResource("Mat_pierre")
+size = Vector3(0.9, 0.35, 0.9)
+
+[sub_resource type="SphereMesh" id="Mesh_corps"]
+material = SubResource("Mat_sombre")
+radius = 0.36
+height = 0.95
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="Mesh_ventre"]
+material = SubResource("Mat_pierre")
+radius = 0.28
+height = 0.78
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="Mesh_tete"]
+material = SubResource("Mat_sombre")
+radius = 0.24
+height = 0.46
+radial_segments = 14
+rings = 7
+
+[sub_resource type="CylinderMesh" id="Mesh_bec"]
+material = SubResource("Mat_bec")
+top_radius = 0.0
+bottom_radius = 0.07
+height = 0.16
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="Mesh_oeil"]
+material = SubResource("Mat_pierre")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="SphereMesh" id="Mesh_pied"]
+material = SubResource("Mat_bec")
+radius = 0.12
+height = 0.1
+
+[sub_resource type="BoxShape3D" id="Forme_statue"]
+size = Vector3(0.9, 1.6, 0.9)
+
+[node name="StatueTux" type="StaticBody3D"]
+
+[node name="Socle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+mesh = SubResource("Mesh_socle")
+
+[node name="Corps" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+mesh = SubResource("Mesh_corps")
+
+[node name="Ventre" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.1)
+mesh = SubResource("Mesh_ventre")
+
+[node name="Tete" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
+mesh = SubResource("Mesh_tete")
+
+[node name="Bec" type="MeshInstance3D" parent="Tete"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.03, 0.24)
+mesh = SubResource("Mesh_bec")
+
+[node name="OeilG" type="MeshInstance3D" parent="Tete"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.06, 0.2)
+mesh = SubResource("Mesh_oeil")
+
+[node name="OeilD" type="MeshInstance3D" parent="Tete"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.06, 0.2)
+mesh = SubResource("Mesh_oeil")
+
+[node name="PiedG" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.38, 0.15)
+mesh = SubResource("Mesh_pied")
+
+[node name="PiedD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.38, 0.15)
+mesh = SubResource("Mesh_pied")
+
+[node name="Forme" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Forme_statue")

@@ -36,8 +36,14 @@ theme_type_variation = &"Discret"
 text = "Échangez ce que vous avez ramassé dans la forêt."
 autowrap_mode = 3
 
-[node name="Liste" type="VBoxContainer" parent="Panneau/Contenu"]
+[node name="Defilement" type="ScrollContainer" parent="Panneau/Contenu"]
+custom_minimum_size = Vector2(410, 440)
 layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Liste" type="VBoxContainer" parent="Panneau/Contenu/Defilement"]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Fermer" type="Button" parent="Panneau/Contenu"]
 layout_mode = 2

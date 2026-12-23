@@ -464,11 +464,11 @@ msgstr "It is summer: install party in the village! The villagers bring their ol
 msgid "Gaston"
 msgstr "Gaston"
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1243 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1247 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1252 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1256 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr "Barnabé"
 
@@ -536,7 +536,7 @@ msgstr "borrow a book"
 msgid "utiliser l'ordinateur"
 msgstr "use the computer"
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1518 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1522 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr "Open source"
 
@@ -624,159 +624,159 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:635
+#: main.tscn:639
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:693
+#: main.tscn:697
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr "Fox tracks! Follow them without running…"
 
-#: main.tscn:704
+#: main.tscn:708
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr "Red deer tracks! Follow them without running…"
 
-#: main.tscn:715
+#: main.tscn:719
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr "Badger tracks! Follow them without running…"
 
-#: main.tscn:763
+#: main.tscn:767
 msgid "jouer à cache-cache"
 msgstr "play hide-and-seek"
 
-#: main.tscn:1149
+#: main.tscn:1153
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:1167
+#: main.tscn:1171
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:1172
+#: main.tscn:1176
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:1177
+#: main.tscn:1181
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:1182
+#: main.tscn:1186
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:1236
+#: main.tscn:1240
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:1244
+#: main.tscn:1248
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:1254
+#: main.tscn:1258
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:1276
+#: main.tscn:1280
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:1290
+#: main.tscn:1294
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:1291
+#: main.tscn:1295
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1460
+#: main.tscn:1464
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr "Guardian of freedom 0: use"
 
-#: main.tscn:1467
+#: main.tscn:1471
 msgid "Gardien de la liberté 1 : étudier"
 msgstr "Guardian of freedom 1: study"
 
-#: main.tscn:1474
+#: main.tscn:1478
 msgid "Gardienne de la liberté 2 : partager"
 msgstr "Guardian of freedom 2: share"
 
-#: main.tscn:1481
+#: main.tscn:1485
 msgid "Gardien de la liberté 3 : modifier"
 msgstr "Guardian of freedom 3: modify"
 
-#: main.tscn:1502
+#: main.tscn:1506
 msgid "Le marchand de licences"
 msgstr "The licence merchant"
 
-#: main.tscn:1508
+#: main.tscn:1512
 msgid "© Licences ©"
 msgstr "© Licences ©"
 
-#: main.tscn:1519
+#: main.tscn:1523
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr "A program's source code is its recipe, written by humans. \"Open source\" means this recipe is open: everyone can read and study it."
 
-#: main.tscn:1523
+#: main.tscn:1527
 msgid "Licence"
 msgstr "Licence"
 
-#: main.tscn:1524
+#: main.tscn:1528
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr "A licence says what you may do with software or a creative work. A free licence lets you use it, study it, modify it and share it."
 
-#: main.tscn:1528
+#: main.tscn:1532
 msgid "Communauté"
 msgstr "Community"
 
-#: main.tscn:1529
+#: main.tscn:1533
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr "Free software is often made by a community: people from all over the world helping one another. Reporting a bug, translating or drawing is already taking part!"
 
-#: main.tscn:1533
+#: main.tscn:1537
 msgid "Format ouvert"
 msgstr "Open format"
 
-#: main.tscn:1534
+#: main.tscn:1538
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr "An open format is a way of saving a file whose rules are public, like PNG, ODT or SVG. Your files stay readable, whatever software you use."
 
-#: main.tscn:1538
+#: main.tscn:1542
 msgid "Libre ou gratuit ?"
 msgstr "Free as in freedom, or free of charge?"
 
-#: main.tscn:1539
+#: main.tscn:1543
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr "Software that costs nothing is not necessarily free software. Free software gives you freedoms: to use it, study it, modify it and share it."
 
-#: main.tscn:1767
+#: main.tscn:1771
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1784
+#: main.tscn:1788
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1791
+#: main.tscn:1795
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1807 main.gd:65
+#: main.tscn:1811 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1823
+#: main.tscn:1827
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1837
+#: main.tscn:1841
 msgid "Forces"
 msgstr "Stamina"
 
-#: main.tscn:1853
+#: main.tscn:1857
 msgid "Humeur de Woinux : manger, danser, se rouler dans la boue et voir ses amis la font monter"
 msgstr "Woinux's mood: eating, dancing, rolling in mud and seeing friends lift it"
 
-#: main.tscn:1867
+#: main.tscn:1871
 msgid "Humeur"
 msgstr "Mood"
 
@@ -1216,7 +1216,7 @@ msgstr "A piece of the map! (%d/%d) A new riddle is written on the back."
 msgid "Le dernier morceau ! La carte est complète : une croix marque le trésor (Tab)."
 msgstr "The last piece! The map is complete: a cross marks the treasure (Tab)."
 
-#: jeu/chasse_tresor.gd:85 jeu/offre.gd:21 jeu/offre.gd:23 jeu/offre.gd:25
+#: jeu/chasse_tresor.gd:85 jeu/commande.gd:30 jeu/offre.gd:26 jeu/offre.gd:28
 msgid "%d %s"
 msgstr "%d %s"
 
@@ -1439,6 +1439,10 @@ msgstr "Woinux eats: %s (stamina %d %%)"
 #: jeu/endurance.gd:107
 msgid "Le panier est vide : rien à manger."
 msgstr "The basket is empty: nothing to eat."
+
+#: jeu/etal.gd:15
+msgid "Commande livrée à %s : +%d %s !"
+msgstr "Order delivered to %s: +%d %s!"
 
 #: jeu/fantome.gd:118 jeu/melange.gd:15 jeu/mouvements.gd:30 jeu/mouvements.gd:36
 msgid "Marcher"
@@ -1940,17 +1944,37 @@ msgstr "Trade"
 msgid "Cuisiner"
 msgstr "Cook"
 
-#: jeu/menu_troc.gd:78
+#: jeu/menu_troc.gd:13
+msgid "Commandes du village"
+msgstr "Village orders"
+
+#: jeu/menu_troc.gd:14
+msgid "Troc"
+msgstr "Barter"
+
+#: jeu/menu_troc.gd:15
+msgid "Livrer"
+msgstr "Deliver"
+
+#: jeu/menu_troc.gd:16
+msgid "Livrée, merci !"
+msgstr "Delivered, thanks!"
+
+#: jeu/menu_troc.gd:85
 msgid "Troc : %s !"
 msgstr "Barter: %s!"
 
-#: jeu/menu_troc.gd:91
+#: jeu/menu_troc.gd:100
 msgid "%s — %s"
 msgstr "%s — %s"
 
-#: jeu/menu_troc.gd:105
+#: jeu/menu_troc.gd:114 jeu/menu_troc.gd:144
 msgid "Pas assez dans le panier"
 msgstr "Not enough in the basket"
+
+#: jeu/menu_troc.gd:130
+msgid "%s — %s → %d %s"
+msgstr "%s — %s → %d %s"
 
 #: jeu/meteo.gd:8
 msgid "Beau temps"
@@ -2040,7 +2064,7 @@ msgstr "Z climb · S go down"
 msgid "Q D avancer · S lâcher · Espace sauter"
 msgstr "Q D move · S let go · Space jump"
 
-#: jeu/offre.gd:26
+#: jeu/offre.gd:33
 msgid "gratuit"
 msgstr "free"
 
@@ -2064,7 +2088,7 @@ msgstr "What to do during a thunderstorm?"
 msgid "La foudre tombe souvent sur ce qui dépasse : un arbre isolé, un poteau, une personne au milieu d'un champ. Ne t'abrite donc jamais sous un arbre : rentre dans une maison ou une voiture, et éloigne-toi de l'eau. Pour savoir si l'orage approche, compte les secondes entre l'éclair et le tonnerre, puis divise par trois : tu as la distance en kilomètres."
 msgstr "Lightning often strikes whatever sticks up: a lone tree, a pole, a person in the middle of a field. So never shelter under a tree: go into a house or a car, and keep away from water. To know whether the storm is coming closer, count the seconds between the lightning and the thunder, then divide by three: that is the distance in kilometres."
 
-#: jeu/panier.gd:17
+#: jeu/panier.gd:22
 msgid "%d %s   "
 msgstr "%d %s   "
 
@@ -2099,6 +2123,18 @@ msgstr "truffle"
 #: jeu/partie.gd:16
 msgid "truffes"
 msgstr "truffles"
+
+#: jeu/partie.gd:16
+msgid "piece"
+msgstr "coin"
+
+#: jeu/partie.gd:16
+msgid "pièce"
+msgstr "coin"
+
+#: jeu/partie.gd:16
+msgid "pièces"
+msgstr "coins"
 
 #: jeu/pelage.gd:13
 msgid "Ventre"
@@ -3412,6 +3448,30 @@ msgstr "The free encyclopedia is launched on 15 January 2001. Anyone can improve
 msgid "Une encyclopédie écrite par tout le monde"
 msgstr "An encyclopedia written by everyone"
 
+#: jeu/commandes/barnabe_atelier.tres:8
+msgid "Barnabé échange des pièces contre un panier bien garni pour son atelier."
+msgstr "Barnabé trades coins for a well-filled basket for his workshop."
+
+#: jeu/commandes/barnabe_ecureuils.tres:8
+msgid "Barnabé nourrit les écureuils du village pendant l'hiver."
+msgstr "Barnabé feeds the village squirrels through the winter."
+
+#: jeu/commandes/gaston_tarte.tres:8
+msgid "Gaston prépare une tarte aux glands pour la fête du village."
+msgstr "Gaston is baking an acorn tart for the village fête."
+
+#: jeu/commandes/gaston_truffes.tres:8
+msgid "Gaston voudrait des truffes pour son omelette du dimanche."
+msgstr "Gaston would like truffles for his Sunday omelette."
+
+#: jeu/commandes/mirabelle_confiture.tres:8
+msgid "Mirabelle tente une confiture de châtaignes à la truffe : étonnant !"
+msgstr "Mirabelle is trying a chestnut and truffle jam: surprising!"
+
+#: jeu/commandes/mirabelle_marrons.tres:8
+msgid "Mirabelle veut faire griller des châtaignes pour ses voisins."
+msgstr "Mirabelle wants to roast chestnuts for her neighbours."
+
 #: jeu/constellations/chataigne.tres:7
 msgid "La Châtaigne"
 msgstr "The Chestnut"
@@ -3452,6 +3512,10 @@ msgstr "Bench"
 msgid "Cabanon"
 msgstr "Shed"
 
+#: jeu/constructions/fontaine.tres:8 jeu/troc/fontaine.tres:7
+msgid "Fontaine"
+msgstr "Fountain"
+
 #: jeu/constructions/nichoir_poteau.tres:8
 msgid "Nichoir sur poteau"
 msgstr "Nest box on a post"
@@ -3459,6 +3523,10 @@ msgstr "Nest box on a post"
 #: jeu/constructions/poteau_lanterne.tres:8
 msgid "Lanterne sur poteau"
 msgstr "Lantern on a post"
+
+#: jeu/constructions/statue_tux.tres:8 jeu/troc/statue_tux.tres:7
+msgid "Statue de Tux"
+msgstr "Tux statue"
 
 #: jeu/defis/deterrer_truffe.tres:7
 msgid "Déterrer une truffe en fouillant"
@@ -4172,6 +4240,10 @@ msgstr "A collectible card about free computing, drawn at random from those you 
 msgid "Un chapeau de paille au ruban rouge, pour les promenades au soleil. Il se porte depuis la garde-robe."
 msgstr "A straw hat with a red ribbon for sunny walks. Wear it from the wardrobe."
 
+#: jeu/troc/fontaine.tres:8
+msgid "Une fontaine de pierre qui chante doucement, à poser dans la clairière (B). Objet rare."
+msgstr "A stone fountain that sings softly, to place in the clearing (B). Rare item."
+
 #: jeu/troc/lanterne.tres:8
 msgid "Une petite lanterne qui éclaire Woinux la nuit, de 20 h à l'aube. Elle se pose aussi sur un poteau dans la clairière (B)."
 msgstr "A small lantern that lights Woinux's way at night, from 8 pm until dawn. It can also go on a post in the clearing (B)."
@@ -4187,3 +4259,7 @@ msgstr "A nest box to hang on the oak near the pond: a pair of robins will move 
 #: jeu/troc/parapluie.tres:8
 msgid "Un parapluie rouge : sous la pluie, Woinux l'ouvre tout seul (sac, touche 5)."
 msgstr "A red umbrella: in the rain, Woinux opens it by himself (bag, key 5)."
+
+#: jeu/troc/statue_tux.tres:8
+msgid "Une petite statue de Tux, le manchot de Linux, à poser dans la clairière (B). Objet rare."
+msgstr "A small statue of Tux, the Linux penguin, to place in the clearing (B). Rare item."

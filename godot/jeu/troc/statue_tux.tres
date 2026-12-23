@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Offre" format=3]
+
+[ext_resource type="Script" path="res://jeu/offre.gd" id="1_offre"]
+
+[resource]
+script = ExtResource("1_offre")
+nom = "Statue de Tux"
+description = "Une petite statue de Tux, le manchot de Linux, à poser dans la clairière (B). Objet rare."
+objet = "statue_tux"
+pieces = 6

@@ -9,9 +9,15 @@ extends Control
 ## Texte du bouton d'une offre, et d'une recette.
 @export var bouton := "Échanger"
 @export var bouton_recette := "Cuisiner"
+## Commandes du village (quand le menu est ouvert par un etal qui en a).
+@export var titre_commandes := "Commandes du village"
+@export var titre_offres := "Troc"
+@export var bouton_livrer := "Livrer"
+@export var texte_livree := "Livrée, merci !"
 
 @onready var _liste: VBoxContainer = find_child("Liste")
 var _offres: Array[Offre] = []
+var _etal: Node = null  # etal qui a ouvert le menu : ses commandes du village sont montrees
 var _titre_defaut := ""
 
 
@@ -21,7 +27,8 @@ func _ready() -> void:
 
 
 ## Ouvre le menu sur ces offres ; « titre » remplace un moment celui du menu (vide : le sien).
-func ouvrir(offres: Array[Offre], titre := "") -> void:
+func ouvrir(offres: Array[Offre], titre := "", etal: Node = null) -> void:
+	_etal = etal
 	var t := find_child("Titre") as Label
 	if t:
 		if _titre_defaut == "":
@@ -86,6 +93,8 @@ func _remplir() -> void:
 		_liste.remove_child(n)
 		n.queue_free()
 	var p := _partie()
+	if _etal and _etal.has_method("du_jour"):
+		_commandes(p)
 	for o in _offres:
 		var titre := Label.new()
 		titre.text = "%s — %s" % [tr(o.nom), o.prix_texte()]
@@ -106,3 +115,39 @@ func _remplir() -> void:
 		b.disabled = a or not assez
 		b.pressed.connect(func(): echanger(o))
 		_liste.add_child(b)
+
+
+func _commandes(p: Node) -> void:
+	var l: Array = _etal.du_jour()
+	if l.is_empty():
+		return
+	var t := Label.new()
+	t.text = tr(titre_commandes)
+	t.theme_type_variation = &"Titre"
+	_liste.add_child(t)
+	for c: Commande in l:
+		var titre := Label.new()
+		titre.text = "%s — %s → %d %s" % [c.habitant, c.demande_texte(), c.pieces, p.nom("piece", c.pieces)]
+		_liste.add_child(titre)
+		var d := Label.new()
+		d.text = tr(c.texte)
+		d.theme_type_variation = &"Discret"
+		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		d.custom_minimum_size.x = 380
+		_liste.add_child(d)
+		var b := Button.new()
+		var faite: bool = _etal.livree(c)
+		var assez := true
+		var dem := c.demande()
+		for k in dem:
+			assez = assez and p.panier.get(k, 0) >= dem[k]
+		b.text = tr(texte_livree) if faite else tr(bouton_livrer) if assez else tr("Pas assez dans le panier")
+		b.disabled = faite or not assez
+		b.pressed.connect(func():
+			if _etal.livrer(c):
+				_remplir())
+		_liste.add_child(b)
+	var s := Label.new()
+	s.text = tr(titre_offres)
+	s.theme_type_variation = &"Titre"
+	_liste.add_child(s)

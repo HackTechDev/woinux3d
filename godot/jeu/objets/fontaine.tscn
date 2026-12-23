@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://sons/ambiance_ruisseau.wav" id="1_son"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_pierre"]
+albedo_color = Color(0.68, 0.64, 0.58, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_eau"]
+transparency = 1
+albedo_color = Color(0.35, 0.6, 0.75, 0.7)
+roughness = 0.05
+
+[sub_resource type="CylinderMesh" id="Mesh_bassin"]
+material = SubResource("Mat_pierre")
+top_radius = 0.85
+bottom_radius = 0.95
+height = 0.45
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_eau"]
+material = SubResource("Mat_eau")
+top_radius = 0.75
+bottom_radius = 0.75
+height = 0.02
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_colonne"]
+material = SubResource("Mat_pierre")
+top_radius = 0.1
+bottom_radius = 0.14
+height = 0.9
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_vasque"]
+material = SubResource("Mat_pierre")
+top_radius = 0.36
+bottom_radius = 0.12
+height = 0.16
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_jet"]
+material = SubResource("Mat_eau")
+top_radius = 0.025
+bottom_radius = 0.06
+height = 0.35
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="Forme_fontaine"]
+height = 0.5
+radius = 0.95
+
+[node name="Fontaine" type="StaticBody3D"]
+
+[node name="Bassin" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+mesh = SubResource("Mesh_bassin")
+
+[node name="Eau" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+mesh = SubResource("Mesh_eau")
+
+[node name="Colonne" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("Mesh_colonne")
+
+[node name="Vasque" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, 0)
+mesh = SubResource("Mesh_vasque")
+
+[node name="Jet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("Mesh_jet")
+
+[node name="Forme" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("Forme_fontaine")
+
+[node name="Chant" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+stream = ExtResource("1_son")
+volume_db = -14.0
+unit_size = 3.0
+max_distance = 14.0
+autoplay = true
+bus = &"Ambiance"

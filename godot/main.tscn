@@ -299,6 +299,10 @@
 [ext_resource type="PackedScene" path="res://interface/sac.tscn" id="177_menu_sac"]
 [ext_resource type="Resource" path="res://jeu/troc/parapluie.tres" id="o_parapluie"]
 [ext_resource type="Resource" path="res://jeu/troc/canne.tres" id="o_canne"]
+[ext_resource type="Resource" path="res://jeu/troc/statue_tux.tres" id="o_statue_tux"]
+[ext_resource type="Resource" path="res://jeu/troc/fontaine.tres" id="o_fontaine"]
+[ext_resource type="Resource" path="res://jeu/constructions/statue_tux.tres" id="c_statue_tux"]
+[ext_resource type="Resource" path="res://jeu/constructions/fontaine.tres" id="c_fontaine"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -617,7 +621,7 @@ script = ExtResource("22_traces")
 
 [node name="Etal" parent="." unique_id=823651285 instance=ExtResource("48_etal")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3, 2.07, -47.8)
-offres = Array[ExtResource("50_offre")]([ExtResource("o_chapeau_paille"), ExtResource("o_lanterne"), ExtResource("o_parapluie"), ExtResource("o_canne"), ExtResource("o_nichoir"), ExtResource("o_banc"), ExtResource("o_cabanon"), ExtResource("o_carte_hasard")])
+offres = Array[ExtResource("50_offre")]([ExtResource("o_chapeau_paille"), ExtResource("o_lanterne"), ExtResource("o_parapluie"), ExtResource("o_canne"), ExtResource("o_nichoir"), ExtResource("o_banc"), ExtResource("o_cabanon"), ExtResource("o_carte_hasard"), ExtResource("o_statue_tux"), ExtResource("o_fontaine")])
 menu = NodePath("../Interface/Troc")
 
 [node name="Nichoir" parent="." unique_id=261409376 instance=ExtResource("51_nichoir")]
@@ -1099,7 +1103,7 @@ script = ExtResource("84_bonus")
 
 [node name="Construction" type="Node3D" parent="." unique_id=833784947]
 script = ExtResource("85_construction")
-constructibles = Array[ExtResource("86_constructible")]([ExtResource("c_banc"), ExtResource("c_cabanon"), ExtResource("c_poteau_lanterne"), ExtResource("c_nichoir_poteau")])
+constructibles = Array[ExtResource("86_constructible")]([ExtResource("c_banc"), ExtResource("c_cabanon"), ExtResource("c_poteau_lanterne"), ExtResource("c_nichoir_poteau"), ExtResource("c_statue_tux"), ExtResource("c_fontaine")])
 
 [node name="Escalade" type="Node3D" parent="." unique_id=1079311052]
 

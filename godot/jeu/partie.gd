@@ -13,9 +13,9 @@ signal piece_trouvee(tenue: String, piece: String, libelle: String)
 signal decouverte(id: String, titre: String, texte: String)
 
 ## Noms affiches des sortes d'objets a ramasser, au singulier et au pluriel.
-const NOMS := {"gland": ["gland", "glands"], "chataigne": ["châtaigne", "châtaignes"], "truffe": ["truffe", "truffes"]}  # traduire
+const NOMS := {"gland": ["gland", "glands"], "chataigne": ["châtaigne", "châtaignes"], "truffe": ["truffe", "truffes"], "piece": ["pièce", "pièces"]}  # traduire
 
-var panier := {"gland": 0, "chataigne": 0, "truffe": 0}
+var panier := {"gland": 0, "chataigne": 0, "truffe": 0, "piece": 0}
 ## Chemins des objets deja ramasses (/root/Scene/Cueillette/Gland1...) : ils ne reviennent pas.
 var ramasses: PackedStringArray = []
 ## Pieces de tenue trouvees, par tenue ; tenues completes ; tenue et chapeau portes (vide : rien).
@@ -62,6 +62,8 @@ var journal: Array = []
 var cartes: PackedStringArray = []
 ## Objets que Woinux a ranges dans son sac (jeu/sac.gd) : il ne les sort plus tout seul.
 var sac_ranges: PackedStringArray = []
+## Commandes de l'etal (jeu/etal.gd) : jour, ids du jour, ids livrees.
+var commandes := {}
 ## Bonne humeur de Woinux (jeu/humeur.gd), de 0 a 1.
 var humeur := 0.7
 ## Compteurs (jeu/defis.gd) : objets ramasses par sorte, truffes deterrees...
@@ -86,7 +88,7 @@ func _ready() -> void:
 ## Enregistre valeur si elle bat le record (plus petite si plus_petit, sinon plus grande).
 ## Remet la partie a zero (nouvelle partie) ; les records restent.
 func reinitialiser() -> void:
-	panier = {"gland": 0, "chataigne": 0, "truffe": 0}
+	panier = {"gland": 0, "chataigne": 0, "truffe": 0, "piece": 0}
 	ramasses = PackedStringArray()
 	pieces = {}
 	tenues_gagnees = PackedStringArray()
@@ -110,6 +112,7 @@ func reinitialiser() -> void:
 	defis = {}
 	humeur = 0.7
 	sac_ranges = []
+	commandes = {}
 	objets = PackedStringArray()
 	succes = PackedStringArray()
 	plantations = []

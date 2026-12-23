@@ -9,10 +9,15 @@ extends Resource
 @export var glands := 0
 @export var chataignes := 0
 @export var truffes := 0
+## Pieces gagnees avec les commandes du village (jeu/commande.gd) : pour les objets rares.
+@export var pieces := 0
 
 
 func prix() -> Dictionary:
-	return {"gland": glands, "chataigne": chataignes, "truffe": truffes}
+	var p := {"gland": glands, "chataigne": chataignes, "truffe": truffes}
+	if pieces:
+		p["piece"] = pieces
+	return p
 
 
 func prix_texte() -> String:
@@ -23,4 +28,6 @@ func prix_texte() -> String:
 		t.append("%d %s" % [chataignes, Partie.nom("chataigne", chataignes)])
 	if truffes:
 		t.append("%d %s" % [truffes, Partie.nom("truffe", truffes)])
+	if pieces:
+		t.append("%d %s" % [pieces, Partie.nom("piece", pieces)])
 	return ", ".join(t) if t.size() else TranslationServer.translate("gratuit")  # traduire
