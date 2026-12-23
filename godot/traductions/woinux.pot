@@ -424,6 +424,30 @@ msgstr ""
 msgid "goûter les marrons chauds"
 msgstr ""
 
+#: jeu/evenements/install_party.tscn:29 jeu/install_party.gd:10
+msgid "Install party"
+msgstr ""
+
+#: jeu/evenements/install_party.tscn:30
+msgid "C'est l'été : install party au village ! Les habitants apportent leurs vieux ordinateurs pour y installer Linux."
+msgstr ""
+
+#: jeu/evenements/install_party.tscn:34 jeu/habitant.gd:8 jeu/table_cartes.gd:5 jeu/vieil_ordinateur.gd:6
+msgid "Gaston"
+msgstr ""
+
+#: jeu/evenements/install_party.tscn:38 main.tscn:999 jeu/table_cartes.gd:5
+msgid "Mirabelle"
+msgstr ""
+
+#: jeu/evenements/install_party.tscn:42 main.tscn:1008 jeu/table_cartes.gd:5
+msgid "Barnabé"
+msgstr ""
+
+#: jeu/evenements/install_party.tscn:62
+msgid "Install party Linux"
+msgstr ""
+
 #: jeu/evenements/marche_noel.tscn:150 jeu/evenements/marche_noel.tscn:327 jeu/evenements/marche_noel.tscn:332
 msgid "Marché de Noël"
 msgstr ""
@@ -500,6 +524,14 @@ msgstr ""
 msgid "jouer aux cartes"
 msgstr ""
 
+#: jeu/objets/vieil_ordinateur.tscn:91
+msgid "Ordinateur"
+msgstr ""
+
+#: jeu/objets/vieil_ordinateur.tscn:106
+msgid "installer Linux"
+msgstr ""
+
 #: jeu/ouverture.tscn:127
 msgid "Une nouvelle journée commence dans la forêt"
 msgstr ""
@@ -552,107 +584,99 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:541
+#: main.tscn:543
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:908
+#: main.tscn:910
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:926
+#: main.tscn:928
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:931
+#: main.tscn:933
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:936
+#: main.tscn:938
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:941
+#: main.tscn:943
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:990
+#: main.tscn:992
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:997 jeu/table_cartes.gd:5
-msgid "Mirabelle"
-msgstr ""
-
-#: main.tscn:998
+#: main.tscn:1000
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:1006 jeu/table_cartes.gd:5
-msgid "Barnabé"
-msgstr ""
-
-#: main.tscn:1008
+#: main.tscn:1010
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1027
+#: main.tscn:1032
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1041
+#: main.tscn:1046
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1042
+#: main.tscn:1047
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1211
+#: main.tscn:1216
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1218
+#: main.tscn:1223
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1225
+#: main.tscn:1230
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1232
+#: main.tscn:1237
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1250
+#: main.tscn:1255
 msgid "Le marchand de licences"
 msgstr ""
 
-#: main.tscn:1256
+#: main.tscn:1261
 msgid "© Licences ©"
 msgstr ""
 
-#: main.tscn:1450
+#: main.tscn:1455
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1467
+#: main.tscn:1472
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1474
+#: main.tscn:1479
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1490 main.gd:65
+#: main.tscn:1495 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1506
+#: main.tscn:1511
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1520
+#: main.tscn:1525
 msgid "Forces"
 msgstr ""
 
@@ -1300,10 +1324,6 @@ msgstr ""
 msgid "%d luciole éclaire la grotte."
 msgstr ""
 
-#: jeu/habitant.gd:8 jeu/table_cartes.gd:5
-msgid "Gaston"
-msgstr ""
-
 #: jeu/habitant.gd:155
 msgid "Le partage fait grandir"
 msgstr ""
@@ -1326,6 +1346,18 @@ msgstr ""
 
 #: jeu/habitant.gd:205
 msgid "%s, %s"
+msgstr ""
+
+#: jeu/install_party.gd:9
+msgid "Un ordinateur revit grâce à Linux ! +%d glands"
+msgstr ""
+
+#: jeu/install_party.gd:11
+msgid "Les trois vieux ordinateurs du village fonctionnent de nouveau, avec Linux. Un système libre et léger redonne vie à des machines qu'on aurait jetées : moins de déchets, et des ordinateurs pour tout le monde."
+msgstr ""
+
+#: jeu/install_party.gd:28
+msgid "L'ordinateur de %s tourne sous Linux."
 msgstr ""
 
 #: jeu/jardin.gd:54
@@ -1546,6 +1578,34 @@ msgstr ""
 
 #: jeu/menu_garde_robe.gd:94
 msgid "%s  (au troc)"
+msgstr ""
+
+#: jeu/menu_install.gd:6
+msgid "Install party : l'ordinateur de %s"
+msgstr ""
+
+#: jeu/menu_install.gd:7
+msgid "1. Branche les câbles : choisis un câble, puis la prise qui lui correspond."
+msgstr ""
+
+#: jeu/menu_install.gd:8
+msgid "2. Remets les étapes de l'installation de Linux dans l'ordre."
+msgstr ""
+
+#: jeu/menu_install.gd:9
+msgid "Ce câble ne va pas dans cette prise. Essaie une autre !"
+msgstr ""
+
+#: jeu/menu_install.gd:10
+msgid "Pas encore cette étape : on recommence depuis le début."
+msgstr ""
+
+#: jeu/menu_install.gd:11
+msgid "L'ordinateur démarre… et Linux s'affiche ! La machine reprend vie."
+msgstr ""
+
+#: jeu/menu_install.gd:140
+msgid "%d. %s"
 msgstr ""
 
 #: jeu/menu_journal.gd:6
@@ -2054,6 +2114,50 @@ msgstr ""
 
 #: jeu/tour_guet.gd:37
 msgid "Depuis la tour, toute la carte se dévoile !"
+msgstr ""
+
+#: jeu/vieil_ordinateur.gd:8
+msgid "Écran"
+msgstr ""
+
+#: jeu/vieil_ordinateur.gd:8
+msgid "Prise vidéo"
+msgstr ""
+
+#: jeu/vieil_ordinateur.gd:8
+msgid "Clavier"
+msgstr ""
+
+#: jeu/vieil_ordinateur.gd:8
+msgid "Prise USB"
+msgstr ""
+
+#: jeu/vieil_ordinateur.gd:8
+msgid "Courant"
+msgstr ""
+
+#: jeu/vieil_ordinateur.gd:8
+msgid "Prise secteur"
+msgstr ""
+
+#: jeu/vieil_ordinateur.gd:10
+msgid "Sauvegarder ses fichiers"
+msgstr ""
+
+#: jeu/vieil_ordinateur.gd:10
+msgid "Démarrer sur la clé USB de Linux"
+msgstr ""
+
+#: jeu/vieil_ordinateur.gd:10
+msgid "Installer Linux"
+msgstr ""
+
+#: jeu/vieil_ordinateur.gd:10
+msgid "Redémarrer sur Linux"
+msgstr ""
+
+#: jeu/vieil_ordinateur.gd:20
+msgid "Ordinateur de %s"
 msgstr ""
 
 #: main.gd:23 main.gd:23

@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/install_party.gd" id="1_install"]
+[ext_resource type="PackedScene" path="res://jeu/objets/vieil_ordinateur.tscn" id="2_machine"]
+
+[sub_resource type="StandardMaterial3D" id="Material_bois"]
+albedo_color = Color(0.5, 0.35, 0.22, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Material_toile"]
+albedo_color = Color(0.2, 0.45, 0.75, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="Mesh_poteau"]
+material = SubResource("Material_bois")
+top_radius = 0.05
+bottom_radius = 0.06
+height = 2.6
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_banniere"]
+material = SubResource("Material_toile")
+size = Vector3(4.2, 0.6, 0.03)
+
+[node name="InstallParty" type="Node3D"]
+script = ExtResource("1_install")
+saison = 1
+titre = "Install party"
+annonce = "C'est l'été : install party au village ! Les habitants apportent leurs vieux ordinateurs pour y installer Linux."
+
+[node name="TableGaston" parent="." instance=ExtResource("2_machine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 0)
+proprietaire = "Gaston"
+
+[node name="TableMirabelle" parent="." instance=ExtResource("2_machine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+proprietaire = "Mirabelle"
+
+[node name="TableBarnabe" parent="." instance=ExtResource("2_machine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 0)
+proprietaire = "Barnabé"
+
+[node name="Poteaux" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2)
+
+[node name="PoteauG" type="MeshInstance3D" parent="Poteaux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.3, 0)
+mesh = SubResource("Mesh_poteau")
+
+[node name="PoteauD" type="MeshInstance3D" parent="Poteaux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.3, 0)
+mesh = SubResource("Mesh_poteau")
+
+[node name="Banniere" type="MeshInstance3D" parent="Poteaux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+mesh = SubResource("Mesh_banniere")
+
+[node name="Texte" type="Label3D" parent="Poteaux/Banniere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+pixel_size = 0.005
+text = "Install party Linux"
+font_size = 72
+outline_size = 12

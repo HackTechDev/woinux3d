@@ -424,6 +424,30 @@ msgstr "The chestnut festival has begun in the village!"
 msgid "goûter les marrons chauds"
 msgstr "taste the roast chestnuts"
 
+#: jeu/evenements/install_party.tscn:29 jeu/install_party.gd:10
+msgid "Install party"
+msgstr "Install party"
+
+#: jeu/evenements/install_party.tscn:30
+msgid "C'est l'été : install party au village ! Les habitants apportent leurs vieux ordinateurs pour y installer Linux."
+msgstr "It is summer: install party in the village! The villagers bring their old computers to install Linux on them."
+
+#: jeu/evenements/install_party.tscn:34 jeu/habitant.gd:8 jeu/table_cartes.gd:5 jeu/vieil_ordinateur.gd:6
+msgid "Gaston"
+msgstr "Gaston"
+
+#: jeu/evenements/install_party.tscn:38 main.tscn:999 jeu/table_cartes.gd:5
+msgid "Mirabelle"
+msgstr "Mirabelle"
+
+#: jeu/evenements/install_party.tscn:42 main.tscn:1008 jeu/table_cartes.gd:5
+msgid "Barnabé"
+msgstr "Barnabé"
+
+#: jeu/evenements/install_party.tscn:62
+msgid "Install party Linux"
+msgstr "Linux install party"
+
 #: jeu/evenements/marche_noel.tscn:150 jeu/evenements/marche_noel.tscn:327 jeu/evenements/marche_noel.tscn:332
 msgid "Marché de Noël"
 msgstr "Christmas market"
@@ -500,6 +524,14 @@ msgstr "play pine cone shooting"
 msgid "jouer aux cartes"
 msgstr "play cards"
 
+#: jeu/objets/vieil_ordinateur.tscn:91
+msgid "Ordinateur"
+msgstr "Computer"
+
+#: jeu/objets/vieil_ordinateur.tscn:106
+msgid "installer Linux"
+msgstr "install Linux"
+
 #: jeu/ouverture.tscn:127
 msgid "Une nouvelle journée commence dans la forêt"
 msgstr "A new day begins in the forest"
@@ -552,107 +584,99 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:541
+#: main.tscn:543
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:908
+#: main.tscn:910
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:926
+#: main.tscn:928
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:931
+#: main.tscn:933
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:936
+#: main.tscn:938
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:941
+#: main.tscn:943
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:990
+#: main.tscn:992
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:997 jeu/table_cartes.gd:5
-msgid "Mirabelle"
-msgstr "Mirabelle"
-
-#: main.tscn:998
+#: main.tscn:1000
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:1006 jeu/table_cartes.gd:5
-msgid "Barnabé"
-msgstr "Barnabé"
-
-#: main.tscn:1008
+#: main.tscn:1010
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:1027
+#: main.tscn:1032
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:1041
+#: main.tscn:1046
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:1042
+#: main.tscn:1047
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1211
+#: main.tscn:1216
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr "Guardian of freedom 0: use"
 
-#: main.tscn:1218
+#: main.tscn:1223
 msgid "Gardien de la liberté 1 : étudier"
 msgstr "Guardian of freedom 1: study"
 
-#: main.tscn:1225
+#: main.tscn:1230
 msgid "Gardienne de la liberté 2 : partager"
 msgstr "Guardian of freedom 2: share"
 
-#: main.tscn:1232
+#: main.tscn:1237
 msgid "Gardien de la liberté 3 : modifier"
 msgstr "Guardian of freedom 3: modify"
 
-#: main.tscn:1250
+#: main.tscn:1255
 msgid "Le marchand de licences"
 msgstr "The licence merchant"
 
-#: main.tscn:1256
+#: main.tscn:1261
 msgid "© Licences ©"
 msgstr "© Licences ©"
 
-#: main.tscn:1450
+#: main.tscn:1455
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1467
+#: main.tscn:1472
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1474
+#: main.tscn:1479
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1490 main.gd:65
+#: main.tscn:1495 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1506
+#: main.tscn:1511
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1520
+#: main.tscn:1525
 msgid "Forces"
 msgstr "Stamina"
 
@@ -1300,10 +1324,6 @@ msgstr "%d fireflies light up the cave."
 msgid "%d luciole éclaire la grotte."
 msgstr "%d firefly lights up the cave."
 
-#: jeu/habitant.gd:8 jeu/table_cartes.gd:5
-msgid "Gaston"
-msgstr "Gaston"
-
 #: jeu/habitant.gd:155
 msgid "Le partage fait grandir"
 msgstr "Sharing makes things grow"
@@ -1327,6 +1347,18 @@ msgstr "I %s."
 #: jeu/habitant.gd:205
 msgid "%s, %s"
 msgstr "%s, %s"
+
+#: jeu/install_party.gd:9
+msgid "Un ordinateur revit grâce à Linux ! +%d glands"
+msgstr "A computer lives again thanks to Linux! +%d acorns"
+
+#: jeu/install_party.gd:11
+msgid "Les trois vieux ordinateurs du village fonctionnent de nouveau, avec Linux. Un système libre et léger redonne vie à des machines qu'on aurait jetées : moins de déchets, et des ordinateurs pour tout le monde."
+msgstr "The village's three old computers work again, with Linux. A free, lightweight system brings back to life machines that would have been thrown away: less waste, and computers for everyone."
+
+#: jeu/install_party.gd:28
+msgid "L'ordinateur de %s tourne sous Linux."
+msgstr "%s's computer runs Linux."
 
 #: jeu/jardin.gd:54
 msgid "Il faut un gland pour planter un chêne."
@@ -1547,6 +1579,34 @@ msgstr "%s  (to be found)"
 #: jeu/menu_garde_robe.gd:94
 msgid "%s  (au troc)"
 msgstr "%s  (at the barter)"
+
+#: jeu/menu_install.gd:6
+msgid "Install party : l'ordinateur de %s"
+msgstr "Install party: %s's computer"
+
+#: jeu/menu_install.gd:7
+msgid "1. Branche les câbles : choisis un câble, puis la prise qui lui correspond."
+msgstr "1. Plug in the cables: choose a cable, then the socket it goes into."
+
+#: jeu/menu_install.gd:8
+msgid "2. Remets les étapes de l'installation de Linux dans l'ordre."
+msgstr "2. Put the steps of installing Linux back in order."
+
+#: jeu/menu_install.gd:9
+msgid "Ce câble ne va pas dans cette prise. Essaie une autre !"
+msgstr "This cable does not go into that socket. Try another one!"
+
+#: jeu/menu_install.gd:10
+msgid "Pas encore cette étape : on recommence depuis le début."
+msgstr "Not this step yet: let's start again from the beginning."
+
+#: jeu/menu_install.gd:11
+msgid "L'ordinateur démarre… et Linux s'affiche ! La machine reprend vie."
+msgstr "The computer starts… and Linux appears! The machine comes back to life."
+
+#: jeu/menu_install.gd:140
+msgid "%d. %s"
+msgstr "%d. %s"
 
 #: jeu/menu_journal.gd:6
 msgid "Le journal est encore vide : pars à l'aventure, chaque découverte y ajoutera une page !"
@@ -2055,6 +2115,50 @@ msgstr "Shooting: %d/%d targets   %d cones   %d s"
 #: jeu/tour_guet.gd:37
 msgid "Depuis la tour, toute la carte se dévoile !"
 msgstr "From the tower, the whole map is revealed!"
+
+#: jeu/vieil_ordinateur.gd:8
+msgid "Écran"
+msgstr "Screen"
+
+#: jeu/vieil_ordinateur.gd:8
+msgid "Prise vidéo"
+msgstr "Video socket"
+
+#: jeu/vieil_ordinateur.gd:8
+msgid "Clavier"
+msgstr "Keyboard"
+
+#: jeu/vieil_ordinateur.gd:8
+msgid "Prise USB"
+msgstr "USB socket"
+
+#: jeu/vieil_ordinateur.gd:8
+msgid "Courant"
+msgstr "Power"
+
+#: jeu/vieil_ordinateur.gd:8
+msgid "Prise secteur"
+msgstr "Mains socket"
+
+#: jeu/vieil_ordinateur.gd:10
+msgid "Sauvegarder ses fichiers"
+msgstr "Back up your files"
+
+#: jeu/vieil_ordinateur.gd:10
+msgid "Démarrer sur la clé USB de Linux"
+msgstr "Boot from the Linux USB stick"
+
+#: jeu/vieil_ordinateur.gd:10
+msgid "Installer Linux"
+msgstr "Install Linux"
+
+#: jeu/vieil_ordinateur.gd:10
+msgid "Redémarrer sur Linux"
+msgstr "Restart into Linux"
+
+#: jeu/vieil_ordinateur.gd:20
+msgid "Ordinateur de %s"
+msgstr "%s's computer"
 
 #: main.gd:23 main.gd:23
 msgid "courir"

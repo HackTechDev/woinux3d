@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/vieil_ordinateur.gd" id="1_ordi"]
+[ext_resource type="Script" path="res://interaction.gd" id="2_interaction"]
+
+[sub_resource type="StandardMaterial3D" id="Material_bois"]
+albedo_color = Color(0.45, 0.3, 0.18, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Material_beige"]
+albedo_color = Color(0.78, 0.76, 0.66, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Material_ecran"]
+albedo_color = Color(0.03, 0.03, 0.04, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_bureau"]
+material = SubResource("Material_bois")
+size = Vector3(1.1, 0.06, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_pied"]
+material = SubResource("Material_bois")
+size = Vector3(0.06, 0.72, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_moniteur"]
+material = SubResource("Material_beige")
+size = Vector3(0.5, 0.42, 0.42)
+
+[sub_resource type="BoxMesh" id="Mesh_ecran"]
+material = SubResource("Material_ecran")
+size = Vector3(0.4, 0.3, 0.01)
+
+[sub_resource type="BoxMesh" id="Mesh_clavier"]
+material = SubResource("Material_beige")
+size = Vector3(0.46, 0.03, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_unite"]
+material = SubResource("Material_beige")
+size = Vector3(0.2, 0.42, 0.45)
+
+[sub_resource type="BoxShape3D" id="Shape_bureau"]
+size = Vector3(1.1, 0.8, 0.6)
+
+[sub_resource type="CylinderShape3D" id="Shape_portee"]
+height = 2.0
+radius = 1.8
+
+[node name="VieilOrdinateur" type="Node3D"]
+script = ExtResource("1_ordi")
+
+[node name="Bureau" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("Mesh_bureau")
+
+[node name="Pied1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.36, -0.25)
+mesh = SubResource("Mesh_pied")
+
+[node name="Pied2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.36, -0.25)
+mesh = SubResource("Mesh_pied")
+
+[node name="Pied3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.36, 0.25)
+mesh = SubResource("Mesh_pied")
+
+[node name="Pied4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.36, 0.25)
+mesh = SubResource("Mesh_pied")
+
+[node name="Moniteur" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.99, -0.06)
+mesh = SubResource("Mesh_moniteur")
+
+[node name="Ecran" type="MeshInstance3D" parent="Moniteur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.211)
+mesh = SubResource("Mesh_ecran")
+
+[node name="Clavier" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.985, -0.174, 0, 0.174, 0.985, -0.05, 0.795, 0.2)
+mesh = SubResource("Mesh_clavier")
+
+[node name="Unite" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.99, -0.05)
+mesh = SubResource("Mesh_unite")
+
+[node name="Etiquette" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+pixel_size = 0.004
+billboard = 1
+text = "Ordinateur"
+font_size = 48
+outline_size = 12
+
+[node name="Corps" type="StaticBody3D" parent="."]
+
+[node name="Forme" type="CollisionShape3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("Shape_bureau")
+
+[node name="Interaction" type="Area3D" parent="."]
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_interaction")
+animation = "Saluer"
+invite = "installer Linux"
+
+[node name="Portee" type="CollisionShape3D" parent="Interaction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.6)
+shape = SubResource("Shape_portee")
