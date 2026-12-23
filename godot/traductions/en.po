@@ -2334,15 +2334,15 @@ msgstr "From the tower, the whole map is revealed!"
 
 #: jeu/tux.gd:63
 msgid "Tux vous accompagne !"
-msgstr ""
+msgstr "Tux is coming with you!"
 
 #: jeu/tux.gd:122
 msgid "Tux rentre au village. Bonne nuit !"
-msgstr ""
+msgstr "Tux is going back to the village. Good night!"
 
 #: jeu/tux.gd:172
 msgid "Tux a flairé une truffe : fouillez là où il vous fait signe !"
-msgstr ""
+msgstr "Tux has sniffed out a truffle: dig where he points!"
 
 #: jeu/vieil_ordinateur.gd:8
 msgid "Écran"
