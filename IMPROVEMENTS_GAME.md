@@ -178,7 +178,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 
 ## Présentation
 
-- [ ] **100. Album de fin de saison** : à chaque changement de saison, un petit diaporama des photos du journal sur la musique de promenade.
+- [x] **100. Album de fin de saison** : à chaque changement de saison, un petit diaporama des photos du journal sur la musique de promenade.
 - [ ] **101. Photo-finish** : aux arrivées de course ou de luge, un arrêt sur image façon photo de journal, à garder dans le journal.
 - [ ] **102. Menu vivant** : derrière le menu de départ, la forêt en direct à l'heure et à la saison de la partie, avec Woinux qui s'y promène.
 

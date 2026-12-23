@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://interface/theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://jeu/album_saison.gd" id="2_album"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_cadre"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.97, 0.95, 0.9, 1)
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 14
+
+[node name="AlbumSaison" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_theme")
+script = ExtResource("2_album")
+
+[node name="Fond" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.06, 0.05, 0.04, 0.88)
+
+[node name="Contenu" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = 30.0
+offset_right = -80.0
+offset_bottom = -30.0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Titre" type="Label" parent="Contenu"]
+layout_mode = 2
+theme_type_variation = &"Titre"
+theme_override_font_sizes/font_size = 34
+text = "Souvenirs de l'été"
+horizontal_alignment = 1
+
+[node name="Cadre" type="PanelContainer" parent="Contenu"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBox_cadre")
+
+[node name="Photo" type="TextureRect" parent="Contenu/Cadre"]
+custom_minimum_size = Vector2(720, 405)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Legende" type="Label" parent="Contenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="Jour" type="Label" parent="Contenu"]
+layout_mode = 2
+theme_type_variation = &"Discret"
+horizontal_alignment = 1
+
+[node name="Aide" type="Label" parent="Contenu"]
+layout_mode = 2
+theme_type_variation = &"Discret"
+text = "Espace : photo suivante · Échap : fermer"
+horizontal_alignment = 1

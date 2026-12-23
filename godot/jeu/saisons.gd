@@ -8,6 +8,9 @@ enum Saison { PRINTEMPS, ETE, AUTOMNE, HIVER }
 const NOMS := ["printemps", "été", "automne", "hiver"]  # traduire
 const ANNONCES := ["C'est le printemps !", "C'est l'été !", "C'est l'automne !", "C'est l'hiver !"]
 
+## Emis quand le temps qui passe change la saison (pas en la choisissant).
+signal changee(ancienne: int, nouvelle: int)
+
 ## Saison d'une nouvelle partie.
 @export var saison_depart := Saison.ETE
 @export var jours_par_saison := 2
@@ -66,7 +69,9 @@ func _process(delta: float) -> void:
 		_saison = saison()
 	if p.heure >= 0.0:
 		if saison() != _saison:  # le jour (compte par Journee) a fait changer la saison
+			var avant := _saison
 			_saison = saison()
+			changee.emit(avant, _saison)
 			_melange = 0.0
 			p.annoncer(tr(ANNONCES[saison()]))
 			var m := get_node_or_null(meteo)
