@@ -484,7 +484,7 @@ msgstr "Install party"
 msgid "C'est l'été : install party au village ! Les habitants apportent leurs vieux ordinateurs pour y installer Linux."
 msgstr "It is summer: install party in the village! The villagers bring their old computers to install Linux on them."
 
-#: jeu/evenements/install_party.tscn:34 jeu/habitant.gd:8 jeu/mods.gd:16 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:34 jeu/habitant.gd:8 jeu/mods.gd:26 jeu/table_cartes.gd:5
 msgid "Gaston"
 msgstr "Gaston"
 
@@ -2128,9 +2128,9 @@ msgstr "Old photo"
 msgid "Couleurs vives"
 msgstr "Vivid colours"
 
-#: jeu/mods.gd:17
-msgid "Mods : %d quête(s), %d offre(s), %d question(s)."
-msgstr "Mods: %d quest(s), %d offer(s), %d question(s)."
+#: jeu/mods.gd:27
+msgid "Contenus ajoutés : %d quête(s), %d offre(s), %d question(s), %d carte(s), %d panneau(x)."
+msgstr "Added content: %d quest(s), %d offer(s), %d question(s), %d card(s), %d sign(s)."
 
 #: jeu/mouvements.gd:43
 msgid "Souffle %s   Espace remonter · C plonger"

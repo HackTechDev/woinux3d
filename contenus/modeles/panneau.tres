@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TextePanneau" format=3]
+
+[ext_resource type="Script" path="res://jeu/texte_panneau.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titre = "Le code source"
+texte = "Le code source, c'est la recette d'un logiciel, écrite par des humains. Quand il est ouvert, chacun peut le lire, apprendre et l'améliorer."
+position = Vector3(6, 0, 10)
+lacet = 30.0

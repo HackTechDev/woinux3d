@@ -1,0 +1,14 @@
+# Questions du quiz au format texte : une question par bloc, séparés par une ligne vide.
+# Q: la question   R: une réponse (l'étoile * marque la bonne)   E: l'explication
+# Les lignes qui commencent par # sont ignorées.
+
+Q: Qui a écrit la première version du noyau Linux ?
+R: * Linus Torvalds
+R: Richard Stallman
+R: Bill Gates
+E: Linus Torvalds, alors étudiant en Finlande, l'a annoncé en 1991. Richard Stallman, lui, a lancé le projet GNU en 1983.
+
+Q: Une install party, c'est…
+R: Une fête où l'on installe des meubles
+R: * Une rencontre où l'on aide chacun à installer un système libre
+E: Des bénévoles y aident à installer Linux et des logiciels libres, souvent sur l'ordinateur qu'on apporte.

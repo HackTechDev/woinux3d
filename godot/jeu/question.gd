@@ -9,3 +9,6 @@ extends Resource
 ## Indice de la bonne reponse (0 : la premiere).
 @export var bonne := 0
 @export_multiline var explication := ""
+## Identifiant, pour les questions sans fichier a elles (format texte, jeu/mods.gd) ; vide : le
+## nom du fichier.
+@export var id := ""

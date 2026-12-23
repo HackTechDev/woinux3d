@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+texte = "Un logiciel libre peut-il être modifié par n'importe qui ?"
+reponses = PackedStringArray("Oui, son code source est ouvert", "Non, seulement par son auteur")
+bonne = 0
+explication = "Oui : c'est l'une des quatre libertés. On peut étudier le code et le modifier, puis partager ses améliorations."
