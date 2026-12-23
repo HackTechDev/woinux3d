@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Linux est un système d'exploitation, comme Windows ou macOS."
+reponses = PackedStringArray("Vrai", "Faux")
+bonne = 0
+explication = "Plus précisément, Linux est le noyau, le cœur du système. Avec les outils GNU et d'autres logiciels, il forme un système complet, proposé sous forme de distributions (Debian, Ubuntu, Fedora…)."

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Que fait la commande « cd .. » ?"
+reponses = PackedStringArray("Elle remonte d'un dossier", "Elle efface le dossier", "Elle copie un CD")
+bonne = 0
+explication = "« .. » désigne le dossier parent : « cd .. » remonte donc d'un cran dans l'arborescence."

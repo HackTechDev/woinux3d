@@ -199,7 +199,7 @@ Woinux est la mascotte d'une association qui fait la promotion de Linux et des l
 
 - [x] **109. Le terminal de la cabane** : un vieil ordinateur où taper de vraies commandes, avec un système de fichiers imaginaire (`ls` pour voir les objets cachés, `cat lettre.txt` pour lire un indice, `cd grotte`).
 - [x] **110. Quête des quatre libertés** : quatre gardiens dans la forêt, chacun pour une liberté du logiciel libre (utiliser, étudier, partager, modifier), avec une petite énigme et une explication simple.
-- [ ] **111. Quiz du village** : un habitant pose des questions (vrai ou faux, QCM) sur Linux et le libre, avec une réponse expliquée et des glands à gagner. Les questions sont des ressources `.tres` que l'association peut enrichir.
+- [x] **111. Quiz du village** : un habitant pose des questions (vrai ou faux, QCM) sur Linux et le libre, avec une réponse expliquée et des glands à gagner. Les questions sont des ressources `.tres` que l'association peut enrichir.
 - [ ] **112. Le partage fait grandir** : partager (donner une recette, prêter un outil à un habitant) rapporte plus que garder, pour illustrer l'idée du logiciel libre sans discours.
 - [ ] **113. Atelier de réparation** : un objet cassé au village (une horloge, un moulin) dont on peut « ouvrir le code », c'est-à-dire voir l'intérieur et le réparer, alors qu'un autre objet scellé ne se répare pas : la différence entre code ouvert et fermé.
 

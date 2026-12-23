@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Lequel de ces logiciels est libre ?"
+reponses = PackedStringArray("LibreOffice", "Microsoft Word", "Adobe Photoshop")
+bonne = 0
+explication = "LibreOffice est une suite bureautique libre. Word et Photoshop sont des logiciels propriétaires : on n'a pas le droit de les étudier ni de les partager."

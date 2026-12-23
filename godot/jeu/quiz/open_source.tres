@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Que veut dire « open source » ?"
+reponses = PackedStringArray("Code source ouvert", "Source d'eau ouverte", "Ordinateur ouvert")
+bonne = 0
+explication = "Le code source, la recette du programme, est accessible à tous : on peut le lire, l'étudier et, selon la licence, le modifier."

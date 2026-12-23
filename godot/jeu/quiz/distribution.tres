@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Qu'est-ce qu'une distribution Linux ?"
+reponses = PackedStringArray("Un système complet prêt à installer, avec le noyau Linux et des logiciels", "Une tournée du facteur", "Un virus informatique")
+bonne = 0
+explication = "Une distribution rassemble le noyau Linux, les outils de base, un bureau et des milliers de logiciels, prêts à installer. Debian, Ubuntu ou Fedora en sont des exemples."

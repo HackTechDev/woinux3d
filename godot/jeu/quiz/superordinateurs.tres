@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Les superordinateurs les plus puissants du monde fonctionnent presque tous sous Linux."
+reponses = PackedStringArray("Vrai", "Faux")
+bonne = 0
+explication = "Depuis 2017, les 500 superordinateurs du classement mondial TOP500 tournent tous sous Linux."

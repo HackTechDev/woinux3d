@@ -532,99 +532,99 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:531
+#: main.tscn:532
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:898
+#: main.tscn:899
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:916
+#: main.tscn:917
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:921
+#: main.tscn:922
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:926
+#: main.tscn:927
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:931
+#: main.tscn:932
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:980
+#: main.tscn:981
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:986 jeu/table_cartes.gd:5
+#: main.tscn:987 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: main.tscn:987
+#: main.tscn:988
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:994 jeu/table_cartes.gd:5
+#: main.tscn:995 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
-#: main.tscn:995
+#: main.tscn:997
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1013
+#: main.tscn:1015
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1027
+#: main.tscn:1029
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1028
+#: main.tscn:1030
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1197
+#: main.tscn:1199
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1204
+#: main.tscn:1206
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1211
+#: main.tscn:1213
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1218
+#: main.tscn:1220
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1412
+#: main.tscn:1417
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1429
+#: main.tscn:1434
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1436
+#: main.tscn:1441
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1452 main.gd:65
+#: main.tscn:1457 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1468
+#: main.tscn:1473
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1482
+#: main.tscn:1487
 msgid "Forces"
 msgstr ""
 
@@ -1256,23 +1256,23 @@ msgstr ""
 msgid "Gaston"
 msgstr ""
 
-#: jeu/habitant.gd:137
+#: jeu/habitant.gd:140
 msgid "%s donne %d %s à Woinux."
 msgstr ""
 
-#: jeu/habitant.gd:139
+#: jeu/habitant.gd:143
 msgid "Tu m'apportes %d %s ? Tu en as %d."
 msgstr ""
 
-#: jeu/habitant.gd:141
+#: jeu/habitant.gd:149
 msgid "Bonjour, Woinux !"
 msgstr ""
 
-#: jeu/habitant.gd:143
+#: jeu/habitant.gd:151
 msgid "Je %s."
 msgstr ""
 
-#: jeu/habitant.gd:146
+#: jeu/habitant.gd:154
 msgid "%s, %s"
 msgstr ""
 
@@ -1708,11 +1708,11 @@ msgstr ""
 msgid "La piste de luge attend la neige de l'hiver."
 msgstr ""
 
-#: jeu/question.gd:8
+#: jeu/question.gd:8 jeu/quiz/android.tres:8 jeu/quiz/format_ouvert.tres:8 jeu/quiz/libre_gratuit.tres:8
 msgid "Vrai"
 msgstr ""
 
-#: jeu/question.gd:8
+#: jeu/question.gd:8 jeu/quiz/android.tres:8 jeu/quiz/format_ouvert.tres:8 jeu/quiz/libre_gratuit.tres:8
 msgid "Faux"
 msgstr ""
 
@@ -1738,6 +1738,22 @@ msgstr ""
 
 #: jeu/quetes.gd:25
 msgid "Tenue %s complète : Woinux la porte !"
+msgstr ""
+
+#: jeu/quiz.gd:12
+msgid "Quiz de %s — question %d/%d"
+msgstr ""
+
+#: jeu/quiz.gd:13
+msgid "Quiz : %d bonne(s) réponse(s) sur %d. %s"
+msgstr ""
+
+#: jeu/quiz.gd:14
+msgid "+%d glands !"
+msgstr ""
+
+#: jeu/quiz.gd:15
+msgid "Toutes ces questions étaient déjà réussies."
 msgstr ""
 
 #: jeu/reactions.gd:11 personnage/animations/frissonner.tres:4
@@ -3022,6 +3038,170 @@ msgstr ""
 
 #: jeu/libertes/liberte_3.tres:10
 msgid "On peut modifier un logiciel libre et distribuer sa version améliorée : c'est ainsi que des milliers de personnes l'améliorent ensemble."
+msgstr ""
+
+#: jeu/quiz/android.tres:7
+msgid "Android, le système de nombreux téléphones, utilise le noyau Linux."
+msgstr ""
+
+#: jeu/quiz/android.tres:10
+msgid "Android est construit sur le noyau Linux, même si le reste du système est très différent d'une distribution comme Debian ou Ubuntu."
+msgstr ""
+
+#: jeu/quiz/cd_point_point.tres:7
+msgid "Que fait la commande « cd .. » ?"
+msgstr ""
+
+#: jeu/quiz/cd_point_point.tres:8
+msgid "Elle remonte d'un dossier"
+msgstr ""
+
+#: jeu/quiz/cd_point_point.tres:8
+msgid "Elle efface le dossier"
+msgstr ""
+
+#: jeu/quiz/cd_point_point.tres:8
+msgid "Elle copie un CD"
+msgstr ""
+
+#: jeu/quiz/cd_point_point.tres:10
+msgid "« .. » désigne le dossier parent : « cd .. » remonte donc d'un cran dans l'arborescence."
+msgstr ""
+
+#: jeu/quiz/commande_ls.tres:7
+msgid "Quelle commande affiche la liste des fichiers d'un dossier ?"
+msgstr ""
+
+#: jeu/quiz/commande_ls.tres:10
+msgid "ls (pour « list ») liste les fichiers. cd change de dossier, et rm supprime des fichiers : attention avec celle-là !"
+msgstr ""
+
+#: jeu/quiz/distribution.tres:7
+msgid "Qu'est-ce qu'une distribution Linux ?"
+msgstr ""
+
+#: jeu/quiz/distribution.tres:8
+msgid "Un système complet prêt à installer, avec le noyau Linux et des logiciels"
+msgstr ""
+
+#: jeu/quiz/distribution.tres:8
+msgid "Une tournée du facteur"
+msgstr ""
+
+#: jeu/quiz/distribution.tres:8
+msgid "Un virus informatique"
+msgstr ""
+
+#: jeu/quiz/distribution.tres:10
+msgid "Une distribution rassemble le noyau Linux, les outils de base, un bureau et des milliers de logiciels, prêts à installer. Debian, Ubuntu ou Fedora en sont des exemples."
+msgstr ""
+
+#: jeu/quiz/format_ouvert.tres:7
+msgid "Un fichier dans un format ouvert (comme ODT ou PNG) peut être lu par n'importe quel logiciel qui le souhaite."
+msgstr ""
+
+#: jeu/quiz/format_ouvert.tres:10
+msgid "Les règles d'un format ouvert sont publiques : n'importe qui peut écrire un logiciel qui le lit. Tes fichiers ne dépendent donc pas d'un seul logiciel."
+msgstr ""
+
+#: jeu/quiz/libre_gratuit.tres:7
+msgid "Un logiciel libre est forcément gratuit."
+msgstr ""
+
+#: jeu/quiz/libre_gratuit.tres:10
+msgid "« Libre » parle de liberté, pas de prix : on a le droit de vendre un logiciel libre. Mais comme chacun peut aussi le partager, on le trouve souvent gratuitement."
+msgstr ""
+
+#: jeu/quiz/linux_systeme.tres:7
+msgid "Linux est un système d'exploitation, comme Windows ou macOS."
+msgstr ""
+
+#: jeu/quiz/linux_systeme.tres:10
+msgid "Plus précisément, Linux est le noyau, le cœur du système. Avec les outils GNU et d'autres logiciels, il forme un système complet, proposé sous forme de distributions (Debian, Ubuntu, Fedora…)."
+msgstr ""
+
+#: jeu/quiz/logiciel_libre.tres:7
+msgid "Lequel de ces logiciels est libre ?"
+msgstr ""
+
+#: jeu/quiz/logiciel_libre.tres:8
+msgid "Microsoft Word"
+msgstr ""
+
+#: jeu/quiz/logiciel_libre.tres:8
+msgid "Adobe Photoshop"
+msgstr ""
+
+#: jeu/quiz/logiciel_libre.tres:10
+msgid "LibreOffice est une suite bureautique libre. Word et Photoshop sont des logiciels propriétaires : on n'a pas le droit de les étudier ni de les partager."
+msgstr ""
+
+#: jeu/quiz/mascotte.tres:7
+msgid "Comment s'appelle la mascotte de Linux ?"
+msgstr ""
+
+#: jeu/quiz/mascotte.tres:8
+msgid "Gnu"
+msgstr ""
+
+#: jeu/quiz/mascotte.tres:10
+msgid "Tux est un manchot dessiné en 1996 par Larry Ewing. Woinux, lui, est son cousin sanglier, et le gnou est la mascotte du projet GNU !"
+msgstr ""
+
+#: jeu/quiz/open_source.tres:7
+msgid "Que veut dire « open source » ?"
+msgstr ""
+
+#: jeu/quiz/open_source.tres:8
+msgid "Code source ouvert"
+msgstr ""
+
+#: jeu/quiz/open_source.tres:8
+msgid "Source d'eau ouverte"
+msgstr ""
+
+#: jeu/quiz/open_source.tres:8
+msgid "Ordinateur ouvert"
+msgstr ""
+
+#: jeu/quiz/open_source.tres:10
+msgid "Le code source, la recette du programme, est accessible à tous : on peut le lire, l'étudier et, selon la licence, le modifier."
+msgstr ""
+
+#: jeu/quiz/superordinateurs.tres:7
+msgid "Les superordinateurs les plus puissants du monde fonctionnent presque tous sous Linux."
+msgstr ""
+
+#: jeu/quiz/superordinateurs.tres:10
+msgid "Depuis 2017, les 500 superordinateurs du classement mondial TOP500 tournent tous sous Linux."
+msgstr ""
+
+#: jeu/quiz/torvalds.tres:7
+msgid "Qui a créé le noyau Linux en 1991 ?"
+msgstr ""
+
+#: jeu/quiz/torvalds.tres:8
+msgid "Linus Torvalds"
+msgstr ""
+
+#: jeu/quiz/torvalds.tres:8
+msgid "Bill Gates"
+msgstr ""
+
+#: jeu/quiz/torvalds.tres:8
+msgid "Richard Stallman"
+msgstr ""
+
+#: jeu/quiz/torvalds.tres:10
+msgid "Linus Torvalds, alors étudiant à Helsinki, en Finlande. Richard Stallman, lui, a lancé le projet GNU en 1983."
+msgstr ""
+
+#: jeu/quiz/wikipedia.tres:7
+msgid "Wikipédia est écrite par une petite équipe de salariés."
+msgstr ""
+
+#: jeu/quiz/wikipedia.tres:10
+msgid "Wikipédia est écrite par des bénévoles du monde entier : tout le monde peut la corriger et l'améliorer, en citant ses sources."
 msgstr ""
 
 #: jeu/recettes/chataignes_rotties.tres:9

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Quelle commande affiche la liste des fichiers d'un dossier ?"
+reponses = PackedStringArray("ls", "cd", "rm")
+bonne = 0
+explication = "ls (pour « list ») liste les fichiers. cd change de dossier, et rm supprime des fichiers : attention avec celle-là !"

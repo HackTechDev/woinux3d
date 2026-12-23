@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Qui a créé le noyau Linux en 1991 ?"
+reponses = PackedStringArray("Linus Torvalds", "Bill Gates", "Richard Stallman")
+bonne = 0
+explication = "Linus Torvalds, alors étudiant à Helsinki, en Finlande. Richard Stallman, lui, a lancé le projet GNU en 1983."

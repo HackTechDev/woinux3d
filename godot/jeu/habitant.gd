@@ -15,6 +15,8 @@ extends Animal
 ## Repliques au hasard quand il n'a rien a demander.
 @export_multiline var repliques: PackedStringArray = []
 @export var demandes: Array[Demande] = []
+## Quiz (jeu/quiz.gd) qu'il propose quand il n'a rien a demander (vide : aucun).
+@export var quiz: NodePath
 @export var vitesse := 0.9
 ## Reperes des horaires, et noeuds Journee et Dialogue.
 @export var lieux: NodePath = ^"../Lieux"
@@ -124,6 +126,7 @@ func parler() -> void:
 	var e := etape()
 	var k := e / 2
 	var texte := ""
+	var en_attente := false  # il attend encore ce qu'il a demande
 	if k < demandes.size():
 		var d := demandes[k]
 		if e % 2 == 0:
@@ -136,7 +139,12 @@ func parler() -> void:
 			texte = tr(d.merci)
 			Partie.annoncer(tr("%s donne %d %s à Woinux.") % [nom, d.recompense_nombre, Partie.nom(d.recompense, d.recompense_nombre)])
 		else:
+			en_attente = true
 			texte = tr("Tu m'apportes %d %s ? Tu en as %d.") % [d.nombre, Partie.nom(d.objet, d.nombre), Partie.panier.get(d.objet, 0)]
+	var qz := get_node_or_null(quiz) if not quiz.is_empty() else null
+	if qz and texte == "":  # plus rien a demander : le quiz remplace ses repliques
+		qz.lancer(nom)
+		return
 	if texte == "":
 		texte = tr(repliques[randi() % repliques.size()]) if repliques.size() else tr("Bonjour, Woinux !")
 		if horaire and horaire.activite != "" and randf() < 0.5:
@@ -145,3 +153,5 @@ func parler() -> void:
 	if dl:
 		var titre := nom if metier == "" else "%s, %s" % [nom, tr(metier)]
 		dl.dire(titre, texte, self)
+	if qz and en_attente:  # en attendant ce qu'il a demande, une petite question
+		qz.lancer(nom)

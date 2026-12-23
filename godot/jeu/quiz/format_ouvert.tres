@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Un fichier dans un format ouvert (comme ODT ou PNG) peut être lu par n'importe quel logiciel qui le souhaite."
+reponses = PackedStringArray("Vrai", "Faux")
+bonne = 0
+explication = "Les règles d'un format ouvert sont publiques : n'importe qui peut écrire un logiciel qui le lit. Tes fichiers ne dépendent donc pas d'un seul logiciel."

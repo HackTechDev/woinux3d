@@ -241,6 +241,7 @@
 [ext_resource type="Resource" path="res://jeu/libertes/liberte_1.tres" id="q_liberte_1"]
 [ext_resource type="Resource" path="res://jeu/libertes/liberte_2.tres" id="q_liberte_2"]
 [ext_resource type="Resource" path="res://jeu/libertes/liberte_3.tres" id="q_liberte_3"]
+[ext_resource type="Script" path="res://jeu/quiz.gd" id="135_quiz"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -992,6 +993,7 @@ demandes = Array[ExtResource("103_demande")]([ExtResource("h_mirabelle_truffes")
 
 [node name="Barnabe" parent="Habitants" unique_id=416908682 instance=ExtResource("100_habitant")]
 nom = "Barnabé"
+quiz = NodePath("../../Quiz")
 metier = "l'ancien du village"
 couleur = Color(0.52, 0.49, 0.46, 1)
 couleur_habit = Color(0.3, 0.4, 0.62, 1)
@@ -1218,6 +1220,9 @@ liberte = 3
 nom = "Gardien de la liberté 3 : modifier"
 question = ExtResource("q_liberte_3")
 couleur = Color(0.95, 0.45, 0.6, 1)
+
+[node name="Quiz" type="Node" parent="."]
+script = ExtResource("135_quiz")
 
 [node name="Cartes" type="Node" parent="."]
 script = ExtResource("123_collection")

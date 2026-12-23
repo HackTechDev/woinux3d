@@ -532,99 +532,99 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:531
+#: main.tscn:532
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:898
+#: main.tscn:899
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:916
+#: main.tscn:917
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:921
+#: main.tscn:922
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:926
+#: main.tscn:927
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:931
+#: main.tscn:932
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:980
+#: main.tscn:981
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:986 jeu/table_cartes.gd:5
+#: main.tscn:987 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: main.tscn:987
+#: main.tscn:988
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:994 jeu/table_cartes.gd:5
+#: main.tscn:995 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr "Barnabé"
 
-#: main.tscn:995
+#: main.tscn:997
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:1013
+#: main.tscn:1015
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:1027
+#: main.tscn:1029
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:1028
+#: main.tscn:1030
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1197
+#: main.tscn:1199
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr "Guardian of freedom 0: use"
 
-#: main.tscn:1204
+#: main.tscn:1206
 msgid "Gardien de la liberté 1 : étudier"
 msgstr "Guardian of freedom 1: study"
 
-#: main.tscn:1211
+#: main.tscn:1213
 msgid "Gardienne de la liberté 2 : partager"
 msgstr "Guardian of freedom 2: share"
 
-#: main.tscn:1218
+#: main.tscn:1220
 msgid "Gardien de la liberté 3 : modifier"
 msgstr "Guardian of freedom 3: modify"
 
-#: main.tscn:1412
+#: main.tscn:1417
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1429
+#: main.tscn:1434
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1436
+#: main.tscn:1441
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1452 main.gd:65
+#: main.tscn:1457 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1468
+#: main.tscn:1473
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1482
+#: main.tscn:1487
 msgid "Forces"
 msgstr "Stamina"
 
@@ -1256,23 +1256,23 @@ msgstr "%d firefly lights up the cave."
 msgid "Gaston"
 msgstr "Gaston"
 
-#: jeu/habitant.gd:137
+#: jeu/habitant.gd:140
 msgid "%s donne %d %s à Woinux."
 msgstr "%s gives Woinux %d %s."
 
-#: jeu/habitant.gd:139
+#: jeu/habitant.gd:143
 msgid "Tu m'apportes %d %s ? Tu en as %d."
 msgstr "Will you bring me %d %s? You have %d."
 
-#: jeu/habitant.gd:141
+#: jeu/habitant.gd:149
 msgid "Bonjour, Woinux !"
 msgstr "Hello, Woinux!"
 
-#: jeu/habitant.gd:143
+#: jeu/habitant.gd:151
 msgid "Je %s."
 msgstr "I %s."
 
-#: jeu/habitant.gd:146
+#: jeu/habitant.gd:154
 msgid "%s, %s"
 msgstr "%s, %s"
 
@@ -1708,11 +1708,11 @@ msgstr "The stars only come out at night, after %d:00."
 msgid "La piste de luge attend la neige de l'hiver."
 msgstr "The sled run is waiting for the winter snow."
 
-#: jeu/question.gd:8
+#: jeu/question.gd:8 jeu/quiz/android.tres:8 jeu/quiz/format_ouvert.tres:8 jeu/quiz/libre_gratuit.tres:8
 msgid "Vrai"
 msgstr "True"
 
-#: jeu/question.gd:8
+#: jeu/question.gd:8 jeu/quiz/android.tres:8 jeu/quiz/format_ouvert.tres:8 jeu/quiz/libre_gratuit.tres:8
 msgid "Faux"
 msgstr "False"
 
@@ -1739,6 +1739,22 @@ msgstr "Woinux found %s (%d/%d)"
 #: jeu/quetes.gd:25
 msgid "Tenue %s complète : Woinux la porte !"
 msgstr "%s outfit complete: Woinux is wearing it!"
+
+#: jeu/quiz.gd:12
+msgid "Quiz de %s — question %d/%d"
+msgstr "%s's quiz — question %d/%d"
+
+#: jeu/quiz.gd:13
+msgid "Quiz : %d bonne(s) réponse(s) sur %d. %s"
+msgstr "Quiz: %d correct answer(s) out of %d. %s"
+
+#: jeu/quiz.gd:14
+msgid "+%d glands !"
+msgstr "+%d acorns!"
+
+#: jeu/quiz.gd:15
+msgid "Toutes ces questions étaient déjà réussies."
+msgstr "You had already answered all these questions correctly."
 
 #: jeu/reactions.gd:11 personnage/animations/frissonner.tres:4
 msgid "Frissonner"
@@ -3023,6 +3039,170 @@ msgstr "Keep it, because sharing is forbidden"
 #: jeu/libertes/liberte_3.tres:10
 msgid "On peut modifier un logiciel libre et distribuer sa version améliorée : c'est ainsi que des milliers de personnes l'améliorent ensemble."
 msgstr "You can modify free software and distribute your improved version: that is how thousands of people improve it together."
+
+#: jeu/quiz/android.tres:7
+msgid "Android, le système de nombreux téléphones, utilise le noyau Linux."
+msgstr "Android, the system on many phones, uses the Linux kernel."
+
+#: jeu/quiz/android.tres:10
+msgid "Android est construit sur le noyau Linux, même si le reste du système est très différent d'une distribution comme Debian ou Ubuntu."
+msgstr "Android is built on the Linux kernel, even though the rest of the system is very different from a distribution like Debian or Ubuntu."
+
+#: jeu/quiz/cd_point_point.tres:7
+msgid "Que fait la commande « cd .. » ?"
+msgstr "What does the command \"cd ..\" do?"
+
+#: jeu/quiz/cd_point_point.tres:8
+msgid "Elle remonte d'un dossier"
+msgstr "It goes up one folder"
+
+#: jeu/quiz/cd_point_point.tres:8
+msgid "Elle efface le dossier"
+msgstr "It deletes the folder"
+
+#: jeu/quiz/cd_point_point.tres:8
+msgid "Elle copie un CD"
+msgstr "It copies a CD"
+
+#: jeu/quiz/cd_point_point.tres:10
+msgid "« .. » désigne le dossier parent : « cd .. » remonte donc d'un cran dans l'arborescence."
+msgstr "\"..\" means the parent folder, so \"cd ..\" goes up one level in the folder tree."
+
+#: jeu/quiz/commande_ls.tres:7
+msgid "Quelle commande affiche la liste des fichiers d'un dossier ?"
+msgstr "Which command lists the files in a folder?"
+
+#: jeu/quiz/commande_ls.tres:10
+msgid "ls (pour « list ») liste les fichiers. cd change de dossier, et rm supprime des fichiers : attention avec celle-là !"
+msgstr "ls (for \"list\") lists files. cd changes folder, and rm deletes files: careful with that one!"
+
+#: jeu/quiz/distribution.tres:7
+msgid "Qu'est-ce qu'une distribution Linux ?"
+msgstr "What is a Linux distribution?"
+
+#: jeu/quiz/distribution.tres:8
+msgid "Un système complet prêt à installer, avec le noyau Linux et des logiciels"
+msgstr "A complete system ready to install, with the Linux kernel and software"
+
+#: jeu/quiz/distribution.tres:8
+msgid "Une tournée du facteur"
+msgstr "A postman's round"
+
+#: jeu/quiz/distribution.tres:8
+msgid "Un virus informatique"
+msgstr "A computer virus"
+
+#: jeu/quiz/distribution.tres:10
+msgid "Une distribution rassemble le noyau Linux, les outils de base, un bureau et des milliers de logiciels, prêts à installer. Debian, Ubuntu ou Fedora en sont des exemples."
+msgstr "A distribution brings together the Linux kernel, the basic tools, a desktop and thousands of programs, ready to install. Debian, Ubuntu and Fedora are examples."
+
+#: jeu/quiz/format_ouvert.tres:7
+msgid "Un fichier dans un format ouvert (comme ODT ou PNG) peut être lu par n'importe quel logiciel qui le souhaite."
+msgstr "A file in an open format (like ODT or PNG) can be read by any software that wants to."
+
+#: jeu/quiz/format_ouvert.tres:10
+msgid "Les règles d'un format ouvert sont publiques : n'importe qui peut écrire un logiciel qui le lit. Tes fichiers ne dépendent donc pas d'un seul logiciel."
+msgstr "The rules of an open format are public: anyone can write software that reads it. So your files do not depend on a single program."
+
+#: jeu/quiz/libre_gratuit.tres:7
+msgid "Un logiciel libre est forcément gratuit."
+msgstr "Free software is always free of charge."
+
+#: jeu/quiz/libre_gratuit.tres:10
+msgid "« Libre » parle de liberté, pas de prix : on a le droit de vendre un logiciel libre. Mais comme chacun peut aussi le partager, on le trouve souvent gratuitement."
+msgstr "\"Free\" is about freedom, not price: you may sell free software. But since everyone may also share it, you often find it at no cost."
+
+#: jeu/quiz/linux_systeme.tres:7
+msgid "Linux est un système d'exploitation, comme Windows ou macOS."
+msgstr "Linux is an operating system, like Windows or macOS."
+
+#: jeu/quiz/linux_systeme.tres:10
+msgid "Plus précisément, Linux est le noyau, le cœur du système. Avec les outils GNU et d'autres logiciels, il forme un système complet, proposé sous forme de distributions (Debian, Ubuntu, Fedora…)."
+msgstr "More precisely, Linux is the kernel, the heart of the system. With the GNU tools and other software, it makes a complete system, offered as distributions (Debian, Ubuntu, Fedora…)."
+
+#: jeu/quiz/logiciel_libre.tres:7
+msgid "Lequel de ces logiciels est libre ?"
+msgstr "Which of these programs is free software?"
+
+#: jeu/quiz/logiciel_libre.tres:8
+msgid "Microsoft Word"
+msgstr "Microsoft Word"
+
+#: jeu/quiz/logiciel_libre.tres:8
+msgid "Adobe Photoshop"
+msgstr "Adobe Photoshop"
+
+#: jeu/quiz/logiciel_libre.tres:10
+msgid "LibreOffice est une suite bureautique libre. Word et Photoshop sont des logiciels propriétaires : on n'a pas le droit de les étudier ni de les partager."
+msgstr "LibreOffice is a free office suite. Word and Photoshop are proprietary software: you may neither study nor share them."
+
+#: jeu/quiz/mascotte.tres:7
+msgid "Comment s'appelle la mascotte de Linux ?"
+msgstr "What is the name of the Linux mascot?"
+
+#: jeu/quiz/mascotte.tres:8
+msgid "Gnu"
+msgstr "Gnu"
+
+#: jeu/quiz/mascotte.tres:10
+msgid "Tux est un manchot dessiné en 1996 par Larry Ewing. Woinux, lui, est son cousin sanglier, et le gnou est la mascotte du projet GNU !"
+msgstr "Tux is a penguin drawn in 1996 by Larry Ewing. Woinux is his boar cousin, and the gnu is the mascot of the GNU project!"
+
+#: jeu/quiz/open_source.tres:7
+msgid "Que veut dire « open source » ?"
+msgstr "What does \"open source\" mean?"
+
+#: jeu/quiz/open_source.tres:8
+msgid "Code source ouvert"
+msgstr "The source code is open"
+
+#: jeu/quiz/open_source.tres:8
+msgid "Source d'eau ouverte"
+msgstr "An open water spring"
+
+#: jeu/quiz/open_source.tres:8
+msgid "Ordinateur ouvert"
+msgstr "An open computer"
+
+#: jeu/quiz/open_source.tres:10
+msgid "Le code source, la recette du programme, est accessible à tous : on peut le lire, l'étudier et, selon la licence, le modifier."
+msgstr "The source code, the program's recipe, is available to everyone: you can read it, study it and, depending on the licence, modify it."
+
+#: jeu/quiz/superordinateurs.tres:7
+msgid "Les superordinateurs les plus puissants du monde fonctionnent presque tous sous Linux."
+msgstr "Almost all of the world's most powerful supercomputers run Linux."
+
+#: jeu/quiz/superordinateurs.tres:10
+msgid "Depuis 2017, les 500 superordinateurs du classement mondial TOP500 tournent tous sous Linux."
+msgstr "Since 2017, all 500 supercomputers in the world TOP500 ranking run Linux."
+
+#: jeu/quiz/torvalds.tres:7
+msgid "Qui a créé le noyau Linux en 1991 ?"
+msgstr "Who created the Linux kernel in 1991?"
+
+#: jeu/quiz/torvalds.tres:8
+msgid "Linus Torvalds"
+msgstr "Linus Torvalds"
+
+#: jeu/quiz/torvalds.tres:8
+msgid "Bill Gates"
+msgstr "Bill Gates"
+
+#: jeu/quiz/torvalds.tres:8
+msgid "Richard Stallman"
+msgstr "Richard Stallman"
+
+#: jeu/quiz/torvalds.tres:10
+msgid "Linus Torvalds, alors étudiant à Helsinki, en Finlande. Richard Stallman, lui, a lancé le projet GNU en 1983."
+msgstr "Linus Torvalds, then a student in Helsinki, Finland. Richard Stallman launched the GNU project in 1983."
+
+#: jeu/quiz/wikipedia.tres:7
+msgid "Wikipédia est écrite par une petite équipe de salariés."
+msgstr "Wikipedia is written by a small team of employees."
+
+#: jeu/quiz/wikipedia.tres:10
+msgid "Wikipédia est écrite par des bénévoles du monde entier : tout le monde peut la corriger et l'améliorer, en citant ses sources."
+msgstr "Wikipedia is written by volunteers all over the world: anyone can correct and improve it, citing their sources."
 
 #: jeu/recettes/chataignes_rotties.tres:9
 msgid "Châtaignes rôties"

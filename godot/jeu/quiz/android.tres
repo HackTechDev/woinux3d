@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Android, le système de nombreux téléphones, utilise le noyau Linux."
+reponses = PackedStringArray("Vrai", "Faux")
+bonne = 0
+explication = "Android est construit sur le noyau Linux, même si le reste du système est très différent d'une distribution comme Debian ou Ubuntu."
