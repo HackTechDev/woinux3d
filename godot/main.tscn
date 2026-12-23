@@ -281,6 +281,7 @@
 [ext_resource type="AudioStream" path="res://sons/tonnerre.tres" id="159_tonnerre"]
 [ext_resource type="PackedScene" path="res://jeu/objets/tas_feuilles.tscn" id="160_tas_feuilles"]
 [ext_resource type="PackedScene" path="res://jeu/objets/tux_coureur.tscn" id="161_tux_coureur"]
+[ext_resource type="PackedScene" path="res://jeu/objets/labyrinthe.tscn" id="162_labyrinthe"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -718,6 +719,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.70, 3, 9.30)
 
 [node name="Tas5" parent="TasFeuilles" instance=ExtResource("160_tas_feuilles")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.66, 3, -11.36)
+
+[node name="Labyrinthe" parent="." instance=ExtResource("162_labyrinthe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 2, -53)
 
 [node name="Ecosysteme" type="Node3D" parent="."]
 script = ExtResource("148_ecosysteme")
@@ -1763,6 +1767,18 @@ offset_left = -460.0
 offset_top = 140.0
 offset_right = -16.0
 offset_bottom = 172.0
+grow_horizontal = 0
+label_settings = SubResource("LabelSettings_texte")
+horizontal_alignment = 2
+
+[node name="Labyrinthe" type="Label" parent="Interface"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -460.0
+offset_top = 172.0
+offset_right = -16.0
+offset_bottom = 204.0
 grow_horizontal = 0
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 2

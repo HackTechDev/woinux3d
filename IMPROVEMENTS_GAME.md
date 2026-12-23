@@ -160,7 +160,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 ## Jeux et défis
 
 - [x] **90. Courses contre Tux** : Tux défie Woinux sur le parcours de fanions ou sur la luge, avec un adversaire contrôlé par le jeu.
-- [ ] **91. Labyrinthe de haies** : un labyrinthe au village, avec un trésor au centre et un chrono.
+- [x] **91. Labyrinthe de haies** : un labyrinthe au village, avec un trésor au centre et un chrono.
 - [ ] **92. Cache-cache inversé** : Woinux se cache et un habitant le cherche ; il faut rester immobile dans les buissons.
 - [ ] **93. Défis du jour** : chaque jour de jeu, trois petites tâches (pêcher deux gardons, offrir une truffe à Mirabelle…) contre des récompenses.
 
