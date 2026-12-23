@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Liberté 0 : utiliser le logiciel. Qui a le droit d'utiliser un logiciel libre ?"
+reponses = PackedStringArray("Seulement les personnes qui l'ont acheté", "Tout le monde, pour n'importe quel usage", "Seulement les écoles")
+bonne = 1
+explication = "Un logiciel libre peut être utilisé par tout le monde, pour ce qu'on veut : jouer, travailler, apprendre… sans demander la permission à personne."

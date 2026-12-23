@@ -94,8 +94,13 @@ def collecter():
     for f in sorted(glob.glob(os.path.join(RACINE,'jeu','**','*.tres'),recursive=True)):
         r=os.path.relpath(f,RACINE)
         for i,l in enumerate(open(f,encoding='utf-8')):
-            m=re.match(r'^(nom|description|fiche|prefixe|objet|titre|texte|libelle|merci|activite|detail|symbole|public) = "(.*)"$',l.strip())
+            m=re.match(r'^(nom|description|fiche|prefixe|objet|titre|texte|libelle|merci|activite|detail|symbole|public|explication) = "(.*)"$',l.strip())
             if m and francais(m.group(2)):ajouter(d,deschapper(m.group(2)),'%s:%d'%(r,i+1))
+            # reponses des questions (Question) : reponses = PackedStringArray("...", "...")
+            m=re.match(r'^reponses = PackedStringArray\((.*)\)$',l.strip())
+            if m:
+                for x in re.findall(r'"((?:[^"\\]|\\.)*)"',m.group(1)):
+                    if francais(x):ajouter(d,deschapper(x),'%s:%d'%(r,i+1))
             # contenu des fichiers du terminal (SystemeFichiers) : "/chemin": "texte"
             m=re.match(r'^"/[^"]*": "(.*)",?$',l.strip())
             if m and francais(m.group(1)):ajouter(d,deschapper(m.group(1)),'%s:%d'%(r,i+1))

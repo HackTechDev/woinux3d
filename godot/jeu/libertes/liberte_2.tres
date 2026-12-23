@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Liberté 2 : partager des copies. Ton ami voudrait le même logiciel libre que toi. Que peux-tu faire ?"
+reponses = PackedStringArray("Rien, c'est interdit", "Lui en donner une copie", "Lui prêter ton ordinateur pour toujours")
+bonne = 1
+explication = "On a le droit de redistribuer des copies d'un logiciel libre, pour aider les autres. Et copier ne prive personne : chacun garde le sien !"

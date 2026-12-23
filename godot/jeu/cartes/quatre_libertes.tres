@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Les quatre libertés"
+serie = "histoire"
+texte = "La Free Software Foundation publie en 1986 sa définition du logiciel libre. Elle s'écrit aujourd'hui en quatre libertés : utiliser, étudier, partager et modifier. Elles sont numérotées de 0 à 3, car les informaticiens aiment compter à partir de zéro !"
+detail = "Carte gagnée auprès des quatre gardiens de la forêt"
+annee = 1986
+etoiles = 4
+force = 8
+couleur = Color(0.3, 0.45, 0.75, 1)
+symbole = "0 1 2 3"
+speciale = true

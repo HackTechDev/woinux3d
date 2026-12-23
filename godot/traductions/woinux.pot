@@ -356,6 +356,10 @@ msgstr ""
 msgid "Pêche"
 msgstr ""
 
+#: interface/question.tscn:72 jeu/menu_depart.gd:97
+msgid "Continuer"
+msgstr ""
+
 #: interface/tactile.tscn:67 jeu/mode_photo.gd:15 main.gd:43 personnage/animations/sauter.tres:4
 msgid "Sauter"
 msgstr ""
@@ -448,6 +452,10 @@ msgstr ""
 msgid "cuisiner au feu de camp"
 msgstr ""
 
+#: jeu/objets/gardien.tscn:80
+msgid "parler au gardien"
+msgstr ""
+
 #: jeu/objets/grande_souche.tscn:87
 msgid "grimper sur la souche"
 msgstr ""
@@ -524,83 +532,99 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:523
+#: main.tscn:531
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:890
+#: main.tscn:898
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:908
+#: main.tscn:916
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:913
+#: main.tscn:921
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:918
+#: main.tscn:926
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:923
+#: main.tscn:931
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:972
+#: main.tscn:980
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:978 jeu/table_cartes.gd:5
+#: main.tscn:986 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: main.tscn:979
+#: main.tscn:987
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:986 jeu/table_cartes.gd:5
+#: main.tscn:994 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
-#: main.tscn:987
+#: main.tscn:995
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1005
+#: main.tscn:1013
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1019
+#: main.tscn:1027
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1020
+#: main.tscn:1028
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1372
+#: main.tscn:1197
+msgid "Gardienne de la liberté 0 : utiliser"
+msgstr ""
+
+#: main.tscn:1204
+msgid "Gardien de la liberté 1 : étudier"
+msgstr ""
+
+#: main.tscn:1211
+msgid "Gardienne de la liberté 2 : partager"
+msgstr ""
+
+#: main.tscn:1218
+msgid "Gardien de la liberté 3 : modifier"
+msgstr ""
+
+#: main.tscn:1412
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1389
+#: main.tscn:1429
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1396
+#: main.tscn:1436
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1412 main.gd:65
+#: main.tscn:1452 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1428
+#: main.tscn:1468
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1442
+#: main.tscn:1482
 msgid "Forces"
 msgstr ""
 
@@ -1208,6 +1232,10 @@ msgstr ""
 msgid "Chapeau de paille"
 msgstr ""
 
+#: jeu/gardien.gd:7
+msgid "Gardien de la liberté 0"
+msgstr ""
+
 #: jeu/grotte.gd:18 jeu/grotte.gd:19
 msgid "Joueur"
 msgstr ""
@@ -1400,10 +1428,6 @@ msgstr ""
 msgid "Un joueur"
 msgstr ""
 
-#: jeu/menu_depart.gd:97
-msgid "Continuer"
-msgstr ""
-
 #: jeu/menu_depart.gd:184
 msgid "Changer la touche"
 msgstr ""
@@ -1486,6 +1510,14 @@ msgstr ""
 
 #: jeu/menu_peche.gd:144
 msgid "(nouveau dans le carnet)"
+msgstr ""
+
+#: jeu/menu_question.gd:8
+msgid "Bonne réponse !"
+msgstr ""
+
+#: jeu/menu_question.gd:9
+msgid "Pas tout à fait…"
 msgstr ""
 
 #: jeu/menu_troc.gd:8
@@ -1674,6 +1706,30 @@ msgstr ""
 
 #: jeu/piste_luge.gd:31
 msgid "La piste de luge attend la neige de l'hiver."
+msgstr ""
+
+#: jeu/question.gd:8
+msgid "Vrai"
+msgstr ""
+
+#: jeu/question.gd:8
+msgid "Faux"
+msgstr ""
+
+#: jeu/quete_libertes.gd:8
+msgid "Tu connais déjà cette liberté. Il reste %d gardien(s) à trouver dans la forêt."
+msgstr ""
+
+#: jeu/quete_libertes.gd:9
+msgid "Liberté %d comprise ! (%d/4)"
+msgstr ""
+
+#: jeu/quete_libertes.gd:10 jeu/cartes/quatre_libertes.tres:7
+msgid "Les quatre libertés"
+msgstr ""
+
+#: jeu/quete_libertes.gd:11
+msgid "Un logiciel est libre quand chacun peut l'utiliser (liberté 0), l'étudier (liberté 1), le partager (liberté 2) et le modifier pour partager ses améliorations (liberté 3)."
 msgstr ""
 
 #: jeu/quetes.gd:22
@@ -2660,6 +2716,14 @@ msgstr ""
 msgid "$ pwd  →  /home/woinux"
 msgstr ""
 
+#: jeu/cartes/quatre_libertes.tres:9
+msgid "La Free Software Foundation publie en 1986 sa définition du logiciel libre. Elle s'écrit aujourd'hui en quatre libertés : utiliser, étudier, partager et modifier. Elles sont numérotées de 0 à 3, car les informaticiens aiment compter à partir de zéro !"
+msgstr ""
+
+#: jeu/cartes/quatre_libertes.tres:10
+msgid "Carte gagnée auprès des quatre gardiens de la forêt"
+msgstr ""
+
 #: jeu/cartes/raspberry_pi_os.tres:8
 msgid "Raspberry Pi OS"
 msgstr ""
@@ -2878,6 +2942,86 @@ msgstr ""
 
 #: jeu/habitants/mirabelle_truffes.tres:8
 msgid "Elles sentent si bon ! Prends ces six châtaignes."
+msgstr ""
+
+#: jeu/libertes/liberte_0.tres:7
+msgid "Liberté 0 : utiliser le logiciel. Qui a le droit d'utiliser un logiciel libre ?"
+msgstr ""
+
+#: jeu/libertes/liberte_0.tres:8
+msgid "Seulement les personnes qui l'ont acheté"
+msgstr ""
+
+#: jeu/libertes/liberte_0.tres:8
+msgid "Tout le monde, pour n'importe quel usage"
+msgstr ""
+
+#: jeu/libertes/liberte_0.tres:8
+msgid "Seulement les écoles"
+msgstr ""
+
+#: jeu/libertes/liberte_0.tres:10
+msgid "Un logiciel libre peut être utilisé par tout le monde, pour ce qu'on veut : jouer, travailler, apprendre… sans demander la permission à personne."
+msgstr ""
+
+#: jeu/libertes/liberte_1.tres:7
+msgid "Liberté 1 : étudier le logiciel. De quoi a-t-on besoin pour comprendre comment fonctionne un programme ?"
+msgstr ""
+
+#: jeu/libertes/liberte_1.tres:8
+msgid "De son code source"
+msgstr ""
+
+#: jeu/libertes/liberte_1.tres:8
+msgid "De sa boîte en carton"
+msgstr ""
+
+#: jeu/libertes/liberte_1.tres:8
+msgid "De son mot de passe"
+msgstr ""
+
+#: jeu/libertes/liberte_1.tres:10
+msgid "Le code source, c'est la recette du programme, écrite par des humains. Avec lui, on peut comprendre comment le logiciel fonctionne et vérifier qu'il ne fait rien de caché."
+msgstr ""
+
+#: jeu/libertes/liberte_2.tres:7
+msgid "Liberté 2 : partager des copies. Ton ami voudrait le même logiciel libre que toi. Que peux-tu faire ?"
+msgstr ""
+
+#: jeu/libertes/liberte_2.tres:8
+msgid "Rien, c'est interdit"
+msgstr ""
+
+#: jeu/libertes/liberte_2.tres:8
+msgid "Lui en donner une copie"
+msgstr ""
+
+#: jeu/libertes/liberte_2.tres:8
+msgid "Lui prêter ton ordinateur pour toujours"
+msgstr ""
+
+#: jeu/libertes/liberte_2.tres:10
+msgid "On a le droit de redistribuer des copies d'un logiciel libre, pour aider les autres. Et copier ne prive personne : chacun garde le sien !"
+msgstr ""
+
+#: jeu/libertes/liberte_3.tres:7
+msgid "Liberté 3 : améliorer le logiciel. Tu as corrigé une erreur dans un logiciel libre. Que peux-tu faire de ta version ?"
+msgstr ""
+
+#: jeu/libertes/liberte_3.tres:8
+msgid "La partager avec tout le monde"
+msgstr ""
+
+#: jeu/libertes/liberte_3.tres:8
+msgid "Rien : il est interdit d'y toucher"
+msgstr ""
+
+#: jeu/libertes/liberte_3.tres:8
+msgid "La garder, car partager est interdit"
+msgstr ""
+
+#: jeu/libertes/liberte_3.tres:10
+msgid "On peut modifier un logiciel libre et distribuer sa version améliorée : c'est ainsi que des milliers de personnes l'améliorent ensemble."
 msgstr ""
 
 #: jeu/recettes/chataignes_rotties.tres:9

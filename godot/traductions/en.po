@@ -356,6 +356,10 @@ msgstr "New card!"
 msgid "Pêche"
 msgstr "Fishing"
 
+#: interface/question.tscn:72 jeu/menu_depart.gd:97
+msgid "Continuer"
+msgstr "Continue"
+
 #: interface/tactile.tscn:67 jeu/mode_photo.gd:15 main.gd:43 personnage/animations/sauter.tres:4
 msgid "Sauter"
 msgstr "Jump"
@@ -448,6 +452,10 @@ msgstr "fish"
 msgid "cuisiner au feu de camp"
 msgstr "cook at the campfire"
 
+#: jeu/objets/gardien.tscn:80
+msgid "parler au gardien"
+msgstr "talk to the guardian"
+
 #: jeu/objets/grande_souche.tscn:87
 msgid "grimper sur la souche"
 msgstr "climb the stump"
@@ -524,83 +532,99 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:523
+#: main.tscn:531
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:890
+#: main.tscn:898
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:908
+#: main.tscn:916
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:913
+#: main.tscn:921
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:918
+#: main.tscn:926
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:923
+#: main.tscn:931
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:972
+#: main.tscn:980
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:978 jeu/table_cartes.gd:5
+#: main.tscn:986 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: main.tscn:979
+#: main.tscn:987
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:986 jeu/table_cartes.gd:5
+#: main.tscn:994 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr "Barnabé"
 
-#: main.tscn:987
+#: main.tscn:995
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:1005
+#: main.tscn:1013
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:1019
+#: main.tscn:1027
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:1020
+#: main.tscn:1028
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1372
+#: main.tscn:1197
+msgid "Gardienne de la liberté 0 : utiliser"
+msgstr "Guardian of freedom 0: use"
+
+#: main.tscn:1204
+msgid "Gardien de la liberté 1 : étudier"
+msgstr "Guardian of freedom 1: study"
+
+#: main.tscn:1211
+msgid "Gardienne de la liberté 2 : partager"
+msgstr "Guardian of freedom 2: share"
+
+#: main.tscn:1218
+msgid "Gardien de la liberté 3 : modifier"
+msgstr "Guardian of freedom 3: modify"
+
+#: main.tscn:1412
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1389
+#: main.tscn:1429
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1396
+#: main.tscn:1436
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1412 main.gd:65
+#: main.tscn:1452 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1428
+#: main.tscn:1468
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1442
+#: main.tscn:1482
 msgid "Forces"
 msgstr "Stamina"
 
@@ -1208,6 +1232,10 @@ msgstr "Christmas hat"
 msgid "Chapeau de paille"
 msgstr "Straw hat"
 
+#: jeu/gardien.gd:7
+msgid "Gardien de la liberté 0"
+msgstr "Guardian of freedom 0"
+
 #: jeu/grotte.gd:18 jeu/grotte.gd:19
 msgid "Joueur"
 msgstr "Player"
@@ -1400,10 +1428,6 @@ msgstr "illustrated journal"
 msgid "Un joueur"
 msgstr "One player"
 
-#: jeu/menu_depart.gd:97
-msgid "Continuer"
-msgstr "Continue"
-
 #: jeu/menu_depart.gd:184
 msgid "Changer la touche"
 msgstr "Change the key"
@@ -1487,6 +1511,14 @@ msgstr "Woinux caught: %s, %d cm!"
 #: jeu/menu_peche.gd:144
 msgid "(nouveau dans le carnet)"
 msgstr "(new in the notebook)"
+
+#: jeu/menu_question.gd:8
+msgid "Bonne réponse !"
+msgstr "Correct!"
+
+#: jeu/menu_question.gd:9
+msgid "Pas tout à fait…"
+msgstr "Not quite…"
 
 #: jeu/menu_troc.gd:8
 msgid "Déjà à vous"
@@ -1675,6 +1707,30 @@ msgstr "The stars only come out at night, after %d:00."
 #: jeu/piste_luge.gd:31
 msgid "La piste de luge attend la neige de l'hiver."
 msgstr "The sled run is waiting for the winter snow."
+
+#: jeu/question.gd:8
+msgid "Vrai"
+msgstr "True"
+
+#: jeu/question.gd:8
+msgid "Faux"
+msgstr "False"
+
+#: jeu/quete_libertes.gd:8
+msgid "Tu connais déjà cette liberté. Il reste %d gardien(s) à trouver dans la forêt."
+msgstr "You already know this freedom. %d guardian(s) left to find in the forest."
+
+#: jeu/quete_libertes.gd:9
+msgid "Liberté %d comprise ! (%d/4)"
+msgstr "Freedom %d understood! (%d/4)"
+
+#: jeu/quete_libertes.gd:10 jeu/cartes/quatre_libertes.tres:7
+msgid "Les quatre libertés"
+msgstr "The four freedoms"
+
+#: jeu/quete_libertes.gd:11
+msgid "Un logiciel est libre quand chacun peut l'utiliser (liberté 0), l'étudier (liberté 1), le partager (liberté 2) et le modifier pour partager ses améliorations (liberté 3)."
+msgstr "Software is free when everyone can use it (freedom 0), study it (freedom 1), share it (freedom 2) and modify it to share their improvements (freedom 3)."
 
 #: jeu/quetes.gd:22
 msgid "Woinux a trouvé %s (%d/%d)"
@@ -2660,6 +2716,14 @@ msgstr "Shows the folder you are in (print working directory). Handy when you ar
 msgid "$ pwd  →  /home/woinux"
 msgstr "$ pwd  →  /home/woinux"
 
+#: jeu/cartes/quatre_libertes.tres:9
+msgid "La Free Software Foundation publie en 1986 sa définition du logiciel libre. Elle s'écrit aujourd'hui en quatre libertés : utiliser, étudier, partager et modifier. Elles sont numérotées de 0 à 3, car les informaticiens aiment compter à partir de zéro !"
+msgstr "The Free Software Foundation publishes its definition of free software in 1986. Today it is written as four freedoms: use, study, share and modify. They are numbered 0 to 3, because computer people like to count from zero!"
+
+#: jeu/cartes/quatre_libertes.tres:10
+msgid "Carte gagnée auprès des quatre gardiens de la forêt"
+msgstr "Card earned from the four guardians of the forest"
+
 #: jeu/cartes/raspberry_pi_os.tres:8
 msgid "Raspberry Pi OS"
 msgstr "Raspberry Pi OS"
@@ -2879,6 +2943,86 @@ msgstr "Two truffles for my vegetable garden, would you like to help me?"
 #: jeu/habitants/mirabelle_truffes.tres:8
 msgid "Elles sentent si bon ! Prends ces six châtaignes."
 msgstr "They smell so good! Take these six chestnuts."
+
+#: jeu/libertes/liberte_0.tres:7
+msgid "Liberté 0 : utiliser le logiciel. Qui a le droit d'utiliser un logiciel libre ?"
+msgstr "Freedom 0: use the software. Who may use free software?"
+
+#: jeu/libertes/liberte_0.tres:8
+msgid "Seulement les personnes qui l'ont acheté"
+msgstr "Only the people who bought it"
+
+#: jeu/libertes/liberte_0.tres:8
+msgid "Tout le monde, pour n'importe quel usage"
+msgstr "Everyone, for any purpose"
+
+#: jeu/libertes/liberte_0.tres:8
+msgid "Seulement les écoles"
+msgstr "Only schools"
+
+#: jeu/libertes/liberte_0.tres:10
+msgid "Un logiciel libre peut être utilisé par tout le monde, pour ce qu'on veut : jouer, travailler, apprendre… sans demander la permission à personne."
+msgstr "Free software can be used by everyone, for whatever they want: playing, working, learning… without asking anyone's permission."
+
+#: jeu/libertes/liberte_1.tres:7
+msgid "Liberté 1 : étudier le logiciel. De quoi a-t-on besoin pour comprendre comment fonctionne un programme ?"
+msgstr "Freedom 1: study the software. What do you need to understand how a program works?"
+
+#: jeu/libertes/liberte_1.tres:8
+msgid "De son code source"
+msgstr "Its source code"
+
+#: jeu/libertes/liberte_1.tres:8
+msgid "De sa boîte en carton"
+msgstr "Its cardboard box"
+
+#: jeu/libertes/liberte_1.tres:8
+msgid "De son mot de passe"
+msgstr "Its password"
+
+#: jeu/libertes/liberte_1.tres:10
+msgid "Le code source, c'est la recette du programme, écrite par des humains. Avec lui, on peut comprendre comment le logiciel fonctionne et vérifier qu'il ne fait rien de caché."
+msgstr "Source code is the program's recipe, written by humans. With it, you can understand how the software works and check that it does nothing hidden."
+
+#: jeu/libertes/liberte_2.tres:7
+msgid "Liberté 2 : partager des copies. Ton ami voudrait le même logiciel libre que toi. Que peux-tu faire ?"
+msgstr "Freedom 2: share copies. Your friend would like the same free software as you. What can you do?"
+
+#: jeu/libertes/liberte_2.tres:8
+msgid "Rien, c'est interdit"
+msgstr "Nothing, it is forbidden"
+
+#: jeu/libertes/liberte_2.tres:8
+msgid "Lui en donner une copie"
+msgstr "Give them a copy"
+
+#: jeu/libertes/liberte_2.tres:8
+msgid "Lui prêter ton ordinateur pour toujours"
+msgstr "Lend them your computer forever"
+
+#: jeu/libertes/liberte_2.tres:10
+msgid "On a le droit de redistribuer des copies d'un logiciel libre, pour aider les autres. Et copier ne prive personne : chacun garde le sien !"
+msgstr "You may hand out copies of free software to help others. And copying deprives no one: everyone keeps their own!"
+
+#: jeu/libertes/liberte_3.tres:7
+msgid "Liberté 3 : améliorer le logiciel. Tu as corrigé une erreur dans un logiciel libre. Que peux-tu faire de ta version ?"
+msgstr "Freedom 3: improve the software. You fixed a bug in free software. What can you do with your version?"
+
+#: jeu/libertes/liberte_3.tres:8
+msgid "La partager avec tout le monde"
+msgstr "Share it with everyone"
+
+#: jeu/libertes/liberte_3.tres:8
+msgid "Rien : il est interdit d'y toucher"
+msgstr "Nothing: you may not touch it"
+
+#: jeu/libertes/liberte_3.tres:8
+msgid "La garder, car partager est interdit"
+msgstr "Keep it, because sharing is forbidden"
+
+#: jeu/libertes/liberte_3.tres:10
+msgid "On peut modifier un logiciel libre et distribuer sa version améliorée : c'est ainsi que des milliers de personnes l'améliorent ensemble."
+msgstr "You can modify free software and distribute your improved version: that is how thousands of people improve it together."
 
 #: jeu/recettes/chataignes_rotties.tres:9
 msgid "Châtaignes rôties"

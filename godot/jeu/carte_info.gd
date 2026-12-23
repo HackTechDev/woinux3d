@@ -22,6 +22,8 @@ extends Resource
 ## Illustration : couleur de fond et symbole ecrit au milieu.
 @export var couleur := Color(0.3, 0.5, 0.8)
 @export var symbole := ""
+## Carte speciale : jamais tiree au hasard, elle se gagne par une quete precise.
+@export var speciale := false
 
 
 func id() -> String:

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Liberté 3 : améliorer le logiciel. Tu as corrigé une erreur dans un logiciel libre. Que peux-tu faire de ta version ?"
+reponses = PackedStringArray("La partager avec tout le monde", "Rien : il est interdit d'y toucher", "La garder, car partager est interdit")
+bonne = 0
+explication = "On peut modifier un logiciel libre et distribuer sa version améliorée : c'est ainsi que des milliers de personnes l'améliorent ensemble."

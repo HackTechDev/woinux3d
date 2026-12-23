@@ -59,7 +59,7 @@ func trouvees(serie := "") -> int:
 
 ## Une carte pas encore possedee (de cette serie, ou de toutes), ou null.
 func au_hasard(serie := "") -> CarteInfo:
-	var l := de_serie(serie).filter(func(c): return not possede(c))
+	var l := de_serie(serie).filter(func(c): return not possede(c) and not c.speciale)
 	return null if l.is_empty() else l.pick_random()
 
 

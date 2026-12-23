@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Liberté 1 : étudier le logiciel. De quoi a-t-on besoin pour comprendre comment fonctionne un programme ?"
+reponses = PackedStringArray("De son code source", "De sa boîte en carton", "De son mot de passe")
+bonne = 0
+explication = "Le code source, c'est la recette du programme, écrite par des humains. Avec lui, on peut comprendre comment le logiciel fonctionne et vérifier qu'il ne fait rien de caché."
