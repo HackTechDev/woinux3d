@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://jeu/tux.gd" id="1_tux"]
+[ext_resource type="Script" path="res://jeu/tux_libraire.gd" id="1_tux"]
 [ext_resource type="Script" path="res://interaction.gd" id="2_interaction"]
 
 [sub_resource type="StandardMaterial3D" id="Material_noir"]

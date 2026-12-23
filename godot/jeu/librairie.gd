@@ -1,5 +1,5 @@
 extends Control
-## Librairie de Tux, au village (Tux : jeu/tux.gd) : on emprunte librement les livres ; lire un
+## Librairie de Tux, au village (Tux : jeu/tux_libraire.gd) : on emprunte librement les livres ; lire un
 ## livre la premiere fois donne une copie de sa carte. En face, le marchand de licences vend des
 ## objets qu'on n'a pas le droit de preter : essayer de les preter a la librairie est refuse.
 

@@ -1,6 +1,7 @@
 extends "res://tests/base.gd"
 ## Woinux a ses modificateurs de squelette (l'editeur les a deja perdus en reenregistrant
 ## main.tscn) : le regard (jeu/regard.gd) et les expressions du visage (jeu/expressions.gd).
+## Tux a ses deux roles : le compagnon de passage (jeu/tux.gd) et le libraire (jeu/tux_libraire.gd).
 
 
 func etapes(n: int) -> void:
@@ -12,6 +13,9 @@ func etapes(n: int) -> void:
 			verifier(e != null, "Woinux a ses expressions")
 			if e:
 				e.exprimer("joie", 1.0)
+			var t := scene.get_node("Animaux/Tux")
+			verifier("chemin" in t and "etat" in t, "Tux compagnon de passage")
+			verifier(scene.get_node("LibrairieTux").has_method("ouvrir"), "Tux libraire")
 		10:
 			var e := sk.get_node_or_null("Expressions")
 			verifier(e != null and e.actuelle == "joie", "une expression se joue")
