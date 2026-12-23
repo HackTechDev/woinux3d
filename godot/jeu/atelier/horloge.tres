@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Question" format=3]
+
+[ext_resource type="Script" path="res://jeu/question.gd" id="1_question"]
+
+[resource]
+script = ExtResource("1_question")
+texte = "Tu ouvres l'horloge : son plan est écrit à l'intérieur, lisible par tous.\n1. Le ressort fait tourner la grande roue.\n2. La grande roue fait tourner la petite roue.\n3. La petite roue fait tourner les aiguilles… à l'envers !\nQuelle étape faut-il corriger ?"
+reponses = PackedStringArray("L'étape 1", "L'étape 2", "L'étape 3")
+bonne = 2
+explication = "Tu remets la petite roue dans le bon sens : l'horloge repart ! Comme son plan est ouvert, n'importe qui peut la comprendre et la réparer. C'est pareil pour un logiciel libre : avec son code source, chacun peut trouver et corriger une erreur."

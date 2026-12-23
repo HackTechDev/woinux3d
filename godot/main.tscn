@@ -246,6 +246,7 @@
 [ext_resource type="Resource" path="res://jeu/partages/mirabelle_truffe.tres" id="p_mirabelle_truffe"]
 [ext_resource type="Resource" path="res://jeu/partages/gaston_glands.tres" id="p_gaston_glands"]
 [ext_resource type="Resource" path="res://jeu/partages/barnabe_lanterne.tres" id="p_barnabe_lanterne"]
+[ext_resource type="PackedScene" path="res://jeu/objets/atelier.tscn" id="137_atelier"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -1230,6 +1231,9 @@ couleur = Color(0.95, 0.45, 0.6, 1)
 
 [node name="Quiz" type="Node" parent="."]
 script = ExtResource("135_quiz")
+
+[node name="Atelier" parent="." instance=ExtResource("137_atelier")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -5.5, 2.2, -45.5)
 
 [node name="Cartes" type="Node" parent="."]
 script = ExtResource("123_collection")
