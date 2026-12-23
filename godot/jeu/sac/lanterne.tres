@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ObjetSac" format=3]
+
+[ext_resource type="Script" path="res://jeu/objet_sac.gd" id="1_objet"]
+[ext_resource type="PackedScene" path="res://jeu/objets/sac/lanterne.tscn" id="2_modele"]
+
+[resource]
+script = ExtResource("1_objet")
+id = "lanterne"
+nom = "Lanterne"
+texte = "Elle s'allume la nuit et Woinux la tient à la main."
+quand = "nuit"
+debut = 20.0
+fin = 6.5
+modele = ExtResource("2_modele")
+os = "main_D"
+position = Vector3(0.05, -0.05, 0.1)
+rotation_degres = Vector3(0, 0, 0)
+detail = "au troc de l'étal, au village"

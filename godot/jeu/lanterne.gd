@@ -11,7 +11,9 @@ func _process(_delta: float) -> void:
 	var p := get_tree().root.get_node("Partie")
 	var h: float = p.heure
 	var nuit := h >= allumage or (h >= 0.0 and h < extinction)
-	var cible := energie if p.objets.has(objet) and nuit else 0.0
+	var sac := get_tree().get_first_node_in_group("sac")
+	var a: bool = sac.utilisable(objet) if sac else p.objets.has(objet)  # rangee dans le sac : eteinte
+	var cible := energie if a and nuit else 0.0
 	light_energy = move_toward(light_energy, cible, energie * _delta_s())
 	visible = light_energy > 0.01
 

@@ -144,6 +144,10 @@ msgstr ""
 msgid "album de cartes"
 msgstr ""
 
+#: interface/menu.tscn:21
+msgid "sac d'objets"
+msgstr ""
+
 #: interface/menu.tscn:21 jeu/menu_depart.gd:36
 msgid "carte de la forêt"
 msgstr ""
@@ -384,6 +388,14 @@ msgstr ""
 msgid "Continuer"
 msgstr ""
 
+#: interface/sac.tscn:42
+msgid "Le sac de Woinux"
+msgstr ""
+
+#: interface/sac.tscn:47
+msgid "Woinux sort tout seul ce dont il a besoin. Rangez un objet pour qu'il le laisse dans le sac."
+msgstr ""
+
 #: interface/tactile.tscn:67 jeu/mode_photo.gd:15 jeu/mouvements.gd:42 main.gd:43
 msgid "Sauter"
 msgstr ""
@@ -452,11 +464,11 @@ msgstr ""
 msgid "Gaston"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1231 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1243 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1240 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1252 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
@@ -524,7 +536,7 @@ msgstr ""
 msgid "utiliser l'ordinateur"
 msgstr ""
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1506 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1518 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr ""
 
@@ -612,159 +624,159 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:627
+#: main.tscn:635
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:685
+#: main.tscn:693
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:696
+#: main.tscn:704
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:707
+#: main.tscn:715
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:755
+#: main.tscn:763
 msgid "jouer à cache-cache"
 msgstr ""
 
-#: main.tscn:1137
+#: main.tscn:1149
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:1155
+#: main.tscn:1167
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:1160
+#: main.tscn:1172
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:1165
+#: main.tscn:1177
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:1170
+#: main.tscn:1182
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:1224
+#: main.tscn:1236
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:1232
+#: main.tscn:1244
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:1242
+#: main.tscn:1254
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1264
+#: main.tscn:1276
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1278
+#: main.tscn:1290
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1279
+#: main.tscn:1291
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1448
+#: main.tscn:1460
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1455
+#: main.tscn:1467
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1462
+#: main.tscn:1474
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1469
+#: main.tscn:1481
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1490
+#: main.tscn:1502
 msgid "Le marchand de licences"
 msgstr ""
 
-#: main.tscn:1496
+#: main.tscn:1508
 msgid "© Licences ©"
 msgstr ""
 
-#: main.tscn:1507
+#: main.tscn:1519
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr ""
 
-#: main.tscn:1511
+#: main.tscn:1523
 msgid "Licence"
 msgstr ""
 
-#: main.tscn:1512
+#: main.tscn:1524
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr ""
 
-#: main.tscn:1516
+#: main.tscn:1528
 msgid "Communauté"
 msgstr ""
 
-#: main.tscn:1517
+#: main.tscn:1529
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr ""
 
-#: main.tscn:1521
+#: main.tscn:1533
 msgid "Format ouvert"
 msgstr ""
 
-#: main.tscn:1522
+#: main.tscn:1534
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr ""
 
-#: main.tscn:1526
+#: main.tscn:1538
 msgid "Libre ou gratuit ?"
 msgstr ""
 
-#: main.tscn:1527
+#: main.tscn:1539
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr ""
 
-#: main.tscn:1755
+#: main.tscn:1767
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1772
+#: main.tscn:1784
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1779
+#: main.tscn:1791
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1795 main.gd:65
+#: main.tscn:1807 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1811
+#: main.tscn:1823
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1825
+#: main.tscn:1837
 msgid "Forces"
 msgstr ""
 
-#: main.tscn:1841
+#: main.tscn:1853
 msgid "Humeur de Woinux : manger, danser, se rouler dans la boue et voir ses amis la font monter"
 msgstr ""
 
-#: main.tscn:1855
+#: main.tscn:1867
 msgid "Humeur"
 msgstr ""
 
@@ -980,7 +992,7 @@ msgstr ""
 msgid "Dormir"
 msgstr ""
 
-#: jeu/boue.gd:53 jeu/patauger.gd:16 jeu/pelage.gd:157 jeu/sommeil.gd:18
+#: jeu/boue.gd:54 jeu/patauger.gd:16 jeu/pelage.gd:157 jeu/sommeil.gd:18
 msgid "Ebrouer"
 msgstr ""
 
@@ -1864,27 +1876,27 @@ msgstr ""
 msgid "Le bouchon flotte… Attendez qu'il plonge, puis ferrez avec %s."
 msgstr ""
 
-#: jeu/menu_peche.gd:103
+#: jeu/menu_peche.gd:106
 msgid "Ça mord ! Ferrez (%s) quand le curseur est dans le vert."
 msgstr ""
 
-#: jeu/menu_peche.gd:107
+#: jeu/menu_peche.gd:110
 msgid "Trop tard, le poisson a filé."
 msgstr ""
 
-#: jeu/menu_peche.gd:126
+#: jeu/menu_peche.gd:129
 msgid "Trop tôt ! Le poisson a eu peur."
 msgstr ""
 
-#: jeu/menu_peche.gd:131
+#: jeu/menu_peche.gd:134
 msgid "Raté, le poisson s'est décroché."
 msgstr ""
 
-#: jeu/menu_peche.gd:141
+#: jeu/menu_peche.gd:144
 msgid "Woinux a pêché : %s, %d cm !"
 msgstr ""
 
-#: jeu/menu_peche.gd:144
+#: jeu/menu_peche.gd:147
 msgid "(nouveau dans le carnet)"
 msgstr ""
 
@@ -1894,6 +1906,26 @@ msgstr ""
 
 #: jeu/menu_question.gd:9
 msgid "Pas tout à fait…"
+msgstr ""
+
+#: jeu/menu_sac.gd:7
+msgid "Ranger"
+msgstr ""
+
+#: jeu/menu_sac.gd:8
+msgid "Sortir"
+msgstr ""
+
+#: jeu/menu_sac.gd:9
+msgid "rangé dans le sac"
+msgstr ""
+
+#: jeu/menu_sac.gd:10
+msgid "prêt"
+msgstr ""
+
+#: jeu/menu_sac.gd:11
+msgid "pas encore : %s"
 msgstr ""
 
 #: jeu/menu_troc.gd:8
@@ -2550,6 +2582,10 @@ msgstr ""
 
 #: main.gd:25 main.gd:25
 msgid "album"
+msgstr ""
+
+#: main.gd:25 main.gd:25
+msgid "sac"
 msgstr ""
 
 #: main.gd:27
@@ -3936,6 +3972,34 @@ msgstr ""
 msgid "Son parfum aiguise les sens : Woinux voit dans le noir pendant cinq minutes."
 msgstr ""
 
+#: jeu/sac/canne.tres:9 jeu/troc/canne.tres:7
+msgid "Canne à pêche"
+msgstr ""
+
+#: jeu/sac/canne.tres:10
+msgid "Sa propre canne, bien en main : la zone verte de la pêche est plus large."
+msgstr ""
+
+#: jeu/sac/canne.tres:18 jeu/sac/lanterne.tres:18 jeu/sac/parapluie.tres:18
+msgid "au troc de l'étal, au village"
+msgstr ""
+
+#: jeu/sac/lanterne.tres:9 jeu/troc/lanterne.tres:7
+msgid "Lanterne"
+msgstr ""
+
+#: jeu/sac/lanterne.tres:10
+msgid "Elle s'allume la nuit et Woinux la tient à la main."
+msgstr ""
+
+#: jeu/sac/parapluie.tres:9 jeu/troc/parapluie.tres:7
+msgid "Parapluie"
+msgstr ""
+
+#: jeu/sac/parapluie.tres:10
+msgid "Sous la pluie, Woinux l'ouvre : il reste au sec et de bonne humeur."
+msgstr ""
+
 #: jeu/succes/ami_tux.tres:7
 msgid "Un ami fidèle"
 msgstr ""
@@ -4092,6 +4156,10 @@ msgstr ""
 msgid "Une petite cabane de planches à construire dans la clairière (B)."
 msgstr ""
 
+#: jeu/troc/canne.tres:8
+msgid "Une canne bien à lui : la zone verte de la pêche est plus large (sac, touche 5)."
+msgstr ""
+
 #: jeu/troc/carte_hasard.tres:7
 msgid "Carte du libre"
 msgstr ""
@@ -4104,10 +4172,6 @@ msgstr ""
 msgid "Un chapeau de paille au ruban rouge, pour les promenades au soleil. Il se porte depuis la garde-robe."
 msgstr ""
 
-#: jeu/troc/lanterne.tres:7
-msgid "Lanterne"
-msgstr ""
-
 #: jeu/troc/lanterne.tres:8
 msgid "Une petite lanterne qui éclaire Woinux la nuit, de 20 h à l'aube. Elle se pose aussi sur un poteau dans la clairière (B)."
 msgstr ""
@@ -4118,4 +4182,8 @@ msgstr ""
 
 #: jeu/troc/nichoir.tres:8
 msgid "Un nichoir à accrocher au chêne près de la mare : un couple de rouges-gorges viendra s'y installer. On peut aussi en poser sur un poteau dans la clairière (B)."
+msgstr ""
+
+#: jeu/troc/parapluie.tres:8
+msgid "Un parapluie rouge : sous la pluie, Woinux l'ouvre tout seul (sac, touche 5)."
 msgstr ""

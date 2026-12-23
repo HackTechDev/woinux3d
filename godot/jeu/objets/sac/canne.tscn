@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_bambou"]
+albedo_color = Color(0.72, 0.6, 0.32, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_canne"]
+material = SubResource("Mat_bambou")
+top_radius = 0.008
+bottom_radius = 0.022
+height = 1.8
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_moulinet"]
+albedo_color = Color(0.25, 0.3, 0.35, 1)
+metallic = 0.6
+
+[sub_resource type="CylinderMesh" id="Mesh_moulinet"]
+material = SubResource("Mat_moulinet")
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.04
+radial_segments = 10
+rings = 1
+
+[node name="Canne" type="Node3D"]
+
+[node name="Perche" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("Mesh_canne")
+
+[node name="Moulinet" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.04, 0.15, 0)
+mesh = SubResource("Mesh_moulinet")

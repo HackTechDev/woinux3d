@@ -291,6 +291,14 @@
 [ext_resource type="PackedScene" path="res://jeu/objets/vasque.tscn" id="169_vasque"]
 [ext_resource type="PackedScene" path="res://jeu/objets/branche.tscn" id="170_branche"]
 [ext_resource type="Script" path="res://jeu/au_sol.gd" id="171_au_sol"]
+[ext_resource type="Script" path="res://jeu/sac.gd" id="172_sac"]
+[ext_resource type="Script" path="res://jeu/objet_sac.gd" id="173_objet_sac"]
+[ext_resource type="Resource" path="res://jeu/sac/lanterne.tres" id="174_sac_lanterne"]
+[ext_resource type="Resource" path="res://jeu/sac/parapluie.tres" id="175_sac_parapluie"]
+[ext_resource type="Resource" path="res://jeu/sac/canne.tres" id="176_sac_canne"]
+[ext_resource type="PackedScene" path="res://interface/sac.tscn" id="177_menu_sac"]
+[ext_resource type="Resource" path="res://jeu/troc/parapluie.tres" id="o_parapluie"]
+[ext_resource type="Resource" path="res://jeu/troc/canne.tres" id="o_canne"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -609,7 +617,7 @@ script = ExtResource("22_traces")
 
 [node name="Etal" parent="." unique_id=823651285 instance=ExtResource("48_etal")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3, 2.07, -47.8)
-offres = Array[ExtResource("50_offre")]([ExtResource("o_chapeau_paille"), ExtResource("o_lanterne"), ExtResource("o_nichoir"), ExtResource("o_banc"), ExtResource("o_cabanon"), ExtResource("o_carte_hasard")])
+offres = Array[ExtResource("50_offre")]([ExtResource("o_chapeau_paille"), ExtResource("o_lanterne"), ExtResource("o_parapluie"), ExtResource("o_canne"), ExtResource("o_nichoir"), ExtResource("o_banc"), ExtResource("o_cabanon"), ExtResource("o_carte_hasard")])
 menu = NodePath("../Interface/Troc")
 
 [node name="Nichoir" parent="." unique_id=261409376 instance=ExtResource("51_nichoir")]
@@ -957,6 +965,10 @@ script = ExtResource("87_escalade")
 
 [node name="Endurance" type="Node" parent="Joueur" unique_id=170535231]
 script = ExtResource("92_endurance")
+
+[node name="Sac" type="Node" parent="Joueur"]
+script = ExtResource("172_sac")
+objets = Array[ExtResource("173_objet_sac")]([ExtResource("175_sac_parapluie"), ExtResource("176_sac_canne"), ExtResource("174_sac_lanterne")])
 
 [node name="Mouvements" type="Node" parent="Joueur"]
 script = ExtResource("168_mouvements")
@@ -2006,6 +2018,9 @@ grow_vertical = 2
 grow_horizontal = 2
 grow_vertical = 2
 
+
+[node name="Sac" parent="Interface" instance=ExtResource("177_menu_sac")]
+visible = false
 [node name="Cuisine" parent="Interface" unique_id=298464905 instance=ExtResource("83_cuisine")]
 visible = false
 grow_horizontal = 2

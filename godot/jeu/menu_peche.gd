@@ -95,6 +95,9 @@ func _process(delta: float) -> void:
 		_t = 0.0
 		var d := poisson.difficulte
 		var w := lerpf(zone_facile, zone_difficile, d)
+		var sac := get_tree().get_first_node_in_group("sac")
+		if sac and sac.utilisable("canne"):  # sa propre canne : zone plus large
+			w *= sac.bonus_canne
 		var c := randf_range(w / 2.0 + 0.05, 1.0 - w / 2.0 - 0.05)
 		_zone = Vector2(c - w / 2.0, c + w / 2.0)
 		_vitesse = lerpf(vitesse_facile, vitesse_difficile, d)

@@ -79,7 +79,8 @@ func _process(delta: float) -> void:
 			d += gain_boue
 		_boue_avant = b.quantite
 	var m := get_node_or_null(meteo)
-	if m and m.temps == 1:  # pluie (et orage)
+	var sac := get_tree().get_first_node_in_group("sac")
+	if m and m.temps == 1 and not (sac and sac.abrite()):  # pluie (et orage), sans parapluie
 		d -= perte_pluie
 	var e := get_node_or_null(endurance)
 	if e and e.essouffle:

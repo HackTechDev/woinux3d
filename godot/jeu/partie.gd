@@ -60,6 +60,8 @@ var constellations := {}
 var journal: Array = []
 ## Cartes a collectionner possedees (jeu/collection.gd) : noms des fichiers de jeu/cartes/.
 var cartes: PackedStringArray = []
+## Objets que Woinux a ranges dans son sac (jeu/sac.gd) : il ne les sort plus tout seul.
+var sac_ranges: PackedStringArray = []
 ## Bonne humeur de Woinux (jeu/humeur.gd), de 0 a 1.
 var humeur := 0.7
 ## Compteurs (jeu/defis.gd) : objets ramasses par sorte, truffes deterrees...
@@ -107,6 +109,7 @@ func reinitialiser() -> void:
 	compteurs = {}
 	defis = {}
 	humeur = 0.7
+	sac_ranges = []
 	objets = PackedStringArray()
 	succes = PackedStringArray()
 	plantations = []

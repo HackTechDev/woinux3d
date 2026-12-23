@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Offre" format=3]
+
+[ext_resource type="Script" path="res://jeu/offre.gd" id="1_offre"]
+
+[resource]
+script = ExtResource("1_offre")
+nom = "Parapluie"
+description = "Un parapluie rouge : sous la pluie, Woinux l'ouvre tout seul (sac, touche 5)."
+objet = "parapluie"
+glands = 2
+chataignes = 4
+truffes = 0

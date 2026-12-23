@@ -48,7 +48,8 @@ func _process(delta: float) -> void:
 		quantite += delta / maxf(duree_bain, 0.01)
 	if patauger and patauger.dans:
 		quantite -= lavage_eau * delta
-	if meteo and meteo.temps == 1:
+	var sac := get_tree().get_first_node_in_group("sac")
+	if meteo and meteo.temps == 1 and not (sac and sac.abrite()):  # sous le parapluie, il reste sale
 		quantite -= lavage_pluie * delta
 	var e: bool = scene.geste == "Ebrouer"
 	if e and not _ebrouait:

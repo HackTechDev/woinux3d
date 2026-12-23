@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Offre" format=3]
+
+[ext_resource type="Script" path="res://jeu/offre.gd" id="1_offre"]
+
+[resource]
+script = ExtResource("1_offre")
+nom = "Canne à pêche"
+description = "Une canne bien à lui : la zone verte de la pêche est plus large (sac, touche 5)."
+objet = "canne"
+glands = 6
+chataignes = 0
+truffes = 0
