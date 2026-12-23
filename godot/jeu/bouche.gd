@@ -19,7 +19,7 @@ extends Node
 }
 @export var melange: NodePath = ^"../Woinux/Melange"
 ## Ouverture pour chaque expression du visage (noeud Expressions).
-@export var expressions: Dictionary[String, float] = {"joie": 0.7, "surprise": 1.0, "fatigue": 0.0, "bouderie": 0.0}
+@export var expressions: Dictionary[String, float] = {"joie": 0.7, "surprise": 1.0, "fatigue": 0.0, "bouderie": 0.0, "inquiet": 0.15}
 @export var noeud_expressions: NodePath = ^"../Woinux/Squelette/Skeleton3D/Expressions"
 ## Pendant un grognement de la voix, la bouche bat entre ces deux ouvertures, a cette cadence (par seconde).
 @export var voix: NodePath = ^"../Voix"

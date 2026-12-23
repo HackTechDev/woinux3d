@@ -53,7 +53,7 @@ func _enter_tree() -> void:
 		if k in p:
 			p.set(k, c.get_value("partie", k, p.get(k)))
 	p.heure = c.get_value("monde", "heure", p.heure)
-	for k in ["position", "lacet", "temps", "vitesse"]:
+	for k in ["position", "lacet", "temps", "vitesse", "orage"]:
 		if c.has_section_key("monde", k):
 			_monde[k] = c.get_value("monde", k)
 	chargee = true
@@ -85,6 +85,8 @@ func _restaurer() -> void:
 	var m := get_node_or_null(meteo)
 	if m and _monde.has("temps") and m.has_method("_changer"):
 		m._changer(_monde["temps"], false)
+		if _monde.get("orage", false) and "orage" in m:
+			m.orage = true
 	p.change.emit()
 	_attente = -1.0
 
@@ -103,6 +105,7 @@ func enregistrer() -> void:
 	var m := get_node_or_null(meteo)
 	if m and "temps" in m:
 		c.set_value("monde", "temps", m.temps)
+		c.set_value("monde", "orage", m.get("orage") == true)
 	var s := get_node_or_null(main)
 	if s and "vitesse" in s:
 		c.set_value("monde", "vitesse", s.vitesse)

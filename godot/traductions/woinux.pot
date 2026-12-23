@@ -452,11 +452,11 @@ msgstr ""
 msgid "Gaston"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1100 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1125 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1109 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1134 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
@@ -524,7 +524,7 @@ msgstr ""
 msgid "utiliser l'ordinateur"
 msgstr ""
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1375 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1400 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr ""
 
@@ -608,147 +608,147 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:598
+#: main.tscn:602
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:656
+#: main.tscn:660
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:667
+#: main.tscn:671
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:678
+#: main.tscn:682
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:1011
+#: main.tscn:1036
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:1029
+#: main.tscn:1054
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:1034
+#: main.tscn:1059
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:1039
+#: main.tscn:1064
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:1044
+#: main.tscn:1069
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:1093
+#: main.tscn:1118
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:1101
+#: main.tscn:1126
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:1111
+#: main.tscn:1136
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1133
+#: main.tscn:1158
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1147
+#: main.tscn:1172
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1148
+#: main.tscn:1173
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1317
+#: main.tscn:1342
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1324
+#: main.tscn:1349
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1331
+#: main.tscn:1356
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1338
+#: main.tscn:1363
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1359
+#: main.tscn:1384
 msgid "Le marchand de licences"
 msgstr ""
 
-#: main.tscn:1365
+#: main.tscn:1390
 msgid "© Licences ©"
 msgstr ""
 
-#: main.tscn:1376
+#: main.tscn:1401
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr ""
 
-#: main.tscn:1380
+#: main.tscn:1405
 msgid "Licence"
 msgstr ""
 
-#: main.tscn:1381
+#: main.tscn:1406
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr ""
 
-#: main.tscn:1385
+#: main.tscn:1410
 msgid "Communauté"
 msgstr ""
 
-#: main.tscn:1386
+#: main.tscn:1411
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr ""
 
-#: main.tscn:1390
+#: main.tscn:1415
 msgid "Format ouvert"
 msgstr ""
 
-#: main.tscn:1391
+#: main.tscn:1416
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr ""
 
-#: main.tscn:1395
+#: main.tscn:1420
 msgid "Libre ou gratuit ?"
 msgstr ""
 
-#: main.tscn:1396
+#: main.tscn:1421
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr ""
 
-#: main.tscn:1602
+#: main.tscn:1628
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1619
+#: main.tscn:1645
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1626
+#: main.tscn:1652
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1642 main.gd:65
+#: main.tscn:1668 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1658
+#: main.tscn:1684
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1672
+#: main.tscn:1698
 msgid "Forces"
 msgstr ""
 
@@ -1396,7 +1396,7 @@ msgstr ""
 msgid "Casque gaulois"
 msgstr ""
 
-#: jeu/garde_robe.gd:19 jeu/meteo.gd:25
+#: jeu/garde_robe.gd:19 jeu/meteo.gd:27
 msgid "Bonnet de Noël"
 msgstr ""
 
@@ -1844,20 +1844,24 @@ msgstr ""
 msgid "Pas assez dans le panier"
 msgstr ""
 
-#: jeu/meteo.gd:7
+#: jeu/meteo.gd:8
 msgid "Beau temps"
 msgstr ""
 
-#: jeu/meteo.gd:7
+#: jeu/meteo.gd:8
 msgid "Pluie"
 msgstr ""
 
-#: jeu/meteo.gd:7
+#: jeu/meteo.gd:8
 msgid "Brume"
 msgstr ""
 
-#: jeu/meteo.gd:7
+#: jeu/meteo.gd:8
 msgid "Neige"
+msgstr ""
+
+#: jeu/meteo.gd:9
+msgid "Orage"
 msgstr ""
 
 #: jeu/mode_photo.gd:13
@@ -1914,6 +1918,26 @@ msgstr ""
 
 #: jeu/offre.gd:26
 msgid "gratuit"
+msgstr ""
+
+#: jeu/orage.gd:26
+msgid "Woinux a peur de l'orage ! Mets-le à l'abri, dans la cabane ou au village."
+msgstr ""
+
+#: jeu/orage.gd:27
+msgid "Woinux est à l'abri. Compte les secondes entre l'éclair et le tonnerre : trois secondes, c'est environ un kilomètre."
+msgstr ""
+
+#: jeu/orage.gd:28
+msgid "Blotti sous un arbre, Woinux est moins mouillé… mais en vrai, c'est dangereux !"
+msgstr ""
+
+#: jeu/orage.gd:29
+msgid "Que faire pendant un orage ?"
+msgstr ""
+
+#: jeu/orage.gd:30
+msgid "La foudre tombe souvent sur ce qui dépasse : un arbre isolé, un poteau, une personne au milieu d'un champ. Ne t'abrite donc jamais sous un arbre : rentre dans une maison ou une voiture, et éloigne-toi de l'eau. Pour savoir si l'orage approche, compte les secondes entre l'éclair et le tonnerre, puis divise par trois : tu as la distance en kilomètres."
 msgstr ""
 
 #: jeu/panier.gd:17

@@ -1,10 +1,12 @@
 extends Node3D
 ## Meteo : beau temps, pluie (flaques, ronds sur la mare, sol mouille), brume, neige (Woinux met
-## son bonnet de Noel). L'action « meteo » (M) passe d'un temps a l'autre ; la brume revient
-## aussi d'elle-meme le matin. Les particules Pluie et Neige suivent la camera.
+## son bonnet de Noel). L'action « meteo » (M) passe d'un temps a l'autre (beau temps, pluie,
+## orage, brume, neige) ; la brume revient aussi d'elle-meme le matin. L'orage est une pluie avec
+## « orage » vrai : eclairs et tonnerre (noeud Orage). Les particules Pluie et Neige suivent la camera.
 
 enum Temps { BEAU, PLUIE, BRUME, NEIGE }
 const NOMS := ["Beau temps", "Pluie", "Brume", "Neige"]
+const NOM_ORAGE := "Orage"
 
 ## Temps au lancement.
 @export var temps := Temps.BEAU
@@ -29,6 +31,8 @@ const NOMS := ["Beau temps", "Pluie", "Brume", "Neige"]
 ## Flaques, montrees quand le sol est mouille.
 @export var flaques: NodePath = ^"../Flaques"
 
+## Pluie d'orage (temps PLUIE, avec eclairs et tonnerre).
+var orage := false
 var humidite := 0.0
 var neige := 0.0
 var _brouillard := 0.003
@@ -43,7 +47,11 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("meteo") and not event.is_echo():
-		_changer((temps + 1) % NOMS.size(), true)
+		if temps == Temps.PLUIE and not orage:
+			orage = true
+			Partie.annoncer(NOM_ORAGE)
+		else:
+			_changer((temps + 1) % NOMS.size(), true)
 		get_viewport().set_input_as_handled()
 
 
@@ -54,6 +62,7 @@ func _changer(t: int, annoncer: bool) -> void:
 	elif t != Temps.NEIGE and temps == Temps.NEIGE and annoncer:
 		Partie.coiffer(_chapeau_avant)
 	temps = t
+	orage = false
 	var p := get_node_or_null("Pluie") as GPUParticles3D
 	if p:
 		p.emitting = t == Temps.PLUIE

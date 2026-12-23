@@ -1,8 +1,9 @@
 """Synthetise les sons d'ambiance de la foret pour le jeu Godot, dans godot/sons/ :
 ambiance_oiseau_<n>.wav (chants courts : merle, mesange, pinson, coucou), ambiance_grenouille_<n>.wav
 (coassements), ambiance_chouette_<n>.wav (hululements de hulotte, la nuit), et trois boucles sans raccord audible : ambiance_vent.wav (vent dans les arbres),
-ambiance_grillons.wav (grillons la nuit) et ambiance_ruisseau.wav (eau qui coule).
-Ecrit aussi ambiance_oiseaux.tres et ambiance_grenouilles.tres (AudioStreamRandomizer).
+ambiance_grillons.wav (grillons la nuit) et ambiance_ruisseau.wav (eau qui coule), et les coups de
+tonnerre de l'orage : tonnerre_<n>.wav (proches, avec un claquement, ou lointains, sourds).
+Ecrit aussi ambiance_oiseaux.tres, ambiance_grenouilles.tres et tonnerre.tres (AudioStreamRandomizer).
 Mono, 44,1 kHz.
 
     python3 scripts/ambiance.py [dossier de sortie]
@@ -130,4 +131,26 @@ chouettes=[]
 for k in range(2):
     n='ambiance_chouette_%d.wav'%(k+1);ecrire(hulotte(),os.path.join(sortie,n),.55);chouettes.append(n)
 randomizer(os.path.join(sortie,'ambiance_chouettes.tres'),chouettes,1.05,2.0)
+# tonnerre : son propre generateur, pour ne rien changer aux sons d'avant
+rng=np.random.default_rng(88)
+def tonnerre(proche,d=6.0):
+    """Un claquement (bruit large, tres court) si l'orage est proche, puis un grondement : bruit
+    grave module par des roulements au hasard, qui s'eteint lentement."""
+    t=temps(d);x=np.zeros(len(t))
+    if proche:
+        c=bruit(.35,300,6000)*np.exp(-temps(.35)*14);x[:len(c)]+=c*1.6
+    g=bruit(d,25,280 if proche else 150)
+    roul=np.zeros(len(t))
+    for _ in range(9):
+        a=rng.uniform(.05,d*.6);l=rng.uniform(.3,1.4)
+        roul+=rng.uniform(.4,1)*np.exp(-((t-a)/l)**2)
+    roul+=.25
+    attaque=np.minimum(1,t/(.04 if proche else .5))
+    x+=g*roul*attaque*np.exp(-t*(.55 if proche else .7))
+    n=int(.3*T);x[-n:]*=np.linspace(1,0,n)
+    return x
+tonnerres=[]
+for k,proche in enumerate([True,True,False,False]):
+    n='tonnerre_%d.wav'%(k+1);ecrire(tonnerre(proche),os.path.join(sortie,n),.9 if proche else .7);tonnerres.append(n)
+randomizer(os.path.join(sortie,'tonnerre.tres'),tonnerres,1.05,2.0)
 print('ambiance dans',os.path.normpath(sortie))

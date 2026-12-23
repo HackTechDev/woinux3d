@@ -14,6 +14,7 @@ extends SkeletonModifier3D
 	"surprise": Vector3(0.06, -4.0, 0.0),
 	"fatigue": Vector3(-0.015, -14.0, 0.45),
 	"bouderie": Vector3(-0.02, 18.0, 0.25),
+	"inquiet": Vector3(0.035, -18.0, 0.05),
 }
 @export var sourcils: Array[NodePath] = [^"../Arcade_D", ^"../Arcade_G"]
 @export var paupieres: Array[NodePath] = [^"../tete/Orbite_D/Paupiere_D", ^"../tete/Orbite_G/Paupiere_G"]

@@ -277,6 +277,8 @@
 [ext_resource type="Resource" path="res://jeu/carnet/blaireau.tres" id="e_blaireau"]
 [ext_resource type="Script" path="res://jeu/regard.gd" id="156_regard"]
 [ext_resource type="Script" path="res://jeu/expressions.gd" id="157_expressions"]
+[ext_resource type="Script" path="res://jeu/orage.gd" id="158_orage"]
+[ext_resource type="AudioStream" path="res://sons/tonnerre.tres" id="159_tonnerre"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -680,6 +682,21 @@ animal = NodePath("Blaireau")
 texte = "Des empreintes de blaireau ! Suis-les sans courir…"
 
 [node name="Blaireau" parent="Pistes/PisteBlaireau" instance=ExtResource("152_blaireau")]
+
+[node name="Orage" type="Node" parent="."]
+script = ExtResource("158_orage")
+
+[node name="Eclair" type="DirectionalLight3D" parent="Orage"]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
+visible = false
+light_color = Color(0.78, 0.84, 1, 1)
+light_energy = 0.0
+light_specular = 0.3
+
+[node name="Tonnerre" type="AudioStreamPlayer" parent="Orage"]
+stream = ExtResource("159_tonnerre")
+volume_db = -2.0
+bus = &"Ambiance"
 
 [node name="Ecosysteme" type="Node3D" parent="."]
 script = ExtResource("148_ecosysteme")
@@ -1572,13 +1589,14 @@ script = ExtResource("70_sous_titres")
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -400.0
+offset_left = -330.0
 offset_top = 70.0
-offset_right = 400.0
+offset_right = 330.0
 offset_bottom = 110.0
 grow_horizontal = 2
 label_settings = SubResource("LabelSettings_annonce")
 horizontal_alignment = 1
+autowrap_mode = 3
 script = ExtResource("10_annonce")
 
 [node name="Invite" type="Label" parent="Interface" unique_id=503489606]
