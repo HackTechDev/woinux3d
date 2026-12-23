@@ -47,6 +47,7 @@ Chaque image renvoie au fichier correspondant.
 | [`FEATURES.md`](FEATURES.md) | Idées d'amélioration déjà faites |
 | [`IMPROVEMENTS_GAME.md`](IMPROVEMENTS_GAME.md) | Idées pour le jeu Godot, à faire |
 | [`FEATURES_GAME.md`](FEATURES_GAME.md) | Idées pour le jeu Godot, déjà faites |
+| [`website/`](website) | Site de présentation du jeu, généré par `website/generateWebsite.sh` |
 
 ## Modèle 3D
 
@@ -267,6 +268,18 @@ Le workflow GitHub [`.github/workflows/export.yml`](.github/workflows/export.yml
 
 - *Settings > Pages > Source* : **GitHub Actions** (pour la version web) ;
 - pour itch.io : créer le projet sur itch.io, puis dans *Settings > Secrets and variables > Actions*, le secret `BUTLER_API_KEY` (clé d'API itch.io, *Settings > API keys* sur itch.io) et la variable `ITCH_PROJECT` (`utilisateur/woinux`). Les canaux envoyés sont `linux`, `windows` et `html5`.
+
+#### Site web
+
+Le dossier [`website/`](website) contient un site qui présente le jeu, explique comment y jouer et propose la version web et la version Linux. [`website/generateWebsite.sh`](website/generateWebsite.sh) exporte les deux versions du jeu (avec les scripts ci-dessus) et assemble le site dans `website/public/` (ignoré par git), à déposer tel quel sur n'importe quel hébergement statique :
+
+```sh
+GODOT=/chemin/vers/godot website/generateWebsite.sh                  # site + version web (jouer/) + archive Linux (telecharger/)
+GODOT=/chemin/vers/godot website/generateWebsite.sh --sans-jeu       # ne refait que la page, garde les exports précédents
+GODOT=/chemin/vers/godot website/generateWebsite.sh --servir         # puis http://localhost:8070/
+```
+
+La page est [`website/source/index.html`](website/source/index.html), avec sa feuille de style et ses captures ; le script y remplace `@VERSION@`, `@DATE@`, `@ARCHIVE_LINUX@`, `@EXECUTABLE_LINUX@` et `@TAILLE_LINUX@`. La version Linux est livrée en archive `woinux-<version>-<date>-linux.tar.gz`, qui garde le droit d'exécution du jeu.
 
 #### Tests automatiques
 

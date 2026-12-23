@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woinux — Promenade dans la clairière</title>
+<meta name="description" content="Woinux, mi-manchot mi-sanglier, explore une clairière des Ardennes. Un jeu libre pour découvrir Linux et les logiciels libres, à jouer dans le navigateur ou sous Linux.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="entete">
+  <div class="entete-fond" aria-hidden="true"></div>
+  <div class="entete-contenu">
+    <img class="portrait" src="images/woinux.png" width="128" height="128" alt="Woinux, une mascotte brune mi-manchot mi-sanglier, au groin doré">
+    <h1>Woinux</h1>
+    <p class="sous-titre">Promenade dans la clairière</p>
+    <p class="accroche">Un petit jeu libre en 3D pour découvrir Linux et les logiciels libres en s'amusant, de 7 à 77 ans.</p>
+    <div class="boutons">
+      <a class="bouton principal" href="jouer/index.html">▶ Jouer dans le navigateur</a>
+      <a class="bouton" href="telecharger/@ARCHIVE_LINUX@" download>⬇ Télécharger pour Linux</a>
+    </div>
+    <p class="details">Version @VERSION@ du @DATE@ · Linux 64 bits, @TAILLE_LINUX@ · gratuit et libre</p>
+  </div>
+</header>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <a href="#jeu">Le jeu</a>
+  <a href="#commencer">Commencer</a>
+  <a href="#touches">Les touches</a>
+  <a href="#objectifs">Que faire ?</a>
+  <a href="#installer">Installer sous Linux</a>
+  <a href="#associations">Pour les associations</a>
+</nav>
+
+<main>
+
+<section id="jeu">
+  <h2>Le jeu</h2>
+  <p>Woinux est un drôle d'animal, mi-manchot mi-sanglier. Il vit dans une clairière des Ardennes : collines boisées, mare aux nénuphars, champignons, lucioles le soir, et un petit village un peu plus loin. On s'y promène librement, au fil des journées et des saisons, sans chronomètre ni partie perdue.</p>
+  <p>En chemin, Woinux découvre le monde du logiciel libre : des cartes à collectionner sur les logiciels, les distributions Linux, l'histoire du libre et les commandes du terminal, des panneaux qui expliquent une notion en deux phrases, un quiz au village, un vieil ordinateur sur lequel taper ses premières commandes, et même une <em>install party</em> pour redonner vie à de vieux ordinateurs.</p>
+
+  <div class="galerie">
+    <figure>
+      <img src="images/clairiere.jpg" width="960" height="720" loading="lazy" alt="Woinux dans la clairière, près du feu de camp, devant le panneau indicateur et la forêt">
+      <figcaption>La clairière, son feu de camp et son panneau indicateur.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/village.jpg" width="960" height="720" loading="lazy" alt="Woinux au village, devant les ordinateurs des habitants préparés pour l'install party">
+      <figcaption>Le village et son install party Linux.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/album.jpg" width="960" height="720" loading="lazy" alt="L'album de cartes ouvert sur la série Logiciels, avec les cartes GIMP, Audacity et LibreOffice">
+      <figcaption>L'album : quatre séries de cartes à compléter.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/quiz.jpg" width="960" height="720" loading="lazy" alt="Le quiz de Barnabé : « Comment s'appelle la mascotte de Linux ? »">
+      <figcaption>Le quiz de Barnabé, l'ancien du village.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="commencer">
+  <h2>Commencer</h2>
+  <div class="deux-colonnes">
+    <div class="encart">
+      <h3>Dans le navigateur</h3>
+      <p>Le plus simple : cliquez sur <a href="jouer/index.html">Jouer dans le navigateur</a>. Rien à installer ; il faut un navigateur récent (Firefox, Chromium…) et un ordinateur avec un clavier. Le premier chargement télécharge environ 50 Mo, puis le jeu démarre.</p>
+      <p>Sur tablette, des boutons et un stick apparaissent à l'écran pour jouer au doigt.</p>
+    </div>
+    <div class="encart">
+      <h3>Sous Linux</h3>
+      <p>Pour un jeu plus fluide et plus beau, <a href="telecharger/@ARCHIVE_LINUX@" download>téléchargez la version Linux</a> : un seul fichier à lancer, voir <a href="#installer">Installer sous Linux</a>.</p>
+      <p>Au lancement, le menu propose <strong>Jouer</strong>, ou <strong>Découverte (5 min)</strong> : une visite guidée qui fait trouver une carte, lire un panneau et répondre à une question, avec un petit diplôme à la clé.</p>
+    </div>
+  </div>
+</section>
+
+<section id="touches">
+  <h2>Les touches</h2>
+  <p>Les touches ci-dessous sont celles d'un clavier AZERTY. Elles se changent toutes dans <strong>Réglages</strong>, et la liste complète est dans le menu, bouton <strong>Commandes</strong>. Une manette sert au deuxième joueur.</p>
+  <div class="touches">
+    <table>
+      <caption>Se déplacer</caption>
+      <tr><td><kbd>Z</kbd> <kbd>S</kbd></td><td>avancer, reculer</td></tr>
+      <tr><td><kbd>Q</kbd> <kbd>D</kbd></td><td>tourner à gauche, à droite</td></tr>
+      <tr><td><kbd>Maj</kbd></td><td>courir (en avançant)</td></tr>
+      <tr><td><kbd>Espace</kbd></td><td>sauter</td></tr>
+      <tr><td><kbd>C</kbd></td><td>glisser sur le ventre</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>tourner la caméra</td></tr>
+      <tr><td>clic droit<br>molette</td><td>tourner la caméra à la souris<br>zoomer</td></tr>
+    </table>
+    <table>
+      <caption>Agir</caption>
+      <tr><td><kbd>E</kbd></td><td>agir près d'un objet : lire un panneau, parler, s'asseoir, troquer…</td></tr>
+      <tr><td><kbd>F</kbd></td><td>fouiller la terre avec le groin</td></tr>
+      <tr><td><kbd>T</kbd></td><td>planter un gland</td></tr>
+      <tr><td><kbd>V</kbd></td><td>manger pour reprendre des forces</td></tr>
+      <tr><td><kbd>B</kbd></td><td>construire avec les objets du troc</td></tr>
+      <tr><td><kbd>R</kbd></td><td>danser en rythme</td></tr>
+      <tr><td><kbd>M</kbd></td><td>changer le temps qu'il fait</td></tr>
+    </table>
+    <table>
+      <caption>Consulter</caption>
+      <tr><td><kbd>Tab</kbd></td><td>carte de la forêt</td></tr>
+      <tr><td><kbd>Y</kbd></td><td>album de cartes</td></tr>
+      <tr><td><kbd>H</kbd></td><td>journal illustré</td></tr>
+      <tr><td><kbd>N</kbd></td><td>carnet de nature</td></tr>
+      <tr><td><kbd>5</kbd></td><td>sac d'objets</td></tr>
+      <tr><td><kbd>G</kbd></td><td>garde-robe : tenues et chapeaux</td></tr>
+      <tr><td><kbd>O</kbd> / <kbd>F12</kbd></td><td>mode photo / photo</td></tr>
+      <tr><td><kbd>Échap</kbd></td><td>menu, pause, fermer une fenêtre</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="objectifs">
+  <h2>Que faire ?</h2>
+  <p>Rien n'oblige à quoi que ce soit : on peut juste se promener. Mais si l'on cherche des idées :</p>
+  <ul class="objectifs">
+    <li><strong>Compléter l'album.</strong> Les cartes se trouvent cachées dans la forêt, se gagnent avec les succès et au troc du village. Chaque série complète donne une tenue.</li>
+    <li><strong>Relever les défis du jour</strong> et aider les habitants : Gaston, Mirabelle et Barnabé ont toujours une petite demande, et leur amitié grandit.</li>
+    <li><strong>Apprendre en jouant.</strong> Lire les panneaux d'information, répondre au quiz, taper ses premières commandes sur le terminal de la cabane, retrouver les quatre libertés du logiciel libre.</li>
+    <li><strong>Vivre la forêt.</strong> Pêcher, cuisiner, jardiner, faire de la luge l'hiver, observer les animaux et les constellations, courir contre Tux.</li>
+    <li><strong>Décrocher le diplôme.</strong> Quand toutes les séries sont complètes, Woinux remet un diplôme « Explorateur du libre » au nom du joueur, à imprimer.</li>
+  </ul>
+  <p class="astuce">Astuce : la partie s'enregistre toute seule. Trois emplacements de partie permettent de jouer à plusieurs sur le même ordinateur.</p>
+</section>
+
+<section id="installer">
+  <h2>Installer sous Linux</h2>
+  <ol class="etapes">
+    <li><a href="telecharger/@ARCHIVE_LINUX@" download>Téléchargez l'archive</a> <code>@ARCHIVE_LINUX@</code>.</li>
+    <li>Décompressez-la (clic droit, <em>Extraire ici</em>), ou dans un terminal :
+      <pre><code>tar xzf @ARCHIVE_LINUX@</code></pre></li>
+    <li>Lancez le jeu d'un double-clic sur <code>@EXECUTABLE_LINUX@</code>, ou :
+      <pre><code>./@EXECUTABLE_LINUX@</code></pre></li>
+  </ol>
+  <p>Il faut un ordinateur Linux 64 bits (x86_64) avec une carte graphique compatible Vulkan ou OpenGL 3.3. Le jeu tient en un seul fichier : rien d'autre à installer. Si votre gestionnaire de fichiers ne le lance pas, rendez-le exécutable : <code>chmod +x @EXECUTABLE_LINUX@</code>.</p>
+  <p>Si l'image saccade, choisissez une qualité plus basse dans <strong>Réglages</strong>.</p>
+</section>
+
+<section id="associations">
+  <h2>Pour les associations</h2>
+  <p>Woinux est la mascotte d'une association qui fait découvrir Linux et les logiciels libres. Le jeu est pensé pour les stands et les ateliers :</p>
+  <ul>
+    <li><strong>Mode salon</strong> : <code>./@EXECUTABLE_LINUX@ -- --salon</code> (ou <code>jouer/index.html?salon</code> dans le navigateur) lance le jeu en plein écran, cache les menus de sortie et recommence la partie quand plus personne ne joue.</li>
+    <li><strong>Parcours de cinq minutes</strong> et petit diplôme imprimable pour les visiteurs pressés.</li>
+    <li><strong>Page de l'association</strong> dans le menu (nom, site, prochaines rencontres) et <strong>contenus ajoutés par les membres</strong> (cartes, questions, panneaux), sans programmer : tout est expliqué dans le dépôt du projet.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Woinux est un jeu libre réalisé avec <a href="https://godotengine.org/">Godot</a>, distribué sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>. Code source, modèle 3D et figurine à imprimer : <a href="https://github.com/HackTechDev/woinux3d">github.com/HackTechDev/woinux3d</a>.</p>
+  <p>Version @VERSION@ · site généré le @DATE@.</p>
+</footer>
+
+</body>
+</html>
