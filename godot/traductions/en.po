@@ -484,83 +484,83 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:506
+#: main.tscn:518
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:873
+#: main.tscn:885
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:891
+#: main.tscn:903
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:896
+#: main.tscn:908
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:901
+#: main.tscn:913
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:906
+#: main.tscn:918
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:955
+#: main.tscn:967
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:961
+#: main.tscn:973
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: main.tscn:962
+#: main.tscn:974
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:969
+#: main.tscn:981
 msgid "Barnabé"
 msgstr "Barnabé"
 
-#: main.tscn:970
+#: main.tscn:982
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:988
+#: main.tscn:1000
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:1002
+#: main.tscn:1014
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:1003
+#: main.tscn:1015
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1347
+#: main.tscn:1359
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1364
+#: main.tscn:1376
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1371
+#: main.tscn:1383
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1387 main.gd:65
+#: main.tscn:1399 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1403
+#: main.tscn:1415
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1417
+#: main.tscn:1429
 msgid "Forces"
 msgstr "Stamina"
 
@@ -2116,6 +2116,38 @@ msgstr "Free 3D software: modelling, animation, rendering and video editing. It 
 msgid "Peut remplacer : Autodesk Maya, 3ds Max"
 msgstr "Can replace: Autodesk Maya, 3ds Max"
 
+#: jeu/cartes/cat.tres:9
+msgid "Affiche le contenu d'un fichier texte dans le terminal. Son nom vient de « concaténer » : avec plusieurs fichiers, il les met bout à bout."
+msgstr "Shows the contents of a text file in the terminal. Its name comes from \"concatenate\": given several files, it joins them end to end."
+
+#: jeu/cartes/cat.tres:10
+msgid "$ cat recette.txt"
+msgstr "$ cat recipe.txt"
+
+#: jeu/cartes/cd.tres:9
+msgid "Change de dossier (« change directory »). « cd .. » remonte d'un cran, et « cd » tout seul ramène à son dossier personnel."
+msgstr "Changes directory. \"cd ..\" goes up one level, and \"cd\" on its own takes you back to your home folder."
+
+#: jeu/cartes/cd.tres:10
+msgid "$ cd Documents/photos"
+msgstr "$ cd Documents/photos"
+
+#: jeu/cartes/chmod.tres:9
+msgid "Change les droits d'un fichier : qui peut le lire (r), le modifier (w) ou l'exécuter comme un programme (x)."
+msgstr "Changes a file's permissions: who can read it (r), change it (w) or run it as a program (x)."
+
+#: jeu/cartes/chmod.tres:10
+msgid "$ chmod +x mon_script.sh"
+msgstr "$ chmod +x my_script.sh"
+
+#: jeu/cartes/cp.tres:9
+msgid "Copie un fichier ou, avec -r, un dossier entier et tout ce qu'il contient. L'original ne bouge pas."
+msgstr "Copies a file or, with -r, a whole folder and everything in it. The original stays where it is."
+
+#: jeu/cartes/cp.tres:10
+msgid "$ cp gland.txt sauvegarde/"
+msgstr "$ cp acorn.txt backup/"
+
 #: jeu/cartes/creative_commons.tres:7
 msgid "Les licences Creative Commons"
 msgstr "The Creative Commons licences"
@@ -2143,6 +2175,14 @@ msgstr "The \"universal operating system\", known for its stability"
 #: jeu/cartes/debian.tres:16
 msgid "Deb"
 msgstr "Deb"
+
+#: jeu/cartes/echo.tres:9
+msgid "Affiche le texte qu'on lui donne. Avec « > », on peut écrire ce texte dans un fichier."
+msgstr "Prints the text you give it. With \">\", you can write that text into a file."
+
+#: jeu/cartes/echo.tres:10
+msgid "$ echo Bonjour Woinux > salut.txt"
+msgstr "$ echo Hello Woinux > hello.txt"
 
 #: jeu/cartes/fedora.tres:7
 msgid "Fedora"
@@ -2248,6 +2288,14 @@ msgstr "The GNU General Public License (GPL) is published. It guarantees everyon
 msgid "Le partage, protégé par une licence"
 msgstr "Sharing, protected by a licence"
 
+#: jeu/cartes/grep.tres:9
+msgid "Cherche un mot dans des fichiers et affiche les lignes qui le contiennent. Avec -r, il fouille tout un dossier ; avec -i, il ignore les majuscules."
+msgstr "Searches files for a word and shows the lines that contain it. With -r, it searches a whole folder; with -i, it ignores upper and lower case."
+
+#: jeu/cartes/grep.tres:10
+msgid "$ grep -i truffe recettes.txt"
+msgstr "$ grep -i truffle recipes.txt"
+
 #: jeu/cartes/inkscape.tres:7
 msgid "Inkscape"
 msgstr "Inkscape"
@@ -2292,6 +2340,22 @@ msgstr "\"Just a hobby, won't be big and professional\""
 msgid "Linux"
 msgstr "Linux"
 
+#: jeu/cartes/ls.tres:9
+msgid "Liste les fichiers et les dossiers. Avec -l, on voit aussi leur taille, leur date et qui a le droit de les lire ; avec -a, les fichiers cachés (ceux dont le nom commence par un point)."
+msgstr "Lists files and folders. With -l, you also see their size, their date and who may read them; with -a, hidden files (those whose name starts with a dot)."
+
+#: jeu/cartes/ls.tres:10
+msgid "$ ls -l Documents"
+msgstr "$ ls -l Documents"
+
+#: jeu/cartes/man.tres:9
+msgid "Ouvre le manuel d'une commande : à quoi elle sert et toutes ses options. On s'y déplace avec les flèches et on quitte avec q. La commande à connaître avant toutes les autres !"
+msgstr "Opens a command's manual: what it does and all its options. Move around with the arrow keys and quit with q. The command to know before all the others!"
+
+#: jeu/cartes/man.tres:10
+msgid "$ man ls"
+msgstr "$ man ls"
+
 #: jeu/cartes/manjaro.tres:8
 msgid "Manjaro"
 msgstr "Manjaro"
@@ -2328,6 +2392,22 @@ msgstr "beginner"
 msgid "Mint"
 msgstr "Mint"
 
+#: jeu/cartes/mkdir.tres:9
+msgid "Crée un nouveau dossier (« make directory »). Avec -p, il crée aussi les dossiers intermédiaires qui manquent."
+msgstr "Creates a new folder (make directory). With -p, it also creates any missing folders along the way."
+
+#: jeu/cartes/mkdir.tres:10
+msgid "$ mkdir -p jeux/cartes"
+msgstr "$ mkdir -p games/cards"
+
+#: jeu/cartes/mv.tres:9
+msgid "Déplace un fichier dans un autre dossier, ou le renomme si on reste dans le même dossier."
+msgstr "Moves a file to another folder, or renames it if it stays in the same folder."
+
+#: jeu/cartes/mv.tres:10
+msgid "$ mv brouillon.txt lettre.txt"
+msgstr "$ mv draft.txt letter.txt"
+
 #: jeu/cartes/open_source.tres:7
 msgid "L’« open source »"
 msgstr "\"Open source\""
@@ -2356,6 +2436,14 @@ msgstr "A community distribution linked to the German company SUSE, whose first 
 msgid "Deux saveurs : Leap (stable) et Tumbleweed (en continu)"
 msgstr "Two flavours: Leap (stable) and Tumbleweed (rolling)"
 
+#: jeu/cartes/pwd.tres:9
+msgid "Affiche le dossier dans lequel on se trouve (« print working directory »). Pratique quand on s'est perdu dans l'arborescence !"
+msgstr "Shows the folder you are in (print working directory). Handy when you are lost in the folder tree!"
+
+#: jeu/cartes/pwd.tres:10
+msgid "$ pwd  →  /home/woinux"
+msgstr "$ pwd  →  /home/woinux"
+
 #: jeu/cartes/raspberry_pi_os.tres:8
 msgid "Raspberry Pi OS"
 msgstr "Raspberry Pi OS"
@@ -2367,6 +2455,14 @@ msgstr "The distribution for the small Raspberry Pi computers, based on Debian, 
 #: jeu/cartes/raspberry_pi_os.tres:11
 msgid "Un ordinateur grand comme une carte de crédit"
 msgstr "A computer the size of a credit card"
+
+#: jeu/cartes/rm.tres:9
+msgid "Supprime des fichiers, sans passer par la corbeille : il n'y a pas de retour en arrière ! Avec -r, il supprime un dossier et tout son contenu. À utiliser avec prudence."
+msgstr "Deletes files, without going through the bin: there is no going back! With -r, it deletes a folder and everything in it. Use with care."
+
+#: jeu/cartes/rm.tres:10
+msgid "$ rm vieux_brouillon.txt"
+msgstr "$ rm old_draft.txt"
 
 #: jeu/cartes/slackware.tres:7
 msgid "Slackware"

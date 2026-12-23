@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "cd"
+serie = "commandes"
+texte = "Change de dossier (« change directory »). « cd .. » remonte d'un cran, et « cd » tout seul ramène à son dossier personnel."
+detail = "$ cd Documents/photos"
+etoiles = 1
+force = 4
+couleur = Color(0.08, 0.1, 0.09, 1)
+symbole = "cd"

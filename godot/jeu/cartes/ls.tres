@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "ls"
+serie = "commandes"
+texte = "Liste les fichiers et les dossiers. Avec -l, on voit aussi leur taille, leur date et qui a le droit de les lire ; avec -a, les fichiers cachés (ceux dont le nom commence par un point)."
+detail = "$ ls -l Documents"
+etoiles = 1
+force = 4
+couleur = Color(0.08, 0.1, 0.09, 1)
+symbole = "ls"

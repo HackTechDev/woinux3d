@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "cp"
+serie = "commandes"
+texte = "Copie un fichier ou, avec -r, un dossier entier et tout ce qu'il contient. L'original ne bouge pas."
+detail = "$ cp gland.txt sauvegarde/"
+etoiles = 2
+force = 5
+couleur = Color(0.08, 0.1, 0.09, 1)
+symbole = "cp"

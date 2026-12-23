@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "man"
+serie = "commandes"
+texte = "Ouvre le manuel d'une commande : à quoi elle sert et toutes ses options. On s'y déplace avec les flèches et on quitte avec q. La commande à connaître avant toutes les autres !"
+detail = "$ man ls"
+etoiles = 2
+force = 6
+couleur = Color(0.08, 0.1, 0.09, 1)
+symbole = "man"

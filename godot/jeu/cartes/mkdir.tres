@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "mkdir"
+serie = "commandes"
+texte = "Crée un nouveau dossier (« make directory »). Avec -p, il crée aussi les dossiers intermédiaires qui manquent."
+detail = "$ mkdir -p jeux/cartes"
+etoiles = 1
+force = 3
+couleur = Color(0.08, 0.1, 0.09, 1)
+symbole = "mkdir"

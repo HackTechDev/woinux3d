@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "grep"
+serie = "commandes"
+texte = "Cherche un mot dans des fichiers et affiche les lignes qui le contiennent. Avec -r, il fouille tout un dossier ; avec -i, il ignore les majuscules."
+detail = "$ grep -i truffe recettes.txt"
+etoiles = 3
+force = 7
+couleur = Color(0.08, 0.1, 0.09, 1)
+symbole = "grep"

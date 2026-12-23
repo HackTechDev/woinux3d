@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "chmod"
+serie = "commandes"
+texte = "Change les droits d'un fichier : qui peut le lire (r), le modifier (w) ou l'exécuter comme un programme (x)."
+detail = "$ chmod +x mon_script.sh"
+etoiles = 4
+force = 7
+couleur = Color(0.08, 0.1, 0.09, 1)
+symbole = "chmod"

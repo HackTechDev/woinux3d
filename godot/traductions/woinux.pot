@@ -484,83 +484,83 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:506
+#: main.tscn:518
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:873
+#: main.tscn:885
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:891
+#: main.tscn:903
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:896
+#: main.tscn:908
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:901
+#: main.tscn:913
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:906
+#: main.tscn:918
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:955
+#: main.tscn:967
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:961
+#: main.tscn:973
 msgid "Mirabelle"
 msgstr ""
 
-#: main.tscn:962
+#: main.tscn:974
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:969
+#: main.tscn:981
 msgid "Barnabé"
 msgstr ""
 
-#: main.tscn:970
+#: main.tscn:982
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:988
+#: main.tscn:1000
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1002
+#: main.tscn:1014
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1003
+#: main.tscn:1015
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1347
+#: main.tscn:1359
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1364
+#: main.tscn:1376
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1371
+#: main.tscn:1383
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1387 main.gd:65
+#: main.tscn:1399 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1403
+#: main.tscn:1415
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1417
+#: main.tscn:1429
 msgid "Forces"
 msgstr ""
 
@@ -2116,6 +2116,38 @@ msgstr ""
 msgid "Peut remplacer : Autodesk Maya, 3ds Max"
 msgstr ""
 
+#: jeu/cartes/cat.tres:9
+msgid "Affiche le contenu d'un fichier texte dans le terminal. Son nom vient de « concaténer » : avec plusieurs fichiers, il les met bout à bout."
+msgstr ""
+
+#: jeu/cartes/cat.tres:10
+msgid "$ cat recette.txt"
+msgstr ""
+
+#: jeu/cartes/cd.tres:9
+msgid "Change de dossier (« change directory »). « cd .. » remonte d'un cran, et « cd » tout seul ramène à son dossier personnel."
+msgstr ""
+
+#: jeu/cartes/cd.tres:10
+msgid "$ cd Documents/photos"
+msgstr ""
+
+#: jeu/cartes/chmod.tres:9
+msgid "Change les droits d'un fichier : qui peut le lire (r), le modifier (w) ou l'exécuter comme un programme (x)."
+msgstr ""
+
+#: jeu/cartes/chmod.tres:10
+msgid "$ chmod +x mon_script.sh"
+msgstr ""
+
+#: jeu/cartes/cp.tres:9
+msgid "Copie un fichier ou, avec -r, un dossier entier et tout ce qu'il contient. L'original ne bouge pas."
+msgstr ""
+
+#: jeu/cartes/cp.tres:10
+msgid "$ cp gland.txt sauvegarde/"
+msgstr ""
+
 #: jeu/cartes/creative_commons.tres:7
 msgid "Les licences Creative Commons"
 msgstr ""
@@ -2142,6 +2174,14 @@ msgstr ""
 
 #: jeu/cartes/debian.tres:16
 msgid "Deb"
+msgstr ""
+
+#: jeu/cartes/echo.tres:9
+msgid "Affiche le texte qu'on lui donne. Avec « > », on peut écrire ce texte dans un fichier."
+msgstr ""
+
+#: jeu/cartes/echo.tres:10
+msgid "$ echo Bonjour Woinux > salut.txt"
 msgstr ""
 
 #: jeu/cartes/fedora.tres:7
@@ -2248,6 +2288,14 @@ msgstr ""
 msgid "Le partage, protégé par une licence"
 msgstr ""
 
+#: jeu/cartes/grep.tres:9
+msgid "Cherche un mot dans des fichiers et affiche les lignes qui le contiennent. Avec -r, il fouille tout un dossier ; avec -i, il ignore les majuscules."
+msgstr ""
+
+#: jeu/cartes/grep.tres:10
+msgid "$ grep -i truffe recettes.txt"
+msgstr ""
+
 #: jeu/cartes/inkscape.tres:7
 msgid "Inkscape"
 msgstr ""
@@ -2292,6 +2340,22 @@ msgstr ""
 msgid "Linux"
 msgstr ""
 
+#: jeu/cartes/ls.tres:9
+msgid "Liste les fichiers et les dossiers. Avec -l, on voit aussi leur taille, leur date et qui a le droit de les lire ; avec -a, les fichiers cachés (ceux dont le nom commence par un point)."
+msgstr ""
+
+#: jeu/cartes/ls.tres:10
+msgid "$ ls -l Documents"
+msgstr ""
+
+#: jeu/cartes/man.tres:9
+msgid "Ouvre le manuel d'une commande : à quoi elle sert et toutes ses options. On s'y déplace avec les flèches et on quitte avec q. La commande à connaître avant toutes les autres !"
+msgstr ""
+
+#: jeu/cartes/man.tres:10
+msgid "$ man ls"
+msgstr ""
+
 #: jeu/cartes/manjaro.tres:8
 msgid "Manjaro"
 msgstr ""
@@ -2328,6 +2392,22 @@ msgstr ""
 msgid "Mint"
 msgstr ""
 
+#: jeu/cartes/mkdir.tres:9
+msgid "Crée un nouveau dossier (« make directory »). Avec -p, il crée aussi les dossiers intermédiaires qui manquent."
+msgstr ""
+
+#: jeu/cartes/mkdir.tres:10
+msgid "$ mkdir -p jeux/cartes"
+msgstr ""
+
+#: jeu/cartes/mv.tres:9
+msgid "Déplace un fichier dans un autre dossier, ou le renomme si on reste dans le même dossier."
+msgstr ""
+
+#: jeu/cartes/mv.tres:10
+msgid "$ mv brouillon.txt lettre.txt"
+msgstr ""
+
 #: jeu/cartes/open_source.tres:7
 msgid "L’« open source »"
 msgstr ""
@@ -2356,6 +2436,14 @@ msgstr ""
 msgid "Deux saveurs : Leap (stable) et Tumbleweed (en continu)"
 msgstr ""
 
+#: jeu/cartes/pwd.tres:9
+msgid "Affiche le dossier dans lequel on se trouve (« print working directory »). Pratique quand on s'est perdu dans l'arborescence !"
+msgstr ""
+
+#: jeu/cartes/pwd.tres:10
+msgid "$ pwd  →  /home/woinux"
+msgstr ""
+
 #: jeu/cartes/raspberry_pi_os.tres:8
 msgid "Raspberry Pi OS"
 msgstr ""
@@ -2366,6 +2454,14 @@ msgstr ""
 
 #: jeu/cartes/raspberry_pi_os.tres:11
 msgid "Un ordinateur grand comme une carte de crédit"
+msgstr ""
+
+#: jeu/cartes/rm.tres:9
+msgid "Supprime des fichiers, sans passer par la corbeille : il n'y a pas de retour en arrière ! Avec -r, il supprime un dossier et tout son contenu. À utiliser avec prudence."
+msgstr ""
+
+#: jeu/cartes/rm.tres:10
+msgid "$ rm vieux_brouillon.txt"
 msgstr ""
 
 #: jeu/cartes/slackware.tres:7

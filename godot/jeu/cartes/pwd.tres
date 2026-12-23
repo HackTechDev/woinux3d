@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "pwd"
+serie = "commandes"
+texte = "Affiche le dossier dans lequel on se trouve (« print working directory »). Pratique quand on s'est perdu dans l'arborescence !"
+detail = "$ pwd  →  /home/woinux"
+etoiles = 1
+force = 3
+couleur = Color(0.08, 0.1, 0.09, 1)
+symbole = "pwd"

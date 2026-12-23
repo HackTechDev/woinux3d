@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "rm"
+serie = "commandes"
+texte = "Supprime des fichiers, sans passer par la corbeille : il n'y a pas de retour en arrière ! Avec -r, il supprime un dossier et tout son contenu. À utiliser avec prudence."
+detail = "$ rm vieux_brouillon.txt"
+etoiles = 4
+force = 8
+couleur = Color(0.08, 0.1, 0.09, 1)
+symbole = "rm"

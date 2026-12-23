@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "echo"
+serie = "commandes"
+texte = "Affiche le texte qu'on lui donne. Avec « > », on peut écrire ce texte dans un fichier."
+detail = "$ echo Bonjour Woinux > salut.txt"
+etoiles = 2
+force = 3
+couleur = Color(0.08, 0.1, 0.09, 1)
+symbole = "echo"

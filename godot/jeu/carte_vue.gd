@@ -22,6 +22,10 @@ extends Control
 }
 @export var papier := Color(0.97, 0.94, 0.86)
 @export var encre := Color(0.15, 0.1, 0.06)
+## Series dessinees comme un terminal (fond sombre, invite « $ » et texte vert), et leur police.
+@export var series_terminal: PackedStringArray = ["commandes"]
+@export var vert_terminal := Color(0.4, 1.0, 0.5)
+@export var police_terminal: Font
 
 
 func _init() -> void:
@@ -53,16 +57,33 @@ func _draw() -> void:
 	# illustration
 	var ill := Rect2(12, h * 0.15, size.x - 24, h * 0.45)
 	draw_rect(ill, carte.couleur)
-	for i in 6:  # motif : quelques cercles clairs, toujours a la meme place pour une carte donnee
-		var g := hash(carte.titre + str(i))
-		var p := ill.position + Vector2(float(g % 997) / 997.0 * ill.size.x, float((g / 997) % 991) / 991.0 * ill.size.y)
-		draw_circle(p, ill.size.y * (0.08 + 0.1 * float((g / 7) % 5) / 5.0), Color(1, 1, 1, 0.12))
-	_texte(f, carte.symbole, ill, int(h * 0.15), Color.WHITE)
+	for i in (0 if carte.serie in series_terminal else 6):  # motif : quelques cercles clairs, toujours a la meme place pour une carte donnee
+		var graine := hash(carte.titre) + i * 7919
+		var p := ill.position + ill.size * Vector2(0.1 + 0.8 * _hasard(graine), 0.1 + 0.8 * _hasard(graine + 1))
+		draw_circle(p, ill.size.y * (0.08 + 0.12 * _hasard(graine + 2)), Color(1, 1, 1, 0.12))
+	if carte.serie in series_terminal:
+		_texte(_police_terminal(f), "$ " + carte.symbole + "_", ill, int(h * 0.12), vert_terminal)
+	else:
+		_texte(f, carte.symbole, ill, int(h * 0.15), Color.WHITE)
 	# titre, annee, etoiles
 	_texte(f, carte.titre, Rect2(6, h * 0.62, size.x - 12, h * 0.12), int(h * 0.08), encre)
 	if carte.annee > 0:
 		_texte(f, str(carte.annee), Rect2(6, h * 0.74, size.x - 12, h * 0.08), int(h * 0.06), encre.lerp(papier, 0.35))
 	_texte(f, "★".repeat(carte.etoiles) + "☆".repeat(5 - carte.etoiles), Rect2(6, h * 0.84, size.x - 12, h * 0.1), int(h * 0.065), bande)
+
+
+## Nombre entre 0 et 1, toujours le meme pour une graine donnee.
+func _hasard(graine: int) -> float:
+	return float(rand_from_seed(graine)[0] % 10000) / 10000.0
+
+
+func _police_terminal(defaut: Font) -> Font:
+	if police_terminal == null:
+		var p := SystemFont.new()
+		p.font_names = PackedStringArray([&"DejaVu Sans Mono", &"Liberation Mono", &"monospace"])
+		p.fallbacks = [defaut]
+		police_terminal = p
+	return police_terminal
 
 
 ## Ecrit un texte centre dans un rectangle, reduit s'il deborde.
