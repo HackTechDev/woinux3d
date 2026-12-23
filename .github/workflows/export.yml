@@ -50,6 +50,8 @@ jobs:
       - name: Exporter
         run: |
           export GODOT=$(ls ~/godot/Godot_v*_linux.x86_64)
+          # une étiquette v1.2 donne la version 1.2 au nom de l'exécutable Linux
+          case "$GITHUB_REF" in refs/tags/v*) export VERSION=${GITHUB_REF_NAME#v} ;; esac
           scripts/exporter_linux.sh
           scripts/exporter_windows.sh
           scripts/exporter_web.sh
