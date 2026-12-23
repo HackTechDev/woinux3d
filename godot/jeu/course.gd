@@ -5,6 +5,9 @@ extends Node3D
 ## Le noeud enfant Fantome (jeu/fantome.gd) rejoue le meilleur trajet avec un Woinux transparent.
 ## Le meme script sert a la course de luge (noeud Luge/Course), seulement l'hiver.
 
+## Emis a l'arrivee (jeu/photo_finish.gd) : le temps, et s'il bat le record.
+signal arrivee(temps_fait: float, record_battu: bool)
+
 ## Etiquette du chrono (vide : aucune).
 @export var affichage: NodePath = ^"../Interface/Chrono"
 ## Nom affiche de la course, et cle de son record dans Partie.records.
@@ -23,6 +26,7 @@ var ouverte := true
 
 
 func _ready() -> void:
+	add_to_group("courses")
 	for c in get_children():
 		if c is Fanion:
 			fanions.append(c)
@@ -90,6 +94,7 @@ func _arrivee() -> void:
 	en_course = false
 	var ancien: float = Partie.records.get(record, 0.0)
 	var bat := Partie.battre_record(record, chrono)
+	arrivee.emit(chrono, bat)
 	if fantome:
 		fantome.arrivee(bat)
 	if bat:

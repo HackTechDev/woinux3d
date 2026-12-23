@@ -316,6 +316,7 @@
 [ext_resource type="PackedScene" path="res://jeu/objets/boite_lettres.tscn" id="188_boite_lettres"]
 [ext_resource type="PackedScene" path="res://interface/lettre.tscn" id="189_lettre"]
 [ext_resource type="PackedScene" path="res://interface/album_saison.tscn" id="190_album_saison"]
+[ext_resource type="PackedScene" path="res://interface/photo_finish.tscn" id="191_photo_finish"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -2073,4 +2074,7 @@ grow_vertical = 2
 [node name="Parties" parent="Interface" instance=ExtResource("146_parties")]
 
 [node name="AlbumSaison" parent="Interface" instance=ExtResource("190_album_saison")]
+visible = false
+
+[node name="PhotoFinish" parent="Interface" instance=ExtResource("191_photo_finish")]
 visible = false

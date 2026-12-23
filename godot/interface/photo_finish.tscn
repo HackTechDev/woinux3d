@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://interface/theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://jeu/photo_finish.gd" id="2_photo"]
+[ext_resource type="Shader" path="res://shaders/gazette.gdshader" id="3_gazette"]
+
+[sub_resource type="ShaderMaterial" id="Mat_gazette"]
+shader = ExtResource("3_gazette")
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_papier"]
+content_margin_left = 22.0
+content_margin_top = 14.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+bg_color = Color(0.93, 0.9, 0.82, 1)
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 16
+
+[node name="PhotoFinish" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_photo")
+
+[node name="Papier" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -270.0
+offset_right = 380.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.025
+pivot_offset = Vector2(380, 270)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_papier")
+
+[node name="Contenu" type="VBoxContainer" parent="Papier"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Gazette" type="Label" parent="Papier/Contenu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.12, 0.1, 1)
+theme_override_font_sizes/font_size = 30
+text = "LA GAZETTE DE LA FORÊT"
+horizontal_alignment = 1
+
+[node name="Filet" type="ColorRect" parent="Papier/Contenu"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.15, 0.12, 0.1, 1)
+
+[node name="Photo" type="TextureRect" parent="Papier/Contenu"]
+material = SubResource("Mat_gazette")
+custom_minimum_size = Vector2(716, 380)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Titre" type="Label" parent="Papier/Contenu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.12, 0.1, 1)
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Flash" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
