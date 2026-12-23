@@ -318,6 +318,7 @@
 [ext_resource type="PackedScene" path="res://interface/album_saison.tscn" id="190_album_saison"]
 [ext_resource type="PackedScene" path="res://interface/photo_finish.tscn" id="191_photo_finish"]
 [ext_resource type="Script" path="res://jeu/menu_vivant.gd" id="192_menu_vivant"]
+[ext_resource type="Script" path="res://jeu/salon.gd" id="193_salon"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -563,6 +564,9 @@ corner_radius_bottom_left = 3
 
 [node name="Scene" type="Node3D" unique_id=1202316339]
 script = ExtResource("1_main")
+
+[node name="Salon" type="Node" parent="."]
+script = ExtResource("193_salon")
 
 [node name="Sauvegarde" type="Node" parent="." unique_id=1668903445]
 script = ExtResource("31_sauvegarde")

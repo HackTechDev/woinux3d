@@ -21,6 +21,8 @@ extends Node
 @export var joueur: NodePath = ^"../Joueur"
 @export var meteo: NodePath = ^"../Meteo"
 @export var main: NodePath = ^".."
+## Mode salon (jeu/salon.gd, place avant ce noeud) : sa partie a son propre fichier.
+@export var salon: NodePath = ^"../Salon"
 ## Proprietes de Partie (jeu/partie.gd) gardees dans la sauvegarde : en ajouter une ici suffit
 ## pour qu'elle soit enregistree et reprise.
 @export var cles: PackedStringArray = ["panier", "ramasses", "pieces", "tenues_gagnees", "tenue", "chapeau",
@@ -43,6 +45,10 @@ func _enter_tree() -> void:
 	emplacement = 0
 	if ch.load(fichier_choix) == OK:
 		emplacement = clampi(int(ch.get_value("partie", "emplacement", 0)), 0, maxi(fichiers.size() - 1, 0))
+	var sa := get_node_or_null(salon)
+	if sa and sa.has_method("est_actif") and sa.est_actif():
+		fichiers = PackedStringArray([sa.fichier])  # les parties enregistrees ne sont pas touchees
+		emplacement = 0
 	if fichiers.size() > 0:
 		fichier = fichiers[emplacement]
 	var c := ConfigFile.new()
