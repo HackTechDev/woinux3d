@@ -7,7 +7,7 @@ extends Control
 ## Ouvert au lancement du jeu.
 @export var au_demarrage := true
 ## Noeuds de l'interface caches tant que le menu est ouvert.
-@export var cacher: Array[NodePath] = [^"../Titre", ^"../Panier", ^"../Heure", ^"../Lucioles", ^"../Chrono", ^"../Invite", ^"../Aide", ^"../Annonce", ^"../Vitesse", ^"../CacheCache", ^"../Boussole", ^"../SousTitres", ^"../Bonus", ^"../Construction", ^"../Endurance", ^"../Enigme", ^"../Luge", ^"../Tir", ^"../Dialogue", ^"../Labyrinthe", ^"../Defis"]
+@export var cacher: Array[NodePath] = [^"../Titre", ^"../Panier", ^"../Heure", ^"../Lucioles", ^"../Chrono", ^"../Invite", ^"../Aide", ^"../Annonce", ^"../Vitesse", ^"../CacheCache", ^"../Boussole", ^"../SousTitres", ^"../Bonus", ^"../Construction", ^"../Endurance", ^"../Enigme", ^"../Luge", ^"../Tir", ^"../Dialogue", ^"../Labyrinthe", ^"../Defis", ^"../Humeur"]
 ## Les autres menus, qui gardent la touche Echap pour eux quand ils sont ouverts.
 @export var autres_menus: Array[NodePath] = [^"../CielEtoile", ^"../Journal", ^"../GardeRobe", ^"../Carnet", ^"../Troc", ^"../Carte", ^"../ModePhoto", ^"../Peche", ^"../Cuisine"]
 ## Album de cartes (jeu/menu_album.gd), ouvert par le bouton Album.

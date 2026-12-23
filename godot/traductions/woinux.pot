@@ -216,7 +216,7 @@ msgstr ""
 msgid "Deux joueurs"
 msgstr ""
 
-#: interface/menu.tscn:77 jeu/bouche.gd:17 jeu/mode_photo.gd:17 jeu/reve.gd:9
+#: interface/menu.tscn:77 jeu/bouche.gd:17 jeu/humeur.gd:21 jeu/mode_photo.gd:17
 msgid "Spectacle"
 msgstr ""
 
@@ -452,11 +452,11 @@ msgstr ""
 msgid "Gaston"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1204 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1215 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1213 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1224 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
@@ -524,7 +524,7 @@ msgstr ""
 msgid "utiliser l'ordinateur"
 msgstr ""
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1479 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1490 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr ""
 
@@ -612,152 +612,160 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:615
+#: main.tscn:623
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:673
+#: main.tscn:681
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:684
+#: main.tscn:692
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:695
+#: main.tscn:703
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:743
+#: main.tscn:751
 msgid "jouer à cache-cache"
 msgstr ""
 
-#: main.tscn:1110
+#: main.tscn:1121
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:1128
+#: main.tscn:1139
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:1133
+#: main.tscn:1144
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:1138
+#: main.tscn:1149
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:1143
+#: main.tscn:1154
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:1197
+#: main.tscn:1208
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:1205
+#: main.tscn:1216
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:1215
+#: main.tscn:1226
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1237
+#: main.tscn:1248
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1251
+#: main.tscn:1262
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1252
+#: main.tscn:1263
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1421
+#: main.tscn:1432
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1428
+#: main.tscn:1439
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1435
+#: main.tscn:1446
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1442
+#: main.tscn:1453
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1463
+#: main.tscn:1474
 msgid "Le marchand de licences"
 msgstr ""
 
-#: main.tscn:1469
+#: main.tscn:1480
 msgid "© Licences ©"
 msgstr ""
 
-#: main.tscn:1480
+#: main.tscn:1491
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr ""
 
-#: main.tscn:1484
+#: main.tscn:1495
 msgid "Licence"
 msgstr ""
 
-#: main.tscn:1485
+#: main.tscn:1496
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr ""
 
-#: main.tscn:1489
+#: main.tscn:1500
 msgid "Communauté"
 msgstr ""
 
-#: main.tscn:1490
+#: main.tscn:1501
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr ""
 
-#: main.tscn:1494
+#: main.tscn:1505
 msgid "Format ouvert"
 msgstr ""
 
-#: main.tscn:1495
+#: main.tscn:1506
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr ""
 
-#: main.tscn:1499
+#: main.tscn:1510
 msgid "Libre ou gratuit ?"
 msgstr ""
 
-#: main.tscn:1500
+#: main.tscn:1511
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr ""
 
-#: main.tscn:1718
+#: main.tscn:1729
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1735
+#: main.tscn:1746
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1742
+#: main.tscn:1753
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1758 main.gd:65
+#: main.tscn:1769 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1774
+#: main.tscn:1785
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1788
+#: main.tscn:1799
 msgid "Forces"
+msgstr ""
+
+#: main.tscn:1815
+msgid "Humeur de Woinux : manger, danser, se rouler dans la boue et voir ses amis la font monter"
+msgstr ""
+
+#: main.tscn:1829
+msgid "Humeur"
 msgstr ""
 
 #: interaction.gd:10 jeu/endurance.gd:23 personnage/animations/renifler.tres:4
@@ -948,11 +956,11 @@ msgstr ""
 msgid "%s %d:%02d"
 msgstr ""
 
-#: jeu/bouche.gd:17 main.gd:49 personnage/animations/bailler.tres:4
+#: jeu/bouche.gd:17 jeu/humeur.gd:36 main.gd:49 personnage/animations/bailler.tres:4
 msgid "Bailler"
 msgstr ""
 
-#: jeu/bouche.gd:17 jeu/mode_photo.gd:16 jeu/mode_photo.gd:16 jeu/reactions.gd:10
+#: jeu/bouche.gd:17 jeu/humeur.gd:21 jeu/humeur.gd:35 jeu/mode_photo.gd:16
 msgid "Rire"
 msgstr ""
 
@@ -960,7 +968,7 @@ msgstr ""
 msgid "Sursauter"
 msgstr ""
 
-#: jeu/bouche.gd:17 jeu/mode_photo.gd:14 jeu/reve.gd:9 jeu/tir.gd:25
+#: jeu/bouche.gd:17 jeu/humeur.gd:21 jeu/mode_photo.gd:14 jeu/reve.gd:9
 msgid "Saluer"
 msgstr ""
 
@@ -1408,15 +1416,15 @@ msgstr ""
 msgid "En automne, l'écureuil enterre des glands un peu partout pour l'hiver. Il en oublie beaucoup : au printemps, ils germent et deviennent de jeunes chênes. L'écureuil plante ainsi la forêt sans le savoir !"
 msgstr ""
 
-#: jeu/endurance.gd:74
+#: jeu/endurance.gd:77
 msgid "Woinux est à bout de souffle : il marche le temps de reprendre des forces."
 msgstr ""
 
-#: jeu/endurance.gd:101
+#: jeu/endurance.gd:104
 msgid "Woinux mange : %s (forces %d %%)"
 msgstr ""
 
-#: jeu/endurance.gd:103
+#: jeu/endurance.gd:107
 msgid "Le panier est vide : rien à manger."
 msgstr ""
 
@@ -1510,6 +1518,10 @@ msgstr ""
 
 #: jeu/habitant.gd:209
 msgid "%s, %s"
+msgstr ""
+
+#: jeu/humeur.gd:21 personnage/animations/rouler.tres:4
+msgid "Rouler"
 msgstr ""
 
 #: jeu/install_party.gd:9
@@ -2586,10 +2598,6 @@ msgstr ""
 
 #: personnage/animations/assis.tres:4
 msgid "Assis"
-msgstr ""
-
-#: personnage/animations/rouler.tres:4
-msgid "Rouler"
 msgstr ""
 
 #: jeu/atelier/horloge.tres:7

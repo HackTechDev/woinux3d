@@ -24,6 +24,9 @@ extends Node
 ## Secondes pendant lesquelles Woinux mache (noeud Bouche).
 @export var duree_macher := 2.0
 
+## Emis quand Woinux mange quelque chose du panier.
+signal mange(sorte: String)
+
 var essouffle := false
 @onready var _scene: Node = get_node(scene)
 
@@ -99,6 +102,7 @@ func manger() -> String:
 			if b:
 				b.macher(duree_macher)
 			p.annoncer(tr("Woinux mange : %s (forces %d %%)") % [p.nom(sorte, 1), roundi(p.endurance * 100.0)])
+			mange.emit(sorte)
 			return sorte
 	p.annoncer(tr("Le panier est vide : rien à manger."))
 	return ""

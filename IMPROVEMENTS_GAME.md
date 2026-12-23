@@ -166,7 +166,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 
 ## Woinux
 
-- [ ] **94. Humeur** : une jauge de bonne humeur (manger, danser, se rouler dans la boue, voir des amis) qui change ses expressions et ses animations.
+- [x] **94. Humeur** : une jauge de bonne humeur (manger, danser, se rouler dans la boue, voir des amis) qui change ses expressions et ses animations.
 - [ ] **95. Nouveaux mouvements** : nager sous l'eau dans le bassin de la cascade, grimper aux échelles, se suspendre aux branches.
 - [ ] **96. Sac d'objets** : un inventaire pour emporter une lanterne la nuit, un parapluie sous la pluie ou une canne à pêche.
 
