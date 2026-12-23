@@ -207,7 +207,7 @@ Woinux est la mascotte d'une association qui fait la promotion de Linux et des l
 
 - [x] **114. Le manchot libraire** : Tux tient une bibliothèque au village où l'on emprunte librement cartes et livres, face à un marchand qui vend des objets « sous licence » qu'on n'a pas le droit de prêter.
 - [x] **115. Install party** : un événement au village où les habitants apportent leurs vieux ordinateurs ; Woinux les aide à installer Linux par un petit jeu de tri et de branchement, et les machines reprennent vie.
-- [ ] **116. Tenues de distributions** : en plus d'Arch, FreeBSD et NetHack, des tenues inspirées d'autres projets libres, gagnées en complétant les séries de cartes correspondantes.
+- [x] **116. Tenues de distributions** : en plus d'Arch, FreeBSD et NetHack, des tenues inspirées d'autres projets libres, gagnées en complétant les séries de cartes correspondantes.
 - [ ] **117. Panneaux d'information** : le long des sentiers, des panneaux qui expliquent une notion (open source, licence, communauté, format ouvert) en deux phrases, avec une carte à gagner en les lisant tous.
 
 ## Pour l'association

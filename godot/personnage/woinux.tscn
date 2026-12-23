@@ -105,6 +105,92 @@ material = SubResource("Material_laurier")
 radius = 0.08
 height = 0.06
 
+[sub_resource type="StandardMaterial3D" id="Material_Debian_laine"]
+albedo_color = Color(0.78, 0.0, 0.21, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Material_Debian_pompon"]
+albedo_color = Color(0.97, 0.95, 0.93, 1)
+roughness = 1.0
+
+[sub_resource type="TorusMesh" id="Mesh_Debian_echarpe"]
+material = SubResource("Material_Debian_laine")
+inner_radius = 0.56
+outer_radius = 0.72
+rings = 32
+ring_segments = 10
+
+[sub_resource type="BoxMesh" id="Mesh_Debian_pan"]
+material = SubResource("Material_Debian_laine")
+size = Vector3(0.16, 0.42, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_Debian_frange"]
+material = SubResource("Material_Debian_pompon")
+size = Vector3(0.165, 0.05, 0.065)
+
+[sub_resource type="SphereMesh" id="Mesh_Debian_bonnet"]
+material = SubResource("Material_Debian_laine")
+radius = 0.37
+height = 0.42
+is_hemisphere = true
+radial_segments = 24
+rings = 8
+
+[sub_resource type="TorusMesh" id="Mesh_Debian_revers"]
+material = SubResource("Material_Debian_pompon")
+inner_radius = 0.33
+outer_radius = 0.41
+rings = 24
+ring_segments = 8
+
+[sub_resource type="SphereMesh" id="Mesh_Debian_boule"]
+material = SubResource("Material_Debian_pompon")
+radius = 0.09
+height = 0.18
+
+[sub_resource type="StandardMaterial3D" id="Material_openSUSE_laine"]
+albedo_color = Color(0.45, 0.73, 0.15, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Material_openSUSE_pompon"]
+albedo_color = Color(0.1, 0.3, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="TorusMesh" id="Mesh_openSUSE_echarpe"]
+material = SubResource("Material_openSUSE_laine")
+inner_radius = 0.56
+outer_radius = 0.72
+rings = 32
+ring_segments = 10
+
+[sub_resource type="BoxMesh" id="Mesh_openSUSE_pan"]
+material = SubResource("Material_openSUSE_laine")
+size = Vector3(0.16, 0.42, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_openSUSE_frange"]
+material = SubResource("Material_openSUSE_pompon")
+size = Vector3(0.165, 0.05, 0.065)
+
+[sub_resource type="SphereMesh" id="Mesh_openSUSE_bonnet"]
+material = SubResource("Material_openSUSE_laine")
+radius = 0.37
+height = 0.42
+is_hemisphere = true
+radial_segments = 24
+rings = 8
+
+[sub_resource type="TorusMesh" id="Mesh_openSUSE_revers"]
+material = SubResource("Material_openSUSE_pompon")
+inner_radius = 0.33
+outer_radius = 0.41
+rings = 24
+ring_segments = 8
+
+[sub_resource type="SphereMesh" id="Mesh_openSUSE_boule"]
+material = SubResource("Material_openSUSE_pompon")
+radius = 0.09
+height = 0.18
+
 [node name="Woinux" instance=ExtResource("1_genere")]
 
 [node name="Tenue_Chapeau_paille" type="Node3D" parent="Squelette/Skeleton3D/tete" index="0"]
@@ -222,3 +308,65 @@ mesh = SubResource("SphereMesh_feuille")
 [node name="Feuille16" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Tenue_Couronne_laurier"]
 transform = Transform3D(1.4782, 0, 0.1913, 0, 1, 0, -0.6123, 0, 0.4619, 0.3603, 0.0700, -0.1492)
 mesh = SubResource("SphereMesh_feuille")
+
+[node name="Tenue_Debian_Echarpe" type="Node3D" parent="Squelette/Skeleton3D/tete" index="0"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+
+[node name="Tour" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Tenue_Debian_Echarpe"]
+transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_Debian_echarpe")
+
+[node name="Pan" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Tenue_Debian_Echarpe"]
+transform = Transform3D(0.985, 0.174, 0, -0.174, 0.985, 0, 0, 0, 1, 0.3, -0.22, 0.62)
+mesh = SubResource("Mesh_Debian_pan")
+
+[node name="Frange" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Tenue_Debian_Echarpe/Pan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("Mesh_Debian_frange")
+
+[node name="Tenue_Debian_Bonnet" type="Node3D" parent="Squelette/Skeleton3D/tete" index="0"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, -0.04)
+
+[node name="Calotte" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Tenue_Debian_Bonnet"]
+mesh = SubResource("Mesh_Debian_bonnet")
+
+[node name="Revers" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Tenue_Debian_Bonnet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("Mesh_Debian_revers")
+
+[node name="Pompon" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Tenue_Debian_Bonnet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+mesh = SubResource("Mesh_Debian_boule")
+
+[node name="Tenue_openSUSE_Echarpe" type="Node3D" parent="Squelette/Skeleton3D/tete" index="0"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+
+[node name="Tour" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Tenue_openSUSE_Echarpe"]
+transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_openSUSE_echarpe")
+
+[node name="Pan" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Tenue_openSUSE_Echarpe"]
+transform = Transform3D(0.985, 0.174, 0, -0.174, 0.985, 0, 0, 0, 1, 0.3, -0.22, 0.62)
+mesh = SubResource("Mesh_openSUSE_pan")
+
+[node name="Frange" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Tenue_openSUSE_Echarpe/Pan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("Mesh_openSUSE_frange")
+
+[node name="Tenue_openSUSE_Bonnet" type="Node3D" parent="Squelette/Skeleton3D/tete" index="0"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, -0.04)
+
+[node name="Calotte" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Tenue_openSUSE_Bonnet"]
+mesh = SubResource("Mesh_openSUSE_bonnet")
+
+[node name="Revers" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Tenue_openSUSE_Bonnet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("Mesh_openSUSE_revers")
+
+[node name="Pompon" type="MeshInstance3D" parent="Squelette/Skeleton3D/tete/Tenue_openSUSE_Bonnet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+mesh = SubResource("Mesh_openSUSE_boule")

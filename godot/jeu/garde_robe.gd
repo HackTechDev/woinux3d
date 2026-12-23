@@ -10,6 +10,8 @@ extends Node
 	"Arch Linux": ["Tenue_Arch_Vetement", "Tenue_Arch_Coiffe"],
 	"FreeBSD": ["Tenue_FreeBSD_Vetement", "Tenue_FreeBSD_Coiffe"],
 	"NetHack": ["Tenue_NetHack_Vetement", "Tenue_NetHack_Coiffe"],
+	"Debian": ["Tenue_Debian_Echarpe", "Tenue_Debian_Bonnet"],
+	"openSUSE": ["Tenue_openSUSE_Echarpe", "Tenue_openSUSE_Bonnet"],
 }
 ## Chapeaux : noms des maillages.
 @export var chapeaux := {
@@ -22,6 +24,12 @@ extends Node
 }
 ## Chapeaux qu'il faut d'abord obtenir (troc du village, series de cartes completes : Partie.objets).
 @export var chapeaux_a_gagner: PackedStringArray = ["Chapeau de paille", "Casque de chantier", "Bonnet du terminal", "Couronne de laurier"]
+## Ou gagner une tenue ou un chapeau, montre dans le menu tant qu'il n'est pas gagne.
+@export var indices: Dictionary[String, String] = {
+	"Casque de chantier": "album : série Logiciels", "Bonnet du terminal": "album : série Commandes",
+	"Couronne de laurier": "album : série Histoire", "Debian": "album : famille Debian",
+	"openSUSE": "album : toutes les distributions",
+}
 ## Dossier des tenues ajoutees par les joueurs (vide : aucune).
 @export var dossier := "user://tenues"
 

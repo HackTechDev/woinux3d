@@ -1168,27 +1168,31 @@ msgstr "%s family tree complete!"
 msgid "Famille %s"
 msgstr "%s family"
 
-#: jeu/collection.gd:21 jeu/garde_robe.gd:19 jeu/garde_robe.gd:24
+#: jeu/collection.gd:21 jeu/garde_robe.gd:21 jeu/garde_robe.gd:26 jeu/garde_robe.gd:29
 msgid "Casque de chantier"
 msgstr "Hard hat"
 
-#: jeu/collection.gd:21 jeu/garde_robe.gd:10 jeu/piece_tenue.gd:7 jeu/cartes/arch.tres:7
-msgid "Arch Linux"
-msgstr "Arch Linux"
-
-#: jeu/collection.gd:22 jeu/garde_robe.gd:21 jeu/garde_robe.gd:24
+#: jeu/collection.gd:22 jeu/garde_robe.gd:23 jeu/garde_robe.gd:26 jeu/garde_robe.gd:30
 msgid "Couronne de laurier"
 msgstr "Laurel crown"
 
-#: jeu/collection.gd:22 jeu/garde_robe.gd:20 jeu/garde_robe.gd:24
+#: jeu/collection.gd:22 jeu/garde_robe.gd:22 jeu/garde_robe.gd:26 jeu/garde_robe.gd:29
 msgid "Bonnet du terminal"
 msgstr "Terminal beanie"
 
-#: jeu/collection.gd:25
+#: jeu/collection.gd:25 jeu/garde_robe.gd:13 jeu/garde_robe.gd:30 jeu/cartes/debian.tres:7
+msgid "Debian"
+msgstr "Debian"
+
+#: jeu/collection.gd:25 jeu/garde_robe.gd:10 jeu/piece_tenue.gd:7 jeu/cartes/arch.tres:7
+msgid "Arch Linux"
+msgstr "Arch Linux"
+
+#: jeu/collection.gd:27
 msgid "Série complète ! Récompense : %s"
 msgstr "Series complete! Reward: %s"
 
-#: jeu/collection.gd:142
+#: jeu/collection.gd:150
 msgid "%s (%d)"
 msgstr "%s (%d)"
 
@@ -1292,17 +1296,37 @@ msgstr "Woinux: a truffle!"
 msgid "Woinux : rien ici…"
 msgstr "Woinux: nothing here…"
 
-#: jeu/garde_robe.gd:16
+#: jeu/garde_robe.gd:18
 msgid "Casque gaulois"
 msgstr "Gaulish helmet"
 
-#: jeu/garde_robe.gd:17 jeu/meteo.gd:25
+#: jeu/garde_robe.gd:19 jeu/meteo.gd:25
 msgid "Bonnet de Noël"
 msgstr "Christmas hat"
 
-#: jeu/garde_robe.gd:18 jeu/garde_robe.gd:24 jeu/troc/chapeau_paille.tres:7 jeu/troc/chapeau_paille.tres:9
+#: jeu/garde_robe.gd:20 jeu/garde_robe.gd:26 jeu/troc/chapeau_paille.tres:7 jeu/troc/chapeau_paille.tres:9
 msgid "Chapeau de paille"
 msgstr "Straw hat"
+
+#: jeu/garde_robe.gd:29
+msgid "album : série Logiciels"
+msgstr "album: Software series"
+
+#: jeu/garde_robe.gd:29
+msgid "album : série Commandes"
+msgstr "album: Commands series"
+
+#: jeu/garde_robe.gd:30
+msgid "album : série Histoire"
+msgstr "album: History series"
+
+#: jeu/garde_robe.gd:30
+msgid "album : famille Debian"
+msgstr "album: Debian family"
+
+#: jeu/garde_robe.gd:31
+msgid "album : toutes les distributions"
+msgstr "album: all distributions"
 
 #: jeu/gardien.gd:7
 msgid "Gardien de la liberté 0"
@@ -1571,6 +1595,10 @@ msgstr "Tusks"
 #: jeu/menu_garde_robe.gd:73
 msgid "%d tenue(s) ajoutée(s), dans %s"
 msgstr "%d outfit(s) added, in %s"
+
+#: jeu/menu_garde_robe.gd:89 jeu/menu_garde_robe.gd:94
+msgid "%s  (%s)"
+msgstr "%s  (%s)"
 
 #: jeu/menu_garde_robe.gd:89
 msgid "%s  (à trouver)"
@@ -2635,10 +2663,6 @@ msgstr "The first Creative Commons licences are published. They let authors of t
 #: jeu/cartes/creative_commons.tres:10
 msgid "Le partage pour les œuvres, pas seulement les logiciels"
 msgstr "Sharing for creative works, not just software"
-
-#: jeu/cartes/debian.tres:7
-msgid "Debian"
-msgstr "Debian"
 
 #: jeu/cartes/debian.tres:9
 msgid "Une des plus anciennes distributions, fondée par Ian Murdock et faite par une communauté de bénévoles du monde entier. Ses versions portent des noms de personnages de Toy Story."

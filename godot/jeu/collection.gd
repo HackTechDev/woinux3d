@@ -18,9 +18,11 @@ signal carte_obtenue(carte: CarteInfo)
 @export var titre_famille := "Famille %s"
 ## Recompense de chaque serie complete : un chapeau ou une tenue de la garde-robe (par son nom).
 @export var recompenses: Dictionary[String, String] = {
-	"logiciels": "Casque de chantier", "distributions": "Arch Linux",
+	"logiciels": "Casque de chantier", "distributions": "openSUSE",
 	"histoire": "Couronne de laurier", "commandes": "Bonnet du terminal",
 }
+## Recompense de chaque famille de distributions complete (carte racine -> chapeau ou tenue).
+@export var recompenses_familles: Dictionary[String, String] = {"debian": "Debian", "arch": "Arch Linux"}
 @export var garde_robe: NodePath = ^"../Joueur/GardeRobe"
 @export var annonce_serie := "Série complète ! Récompense : %s"
 
@@ -88,13 +90,19 @@ func donner(c: CarteInfo) -> bool:
 	if not enfants(r).is_empty() and famille_complete(r):
 		Partie.annoncer(tr(annonce_famille) % tr(r.titre))
 		Partie.decouvrir("famille_" + r.id(), tr(titre_famille) % tr(r.titre), arbre(r))
+		_accorder(recompenses_familles.get(r.id(), ""))
 	return true
 
 
 ## Donne la recompense d'une serie (une seule fois) : chapeau (Partie.objets) ou tenue.
 func recompenser(serie: String) -> void:
-	var nom: String = recompenses.get(serie, "")
-	if nom == "" or recompense_obtenue(serie):
+	if not recompense_obtenue(serie):
+		_accorder(recompenses.get(serie, ""))
+
+
+## Donne un chapeau (Partie.objets) ou une tenue de la garde-robe, par son nom (une seule fois).
+func _accorder(nom: String) -> void:
+	if nom == "" or nom in Partie.tenues_gagnees or nom in Partie.objets:
 		return
 	var g := get_node_or_null(garde_robe)
 	if g and g.tenues.has(nom):

@@ -86,12 +86,13 @@ func _remplir() -> void:
 	_bouton(_tenues, "", sans_tenue, Partie.tenue == "", true, func(): Partie.porter(""))
 	for t in g.tenues:
 		var gagnee: bool = g.tenue_permise(t) if g.has_method("tenue_permise") else t in Partie.tenues_gagnees
-		var texte: String = tr(t) if gagnee else tr("%s  (à trouver)") % tr(t)
+		var texte: String = tr(t) if gagnee else (tr("%s  (%s)") % [tr(t), tr(g.indices[t])] if t in g.indices else tr("%s  (à trouver)") % tr(t))
 		_bouton(_tenues, t, texte, Partie.tenue == t, gagnee, func(): Partie.porter(t))
 	_bouton(_chapeaux, "", sans_chapeau, Partie.chapeau == "", true, func(): Partie.coiffer(""))
 	for c in g.chapeaux:
 		var permis: bool = g.chapeau_permis(c) if g.has_method("chapeau_permis") else true
-		_bouton(_chapeaux, c, tr(c) if permis else tr("%s  (au troc)") % tr(c), Partie.chapeau == c, permis, func(): Partie.coiffer(c))
+		var indice: String = tr("%s  (%s)") % [tr(c), tr(g.indices[c])] if c in g.indices else tr("%s  (au troc)") % tr(c)
+		_bouton(_chapeaux, c, tr(c) if permis else indice, Partie.chapeau == c, permis, func(): Partie.coiffer(c))
 	var pe := get_node_or_null(pelage)
 	if pe:
 		for pc in parties_teintes:

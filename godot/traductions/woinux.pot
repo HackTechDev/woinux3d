@@ -1168,27 +1168,31 @@ msgstr ""
 msgid "Famille %s"
 msgstr ""
 
-#: jeu/collection.gd:21 jeu/garde_robe.gd:19 jeu/garde_robe.gd:24
+#: jeu/collection.gd:21 jeu/garde_robe.gd:21 jeu/garde_robe.gd:26 jeu/garde_robe.gd:29
 msgid "Casque de chantier"
 msgstr ""
 
-#: jeu/collection.gd:21 jeu/garde_robe.gd:10 jeu/piece_tenue.gd:7 jeu/cartes/arch.tres:7
-msgid "Arch Linux"
-msgstr ""
-
-#: jeu/collection.gd:22 jeu/garde_robe.gd:21 jeu/garde_robe.gd:24
+#: jeu/collection.gd:22 jeu/garde_robe.gd:23 jeu/garde_robe.gd:26 jeu/garde_robe.gd:30
 msgid "Couronne de laurier"
 msgstr ""
 
-#: jeu/collection.gd:22 jeu/garde_robe.gd:20 jeu/garde_robe.gd:24
+#: jeu/collection.gd:22 jeu/garde_robe.gd:22 jeu/garde_robe.gd:26 jeu/garde_robe.gd:29
 msgid "Bonnet du terminal"
 msgstr ""
 
-#: jeu/collection.gd:25
+#: jeu/collection.gd:25 jeu/garde_robe.gd:13 jeu/garde_robe.gd:30 jeu/cartes/debian.tres:7
+msgid "Debian"
+msgstr ""
+
+#: jeu/collection.gd:25 jeu/garde_robe.gd:10 jeu/piece_tenue.gd:7 jeu/cartes/arch.tres:7
+msgid "Arch Linux"
+msgstr ""
+
+#: jeu/collection.gd:27
 msgid "Série complète ! Récompense : %s"
 msgstr ""
 
-#: jeu/collection.gd:142
+#: jeu/collection.gd:150
 msgid "%s (%d)"
 msgstr ""
 
@@ -1292,16 +1296,36 @@ msgstr ""
 msgid "Woinux : rien ici…"
 msgstr ""
 
-#: jeu/garde_robe.gd:16
+#: jeu/garde_robe.gd:18
 msgid "Casque gaulois"
 msgstr ""
 
-#: jeu/garde_robe.gd:17 jeu/meteo.gd:25
+#: jeu/garde_robe.gd:19 jeu/meteo.gd:25
 msgid "Bonnet de Noël"
 msgstr ""
 
-#: jeu/garde_robe.gd:18 jeu/garde_robe.gd:24 jeu/troc/chapeau_paille.tres:7 jeu/troc/chapeau_paille.tres:9
+#: jeu/garde_robe.gd:20 jeu/garde_robe.gd:26 jeu/troc/chapeau_paille.tres:7 jeu/troc/chapeau_paille.tres:9
 msgid "Chapeau de paille"
+msgstr ""
+
+#: jeu/garde_robe.gd:29
+msgid "album : série Logiciels"
+msgstr ""
+
+#: jeu/garde_robe.gd:29
+msgid "album : série Commandes"
+msgstr ""
+
+#: jeu/garde_robe.gd:30
+msgid "album : série Histoire"
+msgstr ""
+
+#: jeu/garde_robe.gd:30
+msgid "album : famille Debian"
+msgstr ""
+
+#: jeu/garde_robe.gd:31
+msgid "album : toutes les distributions"
 msgstr ""
 
 #: jeu/gardien.gd:7
@@ -1570,6 +1594,10 @@ msgstr ""
 
 #: jeu/menu_garde_robe.gd:73
 msgid "%d tenue(s) ajoutée(s), dans %s"
+msgstr ""
+
+#: jeu/menu_garde_robe.gd:89 jeu/menu_garde_robe.gd:94
+msgid "%s  (%s)"
 msgstr ""
 
 #: jeu/menu_garde_robe.gd:89
@@ -2634,10 +2662,6 @@ msgstr ""
 
 #: jeu/cartes/creative_commons.tres:10
 msgid "Le partage pour les œuvres, pas seulement les logiciels"
-msgstr ""
-
-#: jeu/cartes/debian.tres:7
-msgid "Debian"
 msgstr ""
 
 #: jeu/cartes/debian.tres:9
