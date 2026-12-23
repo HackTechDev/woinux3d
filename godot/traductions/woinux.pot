@@ -452,11 +452,11 @@ msgstr ""
 msgid "Gaston"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1030 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1034 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1039 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1043 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
@@ -524,7 +524,7 @@ msgstr ""
 msgid "utiliser l'ordinateur"
 msgstr ""
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1305 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1309 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr ""
 
@@ -608,135 +608,135 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:566
+#: main.tscn:567
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:941
+#: main.tscn:945
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:959
+#: main.tscn:963
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:964
+#: main.tscn:968
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:969
+#: main.tscn:973
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:974
+#: main.tscn:978
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:1023
+#: main.tscn:1027
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:1031
+#: main.tscn:1035
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:1041
+#: main.tscn:1045
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1063
+#: main.tscn:1067
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1077
+#: main.tscn:1081
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1078
+#: main.tscn:1082
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1247
+#: main.tscn:1251
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1254
+#: main.tscn:1258
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1261
+#: main.tscn:1265
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1268
+#: main.tscn:1272
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1289
+#: main.tscn:1293
 msgid "Le marchand de licences"
 msgstr ""
 
-#: main.tscn:1295
+#: main.tscn:1299
 msgid "© Licences ©"
 msgstr ""
 
-#: main.tscn:1306
+#: main.tscn:1310
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr ""
 
-#: main.tscn:1310
+#: main.tscn:1314
 msgid "Licence"
 msgstr ""
 
-#: main.tscn:1311
+#: main.tscn:1315
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr ""
 
-#: main.tscn:1315
+#: main.tscn:1319
 msgid "Communauté"
 msgstr ""
 
-#: main.tscn:1316
+#: main.tscn:1320
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr ""
 
-#: main.tscn:1320
+#: main.tscn:1324
 msgid "Format ouvert"
 msgstr ""
 
-#: main.tscn:1321
+#: main.tscn:1325
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr ""
 
-#: main.tscn:1325
+#: main.tscn:1329
 msgid "Libre ou gratuit ?"
 msgstr ""
 
-#: main.tscn:1326
+#: main.tscn:1330
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr ""
 
-#: main.tscn:1532
+#: main.tscn:1536
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1549
+#: main.tscn:1553
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1556
+#: main.tscn:1560
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1572 main.gd:65
+#: main.tscn:1576 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1588
+#: main.tscn:1592
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1602
+#: main.tscn:1606
 msgid "Forces"
 msgstr ""
 
@@ -1326,6 +1326,30 @@ msgstr ""
 
 #: jeu/deux_joueurs.gd:71
 msgid "Un seul joueur."
+msgstr ""
+
+#: jeu/ecosysteme.gd:11 jeu/carnet/gland.tres:7 jeu/carnet/gland.tres:8
+msgid "Gland"
+msgstr ""
+
+#: jeu/ecosysteme.gd:27
+msgid "Un gland oublié a germé : un jeune chêne pousse dans la clairière."
+msgstr ""
+
+#: jeu/ecosysteme.gd:28
+msgid "Une réserve d'écureuil ! +%d glands."
+msgstr ""
+
+#: jeu/ecosysteme.gd:29
+msgid "Ça sent les glands enterrés… L'écureuil les garde pour l'hiver."
+msgstr ""
+
+#: jeu/ecosysteme.gd:30
+msgid "Les réserves de l'écureuil"
+msgstr ""
+
+#: jeu/ecosysteme.gd:31
+msgid "En automne, l'écureuil enterre des glands un peu partout pour l'hiver. Il en oublie beaucoup : au printemps, ils germent et deviennent de jeunes chênes. L'écureuil plante ainsi la forêt sans le savoir !"
 msgstr ""
 
 #: jeu/endurance.gd:74
@@ -2566,10 +2590,6 @@ msgstr ""
 
 #: jeu/carnet/gardon.tres:8
 msgid "Petit poisson argenté aux yeux rouges, qui vit en bancs dans l'eau calme de la mare. Il mord souvent, et sans se méfier."
-msgstr ""
-
-#: jeu/carnet/gland.tres:7 jeu/carnet/gland.tres:8
-msgid "Gland"
 msgstr ""
 
 #: jeu/carnet/gland.tres:9

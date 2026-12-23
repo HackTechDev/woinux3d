@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_terre"]
+albedo_color = Color(0.33, 0.24, 0.16, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_brindille"]
+albedo_color = Color(0.4, 0.28, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="Mesh_butte"]
+material = SubResource("Mat_terre")
+radius = 0.28
+height = 0.22
+radial_segments = 10
+rings = 5
+
+[sub_resource type="CylinderMesh" id="Mesh_brindille"]
+material = SubResource("Mat_brindille")
+top_radius = 0.008
+bottom_radius = 0.012
+height = 0.32
+radial_segments = 5
+rings = 1
+
+[sub_resource type="SphereMesh" id="Mesh_gland"]
+material = SubResource("Mat_brindille")
+radius = 0.03
+height = 0.05
+radial_segments = 6
+rings = 3
+
+[node name="ButteReserve" type="Node3D"]
+
+[node name="Butte" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0.02, 0)
+mesh = SubResource("Mesh_butte")
+
+[node name="Brindille1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.94, -0.34, 0, 0.34, 0.94, 0, 0, 0, 1, 0.08, 0.18, 0.03)
+mesh = SubResource("Mesh_brindille")
+
+[node name="Brindille2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9, 0.3, 0.3, -0.42, 0.7, 0.58, 0, -0.64, 0.77, -0.1, 0.14, -0.05)
+mesh = SubResource("Mesh_brindille")
+
+[node name="Gland" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.03, 0.12)
+mesh = SubResource("Mesh_gland")

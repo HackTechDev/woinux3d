@@ -452,11 +452,11 @@ msgstr "It is summer: install party in the village! The villagers bring their ol
 msgid "Gaston"
 msgstr "Gaston"
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1030 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1034 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1039 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1043 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr "Barnabé"
 
@@ -524,7 +524,7 @@ msgstr "borrow a book"
 msgid "utiliser l'ordinateur"
 msgstr "use the computer"
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1305 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1309 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr "Open source"
 
@@ -608,135 +608,135 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:566
+#: main.tscn:567
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:941
+#: main.tscn:945
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:959
+#: main.tscn:963
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:964
+#: main.tscn:968
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:969
+#: main.tscn:973
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:974
+#: main.tscn:978
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:1023
+#: main.tscn:1027
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:1031
+#: main.tscn:1035
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:1041
+#: main.tscn:1045
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:1063
+#: main.tscn:1067
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:1077
+#: main.tscn:1081
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:1078
+#: main.tscn:1082
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1247
+#: main.tscn:1251
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr "Guardian of freedom 0: use"
 
-#: main.tscn:1254
+#: main.tscn:1258
 msgid "Gardien de la liberté 1 : étudier"
 msgstr "Guardian of freedom 1: study"
 
-#: main.tscn:1261
+#: main.tscn:1265
 msgid "Gardienne de la liberté 2 : partager"
 msgstr "Guardian of freedom 2: share"
 
-#: main.tscn:1268
+#: main.tscn:1272
 msgid "Gardien de la liberté 3 : modifier"
 msgstr "Guardian of freedom 3: modify"
 
-#: main.tscn:1289
+#: main.tscn:1293
 msgid "Le marchand de licences"
 msgstr "The licence merchant"
 
-#: main.tscn:1295
+#: main.tscn:1299
 msgid "© Licences ©"
 msgstr "© Licences ©"
 
-#: main.tscn:1306
+#: main.tscn:1310
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr "A program's source code is its recipe, written by humans. \"Open source\" means this recipe is open: everyone can read and study it."
 
-#: main.tscn:1310
+#: main.tscn:1314
 msgid "Licence"
 msgstr "Licence"
 
-#: main.tscn:1311
+#: main.tscn:1315
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr "A licence says what you may do with software or a creative work. A free licence lets you use it, study it, modify it and share it."
 
-#: main.tscn:1315
+#: main.tscn:1319
 msgid "Communauté"
 msgstr "Community"
 
-#: main.tscn:1316
+#: main.tscn:1320
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr "Free software is often made by a community: people from all over the world helping one another. Reporting a bug, translating or drawing is already taking part!"
 
-#: main.tscn:1320
+#: main.tscn:1324
 msgid "Format ouvert"
 msgstr "Open format"
 
-#: main.tscn:1321
+#: main.tscn:1325
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr "An open format is a way of saving a file whose rules are public, like PNG, ODT or SVG. Your files stay readable, whatever software you use."
 
-#: main.tscn:1325
+#: main.tscn:1329
 msgid "Libre ou gratuit ?"
 msgstr "Free as in freedom, or free of charge?"
 
-#: main.tscn:1326
+#: main.tscn:1330
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr "Software that costs nothing is not necessarily free software. Free software gives you freedoms: to use it, study it, modify it and share it."
 
-#: main.tscn:1532
+#: main.tscn:1536
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1549
+#: main.tscn:1553
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1556
+#: main.tscn:1560
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1572 main.gd:65
+#: main.tscn:1576 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1588
+#: main.tscn:1592
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1602
+#: main.tscn:1606
 msgid "Forces"
 msgstr "Stamina"
 
@@ -1327,6 +1327,30 @@ msgstr "Two players: Tux is controlled with I J K L and U (or the gamepad)."
 #: jeu/deux_joueurs.gd:71
 msgid "Un seul joueur."
 msgstr "Single player."
+
+#: jeu/ecosysteme.gd:11 jeu/carnet/gland.tres:7 jeu/carnet/gland.tres:8
+msgid "Gland"
+msgstr "Acorn"
+
+#: jeu/ecosysteme.gd:27
+msgid "Un gland oublié a germé : un jeune chêne pousse dans la clairière."
+msgstr "A forgotten acorn has sprouted: a young oak is growing in the clearing."
+
+#: jeu/ecosysteme.gd:28
+msgid "Une réserve d'écureuil ! +%d glands."
+msgstr "A squirrel's stash! +%d acorns."
+
+#: jeu/ecosysteme.gd:29
+msgid "Ça sent les glands enterrés… L'écureuil les garde pour l'hiver."
+msgstr "It smells of buried acorns… The squirrel is keeping them for winter."
+
+#: jeu/ecosysteme.gd:30
+msgid "Les réserves de l'écureuil"
+msgstr "The squirrel's stashes"
+
+#: jeu/ecosysteme.gd:31
+msgid "En automne, l'écureuil enterre des glands un peu partout pour l'hiver. Il en oublie beaucoup : au printemps, ils germent et deviennent de jeunes chênes. L'écureuil plante ainsi la forêt sans le savoir !"
+msgstr "In autumn, the squirrel buries acorns all over the place for winter. It forgets many of them: in spring, they sprout and become young oaks. Without knowing it, the squirrel plants the forest!"
 
 #: jeu/endurance.gd:74
 msgid "Woinux est à bout de souffle : il marche le temps de reprendre des forces."
@@ -2567,10 +2591,6 @@ msgstr "Roach"
 #: jeu/carnet/gardon.tres:8
 msgid "Petit poisson argenté aux yeux rouges, qui vit en bancs dans l'eau calme de la mare. Il mord souvent, et sans se méfier."
 msgstr "A small silvery fish with red eyes, living in shoals in the pond's still water. It bites often, without suspicion."
-
-#: jeu/carnet/gland.tres:7 jeu/carnet/gland.tres:8
-msgid "Gland"
-msgstr "Acorn"
 
 #: jeu/carnet/gland.tres:9
 msgid "Fruit du chêne, coiffé de sa cupule. Les écureuils, les geais et les sangliers en raffolent."
