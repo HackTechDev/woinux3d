@@ -1,0 +1,193 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/rival.gd" id="1_script"]
+[ext_resource type="Script" path="res://interaction.gd" id="2_interaction"]
+
+[sub_resource type="StandardMaterial3D" id="m0"]
+albedo_color = Color(0.06, 0.06, 0.07, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m1"]
+albedo_color = Color(0.96, 0.96, 0.94, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m2"]
+albedo_color = Color(0.98, 0.98, 0.98, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m3"]
+albedo_color = Color(0.02, 0.02, 0.02, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="m4"]
+albedo_color = Color(0.98, 0.7, 0.1, 1)
+roughness = 0.75
+
+[sub_resource type="SphereMesh" id="g0"]
+radius = 0.32
+height = 0.64
+radial_segments = 12
+rings = 6
+material = SubResource("m0")
+
+[sub_resource type="SphereMesh" id="g1"]
+radius = 0.3
+height = 0.6
+radial_segments = 12
+rings = 6
+material = SubResource("m1")
+
+[sub_resource type="SphereMesh" id="g2"]
+radius = 0.2
+height = 0.4
+radial_segments = 12
+rings = 6
+material = SubResource("m0")
+
+[sub_resource type="SphereMesh" id="g3"]
+radius = 0.16
+height = 0.32
+radial_segments = 12
+rings = 6
+material = SubResource("m1")
+
+[sub_resource type="SphereMesh" id="g4"]
+radius = 0.035
+height = 0.07
+radial_segments = 12
+rings = 6
+material = SubResource("m2")
+
+[sub_resource type="SphereMesh" id="g5"]
+radius = 0.035
+height = 0.07
+radial_segments = 12
+rings = 6
+material = SubResource("m2")
+
+[sub_resource type="SphereMesh" id="g6"]
+radius = 0.016
+height = 0.032
+radial_segments = 12
+rings = 6
+material = SubResource("m3")
+
+[sub_resource type="SphereMesh" id="g7"]
+radius = 0.016
+height = 0.032
+radial_segments = 12
+rings = 6
+material = SubResource("m3")
+
+[sub_resource type="SphereMesh" id="g8"]
+radius = 0.06
+height = 0.12
+radial_segments = 12
+rings = 6
+material = SubResource("m4")
+
+[sub_resource type="SphereMesh" id="g9"]
+radius = 0.17
+height = 0.34
+radial_segments = 12
+rings = 6
+material = SubResource("m0")
+
+[sub_resource type="SphereMesh" id="g10"]
+radius = 0.17
+height = 0.34
+radial_segments = 12
+rings = 6
+material = SubResource("m0")
+
+[sub_resource type="SphereMesh" id="g11"]
+radius = 0.07
+height = 0.14
+radial_segments = 12
+rings = 6
+material = SubResource("m4")
+
+[sub_resource type="SphereMesh" id="g12"]
+radius = 0.07
+height = 0.14
+radial_segments = 12
+rings = 6
+material = SubResource("m4")
+
+[sub_resource type="SphereShape3D" id="Shape_portee_rival"]
+radius = 1.8
+
+[node name="TuxCoureur" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Manchot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="AileronG" type="Node3D" parent="Manchot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, 0.6, 0)
+
+[node name="AileronD" type="Node3D" parent="Manchot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27, 0.6, 0)
+
+[node name="Corps" type="MeshInstance3D" parent="Manchot"]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 0.9, 0, 0.42, 0)
+mesh = SubResource("g0")
+
+[node name="Ventre" type="MeshInstance3D" parent="Manchot"]
+transform = Transform3D(0.85, 0, 0, 0, 1, 0, 0, 0, 0.75, 0, 0.38, 0.1)
+mesh = SubResource("g1")
+
+[node name="Tete" type="MeshInstance3D" parent="Manchot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, 0.86, 0.02)
+mesh = SubResource("g2")
+
+[node name="Visage" type="MeshInstance3D" parent="Manchot"]
+transform = Transform3D(0.8, 0, 0, 0, 0.85, 0, 0, 0, 0.6, 0, 0.84, 0.1)
+mesh = SubResource("g3")
+
+[node name="OeilG" type="MeshInstance3D" parent="Manchot"]
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.5, 0.06, 0.9, 0.19)
+mesh = SubResource("g4")
+
+[node name="OeilD" type="MeshInstance3D" parent="Manchot"]
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.5, -0.06, 0.9, 0.19)
+mesh = SubResource("g5")
+
+[node name="PupilleG" type="MeshInstance3D" parent="Manchot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.9, 0.21)
+mesh = SubResource("g6")
+
+[node name="PupilleD" type="MeshInstance3D" parent="Manchot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.9, 0.21)
+mesh = SubResource("g7")
+
+[node name="Bec" type="MeshInstance3D" parent="Manchot"]
+transform = Transform3D(1.4, 0, 0, 0, 0.55, 0, 0, 0, 1.2, 0, 0.8, 0.22)
+mesh = SubResource("g8")
+
+[node name="Aileron" type="MeshInstance3D" parent="Manchot/AileronG"]
+transform = Transform3D(0.3461, -0.1494, 0, 0.0523, 0.9888, 0, 0, 0, 0.6, 0.03, -0.14, 0)
+mesh = SubResource("g9")
+
+[node name="Aileron" type="MeshInstance3D" parent="Manchot/AileronD"]
+transform = Transform3D(0.3461, 0.1494, 0, -0.0523, 0.9888, 0, 0, 0, 0.6, -0.03, -0.14, 0)
+mesh = SubResource("g10")
+
+[node name="PiedG" type="MeshInstance3D" parent="Manchot"]
+transform = Transform3D(1.2, 0, 0, 0, 0.35, 0, 0, 0, 1.6, 0.11, 0.03, 0.1)
+mesh = SubResource("g11")
+
+[node name="PiedD" type="MeshInstance3D" parent="Manchot"]
+transform = Transform3D(1.2, 0, 0, 0, 0.35, 0, 0, 0, 1.6, -0.11, 0.03, 0.1)
+mesh = SubResource("g12")
+
+[node name="Interaction" type="Area3D" parent="."]
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_interaction")
+animation = "Saluer"
+invite = "défier Tux à la course"
+
+[node name="Portee" type="CollisionShape3D" parent="Interaction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Shape_portee_rival")

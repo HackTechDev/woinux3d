@@ -280,6 +280,7 @@
 [ext_resource type="Script" path="res://jeu/orage.gd" id="158_orage"]
 [ext_resource type="AudioStream" path="res://sons/tonnerre.tres" id="159_tonnerre"]
 [ext_resource type="PackedScene" path="res://jeu/objets/tas_feuilles.tscn" id="160_tas_feuilles"]
+[ext_resource type="PackedScene" path="res://jeu/objets/tux_coureur.tscn" id="161_tux_coureur"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -542,6 +543,8 @@ script = ExtResource("11_journee")
 script = ExtResource("12_lucioles")
 
 [node name="Course" parent="." unique_id=414346900 instance=ExtResource("13_course")]
+
+[node name="Rival" parent="Course" instance=ExtResource("161_tux_coureur")]
 
 [node name="Fouille" type="Node" parent="." unique_id=774273551]
 script = ExtResource("7_fouille")
@@ -1091,6 +1094,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.9, 0, 16.7)
 
 [node name="PisteLuge" parent="." unique_id=699980032 instance=ExtResource("97_piste_luge")]
 transform = Transform3D(0.9662, 0, 0.2577, 0, 1, 0, -0.2577, 0, 0.9662, -50.83, 0, 4.242)
+
+[node name="Rival" parent="PisteLuge/Course" instance=ExtResource("161_tux_coureur")]
+vitesse = 6.0
+a_plat = true
+joueur = NodePath("../../../Joueur")
 
 [node name="Tir" parent="." unique_id=1269390222 instance=ExtResource("99_stand_tir")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.88, -38.5)

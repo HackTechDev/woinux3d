@@ -452,11 +452,11 @@ msgstr ""
 msgid "Gaston"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1143 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1151 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1152 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1160 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
@@ -524,7 +524,7 @@ msgstr ""
 msgid "utiliser l'ordinateur"
 msgstr ""
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1418 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1426 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr ""
 
@@ -546,6 +546,10 @@ msgstr ""
 
 #: jeu/objets/table_cartes.tscn:117
 msgid "jouer aux cartes"
+msgstr ""
+
+#: jeu/objets/tux_coureur.tscn:189
+msgid "défier Tux à la course"
 msgstr ""
 
 #: jeu/objets/vieil_ordinateur.tscn:91
@@ -608,147 +612,147 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:603
+#: main.tscn:606
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:661
+#: main.tscn:664
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:672
+#: main.tscn:675
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:683
+#: main.tscn:686
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:1054
+#: main.tscn:1057
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:1072
+#: main.tscn:1075
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:1077
+#: main.tscn:1080
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:1082
+#: main.tscn:1085
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:1087
+#: main.tscn:1090
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:1136
+#: main.tscn:1144
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:1144
+#: main.tscn:1152
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:1154
+#: main.tscn:1162
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1176
+#: main.tscn:1184
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1190
+#: main.tscn:1198
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1191
+#: main.tscn:1199
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1360
+#: main.tscn:1368
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1367
+#: main.tscn:1375
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1374
+#: main.tscn:1382
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1381
+#: main.tscn:1389
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1402
+#: main.tscn:1410
 msgid "Le marchand de licences"
 msgstr ""
 
-#: main.tscn:1408
+#: main.tscn:1416
 msgid "© Licences ©"
 msgstr ""
 
-#: main.tscn:1419
+#: main.tscn:1427
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr ""
 
-#: main.tscn:1423
+#: main.tscn:1431
 msgid "Licence"
 msgstr ""
 
-#: main.tscn:1424
+#: main.tscn:1432
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr ""
 
-#: main.tscn:1428
+#: main.tscn:1436
 msgid "Communauté"
 msgstr ""
 
-#: main.tscn:1429
+#: main.tscn:1437
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr ""
 
-#: main.tscn:1433
+#: main.tscn:1441
 msgid "Format ouvert"
 msgstr ""
 
-#: main.tscn:1434
+#: main.tscn:1442
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr ""
 
-#: main.tscn:1438
+#: main.tscn:1446
 msgid "Libre ou gratuit ?"
 msgstr ""
 
-#: main.tscn:1439
+#: main.tscn:1447
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr ""
 
-#: main.tscn:1646
+#: main.tscn:1654
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1663
+#: main.tscn:1671
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1670
+#: main.tscn:1678
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1686 main.gd:65
+#: main.tscn:1694 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1702
+#: main.tscn:1710
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1716
+#: main.tscn:1724
 msgid "Forces"
 msgstr ""
 
@@ -2100,6 +2104,22 @@ msgstr ""
 msgid "Ambiance"
 msgstr ""
 
+#: jeu/rival.gd:18
+msgid "Tux te défie ! Passe le fanion Départ quand tu es prêt."
+msgstr ""
+
+#: jeu/rival.gd:19
+msgid "Tux est arrivé le premier ! Revanche ?"
+msgstr ""
+
+#: jeu/rival.gd:20
+msgid "Tu as battu Tux ! +%d glands."
+msgstr ""
+
+#: jeu/rival.gd:21
+msgid "Tux franchit l'arrivée…"
+msgstr ""
+
 #: jeu/saisons.gd:8
 msgid "printemps"
 msgstr ""
@@ -2310,6 +2330,18 @@ msgstr ""
 
 #: jeu/tour_guet.gd:37
 msgid "Depuis la tour, toute la carte se dévoile !"
+msgstr ""
+
+#: jeu/tux.gd:63
+msgid "Tux vous accompagne !"
+msgstr ""
+
+#: jeu/tux.gd:122
+msgid "Tux rentre au village. Bonne nuit !"
+msgstr ""
+
+#: jeu/tux.gd:172
+msgid "Tux a flairé une truffe : fouillez là où il vous fait signe !"
 msgstr ""
 
 #: jeu/vieil_ordinateur.gd:8

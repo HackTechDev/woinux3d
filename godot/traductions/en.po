@@ -452,11 +452,11 @@ msgstr "It is summer: install party in the village! The villagers bring their ol
 msgid "Gaston"
 msgstr "Gaston"
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1143 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1151 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1152 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1160 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr "Barnabé"
 
@@ -524,7 +524,7 @@ msgstr "borrow a book"
 msgid "utiliser l'ordinateur"
 msgstr "use the computer"
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1418 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1426 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr "Open source"
 
@@ -547,6 +547,10 @@ msgstr "play pine cone shooting"
 #: jeu/objets/table_cartes.tscn:117
 msgid "jouer aux cartes"
 msgstr "play cards"
+
+#: jeu/objets/tux_coureur.tscn:189
+msgid "défier Tux à la course"
+msgstr "challenge Tux to a race"
 
 #: jeu/objets/vieil_ordinateur.tscn:91
 msgid "Ordinateur"
@@ -608,147 +612,147 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:603
+#: main.tscn:606
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:661
+#: main.tscn:664
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr "Fox tracks! Follow them without running…"
 
-#: main.tscn:672
+#: main.tscn:675
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr "Red deer tracks! Follow them without running…"
 
-#: main.tscn:683
+#: main.tscn:686
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr "Badger tracks! Follow them without running…"
 
-#: main.tscn:1054
+#: main.tscn:1057
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:1072
+#: main.tscn:1075
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:1077
+#: main.tscn:1080
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:1082
+#: main.tscn:1085
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:1087
+#: main.tscn:1090
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:1136
+#: main.tscn:1144
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:1144
+#: main.tscn:1152
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:1154
+#: main.tscn:1162
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:1176
+#: main.tscn:1184
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:1190
+#: main.tscn:1198
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:1191
+#: main.tscn:1199
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1360
+#: main.tscn:1368
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr "Guardian of freedom 0: use"
 
-#: main.tscn:1367
+#: main.tscn:1375
 msgid "Gardien de la liberté 1 : étudier"
 msgstr "Guardian of freedom 1: study"
 
-#: main.tscn:1374
+#: main.tscn:1382
 msgid "Gardienne de la liberté 2 : partager"
 msgstr "Guardian of freedom 2: share"
 
-#: main.tscn:1381
+#: main.tscn:1389
 msgid "Gardien de la liberté 3 : modifier"
 msgstr "Guardian of freedom 3: modify"
 
-#: main.tscn:1402
+#: main.tscn:1410
 msgid "Le marchand de licences"
 msgstr "The licence merchant"
 
-#: main.tscn:1408
+#: main.tscn:1416
 msgid "© Licences ©"
 msgstr "© Licences ©"
 
-#: main.tscn:1419
+#: main.tscn:1427
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr "A program's source code is its recipe, written by humans. \"Open source\" means this recipe is open: everyone can read and study it."
 
-#: main.tscn:1423
+#: main.tscn:1431
 msgid "Licence"
 msgstr "Licence"
 
-#: main.tscn:1424
+#: main.tscn:1432
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr "A licence says what you may do with software or a creative work. A free licence lets you use it, study it, modify it and share it."
 
-#: main.tscn:1428
+#: main.tscn:1436
 msgid "Communauté"
 msgstr "Community"
 
-#: main.tscn:1429
+#: main.tscn:1437
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr "Free software is often made by a community: people from all over the world helping one another. Reporting a bug, translating or drawing is already taking part!"
 
-#: main.tscn:1433
+#: main.tscn:1441
 msgid "Format ouvert"
 msgstr "Open format"
 
-#: main.tscn:1434
+#: main.tscn:1442
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr "An open format is a way of saving a file whose rules are public, like PNG, ODT or SVG. Your files stay readable, whatever software you use."
 
-#: main.tscn:1438
+#: main.tscn:1446
 msgid "Libre ou gratuit ?"
 msgstr "Free as in freedom, or free of charge?"
 
-#: main.tscn:1439
+#: main.tscn:1447
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr "Software that costs nothing is not necessarily free software. Free software gives you freedoms: to use it, study it, modify it and share it."
 
-#: main.tscn:1646
+#: main.tscn:1654
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1663
+#: main.tscn:1671
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1670
+#: main.tscn:1678
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1686 main.gd:65
+#: main.tscn:1694 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1702
+#: main.tscn:1710
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1716
+#: main.tscn:1724
 msgid "Forces"
 msgstr "Stamina"
 
@@ -2100,6 +2104,22 @@ msgstr "Shiver"
 msgid "Ambiance"
 msgstr "Ambience"
 
+#: jeu/rival.gd:18
+msgid "Tux te défie ! Passe le fanion Départ quand tu es prêt."
+msgstr "Tux challenges you! Cross the Start flag when you're ready."
+
+#: jeu/rival.gd:19
+msgid "Tux est arrivé le premier ! Revanche ?"
+msgstr "Tux got there first! Rematch?"
+
+#: jeu/rival.gd:20
+msgid "Tu as battu Tux ! +%d glands."
+msgstr "You beat Tux! +%d acorns."
+
+#: jeu/rival.gd:21
+msgid "Tux franchit l'arrivée…"
+msgstr "Tux crosses the finish line…"
+
 #: jeu/saisons.gd:8
 msgid "printemps"
 msgstr "spring"
@@ -2311,6 +2331,18 @@ msgstr "Shooting: %d/%d targets   %d cones   %d s"
 #: jeu/tour_guet.gd:37
 msgid "Depuis la tour, toute la carte se dévoile !"
 msgstr "From the tower, the whole map is revealed!"
+
+#: jeu/tux.gd:63
+msgid "Tux vous accompagne !"
+msgstr ""
+
+#: jeu/tux.gd:122
+msgid "Tux rentre au village. Bonne nuit !"
+msgstr ""
+
+#: jeu/tux.gd:172
+msgid "Tux a flairé une truffe : fouillez là où il vous fait signe !"
+msgstr ""
 
 #: jeu/vieil_ordinateur.gd:8
 msgid "Écran"
