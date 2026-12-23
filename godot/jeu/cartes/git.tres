@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Git"
+serie = "histoire"
+texte = "Linus Torvalds écrit Git pour gérer le code du noyau Linux. Cet outil garde l'historique de chaque modification et permet à des milliers de personnes de travailler ensemble sur le même projet."
+detail = "L'outil qui garde l'histoire du code (celui de Woinux aussi)"
+annee = 2005
+etoiles = 4
+force = 8
+couleur = Color(0.85, 0.3, 0.2, 1)
+symbole = "git"

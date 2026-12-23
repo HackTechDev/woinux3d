@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" path="res://interface/theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://jeu/menu_journal.gd" id="2_journal"]
+[ext_resource type="Script" path="res://jeu/frise.gd" id="3_frise"]
 
 [sub_resource type="StyleBoxFlat" id="Style_papier"]
 bg_color = Color(0.93, 0.87, 0.74, 1)
@@ -108,6 +109,13 @@ theme_override_colors/font_color = Color(0.2, 0.14, 0.08, 1)
 theme_override_font_sizes/font_size = 21
 autowrap_mode = 3
 
+[node name="Frise" type="Control" parent="Livre/Contenu"]
+visible = false
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("3_frise")
+
 [node name="Bas" type="HBoxContainer" parent="Livre/Contenu"]
 layout_mode = 2
 alignment = 1
@@ -126,6 +134,11 @@ horizontal_alignment = 1
 [node name="Suivante" type="Button" parent="Livre/Contenu/Bas"]
 layout_mode = 2
 text = "▶"
+
+[node name="BoutonFrise" type="Button" parent="Livre/Contenu/Bas"]
+layout_mode = 2
+toggle_mode = true
+text = "Frise"
 
 [node name="Fermer" type="Button" parent="Livre/Contenu/Bas"]
 layout_mode = 2

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Le projet GNU"
+serie = "histoire"
+texte = "Richard Stallman annonce le projet GNU : écrire un système d'exploitation complet, compatible avec Unix, et entièrement libre. Le nom veut dire « GNU's Not Unix » (GNU n'est pas Unix)."
+detail = "Le début du logiciel libre"
+annee = 1983
+etoiles = 3
+force = 8
+couleur = Color(0.55, 0.3, 0.15, 1)
+symbole = "GNU"

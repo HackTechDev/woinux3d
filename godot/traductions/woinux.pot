@@ -12,7 +12,7 @@ msgstr ""
 msgid "Prenez en photo (F12) les animaux, les plantes et les champignons de la forêt pour remplir le carnet."
 msgstr ""
 
-#: interface/carnet.tscn:51 interface/cuisine.tscn:51 interface/garde_robe.tscn:96 interface/journal.tscn:132
+#: interface/carnet.tscn:51 interface/cuisine.tscn:51 interface/garde_robe.tscn:96 interface/journal.tscn:145
 msgid "Fermer"
 msgstr ""
 
@@ -48,8 +48,12 @@ msgstr ""
 msgid "Mes tenues (dossier)"
 msgstr ""
 
-#: interface/journal.tscn:95 jeu/menu_journal.gd:53
+#: interface/journal.tscn:96 jeu/menu_journal.gd:76
 msgid "Journal de Woinux"
+msgstr ""
+
+#: interface/journal.tscn:141
+msgid "Frise"
 msgstr ""
 
 #: interface/menu.tscn:21 main.gd:23 main.gd:23
@@ -480,83 +484,83 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:495
+#: main.tscn:506
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:862
+#: main.tscn:873
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:880
+#: main.tscn:891
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:885
+#: main.tscn:896
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:890
+#: main.tscn:901
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:895
+#: main.tscn:906
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:944
+#: main.tscn:955
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:950
+#: main.tscn:961
 msgid "Mirabelle"
 msgstr ""
 
-#: main.tscn:951
+#: main.tscn:962
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:958
+#: main.tscn:969
 msgid "Barnabé"
 msgstr ""
 
-#: main.tscn:959
+#: main.tscn:970
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:977
+#: main.tscn:988
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:991
+#: main.tscn:1002
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:992
+#: main.tscn:1003
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1336
+#: main.tscn:1347
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1353
+#: main.tscn:1364
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1360
+#: main.tscn:1371
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1376 main.gd:65
+#: main.tscn:1387 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1392
+#: main.tscn:1403
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1406
+#: main.tscn:1417
 msgid "Forces"
 msgstr ""
 
@@ -1284,11 +1288,11 @@ msgstr ""
 msgid "Le journal est encore vide : pars à l'aventure, chaque découverte y ajoutera une page !"
 msgstr ""
 
-#: jeu/menu_journal.gd:62
+#: jeu/menu_journal.gd:85
 msgid "Jour %d, %d h %02d"
 msgstr ""
 
-#: jeu/menu_journal.gd:64
+#: jeu/menu_journal.gd:87
 msgid "Page %d / %d"
 msgstr ""
 
@@ -2064,7 +2068,7 @@ msgstr ""
 msgid "Tachetée de rouge, elle aime l'eau froide et vive du ruisseau et remonte le courant en un éclair."
 msgstr ""
 
-#: jeu/carnet/tux.tres:7
+#: jeu/carnet/tux.tres:7 jeu/cartes/tux.tres:7
 msgid "Tux, le manchot"
 msgstr ""
 
@@ -2112,6 +2116,18 @@ msgstr ""
 msgid "Peut remplacer : Autodesk Maya, 3ds Max"
 msgstr ""
 
+#: jeu/cartes/creative_commons.tres:7
+msgid "Les licences Creative Commons"
+msgstr ""
+
+#: jeu/cartes/creative_commons.tres:9
+msgid "Les premières licences Creative Commons paraissent. Elles permettent aux auteurs de textes, d'images ou de musiques de dire simplement ce qu'on a le droit d'en faire : copier, modifier, citer l'auteur…"
+msgstr ""
+
+#: jeu/cartes/creative_commons.tres:10
+msgid "Le partage pour les œuvres, pas seulement les logiciels"
+msgstr ""
+
 #: jeu/cartes/debian.tres:7
 msgid "Debian"
 msgstr ""
@@ -2156,6 +2172,18 @@ msgstr ""
 msgid "Peut remplacer : Google Chrome, Microsoft Edge"
 msgstr ""
 
+#: jeu/cartes/fsf.tres:7
+msgid "La Free Software Foundation"
+msgstr ""
+
+#: jeu/cartes/fsf.tres:9
+msgid "Richard Stallman fonde la Free Software Foundation, une association qui soutient le projet GNU et défend les libertés des utilisateurs de logiciels."
+msgstr ""
+
+#: jeu/cartes/fsf.tres:10
+msgid "Une association pour défendre le logiciel libre"
+msgstr ""
+
 #: jeu/cartes/gimp.tres:9
 msgid "Un logiciel libre de retouche photo et de dessin : calques, filtres, détourage. C'est avec GIMP que Larry Ewing a dessiné Tux, le manchot de Linux, en 1996."
 msgstr ""
@@ -2166,6 +2194,30 @@ msgstr ""
 
 #: jeu/cartes/gimp.tres:15
 msgid "Px"
+msgstr ""
+
+#: jeu/cartes/git.tres:7
+msgid "Git"
+msgstr ""
+
+#: jeu/cartes/git.tres:9
+msgid "Linus Torvalds écrit Git pour gérer le code du noyau Linux. Cet outil garde l'historique de chaque modification et permet à des milliers de personnes de travailler ensemble sur le même projet."
+msgstr ""
+
+#: jeu/cartes/git.tres:10
+msgid "L'outil qui garde l'histoire du code (celui de Woinux aussi)"
+msgstr ""
+
+#: jeu/cartes/gnu.tres:7
+msgid "Le projet GNU"
+msgstr ""
+
+#: jeu/cartes/gnu.tres:9
+msgid "Richard Stallman annonce le projet GNU : écrire un système d'exploitation complet, compatible avec Unix, et entièrement libre. Le nom veut dire « GNU's Not Unix » (GNU n'est pas Unix)."
+msgstr ""
+
+#: jeu/cartes/gnu.tres:10
+msgid "Le début du logiciel libre"
 msgstr ""
 
 #: jeu/cartes/godot.tres:7
@@ -2182,6 +2234,18 @@ msgstr ""
 
 #: jeu/cartes/godot.tres:15
 msgid "Jeu"
+msgstr ""
+
+#: jeu/cartes/gpl.tres:7
+msgid "La licence GPL"
+msgstr ""
+
+#: jeu/cartes/gpl.tres:9
+msgid "La licence publique générale GNU (GPL) paraît. Elle garantit à chacun le droit d'utiliser, d'étudier, de modifier et de partager le logiciel, et oblige à transmettre ces mêmes libertés : c'est le « copyleft »."
+msgstr ""
+
+#: jeu/cartes/gpl.tres:10
+msgid "Le partage, protégé par une licence"
 msgstr ""
 
 #: jeu/cartes/inkscape.tres:7
@@ -2210,6 +2274,22 @@ msgstr ""
 
 #: jeu/cartes/libreoffice.tres:15
 msgid "Doc"
+msgstr ""
+
+#: jeu/cartes/linux.tres:7
+msgid "Le premier message de Linus"
+msgstr ""
+
+#: jeu/cartes/linux.tres:9
+msgid "Le 25 août 1991, Linus Torvalds, étudiant finlandais, annonce sur un forum qu'il écrit un système d'exploitation libre, « juste un passe-temps ». Avec les outils GNU, son noyau Linux forme un système complet."
+msgstr ""
+
+#: jeu/cartes/linux.tres:10
+msgid "« Juste un passe-temps, rien de gros ni de professionnel »"
+msgstr ""
+
+#: jeu/cartes/linux.tres:15
+msgid "Linux"
 msgstr ""
 
 #: jeu/cartes/manjaro.tres:8
@@ -2248,6 +2328,26 @@ msgstr ""
 msgid "Mint"
 msgstr ""
 
+#: jeu/cartes/open_source.tres:7
+msgid "L’« open source »"
+msgstr ""
+
+#: jeu/cartes/open_source.tres:9
+msgid "Le mot « open source » (code source ouvert) est proposé pour parler du logiciel libre aux entreprises, et l'Open Source Initiative est fondée. Cette année-là, Netscape publie aussi le code de son navigateur, qui deviendra Mozilla."
+msgstr ""
+
+#: jeu/cartes/open_source.tres:10
+msgid "Un autre nom, d'autres arguments"
+msgstr ""
+
+#: jeu/cartes/openstreetmap.tres:9
+msgid "Steve Coast lance OpenStreetMap, une carte du monde libre que chacun peut compléter : rues, chemins, bancs, arbres… Ses données sont réutilisées par de nombreuses applications."
+msgstr ""
+
+#: jeu/cartes/openstreetmap.tres:10
+msgid "Une carte du monde dessinée par ses habitants"
+msgstr ""
+
 #: jeu/cartes/opensuse.tres:9
 msgid "Une distribution communautaire, liée à l'entreprise allemande SUSE, dont la première distribution date de 1994. Son outil YaST permet de régler presque tout le système depuis un seul endroit."
 msgstr ""
@@ -2284,6 +2384,14 @@ msgstr ""
 msgid "Slack"
 msgstr ""
 
+#: jeu/cartes/tux.tres:9
+msgid "Larry Ewing dessine Tux avec le logiciel GIMP : il devient la mascotte de Linux. Linus Torvalds aimait les manchots ; il raconte même qu'un petit manchot l'avait pincé lors d'une visite au zoo."
+msgstr ""
+
+#: jeu/cartes/tux.tres:10
+msgid "Le cousin de Woinux !"
+msgstr ""
+
 #: jeu/cartes/ubuntu.tres:8
 msgid "Ubuntu"
 msgstr ""
@@ -2300,6 +2408,18 @@ msgstr ""
 msgid "Ubu"
 msgstr ""
 
+#: jeu/cartes/unix.tres:7 jeu/cartes/unix.tres:15
+msgid "Unix"
+msgstr ""
+
+#: jeu/cartes/unix.tres:9
+msgid "Ken Thompson et Dennis Ritchie créent le système Unix aux laboratoires Bell, aux États-Unis. Ses idées (des petits outils qui font une seule chose, et bien) sont toujours au cœur de Linux."
+msgstr ""
+
+#: jeu/cartes/unix.tres:10
+msgid "Le grand ancêtre de Linux et des systèmes libres"
+msgstr ""
+
 #: jeu/cartes/vlc.tres:9
 msgid "Un lecteur multimédia libre, né d'un projet d'étudiants de l'École centrale Paris : il lit presque tous les formats de vidéo et de musique, sans rien installer de plus."
 msgstr ""
@@ -2310,6 +2430,18 @@ msgstr ""
 
 #: jeu/cartes/vlc.tres:15
 msgid "Média"
+msgstr ""
+
+#: jeu/cartes/wikipedia.tres:7
+msgid "Wikipédia"
+msgstr ""
+
+#: jeu/cartes/wikipedia.tres:9
+msgid "L'encyclopédie libre est lancée le 15 janvier 2001. Tout le monde peut l'améliorer, et ses textes sont sous licence libre : on peut les réutiliser en citant la source."
+msgstr ""
+
+#: jeu/cartes/wikipedia.tres:10
+msgid "Une encyclopédie écrite par tout le monde"
 msgstr ""
 
 #: jeu/constellations/chataigne.tres:7

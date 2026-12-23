@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Le premier message de Linus"
+serie = "histoire"
+texte = "Le 25 août 1991, Linus Torvalds, étudiant finlandais, annonce sur un forum qu'il écrit un système d'exploitation libre, « juste un passe-temps ». Avec les outils GNU, son noyau Linux forme un système complet."
+detail = "« Juste un passe-temps, rien de gros ni de professionnel »"
+annee = 1991
+etoiles = 2
+force = 10
+couleur = Color(0.15, 0.25, 0.45, 1)
+symbole = "Linux"

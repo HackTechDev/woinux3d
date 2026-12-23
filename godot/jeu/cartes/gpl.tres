@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "La licence GPL"
+serie = "histoire"
+texte = "La licence publique générale GNU (GPL) paraît. Elle garantit à chacun le droit d'utiliser, d'étudier, de modifier et de partager le logiciel, et oblige à transmettre ces mêmes libertés : c'est le « copyleft »."
+detail = "Le partage, protégé par une licence"
+annee = 1989
+etoiles = 4
+force = 8
+couleur = Color(0.2, 0.45, 0.3, 1)
+symbole = "GPL"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Tux, le manchot"
+serie = "histoire"
+texte = "Larry Ewing dessine Tux avec le logiciel GIMP : il devient la mascotte de Linux. Linus Torvalds aimait les manchots ; il raconte même qu'un petit manchot l'avait pincé lors d'une visite au zoo."
+detail = "Le cousin de Woinux !"
+annee = 1996
+etoiles = 1
+force = 5
+couleur = Color(0.95, 0.75, 0.1, 1)
+symbole = "Tux"

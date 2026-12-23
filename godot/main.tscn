@@ -188,6 +188,17 @@
 [ext_resource type="PackedScene" path="res://jeu/objets/carte_cachee.tscn" id="125_carte_cachee"]
 [ext_resource type="PackedScene" path="res://interface/nouvelle_carte.tscn" id="126_nouvelle_carte"]
 [ext_resource type="Resource" path="res://jeu/troc/carte_hasard.tres" id="o_carte_hasard"]
+[ext_resource type="Resource" path="res://jeu/cartes/unix.tres" id="c_unix"]
+[ext_resource type="Resource" path="res://jeu/cartes/gnu.tres" id="c_gnu"]
+[ext_resource type="Resource" path="res://jeu/cartes/fsf.tres" id="c_fsf"]
+[ext_resource type="Resource" path="res://jeu/cartes/gpl.tres" id="c_gpl"]
+[ext_resource type="Resource" path="res://jeu/cartes/linux.tres" id="c_linux"]
+[ext_resource type="Resource" path="res://jeu/cartes/tux.tres" id="c_tux"]
+[ext_resource type="Resource" path="res://jeu/cartes/open_source.tres" id="c_open_source"]
+[ext_resource type="Resource" path="res://jeu/cartes/wikipedia.tres" id="c_wikipedia"]
+[ext_resource type="Resource" path="res://jeu/cartes/creative_commons.tres" id="c_creative_commons"]
+[ext_resource type="Resource" path="res://jeu/cartes/openstreetmap.tres" id="c_openstreetmap"]
+[ext_resource type="Resource" path="res://jeu/cartes/git.tres" id="c_git"]
 [ext_resource type="Resource" path="res://jeu/cartes/debian.tres" id="c_debian"]
 [ext_resource type="Resource" path="res://jeu/cartes/ubuntu.tres" id="c_ubuntu"]
 [ext_resource type="Resource" path="res://jeu/cartes/mint.tres" id="c_mint"]
@@ -1145,7 +1156,7 @@ fov = 30.0
 
 [node name="Cartes" type="Node" parent="."]
 script = ExtResource("123_collection")
-cartes = Array[ExtResource("124_carte_info")]([ExtResource("c_audacity"), ExtResource("c_blender"), ExtResource("c_firefox"), ExtResource("c_gimp"), ExtResource("c_godot"), ExtResource("c_inkscape"), ExtResource("c_libreoffice"), ExtResource("c_vlc"), ExtResource("c_debian"), ExtResource("c_ubuntu"), ExtResource("c_mint"), ExtResource("c_raspberry_pi_os"), ExtResource("c_fedora"), ExtResource("c_arch"), ExtResource("c_manjaro"), ExtResource("c_opensuse"), ExtResource("c_slackware")])
+cartes = Array[ExtResource("124_carte_info")]([ExtResource("c_audacity"), ExtResource("c_blender"), ExtResource("c_firefox"), ExtResource("c_gimp"), ExtResource("c_godot"), ExtResource("c_inkscape"), ExtResource("c_libreoffice"), ExtResource("c_vlc"), ExtResource("c_debian"), ExtResource("c_ubuntu"), ExtResource("c_mint"), ExtResource("c_raspberry_pi_os"), ExtResource("c_fedora"), ExtResource("c_arch"), ExtResource("c_manjaro"), ExtResource("c_opensuse"), ExtResource("c_slackware"), ExtResource("c_unix"), ExtResource("c_gnu"), ExtResource("c_fsf"), ExtResource("c_gpl"), ExtResource("c_linux"), ExtResource("c_tux"), ExtResource("c_open_source"), ExtResource("c_wikipedia"), ExtResource("c_creative_commons"), ExtResource("c_openstreetmap"), ExtResource("c_git")])
 
 [node name="CartesCachees" type="Node3D" parent="."]
 

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Unix"
+serie = "histoire"
+texte = "Ken Thompson et Dennis Ritchie créent le système Unix aux laboratoires Bell, aux États-Unis. Ses idées (des petits outils qui font une seule chose, et bien) sont toujours au cœur de Linux."
+detail = "Le grand ancêtre de Linux et des systèmes libres"
+annee = 1969
+etoiles = 3
+force = 9
+couleur = Color(0.35, 0.3, 0.25, 1)
+symbole = "Unix"

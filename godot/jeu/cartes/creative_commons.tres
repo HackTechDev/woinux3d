@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Les licences Creative Commons"
+serie = "histoire"
+texte = "Les premières licences Creative Commons paraissent. Elles permettent aux auteurs de textes, d'images ou de musiques de dire simplement ce qu'on a le droit d'en faire : copier, modifier, citer l'auteur…"
+detail = "Le partage pour les œuvres, pas seulement les logiciels"
+annee = 2002
+etoiles = 2
+force = 6
+couleur = Color(0.3, 0.3, 0.3, 1)
+symbole = "CC"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Wikipédia"
+serie = "histoire"
+texte = "L'encyclopédie libre est lancée le 15 janvier 2001. Tout le monde peut l'améliorer, et ses textes sont sous licence libre : on peut les réutiliser en citant la source."
+detail = "Une encyclopédie écrite par tout le monde"
+annee = 2001
+etoiles = 1
+force = 9
+couleur = Color(0.85, 0.85, 0.85, 1)
+symbole = "W"

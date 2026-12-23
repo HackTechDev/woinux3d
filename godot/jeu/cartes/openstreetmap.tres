@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "OpenStreetMap"
+serie = "histoire"
+texte = "Steve Coast lance OpenStreetMap, une carte du monde libre que chacun peut compléter : rues, chemins, bancs, arbres… Ses données sont réutilisées par de nombreuses applications."
+detail = "Une carte du monde dessinée par ses habitants"
+annee = 2004
+etoiles = 2
+force = 7
+couleur = Color(0.45, 0.65, 0.3, 1)
+symbole = "OSM"

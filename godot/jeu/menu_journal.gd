@@ -20,10 +20,33 @@ func _ready() -> void:
 	var f := find_child("Fermer") as Button
 	if f:
 		f.pressed.connect(fermer)
+	var b := find_child("BoutonFrise") as Button
+	if b:
+		b.toggled.connect(montrer_frise)
+
+
+## Remplace les pages par la frise chronologique des cartes d'histoire (bouton « Frise »).
+func montrer_frise(oui: bool) -> void:
+	var fr := find_child("Frise") as Control
+	var pages := find_child("Pages") as Control
+	if fr == null or pages == null:
+		return
+	fr.visible = oui
+	pages.visible = not oui
+	for n in [&"Precedente", &"Suivante", &"Numero"]:
+		var c := find_child(n) as Control
+		if c:
+			c.visible = not oui
+	var b := find_child("BoutonFrise") as Button
+	if b and b.button_pressed != oui:
+		b.set_pressed_no_signal(oui)
+	if oui:
+		fr.queue_redraw()
 
 
 func ouvrir() -> void:
 	visible = true
+	montrer_frise(false)
 	page = maxi(0, Partie.journal.size() - 1)  # la derniere page
 	var m := get_node_or_null(main)
 	if m:
