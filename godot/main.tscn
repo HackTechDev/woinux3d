@@ -256,6 +256,8 @@
 [ext_resource type="Script" path="res://jeu/panneaux_info.gd" id="142_panneaux_info"]
 [ext_resource type="PackedScene" path="res://jeu/objets/panneau_info.tscn" id="143_panneau_info"]
 [ext_resource type="Resource" path="res://jeu/cartes/lexique_libre.tres" id="c_lexique_libre"]
+[ext_resource type="Script" path="res://jeu/gouttes.gd" id="144_gouttes"]
+[ext_resource type="Shader" path="res://shaders/gouttes.gdshader" id="145_gouttes_shader"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -462,6 +464,10 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gouttes"]
+shader = ExtResource("145_gouttes_shader")
+shader_parameter/intensite = 0.0
 
 [node name="Scene" type="Node3D" unique_id=1202316339]
 script = ExtResource("1_main")
@@ -1323,6 +1329,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3, 10)
 
 [node name="Carte8" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, -30)
+
+[node name="Gouttes" type="CanvasLayer" parent="."]
+layer = 0
+script = ExtResource("144_gouttes")
+
+[node name="Ecran" type="ColorRect" parent="Gouttes"]
+visible = false
+material = SubResource("ShaderMaterial_gouttes")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="FiltrePhoto" type="CanvasLayer" parent="." unique_id=495743468]
 layer = 0

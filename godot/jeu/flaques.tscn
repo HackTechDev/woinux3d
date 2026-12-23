@@ -2,70 +2,31 @@
 
 [ext_resource type="PackedScene" path="res://jeu/objets/flaque.tscn" id="1_f1vd1"]
 
-[sub_resource type="Gradient" id="degrade"]
-offsets = PackedFloat32Array(0, 0.7, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.9, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="rond"]
-gradient = SubResource("degrade")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
-
-[sub_resource type="StandardMaterial3D" id="eau"]
-transparency = 1
-albedo_color = Color(0.16, 0.19, 0.22, 0.85)
-albedo_texture = SubResource("rond")
-metallic = 0.3
-roughness = 0.04
-
-[sub_resource type="PlaneMesh" id="plan"]
-material = SubResource("eau")
-size = Vector2(1.6, 1)
-
 [node name="Flaques" type="Node3D" unique_id=823714167]
 
 [node name="Flaque1" type="MeshInstance3D" parent="." unique_id=1685490794 instance=ExtResource("1_f1vd1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9737891, -0.00869216, -9)
-cast_shadow = 0
-mesh = SubResource("plan")
 
 [node name="Flaque2" type="MeshInstance3D" parent="." unique_id=782035404 instance=ExtResource("1_f1vd1")]
 transform = Transform3D(0.26749888, 0, 0.9635582, 0, 1, 0, -0.9635582, 0, 0.26749888, 1.5253336, 0.48108995, -14.5)
-cast_shadow = 0
-mesh = SubResource("plan")
 
 [node name="Flaque3" type="MeshInstance3D" parent="." unique_id=273578162 instance=ExtResource("1_f1vd1")]
 transform = Transform3D(-0.8568887, 0, 0.51550144, 0, 1, 0, -0.51550144, 0, -0.8568887, 1.8559802, 1.2161126, -19)
-cast_shadow = 0
-mesh = SubResource("plan")
 
 [node name="Flaque4" type="MeshInstance3D" parent="." unique_id=615237454 instance=ExtResource("1_f1vd1")]
 transform = Transform3D(-0.72593224, 0, -0.68776625, 0, 1, 0, 0.68776625, 0, -0.72593224, 0.28450218, 1.1297832, -24.5)
-cast_shadow = 0
-mesh = SubResource("plan")
 
 [node name="Flaque5" type="MeshInstance3D" parent="." unique_id=34007724 instance=ExtResource("1_f1vd1")]
 transform = Transform3D(0.4685165, 0, -0.88345474, 0, 1, 0, 0.88345474, 0, 0.4685165, -1.790732, 1.896016, -29)
-cast_shadow = 0
-mesh = SubResource("plan")
 
 [node name="Flaque6" type="MeshInstance3D" parent="." unique_id=461594873 instance=ExtResource("1_f1vd1")]
 transform = Transform3D(0.97658765, 0, 0.21511999, 0, 1, 0, -0.21511999, 0, 0.97658765, -2.4486866, 2.3220599, -34)
-cast_shadow = 0
-mesh = SubResource("plan")
 
 [node name="Flaque7" type="MeshInstance3D" parent="." unique_id=1228036302 instance=ExtResource("1_f1vd1")]
 transform = Transform3D(0.05395523, 0, 0.9985434, 0, 1, 0, -0.9985434, 0, 0.05395523, 2.5567992, 0.010136749, -4.389252)
-cast_shadow = 0
-mesh = SubResource("plan")
 
 [node name="Flaque8" type="MeshInstance3D" parent="." unique_id=439984221 instance=ExtResource("1_f1vd1")]
 transform = Transform3D(-0.9477217, 0, 0.319098, 0, 1, 0, -0.319098, 0, -0.9477217, 4.110748, 0.022595087, -5.943201)
-cast_shadow = 0
-mesh = SubResource("plan")
 
 [node name="Flaque9" type="MeshInstance3D" parent="." unique_id=685771269 instance=ExtResource("1_f1vd1")]
 transform = Transform3D(-0.56098455, 0, -0.82782626, 0, 1, 0, 0.82782626, 0, -0.56098455, 6.9917154, 0.029300159, -5.171248)
-cast_shadow = 0
-mesh = SubResource("plan")

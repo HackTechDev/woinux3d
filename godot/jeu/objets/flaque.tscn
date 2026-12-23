@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Shader" path="res://shaders/flaque.gdshader" id="1_flaque"]
+
 [sub_resource type="Gradient" id="degrade"]
 offsets = PackedFloat32Array(0, 0.7, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.9, 1, 1, 1, 0)
@@ -12,12 +14,10 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[sub_resource type="StandardMaterial3D" id="eau"]
-transparency = 1
-albedo_color = Color(0.16, 0.19, 0.22, 0.85)
-albedo_texture = SubResource("rond")
-metallic = 0.3
-roughness = 0.04
+[sub_resource type="ShaderMaterial" id="eau"]
+render_priority = 0
+shader = ExtResource("1_flaque")
+shader_parameter/forme = SubResource("rond")
 
 [sub_resource type="PlaneMesh" id="plan"]
 size = Vector2(1.6, 1.0)
