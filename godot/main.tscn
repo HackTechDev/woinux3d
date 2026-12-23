@@ -153,6 +153,8 @@
 [ext_resource type="AudioStream" path="res://sons/tonnerre.tres" id="159_tonnerre"]
 [ext_resource type="PackedScene" path="res://jeu/objets/tas_feuilles.tscn" id="160_tas_feuilles"]
 [ext_resource type="PackedScene" path="res://jeu/objets/tux_coureur.tscn" id="161_tux_coureur"]
+[ext_resource type="Script" path="res://jeu/regard.gd" id="156_regard"]
+[ext_resource type="Script" path="res://jeu/expressions.gd" id="157_expressions"]
 [ext_resource type="PackedScene" path="res://jeu/objets/labyrinthe.tscn" id="162_labyrinthe"]
 [ext_resource type="Script" uid="uid://dudwmyg07gtb3" path="res://jeu/cache_cache_inverse.gd" id="163_cache_inverse"]
 [ext_resource type="PackedScene" path="res://jeu/objets/buisson.tscn" id="164_buisson"]
@@ -925,6 +927,12 @@ script = ExtResource("24_melange")
 [node name="Bouche" type="Node" parent="Joueur" unique_id=242063498]
 script = ExtResource("122_bouche")
 
+[node name="Regard" type="SkeletonModifier3D" parent="Joueur/Woinux/Squelette/Skeleton3D" unique_id=1223356379]
+script = ExtResource("156_regard")
+
+[node name="Expressions" type="SkeletonModifier3D" parent="Joueur/Woinux/Squelette/Skeleton3D" unique_id=1520896218]
+script = ExtResource("157_expressions")
+
 [node name="Pas" type="AudioStreamPlayer3D" parent="Joueur" unique_id=2073255887 node_paths=PackedStringArray("squelette", "corps", "muet_pendant")]
 stream = ExtResource("33_pas_herbe")
 unit_size = 6.0
@@ -1231,6 +1239,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.9, 0, 16.7)
 [node name="PisteLuge" parent="." unique_id=699980032 instance=ExtResource("97_piste_luge")]
 transform = Transform3D(0.9662, 0, 0.2577, 0, 1, 0, -0.2577, 0, 0.9662, -50.83, 0, 4.242)
 
+
+[node name="Rival" parent="PisteLuge/Course" unique_id=2093246958 instance=ExtResource("161_tux_coureur")]
+vitesse = 6.0
+a_plat = true
+joueur = NodePath("../../../Joueur")
 [node name="Tir" parent="." unique_id=1269390222 instance=ExtResource("99_stand_tir")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.88, -38.5)
 
