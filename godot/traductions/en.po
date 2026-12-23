@@ -16,7 +16,7 @@ msgstr "Series reward"
 msgid "Q D : changer de série"
 msgstr "Q D: change series"
 
-#: interface/album.tscn:109 interface/bataille.tscn:100 interface/carnet.tscn:51 interface/cuisine.tscn:51
+#: interface/album.tscn:109 interface/association.tscn:90 interface/bataille.tscn:100 interface/carnet.tscn:51
 msgid "Fermer"
 msgstr "Close"
 
@@ -27,6 +27,10 @@ msgstr "Summer memories"
 #: interface/album_saison.tscn:74
 msgid "Espace : photo suivante · Échap : fermer"
 msgstr "Space: next photo · Esc: close"
+
+#: interface/association.tscn:81 jeu/menu_association.gd:10
+msgid "Prochaines rencontres"
+msgstr "Upcoming meetings"
 
 #: interface/bataille.tscn:43
 msgid "Bataille de cartes"
@@ -104,15 +108,15 @@ msgstr "forward"
 msgid "reculer"
 msgstr "back"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:31
+#: interface/menu.tscn:21 jeu/menu_depart.gd:33
 msgid "tourner à gauche"
 msgstr "turn left"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:32
+#: interface/menu.tscn:21 jeu/menu_depart.gd:34
 msgid "tourner à droite"
 msgstr "turn right"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:32
+#: interface/menu.tscn:21 jeu/menu_depart.gd:34
 msgid "courir (maintenir)"
 msgstr "run (hold)"
 
@@ -120,27 +124,27 @@ msgstr "run (hold)"
 msgid "sauter"
 msgstr "jump"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:33
+#: interface/menu.tscn:21 jeu/menu_depart.gd:35
 msgid "renifler, lire, s'asseoir..."
 msgstr "sniff, read, sit..."
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:33
+#: interface/menu.tscn:21 jeu/menu_depart.gd:35
 msgid "fouiller la terre"
 msgstr "dig in the ground"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:34
+#: interface/menu.tscn:21 jeu/menu_depart.gd:36
 msgid "glisser sur le ventre"
 msgstr "belly slide"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:34
+#: interface/menu.tscn:21 jeu/menu_depart.gd:36
 msgid "planter un gland"
 msgstr "plant an acorn"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:35 jeu/spectacle_rythme.gd:113 jeu/spectacle_rythme.gd:131
+#: interface/menu.tscn:21 jeu/menu_depart.gd:37 jeu/spectacle_rythme.gd:113 jeu/spectacle_rythme.gd:131
 msgid "Spectacle en rythme"
 msgstr "Rhythm show"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:35
+#: interface/menu.tscn:21 jeu/menu_depart.gd:37
 msgid "changer le temps"
 msgstr "change the weather"
 
@@ -148,7 +152,7 @@ msgstr "change the weather"
 msgid "garde-robe"
 msgstr "wardrobe"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:36
+#: interface/menu.tscn:21 jeu/menu_depart.gd:38
 msgid "carnet de nature"
 msgstr "nature notebook"
 
@@ -160,7 +164,7 @@ msgstr "card album"
 msgid "sac d'objets"
 msgstr "item bag"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:36
+#: interface/menu.tscn:21 jeu/menu_depart.gd:38
 msgid "carte de la forêt"
 msgstr "forest map"
 
@@ -168,35 +172,35 @@ msgstr "forest map"
 msgid "saluer"
 msgstr "wave"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:37
+#: interface/menu.tscn:21 jeu/menu_depart.gd:39
 msgid "photo (sans l'interface)"
 msgstr "photo (without the interface)"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:37 main.gd:24
+#: interface/menu.tscn:21 jeu/menu_depart.gd:39 main.gd:24
 msgid "mode photo"
 msgstr "photo mode"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:37
+#: interface/menu.tscn:21 jeu/menu_depart.gd:39
 msgid "deux joueurs"
 msgstr "two players"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:38
+#: interface/menu.tscn:21 jeu/menu_depart.gd:40
 msgid "caméra à gauche"
 msgstr "camera left"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:38
+#: interface/menu.tscn:21 jeu/menu_depart.gd:40
 msgid "caméra à droite"
 msgstr "camera right"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:39
+#: interface/menu.tscn:21 jeu/menu_depart.gd:41
 msgid "caméra plus haut"
 msgstr "camera higher"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:39
+#: interface/menu.tscn:21 jeu/menu_depart.gd:41
 msgid "caméra plus bas"
 msgstr "camera lower"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:40
+#: interface/menu.tscn:21 jeu/menu_depart.gd:42
 msgid "tourner la caméra (maintenir)"
 msgstr "rotate the camera (hold)"
 
@@ -208,7 +212,7 @@ msgstr "zoom"
 msgid "pause"
 msgstr "pause"
 
-#: interface/menu.tscn:21 jeu/menu_depart.gd:41
+#: interface/menu.tscn:21 jeu/menu_depart.gd:43
 msgid "ce menu"
 msgstr "this menu"
 
@@ -216,7 +220,7 @@ msgstr "this menu"
 msgid "Promenade dans la clairière"
 msgstr "A stroll in the clearing"
 
-#: interface/menu.tscn:57 jeu/menu_depart.gd:100 jeu/menu_parties.gd:14
+#: interface/menu.tscn:57 jeu/menu_depart.gd:103 jeu/menu_parties.gd:14
 msgid "Jouer"
 msgstr "Play"
 
@@ -228,7 +232,7 @@ msgstr "New game"
 msgid "Parties"
 msgstr "Saved games"
 
-#: interface/menu.tscn:72 jeu/menu_depart.gd:92
+#: interface/menu.tscn:72 jeu/menu_depart.gd:95
 msgid "Deux joueurs"
 msgstr "Two players"
 
@@ -236,111 +240,115 @@ msgstr "Two players"
 msgid "Spectacle"
 msgstr "Show"
 
-#: interface/menu.tscn:82 interface/menu.tscn:120 jeu/menu_album.gd:10
+#: interface/menu.tscn:82 interface/menu.tscn:125 jeu/menu_album.gd:10
 msgid "Commandes"
 msgstr "Controls"
 
-#: interface/menu.tscn:92 interface/menu.tscn:164
+#: interface/menu.tscn:92 interface/menu.tscn:169
 msgid "Succès"
 msgstr "Achievements"
 
-#: interface/menu.tscn:97 interface/menu.tscn:189
+#: interface/menu.tscn:97
+msgid "L'association"
+msgstr "The association"
+
+#: interface/menu.tscn:102 interface/menu.tscn:194
 msgid "Réglages"
 msgstr "Settings"
 
-#: interface/menu.tscn:102
+#: interface/menu.tscn:107
 msgid "Quitter"
 msgstr "Quit"
 
-#: interface/menu.tscn:137
+#: interface/menu.tscn:142
 msgid "Cliquez sur une touche puis appuyez sur la nouvelle (Échap : annuler).\nCelles d'origine sont dans Projet > Paramètres du projet > Contrôles."
 msgstr "Click a key, then press the new one (Esc: cancel).\nThe original keys are in Project > Project Settings > Input Map."
 
-#: interface/menu.tscn:142
+#: interface/menu.tscn:147
 msgid "Rétablir les touches"
 msgstr "Reset the keys"
 
-#: interface/menu.tscn:146 interface/menu.tscn:171 interface/menu.tscn:318 interface/parties.tscn:197
+#: interface/menu.tscn:151 interface/menu.tscn:176 interface/menu.tscn:323 interface/parties.tscn:197
 msgid "Retour"
 msgstr "Back"
 
-#: interface/menu.tscn:199
+#: interface/menu.tscn:204
 msgid "Volume"
 msgstr "Volume"
 
-#: interface/menu.tscn:210 jeu/reglages.gd:191
+#: interface/menu.tscn:215 jeu/reglages.gd:191
 msgid "Musique"
 msgstr "Music"
 
-#: interface/menu.tscn:221
+#: interface/menu.tscn:226
 msgid "Bruits de la forêt"
 msgstr "Forest sounds"
 
-#: interface/menu.tscn:232
+#: interface/menu.tscn:237
 msgid "Qualité de l'image"
 msgstr "Image quality"
 
-#: interface/menu.tscn:238 jeu/reglages.gd:15 jeu/reglages.gd:16 jeu/reglages.gd:51
+#: interface/menu.tscn:243 jeu/reglages.gd:15 jeu/reglages.gd:16 jeu/reglages.gd:51
 msgid "Basse"
 msgstr "Low"
 
-#: interface/menu.tscn:240 jeu/reglages.gd:15 jeu/reglages.gd:16 jeu/reglages.gd:51
+#: interface/menu.tscn:245 jeu/reglages.gd:15 jeu/reglages.gd:16 jeu/reglages.gd:51
 msgid "Moyenne"
 msgstr "Medium"
 
-#: interface/menu.tscn:242 jeu/reglages.gd:15 jeu/reglages.gd:16 jeu/reglages.gd:51
+#: interface/menu.tscn:247 jeu/reglages.gd:15 jeu/reglages.gd:16 jeu/reglages.gd:51
 msgid "Haute"
 msgstr "High"
 
-#: interface/menu.tscn:247
+#: interface/menu.tscn:252
 msgid "Sensibilité de la caméra"
 msgstr "Camera sensitivity"
 
-#: interface/menu.tscn:260
+#: interface/menu.tscn:265
 msgid "Plein écran"
 msgstr "Full screen"
 
-#: interface/menu.tscn:267
+#: interface/menu.tscn:272
 msgid "Taille du texte"
 msgstr "Text size"
 
-#: interface/menu.tscn:273 jeu/reglages.gd:25
+#: interface/menu.tscn:278 jeu/reglages.gd:25
 msgid "Normale"
 msgstr "Normal"
 
-#: interface/menu.tscn:275 jeu/reglages.gd:25
+#: interface/menu.tscn:280 jeu/reglages.gd:25
 msgid "Grande"
 msgstr "Large"
 
-#: interface/menu.tscn:277 jeu/reglages.gd:25
+#: interface/menu.tscn:282 jeu/reglages.gd:25
 msgid "Très grande"
 msgstr "Very large"
 
-#: interface/menu.tscn:282
+#: interface/menu.tscn:287
 msgid "Langue"
 msgstr "Language"
 
-#: interface/menu.tscn:288 jeu/reglages.gd:20
+#: interface/menu.tscn:293 jeu/reglages.gd:20
 msgid "Automatique"
 msgstr "Automatic"
 
-#: interface/menu.tscn:290 jeu/reglages.gd:20
+#: interface/menu.tscn:295 jeu/reglages.gd:20
 msgid "Français"
 msgstr "Français"
 
-#: interface/menu.tscn:293 jeu/reglages.gd:20
+#: interface/menu.tscn:298 jeu/reglages.gd:20
 msgid "English"
 msgstr "English"
 
-#: interface/menu.tscn:299
+#: interface/menu.tscn:304
 msgid "Sous-titres des bruits"
 msgstr "Sound subtitles"
 
-#: interface/menu.tscn:306
+#: interface/menu.tscn:311
 msgid "Couleurs pour daltoniens"
 msgstr "Colour-blind colours"
 
-#: interface/menu.tscn:314
+#: interface/menu.tscn:319
 msgid "Les réglages sont gardés pour les prochaines parties."
 msgstr "Settings are kept for your next games."
 
@@ -400,7 +408,7 @@ msgstr "Fishing"
 msgid "LA GAZETTE DE LA FORÊT"
 msgstr "THE FOREST GAZETTE"
 
-#: interface/question.tscn:72 jeu/menu_depart.gd:100
+#: interface/question.tscn:72 jeu/menu_depart.gd:103
 msgid "Continuer"
 msgstr "Continue"
 
@@ -480,11 +488,11 @@ msgstr "It is summer: install party in the village! The villagers bring their ol
 msgid "Gaston"
 msgstr "Gaston"
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1294 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1295 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1304 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1305 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr "Barnabé"
 
@@ -556,7 +564,7 @@ msgstr "borrow a book"
 msgid "utiliser l'ordinateur"
 msgstr "use the computer"
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1570 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1571 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr "Open source"
 
@@ -644,159 +652,159 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:658
+#: main.tscn:659
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:716
+#: main.tscn:717
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr "Fox tracks! Follow them without running…"
 
-#: main.tscn:727
+#: main.tscn:728
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr "Red deer tracks! Follow them without running…"
 
-#: main.tscn:738
+#: main.tscn:739
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr "Badger tracks! Follow them without running…"
 
-#: main.tscn:786
+#: main.tscn:787
 msgid "jouer à cache-cache"
 msgstr "play hide-and-seek"
 
-#: main.tscn:1198
+#: main.tscn:1199
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:1216
+#: main.tscn:1217
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:1221
+#: main.tscn:1222
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:1226
+#: main.tscn:1227
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:1231
+#: main.tscn:1232
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:1286
+#: main.tscn:1287
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:1295
+#: main.tscn:1296
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:1306
+#: main.tscn:1307
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:1328
+#: main.tscn:1329
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:1342
+#: main.tscn:1343
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:1343
+#: main.tscn:1344
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1512
+#: main.tscn:1513
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr "Guardian of freedom 0: use"
 
-#: main.tscn:1519
+#: main.tscn:1520
 msgid "Gardien de la liberté 1 : étudier"
 msgstr "Guardian of freedom 1: study"
 
-#: main.tscn:1526
+#: main.tscn:1527
 msgid "Gardienne de la liberté 2 : partager"
 msgstr "Guardian of freedom 2: share"
 
-#: main.tscn:1533
+#: main.tscn:1534
 msgid "Gardien de la liberté 3 : modifier"
 msgstr "Guardian of freedom 3: modify"
 
-#: main.tscn:1554
+#: main.tscn:1555
 msgid "Le marchand de licences"
 msgstr "The licence merchant"
 
-#: main.tscn:1560
+#: main.tscn:1561
 msgid "© Licences ©"
 msgstr "© Licences ©"
 
-#: main.tscn:1571
+#: main.tscn:1572
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr "A program's source code is its recipe, written by humans. \"Open source\" means this recipe is open: everyone can read and study it."
 
-#: main.tscn:1575
+#: main.tscn:1576
 msgid "Licence"
 msgstr "Licence"
 
-#: main.tscn:1576
+#: main.tscn:1577
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr "A licence says what you may do with software or a creative work. A free licence lets you use it, study it, modify it and share it."
 
-#: main.tscn:1580
+#: main.tscn:1581
 msgid "Communauté"
 msgstr "Community"
 
-#: main.tscn:1581
+#: main.tscn:1582
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr "Free software is often made by a community: people from all over the world helping one another. Reporting a bug, translating or drawing is already taking part!"
 
-#: main.tscn:1585
+#: main.tscn:1586
 msgid "Format ouvert"
 msgstr "Open format"
 
-#: main.tscn:1586
+#: main.tscn:1587
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr "An open format is a way of saving a file whose rules are public, like PNG, ODT or SVG. Your files stay readable, whatever software you use."
 
-#: main.tscn:1590
+#: main.tscn:1591
 msgid "Libre ou gratuit ?"
 msgstr "Free as in freedom, or free of charge?"
 
-#: main.tscn:1591
+#: main.tscn:1592
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr "Software that costs nothing is not necessarily free software. Free software gives you freedoms: to use it, study it, modify it and share it."
 
-#: main.tscn:1819
+#: main.tscn:1820
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1836
+#: main.tscn:1837
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1843
+#: main.tscn:1844
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1859 main.gd:65
+#: main.tscn:1860 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1875
+#: main.tscn:1876
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1889
+#: main.tscn:1890
 msgid "Forces"
 msgstr "Stamina"
 
-#: main.tscn:1905
+#: main.tscn:1906
 msgid "Humeur de Woinux : manger, danser, se rouler dans la boue et voir ses amis la font monter"
 msgstr "Woinux's mood: eating, dancing, rolling in mud and seeing friends lift it"
 
-#: main.tscn:1919
+#: main.tscn:1920
 msgid "Humeur"
 msgstr "Mood"
 
@@ -1776,6 +1784,14 @@ msgstr "Derived from: %s"
 msgid "Pour : %s"
 msgstr "For: %s"
 
+#: jeu/menu_association.gd:11
+msgid "Pas de rencontre annoncée pour le moment."
+msgstr "No meeting announced yet."
+
+#: jeu/menu_association.gd:12
+msgid "Contact : %s"
+msgstr "Contact: %s"
+
 #: jeu/menu_carnet.gd:9
 msgid "Pas encore photographiée."
 msgstr "Not photographed yet."
@@ -1784,35 +1800,35 @@ msgstr "Not photographed yet."
 msgid "Carnet de nature (%d/%d)"
 msgstr "Nature notebook (%d/%d)"
 
-#: jeu/menu_depart.gd:36
+#: jeu/menu_depart.gd:38
 msgid "construire (objets du troc)"
 msgstr "build (traded objects)"
 
-#: jeu/menu_depart.gd:36
+#: jeu/menu_depart.gd:38
 msgid "manger (reprendre des forces)"
 msgstr "eat (regain stamina)"
 
-#: jeu/menu_depart.gd:36
+#: jeu/menu_depart.gd:38
 msgid "lancer une pomme de pin (tir)"
 msgstr "throw a pine cone (shooting)"
 
-#: jeu/menu_depart.gd:36
+#: jeu/menu_depart.gd:38
 msgid "journal illustré"
 msgstr "illustrated journal"
 
-#: jeu/menu_depart.gd:92
+#: jeu/menu_depart.gd:95
 msgid "Un joueur"
 msgstr "One player"
 
-#: jeu/menu_depart.gd:187
+#: jeu/menu_depart.gd:190
 msgid "Changer la touche"
 msgstr "Change the key"
 
-#: jeu/menu_depart.gd:278
+#: jeu/menu_depart.gd:288
 msgid "Succès (%d/%d)"
 msgstr "Achievements (%d/%d)"
 
-#: jeu/menu_depart.gd:282
+#: jeu/menu_depart.gd:292
 msgid "%s %s — %s"
 msgstr "%s %s — %s"
 

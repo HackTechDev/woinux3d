@@ -12,6 +12,8 @@ extends Control
 @export var autres_menus: Array[NodePath] = [^"../CielEtoile", ^"../Journal", ^"../GardeRobe", ^"../Carnet", ^"../Troc", ^"../Carte", ^"../ModePhoto", ^"../Peche", ^"../Cuisine"]
 ## Album de cartes (jeu/menu_album.gd), ouvert par le bouton Album.
 @export var album: NodePath = ^"../Album"
+## Page de l'association (jeu/menu_association.gd), ouverte par le bouton L'association.
+@export var association: NodePath = ^"../Association"
 ## Emplacements de sauvegarde (jeu/menu_parties.gd), ouverts par le bouton Parties.
 @export var parties: NodePath = ^"../Parties"
 ## Noeud des succes (jeu/succes.gd), montres par le bouton Succes.
@@ -57,6 +59,7 @@ func _ready() -> void:
 	$Choix/Succes.pressed.connect(montrer_succes)
 	$Choix/Album.pressed.connect(montrer_album)
 	$Choix/Parties.pressed.connect(montrer_parties)
+	$Choix/Association.pressed.connect(montrer_association)
 	$Choix/DeuxJoueurs.pressed.connect(_deux_joueurs)
 	$Succes/Contenu/Retour.pressed.connect(_retour)
 	$Reglages/Contenu/Retour.pressed.connect(_retour)
@@ -255,6 +258,13 @@ func _regler(cle: String, valeur: Variant) -> void:
 ## L'album de cartes, par-dessus le menu (qui reste ouvert derriere).
 func montrer_album() -> void:
 	var a := get_node_or_null(album)
+	if a:
+		a.ouvrir()
+
+
+## La page de l'association, par-dessus le menu.
+func montrer_association() -> void:
+	var a := get_node_or_null(association)
 	if a:
 		a.ouvrir()
 

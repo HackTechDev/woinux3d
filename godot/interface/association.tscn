@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://interface/theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://jeu/menu_association.gd" id="2_association"]
+[ext_resource type="Texture2D" path="res://interface/woinux_portrait.png" id="3_icone"]
+
+[node name="Association" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_theme")
+script = ExtResource("2_association")
+
+[node name="Fond" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.55)
+
+[node name="Fenetre" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -270.0
+offset_right = 420.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Contenu" type="VBoxContainer" parent="Fenetre"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Entete" type="HBoxContainer" parent="Fenetre/Contenu"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Icone" type="TextureRect" parent="Fenetre/Contenu/Entete"]
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+texture = ExtResource("3_icone")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Titres" type="VBoxContainer" parent="Fenetre/Contenu/Entete"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Nom" type="Label" parent="Fenetre/Contenu/Entete/Titres"]
+layout_mode = 2
+theme_type_variation = &"Titre"
+autowrap_mode = 3
+
+[node name="Slogan" type="Label" parent="Fenetre/Contenu/Entete/Titres"]
+layout_mode = 2
+theme_type_variation = &"Discret"
+autowrap_mode = 3
+
+[node name="Texte" type="Label" parent="Fenetre/Contenu"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Site" type="LinkButton" parent="Fenetre/Contenu"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Contact" type="Label" parent="Fenetre/Contenu"]
+layout_mode = 2
+
+[node name="TitreRencontres" type="Label" parent="Fenetre/Contenu"]
+layout_mode = 2
+theme_type_variation = &"Titre"
+text = "Prochaines rencontres"
+
+[node name="Rencontres" type="VBoxContainer" parent="Fenetre/Contenu"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Fermer" type="Button" parent="Fenetre/Contenu"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Fermer"
