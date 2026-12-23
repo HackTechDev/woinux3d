@@ -25,6 +25,8 @@ signal changee(ancienne: int, nouvelle: int)
 
 var _heure := -1.0
 var _saison := -1
+## Saison montree sans toucher au jour (menu vivant, jeu/menu_vivant.gd) ; -1 : celle du jour.
+var apercu := -1
 var _melange := 0.0  # 0 : saison precedente, 1 : saison en cours
 
 
@@ -33,6 +35,8 @@ func _partie() -> Node:
 
 
 func saison() -> int:
+	if apercu >= 0:
+		return apercu
 	var p := _partie()
 	if p.jour < 0:
 		return saison_depart
@@ -41,6 +45,14 @@ func saison() -> int:
 
 func nom() -> String:
 	return NOMS[saison()]
+
+
+## Montre la saison s sans changer le jour (-1 : revient a celle du jour), sans annonce ni signal.
+func apercevoir(s: int) -> void:
+	apercu = s
+	_melange = 1.0
+	_saison = saison()
+	_appliquer()
 
 
 ## Passe directement a la saison s (pour les essais, ou depuis un autre noeud).

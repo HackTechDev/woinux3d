@@ -102,6 +102,11 @@ func enregistrer() -> void:
 	if j:
 		c.set_value("monde", "position", j.position)
 		c.set_value("monde", "lacet", j.rotation.y)
+	var mv := get_tree().get_first_node_in_group("menu_vivant")
+	if mv and mv.actif:  # derriere le menu, Woinux se promene a l'heure reelle : on garde la vraie partie
+		c.set_value("monde", "heure", mv.vrai["heure"])
+		c.set_value("monde", "position", mv.vrai["position"])
+		c.set_value("monde", "lacet", mv.vrai["lacet"])
 	var m := get_node_or_null(meteo)
 	if m and "temps" in m:
 		c.set_value("monde", "temps", m.temps)

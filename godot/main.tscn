@@ -317,6 +317,7 @@
 [ext_resource type="PackedScene" path="res://interface/lettre.tscn" id="189_lettre"]
 [ext_resource type="PackedScene" path="res://interface/album_saison.tscn" id="190_album_saison"]
 [ext_resource type="PackedScene" path="res://interface/photo_finish.tscn" id="191_photo_finish"]
+[ext_resource type="Script" path="res://jeu/menu_vivant.gd" id="192_menu_vivant"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -821,6 +822,29 @@ transform = Transform3D(0.94, 0, 0.342, 0, 1, 0, -0.342, 0, 0.94, -11.5, 0, 51.5
 
 [node name="BoiteLettres" parent="." instance=ExtResource("188_boite_lettres")]
 transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -35, 2.2, -20.2)
+
+[node name="MenuVivant" type="Node3D" parent="."]
+script = ExtResource("192_menu_vivant")
+
+[node name="Promenade" type="Node3D" parent="MenuVivant"]
+
+[node name="Repere1" type="Marker3D" parent="MenuVivant/Promenade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2, 3)
+
+[node name="Repere2" type="Marker3D" parent="MenuVivant/Promenade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2, 7)
+
+[node name="Repere3" type="Marker3D" parent="MenuVivant/Promenade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2, 6)
+
+[node name="Repere4" type="Marker3D" parent="MenuVivant/Promenade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2, 0.5)
+
+[node name="Repere5" type="Marker3D" parent="MenuVivant/Promenade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, -5.5)
+
+[node name="Repere6" type="Marker3D" parent="MenuVivant/Promenade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2, -4.5)
 
 [node name="Ecosysteme" type="Node3D" parent="."]
 script = ExtResource("148_ecosysteme")
