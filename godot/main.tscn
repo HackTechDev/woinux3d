@@ -258,6 +258,10 @@
 [ext_resource type="Resource" path="res://jeu/cartes/lexique_libre.tres" id="c_lexique_libre"]
 [ext_resource type="Script" path="res://jeu/gouttes.gd" id="144_gouttes"]
 [ext_resource type="Shader" path="res://shaders/gouttes.gdshader" id="145_gouttes_shader"]
+[ext_resource type="AudioStream" path="res://sons/musique_village.ogg" id="m_village"]
+[ext_resource type="AudioStream" path="res://sons/musique_nuit.ogg" id="m_nuit"]
+[ext_resource type="AudioStream" path="res://sons/musique_hiver.ogg" id="m_hiver"]
+[ext_resource type="AudioStream" path="res://sons/musique_grotte.ogg" id="m_grotte"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -834,6 +838,14 @@ bus = &"Musique"
 stream = ExtResource("77_promenade")
 bus = &"Musique"
 script = ExtResource("76_musique")
+promenade = ExtResource("77_promenade")
+piste_nuit = ExtResource("m_nuit")
+piste_hiver = ExtResource("m_hiver")
+piste_village = ExtResource("m_village")
+piste_grotte = ExtResource("m_grotte")
+
+[node name="Relais" type="AudioStreamPlayer" parent="Musique"]
+bus = &"Musique"
 
 [node name="Reglages" type="Node" parent="." unique_id=100072248]
 script = ExtResource("29_reglages")
