@@ -45,6 +45,8 @@ Chaque image renvoie au fichier correspondant.
 | [`scripts/`](scripts) | Scripts qui génèrent les modèles et les images |
 | [`IMPROVEMENTS.md`](IMPROVEMENTS.md) | Idées d'amélioration à faire |
 | [`FEATURES.md`](FEATURES.md) | Idées d'amélioration déjà faites |
+| [`IMPROVEMENTS_GAME.md`](IMPROVEMENTS_GAME.md) | Idées pour le jeu Godot, à faire |
+| [`FEATURES_GAME.md`](FEATURES_GAME.md) | Idées pour le jeu Godot, déjà faites |
 
 ## Modèle 3D
 

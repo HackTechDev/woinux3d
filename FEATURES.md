@@ -1,6 +1,6 @@
 # Fonctionnalités réalisées
 
-Pistes de [`IMPROVEMENTS.md`](IMPROVEMENTS.md) qui ont été faites, avec leur numéro d'origine. Les idées pour le jeu Godot sont suivies à part, dans [`IMPROVEMENTS_GAME.md`](IMPROVEMENTS_GAME.md).
+Pistes de [`IMPROVEMENTS.md`](IMPROVEMENTS.md) qui ont été faites, avec leur numéro d'origine. Les idées pour le jeu Godot sont suivies à part : [`IMPROVEMENTS_GAME.md`](IMPROVEMENTS_GAME.md) pour celles à faire, [`FEATURES_GAME.md`](FEATURES_GAME.md) pour celles déjà faites.
 
 ## Général
 
