@@ -11,9 +11,11 @@ signal change
 @export_range(0.0, 1.0, 0.05) var ambiance := 1.0
 ## Volume de la musique (bus Musique : promenade et Spectacle), par rapport au volume general.
 @export_range(0.0, 1.0, 0.05) var musique := 1.0
-## Qualite de l'image ; a la premiere partie, Moyenne sur un processeur graphique integre.
+## Qualite de l'image ; a la premiere partie, Moyenne sur un processeur graphique integre et
+## dans la version web (le navigateur ne dit pas quelle carte graphique il utilise).
 @export_enum("Basse", "Moyenne", "Haute") var qualite := 2
 @export_enum("Basse", "Moyenne", "Haute") var qualite_integre := 1
+@export_enum("Basse", "Moyenne", "Haute") var qualite_web := 1
 @export_range(0.25, 3.0, 0.05) var sensibilite := 1.0
 @export var plein_ecran := false
 ## Langue : Automatique (celle du systeme), Francais ou English (traductions/*.po).
@@ -41,6 +43,9 @@ signal change
 ## ... decoupage de l'ombre du soleil (2 ou 4 cascades : 4 plus net de pres, plus couteux)...
 @export var cascades := PackedInt32Array([2, 2, 4])
 @export var halo := [false, false, true]
+## ... ombres des lumieres ponctuelles (feu de camp, lanternes) : couteuses, surtout en rendu
+## Compatibilite (version web), ou chacune redessine plusieurs fois tout ce qui l'entoure.
+@export var ombres_ponctuelles := [false, false, true]
 @export var lumieres_ombre: Array[NodePath] = [^"../Cle", ^"../Lune"]
 @export var vegetation: Array[NodePath] = [^"../Clairiere/Herbe", ^"../Clairiere/Fleurs"]
 @export var environnement: NodePath = ^"../WorldEnvironment"
@@ -50,6 +55,10 @@ signal change
 
 const NOMS_QUALITE := ["Basse", "Moyenne", "Haute"]
 var _instances := {}  # nombre d'origine des touffes de chaque MultiMesh
+var _ombres_ponctuelles := {}  # lumiere ponctuelle -> ombre d'origine
+## Qualite choisie dans le menu (sinon, sur le web, qualite_web s'applique meme si d'autres
+## reglages ont ete enregistres avec l'ancienne qualite par defaut).
+var qualite_choisie := false
 
 
 ## Touches changees dans le menu : action -> code de touche (les autres gardent celles des
@@ -63,16 +72,26 @@ func _ready() -> void:
 	appliquer.call_deferred()
 
 
+## Version web, ou bureau lance avec « -- --web » pour l'essayer avec les memes reglages.
+func web() -> bool:
+	return OS.has_feature("web") or OS.get_cmdline_user_args().has("--web")
+
+
 func charger() -> void:
 	var c := ConfigFile.new()
 	if c.load(fichier) != OK:
-		if RenderingServer.get_video_adapter_type() == RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:
+		if web():
+			qualite = qualite_web
+		elif RenderingServer.get_video_adapter_type() == RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:
 			qualite = qualite_integre
 		return
 	volume = c.get_value("son", "volume", volume)
 	ambiance = c.get_value("son", "ambiance", ambiance)
 	musique = c.get_value("son", "musique", musique)
 	qualite = c.get_value("image", "qualite", qualite)
+	qualite_choisie = c.get_value("image", "qualite_choisie", false)
+	if web() and not qualite_choisie:
+		qualite = qualite_web
 	plein_ecran = c.get_value("image", "plein_ecran", plein_ecran)
 	sensibilite = c.get_value("camera", "sensibilite", sensibilite)
 	taille_texte = c.get_value("accessibilite", "taille_texte", taille_texte)
@@ -91,6 +110,7 @@ func enregistrer() -> void:
 	c.set_value("son", "ambiance", ambiance)
 	c.set_value("son", "musique", musique)
 	c.set_value("image", "qualite", qualite)
+	c.set_value("image", "qualite_choisie", qualite_choisie)
 	c.set_value("image", "plein_ecran", plein_ecran)
 	c.set_value("camera", "sensibilite", sensibilite)
 	c.set_value("accessibilite", "taille_texte", taille_texte)
@@ -164,6 +184,8 @@ func _appliquer_langue() -> void:
 ## daltoniens), l'applique et l'enregistre.
 func regler(cle: String, valeur: Variant) -> void:
 	set(cle, valeur)
+	if cle == "qualite":
+		qualite_choisie = true
 	appliquer()
 	enregistrer()
 
@@ -202,6 +224,13 @@ func appliquer() -> void:
 			n.shadow_enabled = ombres[q]
 			if n is DirectionalLight3D:
 				n.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if cascades[q] >= 4 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	var racine := get_node_or_null(main)
+	if racine:
+		for l in racine.find_children("*", "Light3D", true, false):
+			if l is OmniLight3D or l is SpotLight3D:
+				if not _ombres_ponctuelles.has(l):
+					_ombres_ponctuelles[l] = l.shadow_enabled
+				l.shadow_enabled = _ombres_ponctuelles[l] and ombres_ponctuelles[q]
 	var c := get_node_or_null(ciel)
 	if c and "ombres" in c:
 		c.ombres = ombres[q]

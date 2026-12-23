@@ -8,6 +8,7 @@ extends SceneTree
 ## l'herbe et les fleurs (MultiMesh) vides.
 ##
 ## Attention : relancer ce script ecrase decor/ et donc les retouches faites dans l'editeur.
+## Relancer ensuite outils/decouper_sol.gd (sol en dalles) et outils/optimiser_decor.gd.
 ##
 ## decor/clairiere.tscn   la clairiere complete, instanciee par main.tscn
 ## decor/objets/*.tscn    un modele par objet (epiceas, feuillus, rochers, souche, panneau...) :

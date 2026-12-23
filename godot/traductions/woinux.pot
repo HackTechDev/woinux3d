@@ -304,7 +304,7 @@ msgstr ""
 msgid "Volume"
 msgstr ""
 
-#: interface/menu.tscn:220 jeu/reglages.gd:191
+#: interface/menu.tscn:220 jeu/reglages.gd:213
 msgid "Musique"
 msgstr ""
 
@@ -316,15 +316,15 @@ msgstr ""
 msgid "Qualité de l'image"
 msgstr ""
 
-#: interface/menu.tscn:248 jeu/reglages.gd:15 jeu/reglages.gd:16 jeu/reglages.gd:51
+#: interface/menu.tscn:248 jeu/reglages.gd:16 jeu/reglages.gd:17 jeu/reglages.gd:18
 msgid "Basse"
 msgstr ""
 
-#: interface/menu.tscn:250 jeu/reglages.gd:15 jeu/reglages.gd:16 jeu/reglages.gd:51
+#: interface/menu.tscn:250 jeu/reglages.gd:16 jeu/reglages.gd:17 jeu/reglages.gd:18
 msgid "Moyenne"
 msgstr ""
 
-#: interface/menu.tscn:252 jeu/reglages.gd:15 jeu/reglages.gd:16 jeu/reglages.gd:51
+#: interface/menu.tscn:252 jeu/reglages.gd:16 jeu/reglages.gd:17 jeu/reglages.gd:18
 msgid "Haute"
 msgstr ""
 
@@ -340,15 +340,15 @@ msgstr ""
 msgid "Taille du texte"
 msgstr ""
 
-#: interface/menu.tscn:283 jeu/reglages.gd:25
+#: interface/menu.tscn:283 jeu/reglages.gd:27
 msgid "Normale"
 msgstr ""
 
-#: interface/menu.tscn:285 jeu/reglages.gd:25
+#: interface/menu.tscn:285 jeu/reglages.gd:27
 msgid "Grande"
 msgstr ""
 
-#: interface/menu.tscn:287 jeu/reglages.gd:25
+#: interface/menu.tscn:287 jeu/reglages.gd:27
 msgid "Très grande"
 msgstr ""
 
@@ -356,15 +356,15 @@ msgstr ""
 msgid "Langue"
 msgstr ""
 
-#: interface/menu.tscn:298 jeu/reglages.gd:20
+#: interface/menu.tscn:298 jeu/reglages.gd:22
 msgid "Automatique"
 msgstr ""
 
-#: interface/menu.tscn:300 jeu/reglages.gd:20
+#: interface/menu.tscn:300 jeu/reglages.gd:22
 msgid "Français"
 msgstr ""
 
-#: interface/menu.tscn:303 jeu/reglages.gd:20
+#: interface/menu.tscn:303 jeu/reglages.gd:22
 msgid "English"
 msgstr ""
 
@@ -532,11 +532,11 @@ msgstr ""
 msgid "Gaston"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1298 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1283 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1308 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1293 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
@@ -608,7 +608,7 @@ msgstr ""
 msgid "utiliser l'ordinateur"
 msgstr ""
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1574 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr ""
 
@@ -696,159 +696,159 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:662
+#: main.tscn:661
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:720
+#: main.tscn:718
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:731
+#: main.tscn:729
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:742
+#: main.tscn:739
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:790
+#: main.tscn:787
 msgid "jouer à cache-cache"
 msgstr ""
 
-#: main.tscn:1202
+#: main.tscn:1193
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:1220
+#: main.tscn:1211
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:1225
+#: main.tscn:1216
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:1230
+#: main.tscn:1221
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:1235
+#: main.tscn:1226
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:1290
+#: main.tscn:1275
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:1299
+#: main.tscn:1284
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:1310
+#: main.tscn:1294
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1332
+#: main.tscn:1318
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1346
+#: main.tscn:1332
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1347
+#: main.tscn:1333
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1516
+#: main.tscn:1501
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1523
+#: main.tscn:1508
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1530
+#: main.tscn:1515
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1537
+#: main.tscn:1522
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1558
+#: main.tscn:1543
 msgid "Le marchand de licences"
 msgstr ""
 
-#: main.tscn:1564
+#: main.tscn:1549
 msgid "© Licences ©"
 msgstr ""
 
-#: main.tscn:1575
+#: main.tscn:1559
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr ""
 
-#: main.tscn:1579
+#: main.tscn:1563
 msgid "Licence"
 msgstr ""
 
-#: main.tscn:1580
+#: main.tscn:1564
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr ""
 
-#: main.tscn:1584
+#: main.tscn:1568
 msgid "Communauté"
 msgstr ""
 
-#: main.tscn:1585
+#: main.tscn:1569
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr ""
 
-#: main.tscn:1589
+#: main.tscn:1573
 msgid "Format ouvert"
 msgstr ""
 
-#: main.tscn:1590
+#: main.tscn:1574
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr ""
 
-#: main.tscn:1594
+#: main.tscn:1578
 msgid "Libre ou gratuit ?"
 msgstr ""
 
-#: main.tscn:1595
+#: main.tscn:1579
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr ""
 
-#: main.tscn:1823
+#: main.tscn:1806
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1840
+#: main.tscn:1823
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1847
+#: main.tscn:1830
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1863 main.gd:65
+#: main.tscn:1846 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1879
+#: main.tscn:1862
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1893
+#: main.tscn:1876
 msgid "Forces"
 msgstr ""
 
-#: main.tscn:1909
+#: main.tscn:1892
 msgid "Humeur de Woinux : manger, danser, se rouler dans la boue et voir ses amis la font monter"
 msgstr ""
 
-#: main.tscn:1923
+#: main.tscn:1906
 msgid "Humeur"
 msgstr ""
 
@@ -2500,7 +2500,7 @@ msgstr ""
 msgid "Frissonner"
 msgstr ""
 
-#: jeu/reglages.gd:190
+#: jeu/reglages.gd:212
 msgid "Ambiance"
 msgstr ""
 
