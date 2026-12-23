@@ -43,7 +43,8 @@ Chaque image renvoie au fichier correspondant.
 | [`woinux2_multicolore.3mf`](woinux2_multicolore.3mf) | Version à imprimer en couleurs, une pièce par couleur |
 | [`logos/`](logos) | Logos utilisés par les tenues (voir leurs droits plus bas) |
 | [`scripts/`](scripts) | Scripts qui génèrent les modèles et les images |
-| [`IMPROVEMENTS.md`](IMPROVEMENTS.md) | Idées d'amélioration, faites ou à faire |
+| [`IMPROVEMENTS.md`](IMPROVEMENTS.md) | Idées d'amélioration à faire |
+| [`FEATURES.md`](FEATURES.md) | Idées d'amélioration déjà faites |
 
 ## Modèle 3D
 
