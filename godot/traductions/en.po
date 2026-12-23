@@ -320,6 +320,10 @@ msgstr "Take the photo"
 msgid "Quitter le mode photo"
 msgstr "Leave photo mode"
 
+#: interface/nouvelle_carte.tscn:50
+msgid "Nouvelle carte !"
+msgstr "New card!"
+
 #: interface/peche.tscn:35
 msgid "Pêche"
 msgstr "Fishing"
@@ -476,83 +480,83 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:475
+#: main.tscn:486
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:848
+#: main.tscn:853
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:866
+#: main.tscn:871
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:871
+#: main.tscn:876
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:876
+#: main.tscn:881
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:881
+#: main.tscn:886
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:930
+#: main.tscn:935
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:936
+#: main.tscn:941
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: main.tscn:937
+#: main.tscn:942
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:944
+#: main.tscn:949
 msgid "Barnabé"
 msgstr "Barnabé"
 
-#: main.tscn:945
+#: main.tscn:950
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:963
+#: main.tscn:968
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:977
+#: main.tscn:982
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:978
+#: main.tscn:983
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1292
+#: main.tscn:1327
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1309
+#: main.tscn:1344
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1316
+#: main.tscn:1351
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1332 main.gd:65
+#: main.tscn:1367 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1348
+#: main.tscn:1383
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1362
+#: main.tscn:1397
 msgid "Forces"
 msgstr "Stamina"
 
@@ -796,6 +800,26 @@ msgstr "Forest map"
 msgid "Tab ou Échap : fermer"
 msgstr "Tab or Esc: close"
 
+#: jeu/carte_cachee.gd:52
+msgid "Une carte en double : tu as déjà toute la collection !"
+msgstr "A duplicate card: you already have the whole collection!"
+
+#: jeu/carte_vue.gd:21
+msgid "Logiciel libre"
+msgstr "Free software"
+
+#: jeu/carte_vue.gd:21
+msgid "Distribution"
+msgstr "Distribution"
+
+#: jeu/carte_vue.gd:21
+msgid "Histoire"
+msgstr "History"
+
+#: jeu/carte_vue.gd:21
+msgid "Commande"
+msgstr "Command"
+
 #: jeu/chasse_lucioles.gd:56
 msgid "Lucioles %d/%d"
 msgstr "Fireflies %d/%d"
@@ -907,6 +931,10 @@ msgstr "The chest is empty."
 #: jeu/coffre.gd:42
 msgid "Un trésor ! %s"
 msgstr "A treasure! %s"
+
+#: jeu/collection.gd:15
+msgid "Nouvelle carte : %s !"
+msgstr "New card: %s!"
 
 #: jeu/construction.gd:68
 msgid "Rien à construire : échangez d'abord un banc, un cabanon, une lanterne ou un nichoir au village."
@@ -1288,15 +1316,15 @@ msgstr "Trade"
 msgid "Cuisiner"
 msgstr "Cook"
 
-#: jeu/menu_troc.gd:71
+#: jeu/menu_troc.gd:78
 msgid "Troc : %s !"
 msgstr "Barter: %s!"
 
-#: jeu/menu_troc.gd:84
+#: jeu/menu_troc.gd:91
 msgid "%s — %s"
 msgstr "%s — %s"
 
-#: jeu/menu_troc.gd:98
+#: jeu/menu_troc.gd:105
 msgid "Pas assez dans le panier"
 msgstr "Not enough in the basket"
 
@@ -2020,6 +2048,114 @@ msgstr "Tux the penguin"
 msgid "Manchot venu de loin, qui habite au village. Il salue tout le monde et a un flair étonnant pour les truffes."
 msgstr "A penguin from far away who lives in the village. He greets everyone and has an amazing nose for truffles."
 
+#: jeu/cartes/audacity.tres:7
+msgid "Audacity"
+msgstr "Audacity"
+
+#: jeu/cartes/audacity.tres:9
+msgid "Un logiciel libre pour enregistrer et monter du son : couper, mélanger des pistes, enlever un bruit de fond. Pratique pour faire un podcast ou une émission de radio."
+msgstr "Free software to record and edit sound: cut, mix tracks, remove background noise. Handy for a podcast or a radio show."
+
+#: jeu/cartes/audacity.tres:10
+msgid "Peut remplacer : Adobe Audition"
+msgstr "Can replace: Adobe Audition"
+
+#: jeu/cartes/audacity.tres:15
+msgid "Son"
+msgstr "Sound"
+
+#: jeu/cartes/blender.tres:7
+msgid "Blender"
+msgstr "Blender"
+
+#: jeu/cartes/blender.tres:9
+msgid "Un logiciel libre de 3D : modélisation, animation, rendu et montage vidéo. Il est libre depuis 2002, grâce à une collecte de dons. Le modèle 3D de Woinux a été fabriqué avec Blender."
+msgstr "Free 3D software: modelling, animation, rendering and video editing. It has been free since 2002, thanks to a fundraiser. Woinux's 3D model was made with Blender."
+
+#: jeu/cartes/blender.tres:10
+msgid "Peut remplacer : Autodesk Maya, 3ds Max"
+msgstr "Can replace: Autodesk Maya, 3ds Max"
+
+#: jeu/cartes/firefox.tres:7
+msgid "Firefox"
+msgstr "Firefox"
+
+#: jeu/cartes/firefox.tres:9
+msgid "Un navigateur web libre, développé par la fondation Mozilla : il sert à visiter des sites, avec des modules pour bloquer les publicités ou protéger sa vie privée."
+msgstr "A free web browser, developed by the Mozilla Foundation: it visits websites, with add-ons to block ads or protect your privacy."
+
+#: jeu/cartes/firefox.tres:10
+msgid "Peut remplacer : Google Chrome, Microsoft Edge"
+msgstr "Can replace: Google Chrome, Microsoft Edge"
+
+#: jeu/cartes/gimp.tres:9
+msgid "Un logiciel libre de retouche photo et de dessin : calques, filtres, détourage. C'est avec GIMP que Larry Ewing a dessiné Tux, le manchot de Linux, en 1996."
+msgstr "Free software for photo editing and drawing: layers, filters, cut-outs. Larry Ewing drew Tux, the Linux penguin, with GIMP in 1996."
+
+#: jeu/cartes/gimp.tres:10
+msgid "Peut remplacer : Adobe Photoshop"
+msgstr "Can replace: Adobe Photoshop"
+
+#: jeu/cartes/gimp.tres:15
+msgid "Px"
+msgstr "Px"
+
+#: jeu/cartes/godot.tres:7
+msgid "Godot"
+msgstr "Godot"
+
+#: jeu/cartes/godot.tres:9
+msgid "Un moteur de jeu vidéo libre, sous licence MIT : il sert à créer des jeux en 2D et en 3D. Le jeu de Woinux, auquel tu joues en ce moment, est fait avec Godot !"
+msgstr "A free video game engine, under the MIT licence: it is used to make 2D and 3D games. Woinux's game, which you are playing right now, is made with Godot!"
+
+#: jeu/cartes/godot.tres:10
+msgid "Peut remplacer : Unity, GameMaker"
+msgstr "Can replace: Unity, GameMaker"
+
+#: jeu/cartes/godot.tres:15
+msgid "Jeu"
+msgstr "Game"
+
+#: jeu/cartes/inkscape.tres:7
+msgid "Inkscape"
+msgstr "Inkscape"
+
+#: jeu/cartes/inkscape.tres:9
+msgid "Un logiciel libre de dessin vectoriel : logos, affiches, schémas, qui restent nets à toutes les tailles. Il enregistre au format ouvert SVG, comme le dessin d'origine de Woinux."
+msgstr "Free vector drawing software: logos, posters, diagrams that stay sharp at any size. It saves in the open SVG format, like Woinux's original drawing."
+
+#: jeu/cartes/inkscape.tres:10
+msgid "Peut remplacer : Adobe Illustrator"
+msgstr "Can replace: Adobe Illustrator"
+
+#: jeu/cartes/inkscape.tres:15
+msgid "Vec"
+msgstr "Vec"
+
+#: jeu/cartes/libreoffice.tres:9
+msgid "Une suite bureautique libre : traitement de texte, tableur, présentations, dessins. Elle utilise le format ouvert ODF et sait aussi ouvrir les fichiers de Microsoft Office."
+msgstr "A free office suite: word processor, spreadsheet, presentations, drawings. It uses the open ODF format and can also open Microsoft Office files."
+
+#: jeu/cartes/libreoffice.tres:10
+msgid "Peut remplacer : Microsoft Office"
+msgstr "Can replace: Microsoft Office"
+
+#: jeu/cartes/libreoffice.tres:15
+msgid "Doc"
+msgstr "Doc"
+
+#: jeu/cartes/vlc.tres:9
+msgid "Un lecteur multimédia libre, né d'un projet d'étudiants de l'École centrale Paris : il lit presque tous les formats de vidéo et de musique, sans rien installer de plus."
+msgstr "A free media player, born from a student project at the École centrale Paris: it plays almost every video and music format, with nothing else to install."
+
+#: jeu/cartes/vlc.tres:10
+msgid "Peut remplacer : Windows Media Player, QuickTime"
+msgstr "Can replace: Windows Media Player, QuickTime"
+
+#: jeu/cartes/vlc.tres:15
+msgid "Média"
+msgstr "Media"
+
 #: jeu/constellations/chataigne.tres:7
 msgid "La Châtaigne"
 msgstr "The Chestnut"
@@ -2315,6 +2451,14 @@ msgstr "A bench to place anywhere in the clearing (B), to sit on."
 #: jeu/troc/cabanon.tres:8
 msgid "Une petite cabane de planches à construire dans la clairière (B)."
 msgstr "A little plank shed to build in the clearing (B)."
+
+#: jeu/troc/carte_hasard.tres:7
+msgid "Carte du libre"
+msgstr "Free software card"
+
+#: jeu/troc/carte_hasard.tres:8
+msgid "Une carte à collectionner sur l'informatique libre, tirée au hasard parmi celles qui te manquent. Ton album (Y) les range par séries."
+msgstr "A collectible card about free computing, drawn at random from those you are missing. Your album (Y) sorts them by series."
 
 #: jeu/troc/chapeau_paille.tres:8
 msgid "Un chapeau de paille au ruban rouge, pour les promenades au soleil. Il se porte depuis la garde-robe."

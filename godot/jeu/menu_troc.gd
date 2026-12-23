@@ -64,6 +64,13 @@ func echanger(o: Offre) -> bool:
 		if visible:
 			_remplir()
 		return true
+	if o is OffreCarte:  # une carte a collectionner, tant qu'il en reste a gagner
+		if o.epuisee(get_tree()) or not p.payer(o.prix()):
+			return false
+		o.donner(get_tree())
+		if visible:
+			_remplir()
+		return true
 	if p.objets.has(o.objet) or not p.payer(o.prix()):
 		return false
 	p.objets.append(o.objet)
@@ -90,7 +97,7 @@ func _remplir() -> void:
 		d.custom_minimum_size.x = 380
 		_liste.add_child(d)
 		var b := Button.new()
-		var a: bool = p.objets.has(o.objet) and not o is Recette
+		var a: bool = (o.epuisee(get_tree()) if o is OffreCarte else p.objets.has(o.objet)) and not o is Recette
 		var assez := true
 		var prix := o.prix()
 		for k in prix:

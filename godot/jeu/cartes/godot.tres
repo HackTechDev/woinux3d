@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Godot"
+serie = "logiciels"
+texte = "Un moteur de jeu vidéo libre, sous licence MIT : il sert à créer des jeux en 2D et en 3D. Le jeu de Woinux, auquel tu joues en ce moment, est fait avec Godot !"
+detail = "Peut remplacer : Unity, GameMaker"
+annee = 2014
+etoiles = 3
+force = 8
+couleur = Color(0.28, 0.55, 0.75, 1)
+symbole = "Jeu"

@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://interface/theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://jeu/nouvelle_carte.gd" id="2_script"]
+[ext_resource type="Script" path="res://jeu/carte_vue.gd" id="3_vue"]
+
+[node name="NouvelleCarte" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Panneau" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -470.0
+offset_top = -330.0
+offset_right = -24.0
+offset_bottom = -110.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Contenu" type="HBoxContainer" parent="Panneau"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Carte" type="Control" parent="Panneau/Contenu"]
+custom_minimum_size = Vector2(140, 196)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_vue")
+
+[node name="Textes" type="VBoxContainer" parent="Panneau/Contenu"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Titre" type="Label" parent="Panneau/Contenu/Textes"]
+layout_mode = 2
+theme_type_variation = &"Titre"
+text = "Nouvelle carte !"
+
+[node name="Texte" type="Label" parent="Panneau/Contenu/Textes"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_type_variation = &"Discret"
+autowrap_mode = 3
+
+[node name="Detail" type="Label" parent="Panneau/Contenu/Textes"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+autowrap_mode = 3

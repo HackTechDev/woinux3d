@@ -58,6 +58,8 @@ var animaux := {}
 var constellations := {}
 ## Pages du journal illustre (jeu/journal.gd) : id, titre, texte, jour, heure, image.
 var journal: Array = []
+## Cartes a collectionner possedees (jeu/collection.gd) : noms des fichiers de jeu/cartes/.
+var cartes: PackedStringArray = []
 ## Records, gardes d'une partie a l'autre dans user://records.cfg : temps de la course aux fanions
 ## et de la course de luge (en secondes, le plus petit gagne), lancers du tir aux pommes de pin (le moins gagne), points du Spectacle en rythme (le plus grand gagne). 0 : aucun.
 var records := {"course": 0.0, "rythme": 0.0, "cache_cache": 0.0, "luge": 0.0, "tir": 0.0}
@@ -92,6 +94,7 @@ func reinitialiser() -> void:
 	animaux = {}
 	constellations = {}
 	journal = []
+	cartes = PackedStringArray()
 	objets = PackedStringArray()
 	succes = PackedStringArray()
 	plantations = []

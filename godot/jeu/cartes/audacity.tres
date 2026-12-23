@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Audacity"
+serie = "logiciels"
+texte = "Un logiciel libre pour enregistrer et monter du son : couper, mélanger des pistes, enlever un bruit de fond. Pratique pour faire un podcast ou une émission de radio."
+detail = "Peut remplacer : Adobe Audition"
+annee = 2000
+etoiles = 2
+force = 4
+couleur = Color(0.2, 0.3, 0.7, 1)
+symbole = "Son"

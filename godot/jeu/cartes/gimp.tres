@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "GIMP"
+serie = "logiciels"
+texte = "Un logiciel libre de retouche photo et de dessin : calques, filtres, détourage. C'est avec GIMP que Larry Ewing a dessiné Tux, le manchot de Linux, en 1996."
+detail = "Peut remplacer : Adobe Photoshop"
+annee = 1996
+etoiles = 3
+force = 6
+couleur = Color(0.45, 0.4, 0.3, 1)
+symbole = "Px"

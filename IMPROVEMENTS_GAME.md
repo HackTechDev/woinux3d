@@ -188,7 +188,7 @@ Woinux est la mascotte d'une association qui fait la promotion de Linux et des l
 
 ## Cartes à collectionner
 
-- [ ] **103. Cartes des logiciels libres** : des cartes cachées dans la forêt, gagnées aux défis ou échangées au village. Chacune présente un logiciel (Firefox, LibreOffice, GIMP, Inkscape, Blender, VLC, Godot…) avec une illustration, ce qu'il sait faire et à quel logiciel propriétaire il peut se substituer.
+- [x] **103. Cartes des logiciels libres** : des cartes cachées dans la forêt, gagnées aux défis ou échangées au village. Chacune présente un logiciel (Firefox, LibreOffice, GIMP, Inkscape, Blender, VLC, Godot…) avec une illustration, ce qu'il sait faire et à quel logiciel propriétaire il peut se substituer.
 - [ ] **104. Cartes des distributions** : Debian, Ubuntu, Fedora, Arch, Linux Mint, openSUSE… avec une famille, un public (débutant, curieux, expert), une date et un trait marquant. Une série « famille » (Debian → Ubuntu → Mint) se complète en arbre généalogique.
 - [ ] **105. Cartes d'histoire** : les grandes dates (le projet GNU en 1983, la licence GPL en 1989, le premier message de Linus Torvalds en 1991, Tux dessiné par Larry Ewing en 1996, Wikipédia), rangées sur une frise dans le journal.
 - [ ] **106. Cartes des commandes** : `ls`, `cd`, `cp`, `grep`, `man`… avec un exemple, et un niveau d'étoiles selon la difficulté.

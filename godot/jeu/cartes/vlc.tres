@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "VLC"
+serie = "logiciels"
+texte = "Un lecteur multimédia libre, né d'un projet d'étudiants de l'École centrale Paris : il lit presque tous les formats de vidéo et de musique, sans rien installer de plus."
+detail = "Peut remplacer : Windows Media Player, QuickTime"
+annee = 2001
+etoiles = 1
+force = 5
+couleur = Color(0.95, 0.55, 0.0, 1)
+symbole = "Média"

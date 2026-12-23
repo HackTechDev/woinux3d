@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "LibreOffice"
+serie = "logiciels"
+texte = "Une suite bureautique libre : traitement de texte, tableur, présentations, dessins. Elle utilise le format ouvert ODF et sait aussi ouvrir les fichiers de Microsoft Office."
+detail = "Peut remplacer : Microsoft Office"
+annee = 2011
+etoiles = 2
+force = 7
+couleur = Color(0.15, 0.6, 0.35, 1)
+symbole = "Doc"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Blender"
+serie = "logiciels"
+texte = "Un logiciel libre de 3D : modélisation, animation, rendu et montage vidéo. Il est libre depuis 2002, grâce à une collecte de dons. Le modèle 3D de Woinux a été fabriqué avec Blender."
+detail = "Peut remplacer : Autodesk Maya, 3ds Max"
+annee = 2002
+etoiles = 4
+force = 9
+couleur = Color(0.95, 0.5, 0.15, 1)
+symbole = "3D"

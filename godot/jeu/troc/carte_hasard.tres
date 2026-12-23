@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="OffreCarte" format=3]
+
+[ext_resource type="Script" path="res://jeu/offre_carte.gd" id="1_offre"]
+
+[resource]
+script = ExtResource("1_offre")
+nom = "Carte du libre"
+description = "Une carte à collectionner sur l'informatique libre, tirée au hasard parmi celles qui te manquent. Ton album (Y) les range par séries."
+objet = "carte"
+glands = 4
+chataignes = 1

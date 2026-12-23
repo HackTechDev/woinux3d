@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Inkscape"
+serie = "logiciels"
+texte = "Un logiciel libre de dessin vectoriel : logos, affiches, schémas, qui restent nets à toutes les tailles. Il enregistre au format ouvert SVG, comme le dessin d'origine de Woinux."
+detail = "Peut remplacer : Adobe Illustrator"
+annee = 2003
+etoiles = 3
+force = 5
+couleur = Color(0.1, 0.1, 0.15, 1)
+symbole = "Vec"

@@ -183,6 +183,19 @@
 [ext_resource type="Resource" path="res://jeu/succes/patauge.tres" id="s_patauge"]
 [ext_resource type="Resource" path="res://jeu/succes/pluie.tres" id="s_pluie"]
 [ext_resource type="Resource" path="res://jeu/succes/trufficulteur.tres" id="s_trufficulteur"]
+[ext_resource type="Script" path="res://jeu/collection.gd" id="123_collection"]
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="124_carte_info"]
+[ext_resource type="PackedScene" path="res://jeu/objets/carte_cachee.tscn" id="125_carte_cachee"]
+[ext_resource type="PackedScene" path="res://interface/nouvelle_carte.tscn" id="126_nouvelle_carte"]
+[ext_resource type="Resource" path="res://jeu/troc/carte_hasard.tres" id="o_carte_hasard"]
+[ext_resource type="Resource" path="res://jeu/cartes/audacity.tres" id="c_audacity"]
+[ext_resource type="Resource" path="res://jeu/cartes/blender.tres" id="c_blender"]
+[ext_resource type="Resource" path="res://jeu/cartes/firefox.tres" id="c_firefox"]
+[ext_resource type="Resource" path="res://jeu/cartes/gimp.tres" id="c_gimp"]
+[ext_resource type="Resource" path="res://jeu/cartes/godot.tres" id="c_godot"]
+[ext_resource type="Resource" path="res://jeu/cartes/inkscape.tres" id="c_inkscape"]
+[ext_resource type="Resource" path="res://jeu/cartes/libreoffice.tres" id="c_libreoffice"]
+[ext_resource type="Resource" path="res://jeu/cartes/vlc.tres" id="c_vlc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -455,7 +468,7 @@ script = ExtResource("22_traces")
 
 [node name="Etal" parent="." unique_id=823651285 instance=ExtResource("48_etal")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3, 2.07, -47.8)
-offres = Array[ExtResource("50_offre")]([ExtResource("o_chapeau_paille"), ExtResource("o_lanterne"), ExtResource("o_nichoir"), ExtResource("o_banc"), ExtResource("o_cabanon")])
+offres = Array[ExtResource("50_offre")]([ExtResource("o_chapeau_paille"), ExtResource("o_lanterne"), ExtResource("o_nichoir"), ExtResource("o_banc"), ExtResource("o_cabanon"), ExtResource("o_carte_hasard")])
 menu = NodePath("../Interface/Troc")
 
 [node name="Nichoir" parent="." unique_id=261409376 instance=ExtResource("51_nichoir")]
@@ -1121,6 +1134,36 @@ render_target_update_mode = 0
 current = true
 fov = 30.0
 
+[node name="Cartes" type="Node" parent="."]
+script = ExtResource("123_collection")
+cartes = Array[ExtResource("124_carte_info")]([ExtResource("c_audacity"), ExtResource("c_blender"), ExtResource("c_firefox"), ExtResource("c_gimp"), ExtResource("c_godot"), ExtResource("c_inkscape"), ExtResource("c_libreoffice"), ExtResource("c_vlc")])
+
+[node name="CartesCachees" type="Node3D" parent="."]
+
+[node name="Carte1" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, 10)
+
+[node name="Carte2" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3, 18)
+
+[node name="Carte3" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 3, -8)
+
+[node name="Carte4" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 3, -8)
+
+[node name="Carte5" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3, 30)
+
+[node name="Carte6" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 3, 32)
+
+[node name="Carte7" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3, 10)
+
+[node name="Carte8" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, -30)
+
 [node name="FiltrePhoto" type="CanvasLayer" parent="." unique_id=495743468]
 layer = 0
 
@@ -1460,6 +1503,8 @@ constellations = Array[ExtResource("116_constellation")]([ExtResource("k_grand_s
 [node name="Journal" parent="Interface" unique_id=975810611 instance=ExtResource("119_menu_journal")]
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="NouvelleCarte" parent="Interface" instance=ExtResource("126_nouvelle_carte")]
 
 [node name="Tactile" parent="Interface" unique_id=447027056 instance=ExtResource("71_tactile")]
 
