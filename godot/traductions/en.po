@@ -76,6 +76,10 @@ msgstr "Woinux's journal"
 msgid "Frise"
 msgstr "Timeline"
 
+#: interface/lettre.tscn:62 jeu/menu_lettre.gd:6
+msgid "Invitation"
+msgstr "Invitation"
+
 #: interface/librairie.tscn:50
 msgid "La librairie de Tux — emprunt libre"
 msgstr "Tux's library — free lending"
@@ -452,7 +456,7 @@ msgstr "The chestnut festival has begun in the village!"
 msgid "goûter les marrons chauds"
 msgstr "taste the roast chestnuts"
 
-#: jeu/evenements/install_party.tscn:29 jeu/install_party.gd:10
+#: jeu/evenements/install_party.tscn:29 jeu/install_party.gd:10 jeu/lettres/03_install_party.tres:8
 msgid "Install party"
 msgstr "Install party"
 
@@ -464,11 +468,11 @@ msgstr "It is summer: install party in the village! The villagers bring their ol
 msgid "Gaston"
 msgstr "Gaston"
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1259 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1264 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1269 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1274 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr "Barnabé"
 
@@ -499,6 +503,10 @@ msgstr "sit on the bench"
 #: jeu/objets/bauge.tscn:49
 msgid "se rouler dans la boue"
 msgstr "roll in the mud"
+
+#: jeu/objets/boite_lettres.tscn:85
+msgid "lire le courrier"
+msgstr "read the mail"
 
 #: jeu/objets/bonhomme_neige.tscn:129 jeu/bonhomme_neige.gd:55
 msgid "faire un bonhomme de neige"
@@ -536,7 +544,7 @@ msgstr "borrow a book"
 msgid "utiliser l'ordinateur"
 msgstr "use the computer"
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1535 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1540 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr "Open source"
 
@@ -624,159 +632,159 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:649
+#: main.tscn:651
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:707
+#: main.tscn:709
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr "Fox tracks! Follow them without running…"
 
-#: main.tscn:718
+#: main.tscn:720
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr "Red deer tracks! Follow them without running…"
 
-#: main.tscn:729
+#: main.tscn:731
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr "Badger tracks! Follow them without running…"
 
-#: main.tscn:777
+#: main.tscn:779
 msgid "jouer à cache-cache"
 msgstr "play hide-and-seek"
 
-#: main.tscn:1163
+#: main.tscn:1168
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:1181
+#: main.tscn:1186
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:1186
+#: main.tscn:1191
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:1191
+#: main.tscn:1196
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:1196
+#: main.tscn:1201
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:1251
+#: main.tscn:1256
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:1260
+#: main.tscn:1265
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:1271
+#: main.tscn:1276
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:1293
+#: main.tscn:1298
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:1307
+#: main.tscn:1312
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:1308
+#: main.tscn:1313
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1477
+#: main.tscn:1482
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr "Guardian of freedom 0: use"
 
-#: main.tscn:1484
+#: main.tscn:1489
 msgid "Gardien de la liberté 1 : étudier"
 msgstr "Guardian of freedom 1: study"
 
-#: main.tscn:1491
+#: main.tscn:1496
 msgid "Gardienne de la liberté 2 : partager"
 msgstr "Guardian of freedom 2: share"
 
-#: main.tscn:1498
+#: main.tscn:1503
 msgid "Gardien de la liberté 3 : modifier"
 msgstr "Guardian of freedom 3: modify"
 
-#: main.tscn:1519
+#: main.tscn:1524
 msgid "Le marchand de licences"
 msgstr "The licence merchant"
 
-#: main.tscn:1525
+#: main.tscn:1530
 msgid "© Licences ©"
 msgstr "© Licences ©"
 
-#: main.tscn:1536
+#: main.tscn:1541
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr "A program's source code is its recipe, written by humans. \"Open source\" means this recipe is open: everyone can read and study it."
 
-#: main.tscn:1540
+#: main.tscn:1545
 msgid "Licence"
 msgstr "Licence"
 
-#: main.tscn:1541
+#: main.tscn:1546
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr "A licence says what you may do with software or a creative work. A free licence lets you use it, study it, modify it and share it."
 
-#: main.tscn:1545
+#: main.tscn:1550
 msgid "Communauté"
 msgstr "Community"
 
-#: main.tscn:1546
+#: main.tscn:1551
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr "Free software is often made by a community: people from all over the world helping one another. Reporting a bug, translating or drawing is already taking part!"
 
-#: main.tscn:1550
+#: main.tscn:1555
 msgid "Format ouvert"
 msgstr "Open format"
 
-#: main.tscn:1551
+#: main.tscn:1556
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr "An open format is a way of saving a file whose rules are public, like PNG, ODT or SVG. Your files stay readable, whatever software you use."
 
-#: main.tscn:1555
+#: main.tscn:1560
 msgid "Libre ou gratuit ?"
 msgstr "Free as in freedom, or free of charge?"
 
-#: main.tscn:1556
+#: main.tscn:1561
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr "Software that costs nothing is not necessarily free software. Free software gives you freedoms: to use it, study it, modify it and share it."
 
-#: main.tscn:1784
+#: main.tscn:1789
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1801
+#: main.tscn:1806
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1808
+#: main.tscn:1813
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1824 main.gd:65
+#: main.tscn:1829 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1840
+#: main.tscn:1845
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1854
+#: main.tscn:1859
 msgid "Forces"
 msgstr "Stamina"
 
-#: main.tscn:1870
+#: main.tscn:1875
 msgid "Humeur de Woinux : manger, danser, se rouler dans la boue et voir ses amis la font monter"
 msgstr "Woinux's mood: eating, dancing, rolling in mud and seeing friends lift it"
 
-#: main.tscn:1884
+#: main.tscn:1889
 msgid "Humeur"
 msgstr "Mood"
 
@@ -923,6 +931,18 @@ msgstr "%s: %s / %s"
 #: jeu/bataille.gd:223
 msgid "sans date"
 msgstr "no date"
+
+#: jeu/boite_lettres.gd:11
+msgid "Du courrier dans la boîte aux lettres de la cabane !"
+msgstr "Mail in the cabin letterbox!"
+
+#: jeu/boite_lettres.gd:12
+msgid "La boîte aux lettres est vide."
+msgstr "The letterbox is empty."
+
+#: jeu/boite_lettres.gd:13
+msgid "Joint à la lettre : %d %s."
+msgstr "Enclosed with the letter: %d %s."
 
 #: jeu/bonhomme_neige.gd:7 main.gd:49 personnage/animations/gratter.tres:4
 msgid "Gratter"
@@ -1839,6 +1859,18 @@ msgstr "Day %d, %d:%02d"
 #: jeu/menu_journal.gd:87
 msgid "Page %d / %d"
 msgstr "Page %d / %d"
+
+#: jeu/menu_lettre.gd:5
+msgid "De : %s"
+msgstr "From: %s"
+
+#: jeu/menu_lettre.gd:6
+msgid "Remerciement"
+msgstr "Thank-you"
+
+#: jeu/menu_lettre.gd:6
+msgid "Indice"
+msgstr "Hint"
 
 #: jeu/menu_parties.gd:9 jeu/saisons.gd:8
 msgid "été"
@@ -3751,6 +3783,74 @@ msgstr "Two truffles for my vegetable garden, would you like to help me?"
 #: jeu/habitants/mirabelle_truffes.tres:8
 msgid "Elles sentent si bon ! Prends ces six châtaignes."
 msgstr "They smell so good! Take these six chestnuts."
+
+#: jeu/lettres/01_bienvenue.tres:8
+msgid "Bienvenue, Woinux !"
+msgstr "Welcome, Woinux!"
+
+#: jeu/lettres/01_bienvenue.tres:9
+msgid "Cher Woinux, tout le village est content de t'avoir pour voisin. Passe nous voir quand tu veux : la place est au bout du chemin, après le pont. Ces quelques glands sont pour ton garde-manger."
+msgstr "Dear Woinux, the whole village is glad to have you as a neighbour. Drop by whenever you like: the square is at the end of the path, past the bridge. These few acorns are for your larder."
+
+#: jeu/lettres/02_marche.tres:8
+msgid "Le marché du village"
+msgstr "The village market"
+
+#: jeu/lettres/02_marche.tres:9
+msgid "Bonjour Woinux ! L'étal du village reçoit chaque jour des commandes des voisins. Si tu as de quoi les remplir, on te paiera en pièces, et les pièces achètent des objets rares. À bientôt !"
+msgstr "Hello Woinux! The village stall gets orders from the neighbours every day. If you can fill them, you'll be paid in coins, and coins buy rare items. See you soon!"
+
+#: jeu/lettres/03_install_party.tres:9
+msgid "Salut Woinux ! Viens à l'install party du village : on y aide chacun à installer un système libre sur son ordinateur, dans la bonne humeur. Apporte tes questions, on apporte le café."
+msgstr "Hi Woinux! Come to the village install party: we help everyone install a free system on their computer, in good spirits. Bring your questions, we'll bring the coffee."
+
+#: jeu/lettres/04_indice_vasque.tres:8
+msgid "Quelque chose brille…"
+msgstr "Something is shining…"
+
+#: jeu/lettres/04_indice_vasque.tres:9
+msgid "En arrosant près de la cascade, j'ai vu quelque chose briller tout au fond de la vasque de rochers. Il faut monter par l'échelle et plonger (C) pour aller voir. Retiens bien ton souffle !"
+msgstr "While watering near the waterfall, I saw something shining at the very bottom of the rock pool. Climb the ladder and dive (C) to take a look. Hold your breath!"
+
+#: jeu/lettres/05_indice_labyrinthe.tres:8
+msgid "Le coffre des haies"
+msgstr "The hedge chest"
+
+#: jeu/lettres/05_indice_labyrinthe.tres:9
+msgid "On raconte qu'un coffre attend au centre du labyrinthe de haies, à l'est du village. Garde toujours la même main contre la haie : tu finiras par le trouver."
+msgstr "They say a chest waits in the middle of the hedge maze, east of the village. Keep the same hand on the hedge and you'll find it in the end."
+
+#: jeu/lettres/06_merci_gaston.tres:8
+msgid "Merci pour la commande"
+msgstr "Thanks for the order"
+
+#: jeu/lettres/06_merci_gaston.tres:9
+msgid "Grâce à toi, ma fournée a été la meilleure de la saison. Voici une truffe, de la part de toute la boulangerie !"
+msgstr "Thanks to you, my batch was the best of the season. Here's a truffle, from the whole bakery!"
+
+#: jeu/lettres/07_merci_mirabelle.tres:8
+msgid "Merci, Woinux"
+msgstr "Thank you, Woinux"
+
+#: jeu/lettres/07_merci_mirabelle.tres:9
+msgid "Tes châtaignes ont régalé tout le voisinage. Je t'en rends quelques-unes, pour ton prochain feu de camp."
+msgstr "Your chestnuts were a treat for the whole neighbourhood. Here are a few back, for your next campfire."
+
+#: jeu/lettres/08_merci_barnabe.tres:8
+msgid "Un grand merci"
+msgstr "Many thanks"
+
+#: jeu/lettres/08_merci_barnabe.tres:9
+msgid "Les écureuils du village te remercient, et moi aussi. Garde cette pièce : elle te servira à l'étal."
+msgstr "The village squirrels thank you, and so do I. Keep this coin: it will come in handy at the stall."
+
+#: jeu/lettres/09_atelier_reparation.tres:8
+msgid "Atelier de réparation"
+msgstr "Repair workshop"
+
+#: jeu/lettres/09_atelier_reparation.tres:9
+msgid "Woinux, mon ami : samedi, j'ouvre mon atelier à tout le village. On y répare ensemble grille-pain, vélos et ordinateurs. Rien ne se jette tant qu'on peut le réparer !"
+msgstr "Woinux, my friend: on Saturday I'm opening my workshop to the whole village. Together we'll repair toasters, bikes and computers. Nothing gets thrown away while it can still be fixed!"
 
 #: jeu/libertes/liberte_0.tres:7
 msgid "Liberté 0 : utiliser le logiciel. Qui a le droit d'utiliser un logiciel libre ?"

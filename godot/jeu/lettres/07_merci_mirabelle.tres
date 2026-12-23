@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Lettre" format=3]
+
+[ext_resource type="Script" path="res://jeu/lettre.gd" id="1_lettre"]
+
+[resource]
+script = ExtResource("1_lettre")
+expediteur = "Mirabelle"
+titre = "Merci, Woinux"
+texte = "Tes châtaignes ont régalé tout le voisinage. Je t'en rends quelques-unes, pour ton prochain feu de camp."
+sorte = "remerciement"
+jour_min = 0
+condition = "commande:Mirabelle"
+cadeau = "chataigne"
+cadeau_nombre = 3

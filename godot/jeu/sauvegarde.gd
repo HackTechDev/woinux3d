@@ -24,7 +24,7 @@ extends Node
 ## Proprietes de Partie (jeu/partie.gd) gardees dans la sauvegarde : en ajouter une ici suffit
 ## pour qu'elle soit enregistree et reprise.
 @export var cles: PackedStringArray = ["panier", "ramasses", "pieces", "tenues_gagnees", "tenue", "chapeau",
-	"lucioles", "carnet", "objets", "succes", "plantations", "jour", "couleurs", "carte", "poissons", "constructions", "endurance", "tresor", "habitants", "evenements", "animaux", "constellations", "journal", "cartes", "reserves", "compteurs", "defis", "humeur", "sac_ranges", "commandes", "amitie"]
+	"lucioles", "carnet", "objets", "succes", "plantations", "jour", "couleurs", "carte", "poissons", "constructions", "endurance", "tresor", "habitants", "evenements", "animaux", "constellations", "journal", "cartes", "reserves", "compteurs", "defis", "humeur", "sac_ranges", "commandes", "amitie", "lettres"]
 
 var chargee := false  # une partie enregistree a ete reprise
 var emplacement := 0

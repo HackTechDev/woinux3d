@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/boite_lettres.gd" id="1_boite"]
+[ext_resource type="Script" path="res://interaction.gd" id="2_interaction"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_bois"]
+albedo_color = Color(0.45, 0.3, 0.18, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_boite"]
+albedo_color = Color(0.25, 0.45, 0.3, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_drapeau"]
+albedo_color = Color(0.85, 0.18, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_poteau"]
+material = SubResource("Mat_bois")
+size = Vector3(0.1, 1.1, 0.1)
+
+[sub_resource type="CylinderMesh" id="Mesh_boite"]
+material = SubResource("Mat_boite")
+top_radius = 0.17
+bottom_radius = 0.17
+height = 0.5
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_socle"]
+material = SubResource("Mat_boite")
+size = Vector3(0.34, 0.17, 0.5)
+
+[sub_resource type="BoxMesh" id="Mesh_tige"]
+material = SubResource("Mat_drapeau")
+size = Vector3(0.025, 0.32, 0.025)
+
+[sub_resource type="BoxMesh" id="Mesh_fanion"]
+material = SubResource("Mat_drapeau")
+size = Vector3(0.02, 0.1, 0.14)
+
+[sub_resource type="BoxShape3D" id="Forme_poteau"]
+size = Vector3(0.36, 1.4, 0.5)
+
+[sub_resource type="CylinderShape3D" id="Forme_portee"]
+height = 2.0
+radius = 1.3
+
+[node name="BoiteLettres" type="Node3D"]
+script = ExtResource("1_boite")
+
+[node name="Poteau" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("Mesh_poteau")
+
+[node name="Socle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 0)
+mesh = SubResource("Mesh_socle")
+
+[node name="Boite" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.21, 0)
+mesh = SubResource("Mesh_boite")
+
+[node name="Drapeau" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 1.18, -0.1)
+
+[node name="Tige" type="MeshInstance3D" parent="Drapeau"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+mesh = SubResource("Mesh_tige")
+
+[node name="Fanion" type="MeshInstance3D" parent="Drapeau"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0.07)
+mesh = SubResource("Mesh_fanion")
+
+[node name="Corps" type="StaticBody3D" parent="."]
+
+[node name="Forme" type="CollisionShape3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("Forme_poteau")
+
+[node name="Interaction" type="Area3D" parent="."]
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_interaction")
+animation = "Renifler"
+invite = "lire le courrier"
+
+[node name="Portee" type="CollisionShape3D" parent="Interaction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Forme_portee")

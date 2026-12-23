@@ -174,7 +174,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 
 - [x] **97. Commandes du village** : l'étal reçoit des commandes (cinq poissons, dix châtaignes) qui rapportent des pièces pour des objets rares.
 - [x] **98. Liens d'amitié** : chaque habitant a un niveau d'amitié qui débloque de nouveaux dialogues, des cadeaux et une petite histoire.
-- [ ] **99. Lettres** : une boîte aux lettres à la cabane, où les habitants laissent des invitations, des remerciements ou des indices.
+- [x] **99. Lettres** : une boîte aux lettres à la cabane, où les habitants laissent des invitations, des remerciements ou des indices.
 
 ## Présentation
 

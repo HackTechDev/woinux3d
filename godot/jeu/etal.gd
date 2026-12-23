@@ -84,6 +84,7 @@ func livrer(c: Commande) -> bool:
 	p.commandes["livrees"].append(_id(c))
 	p.panier["piece"] = p.panier.get("piece", 0) + c.pieces
 	p.compter("commande")
+	p.compter("commande:" + c.habitant)
 	for h in get_tree().get_nodes_in_group("habitants"):  # l'habitant servi est content
 		if h.nom == c.habitant and h.has_method("gagner_amitie"):
 			h.gagner_amitie(h.points_commande)

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Lettre" format=3]
+
+[ext_resource type="Script" path="res://jeu/lettre.gd" id="1_lettre"]
+
+[resource]
+script = ExtResource("1_lettre")
+expediteur = "Mirabelle"
+titre = "Quelque chose brille…"
+texte = "En arrosant près de la cascade, j'ai vu quelque chose briller tout au fond de la vasque de rochers. Il faut monter par l'échelle et plonger (C) pour aller voir. Retiens bien ton souffle !"
+sorte = "indice"
+jour_min = 1
+condition = "pas:vasque:tresor"
+cadeau = "gland"
+cadeau_nombre = 0

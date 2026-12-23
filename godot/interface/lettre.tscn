@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://interface/theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://jeu/menu_lettre.gd" id="2_lettre"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_papier"]
+content_margin_left = 34.0
+content_margin_top = 28.0
+content_margin_right = 34.0
+content_margin_bottom = 24.0
+bg_color = Color(0.96, 0.92, 0.82, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62, 0.5, 0.34, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 10
+
+[node name="Lettre" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_theme")
+script = ExtResource("2_lettre")
+
+[node name="Fond" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.4)
+
+[node name="Papier" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -210.0
+offset_right = 330.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_papier")
+
+[node name="Contenu" type="VBoxContainer" parent="Papier"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Sorte" type="Label" parent="Papier/Contenu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.38, 0.22, 1)
+theme_override_font_sizes/font_size = 16
+text = "Invitation"
+horizontal_alignment = 2
+
+[node name="Titre" type="Label" parent="Papier/Contenu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.16, 0.08, 1)
+theme_override_font_sizes/font_size = 28
+autowrap_mode = 3
+
+[node name="Texte" type="Label" parent="Papier/Contenu"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.22, 0.17, 0.12, 1)
+theme_override_font_sizes/font_size = 19
+autowrap_mode = 3
+
+[node name="De" type="Label" parent="Papier/Contenu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.28, 0.16, 1)
+horizontal_alignment = 2
+
+[node name="Fermer" type="Button" parent="Papier/Contenu"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Fermer"

@@ -62,6 +62,8 @@ var journal: Array = []
 var cartes: PackedStringArray = []
 ## Objets que Woinux a ranges dans son sac (jeu/sac.gd) : il ne les sort plus tout seul.
 var sac_ranges: PackedStringArray = []
+## Lettres de la boite aux lettres (jeu/boite_lettres.gd) : jour, recues, lues.
+var lettres := {}
 ## Amitie avec les habitants (jeu/habitant.gd) : nom -> {points, jour, vus}.
 var amitie := {}
 ## Commandes de l'etal (jeu/etal.gd) : jour, ids du jour, ids livrees.
@@ -116,6 +118,7 @@ func reinitialiser() -> void:
 	sac_ranges = []
 	commandes = {}
 	amitie = {}
+	lettres = {}
 	objets = PackedStringArray()
 	succes = PackedStringArray()
 	plantations = []

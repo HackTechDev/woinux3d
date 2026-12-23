@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Lettre" format=3]
+
+[ext_resource type="Script" path="res://jeu/lettre.gd" id="1_lettre"]
+
+[resource]
+script = ExtResource("1_lettre")
+expediteur = "Barnabé"
+titre = "Atelier de réparation"
+texte = "Woinux, mon ami : samedi, j'ouvre mon atelier à tout le village. On y répare ensemble grille-pain, vélos et ordinateurs. Rien ne se jette tant qu'on peut le réparer !"
+sorte = "invitation"
+jour_min = 0
+condition = "amitie:Barnabé:2"
+cadeau = "gland"
+cadeau_nombre = 0

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Lettre" format=3]
+
+[ext_resource type="Script" path="res://jeu/lettre.gd" id="1_lettre"]
+
+[resource]
+script = ExtResource("1_lettre")
+expediteur = "Barnabé"
+titre = "Un grand merci"
+texte = "Les écureuils du village te remercient, et moi aussi. Garde cette pièce : elle te servira à l'étal."
+sorte = "remerciement"
+jour_min = 0
+condition = "commande:Barnabé"
+cadeau = "piece"
+cadeau_nombre = 1

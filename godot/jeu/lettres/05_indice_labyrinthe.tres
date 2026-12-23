@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Lettre" format=3]
+
+[ext_resource type="Script" path="res://jeu/lettre.gd" id="1_lettre"]
+
+[resource]
+script = ExtResource("1_lettre")
+expediteur = "Gaston"
+titre = "Le coffre des haies"
+texte = "On raconte qu'un coffre attend au centre du labyrinthe de haies, à l'est du village. Garde toujours la même main contre la haie : tu finiras par le trouver."
+sorte = "indice"
+jour_min = 2
+condition = "pas:labyrinthe:tresor"
+cadeau = "gland"
+cadeau_nombre = 0

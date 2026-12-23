@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Lettre" format=3]
+
+[ext_resource type="Script" path="res://jeu/lettre.gd" id="1_lettre"]
+
+[resource]
+script = ExtResource("1_lettre")
+expediteur = "Tux"
+titre = "Install party"
+texte = "Salut Woinux ! Viens à l'install party du village : on y aide chacun à installer un système libre sur son ordinateur, dans la bonne humeur. Apporte tes questions, on apporte le café."
+sorte = "invitation"
+jour_min = 2
+condition = ""
+cadeau = "gland"
+cadeau_nombre = 0

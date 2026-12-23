@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Lettre" format=3]
+
+[ext_resource type="Script" path="res://jeu/lettre.gd" id="1_lettre"]
+
+[resource]
+script = ExtResource("1_lettre")
+expediteur = "Gaston"
+titre = "Merci pour la commande"
+texte = "Grâce à toi, ma fournée a été la meilleure de la saison. Voici une truffe, de la part de toute la boulangerie !"
+sorte = "remerciement"
+jour_min = 0
+condition = "commande:Gaston"
+cadeau = "truffe"
+cadeau_nombre = 1

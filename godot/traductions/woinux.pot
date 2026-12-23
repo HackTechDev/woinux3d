@@ -76,6 +76,10 @@ msgstr ""
 msgid "Frise"
 msgstr ""
 
+#: interface/lettre.tscn:62 jeu/menu_lettre.gd:6
+msgid "Invitation"
+msgstr ""
+
 #: interface/librairie.tscn:50
 msgid "La librairie de Tux — emprunt libre"
 msgstr ""
@@ -452,7 +456,7 @@ msgstr ""
 msgid "goûter les marrons chauds"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:29 jeu/install_party.gd:10
+#: jeu/evenements/install_party.tscn:29 jeu/install_party.gd:10 jeu/lettres/03_install_party.tres:8
 msgid "Install party"
 msgstr ""
 
@@ -464,11 +468,11 @@ msgstr ""
 msgid "Gaston"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1259 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1264 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1269 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1274 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
@@ -498,6 +502,10 @@ msgstr ""
 
 #: jeu/objets/bauge.tscn:49
 msgid "se rouler dans la boue"
+msgstr ""
+
+#: jeu/objets/boite_lettres.tscn:85
+msgid "lire le courrier"
 msgstr ""
 
 #: jeu/objets/bonhomme_neige.tscn:129 jeu/bonhomme_neige.gd:55
@@ -536,7 +544,7 @@ msgstr ""
 msgid "utiliser l'ordinateur"
 msgstr ""
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1535 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1540 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr ""
 
@@ -624,159 +632,159 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:649
+#: main.tscn:651
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:707
+#: main.tscn:709
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:718
+#: main.tscn:720
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:729
+#: main.tscn:731
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:777
+#: main.tscn:779
 msgid "jouer à cache-cache"
 msgstr ""
 
-#: main.tscn:1163
+#: main.tscn:1168
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:1181
+#: main.tscn:1186
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:1186
+#: main.tscn:1191
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:1191
+#: main.tscn:1196
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:1196
+#: main.tscn:1201
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:1251
+#: main.tscn:1256
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:1260
+#: main.tscn:1265
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:1271
+#: main.tscn:1276
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1293
+#: main.tscn:1298
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1307
+#: main.tscn:1312
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1308
+#: main.tscn:1313
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1477
+#: main.tscn:1482
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1484
+#: main.tscn:1489
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1491
+#: main.tscn:1496
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1498
+#: main.tscn:1503
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1519
+#: main.tscn:1524
 msgid "Le marchand de licences"
 msgstr ""
 
-#: main.tscn:1525
+#: main.tscn:1530
 msgid "© Licences ©"
 msgstr ""
 
-#: main.tscn:1536
+#: main.tscn:1541
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr ""
 
-#: main.tscn:1540
+#: main.tscn:1545
 msgid "Licence"
 msgstr ""
 
-#: main.tscn:1541
+#: main.tscn:1546
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr ""
 
-#: main.tscn:1545
+#: main.tscn:1550
 msgid "Communauté"
 msgstr ""
 
-#: main.tscn:1546
+#: main.tscn:1551
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr ""
 
-#: main.tscn:1550
+#: main.tscn:1555
 msgid "Format ouvert"
 msgstr ""
 
-#: main.tscn:1551
+#: main.tscn:1556
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr ""
 
-#: main.tscn:1555
+#: main.tscn:1560
 msgid "Libre ou gratuit ?"
 msgstr ""
 
-#: main.tscn:1556
+#: main.tscn:1561
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr ""
 
-#: main.tscn:1784
+#: main.tscn:1789
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1801
+#: main.tscn:1806
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1808
+#: main.tscn:1813
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1824 main.gd:65
+#: main.tscn:1829 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1840
+#: main.tscn:1845
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1854
+#: main.tscn:1859
 msgid "Forces"
 msgstr ""
 
-#: main.tscn:1870
+#: main.tscn:1875
 msgid "Humeur de Woinux : manger, danser, se rouler dans la boue et voir ses amis la font monter"
 msgstr ""
 
-#: main.tscn:1884
+#: main.tscn:1889
 msgid "Humeur"
 msgstr ""
 
@@ -922,6 +930,18 @@ msgstr ""
 
 #: jeu/bataille.gd:223
 msgid "sans date"
+msgstr ""
+
+#: jeu/boite_lettres.gd:11
+msgid "Du courrier dans la boîte aux lettres de la cabane !"
+msgstr ""
+
+#: jeu/boite_lettres.gd:12
+msgid "La boîte aux lettres est vide."
+msgstr ""
+
+#: jeu/boite_lettres.gd:13
+msgid "Joint à la lettre : %d %s."
 msgstr ""
 
 #: jeu/bonhomme_neige.gd:7 main.gd:49 personnage/animations/gratter.tres:4
@@ -1838,6 +1858,18 @@ msgstr ""
 
 #: jeu/menu_journal.gd:87
 msgid "Page %d / %d"
+msgstr ""
+
+#: jeu/menu_lettre.gd:5
+msgid "De : %s"
+msgstr ""
+
+#: jeu/menu_lettre.gd:6
+msgid "Remerciement"
+msgstr ""
+
+#: jeu/menu_lettre.gd:6
+msgid "Indice"
 msgstr ""
 
 #: jeu/menu_parties.gd:9 jeu/saisons.gd:8
@@ -3750,6 +3782,74 @@ msgstr ""
 
 #: jeu/habitants/mirabelle_truffes.tres:8
 msgid "Elles sentent si bon ! Prends ces six châtaignes."
+msgstr ""
+
+#: jeu/lettres/01_bienvenue.tres:8
+msgid "Bienvenue, Woinux !"
+msgstr ""
+
+#: jeu/lettres/01_bienvenue.tres:9
+msgid "Cher Woinux, tout le village est content de t'avoir pour voisin. Passe nous voir quand tu veux : la place est au bout du chemin, après le pont. Ces quelques glands sont pour ton garde-manger."
+msgstr ""
+
+#: jeu/lettres/02_marche.tres:8
+msgid "Le marché du village"
+msgstr ""
+
+#: jeu/lettres/02_marche.tres:9
+msgid "Bonjour Woinux ! L'étal du village reçoit chaque jour des commandes des voisins. Si tu as de quoi les remplir, on te paiera en pièces, et les pièces achètent des objets rares. À bientôt !"
+msgstr ""
+
+#: jeu/lettres/03_install_party.tres:9
+msgid "Salut Woinux ! Viens à l'install party du village : on y aide chacun à installer un système libre sur son ordinateur, dans la bonne humeur. Apporte tes questions, on apporte le café."
+msgstr ""
+
+#: jeu/lettres/04_indice_vasque.tres:8
+msgid "Quelque chose brille…"
+msgstr ""
+
+#: jeu/lettres/04_indice_vasque.tres:9
+msgid "En arrosant près de la cascade, j'ai vu quelque chose briller tout au fond de la vasque de rochers. Il faut monter par l'échelle et plonger (C) pour aller voir. Retiens bien ton souffle !"
+msgstr ""
+
+#: jeu/lettres/05_indice_labyrinthe.tres:8
+msgid "Le coffre des haies"
+msgstr ""
+
+#: jeu/lettres/05_indice_labyrinthe.tres:9
+msgid "On raconte qu'un coffre attend au centre du labyrinthe de haies, à l'est du village. Garde toujours la même main contre la haie : tu finiras par le trouver."
+msgstr ""
+
+#: jeu/lettres/06_merci_gaston.tres:8
+msgid "Merci pour la commande"
+msgstr ""
+
+#: jeu/lettres/06_merci_gaston.tres:9
+msgid "Grâce à toi, ma fournée a été la meilleure de la saison. Voici une truffe, de la part de toute la boulangerie !"
+msgstr ""
+
+#: jeu/lettres/07_merci_mirabelle.tres:8
+msgid "Merci, Woinux"
+msgstr ""
+
+#: jeu/lettres/07_merci_mirabelle.tres:9
+msgid "Tes châtaignes ont régalé tout le voisinage. Je t'en rends quelques-unes, pour ton prochain feu de camp."
+msgstr ""
+
+#: jeu/lettres/08_merci_barnabe.tres:8
+msgid "Un grand merci"
+msgstr ""
+
+#: jeu/lettres/08_merci_barnabe.tres:9
+msgid "Les écureuils du village te remercient, et moi aussi. Garde cette pièce : elle te servira à l'étal."
+msgstr ""
+
+#: jeu/lettres/09_atelier_reparation.tres:8
+msgid "Atelier de réparation"
+msgstr ""
+
+#: jeu/lettres/09_atelier_reparation.tres:9
+msgid "Woinux, mon ami : samedi, j'ouvre mon atelier à tout le village. On y répare ensemble grille-pain, vélos et ordinateurs. Rien ne se jette tant qu'on peut le réparer !"
 msgstr ""
 
 #: jeu/libertes/liberte_0.tres:7

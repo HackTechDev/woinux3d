@@ -313,6 +313,8 @@
 [ext_resource type="Resource" path="res://jeu/amities/barnabe_1.tres" id="185_am_barnabe1"]
 [ext_resource type="Resource" path="res://jeu/amities/barnabe_2.tres" id="186_am_barnabe2"]
 [ext_resource type="Resource" path="res://jeu/amities/barnabe_3.tres" id="187_am_barnabe3"]
+[ext_resource type="PackedScene" path="res://jeu/objets/boite_lettres.tscn" id="188_boite_lettres"]
+[ext_resource type="PackedScene" path="res://interface/lettre.tscn" id="189_lettre"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -814,6 +816,9 @@ script = ExtResource("171_au_sol")
 
 [node name="ArbreBranche" parent="Agilite" instance=ExtResource("170_branche")]
 transform = Transform3D(0.94, 0, 0.342, 0, 1, 0, -0.342, 0, 0.94, -11.5, 0, 51.5)
+
+[node name="BoiteLettres" parent="." instance=ExtResource("188_boite_lettres")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -35, 2.2, -20.2)
 
 [node name="Ecosysteme" type="Node3D" parent="."]
 script = ExtResource("148_ecosysteme")
@@ -2038,6 +2043,10 @@ grow_vertical = 2
 
 [node name="Sac" parent="Interface" instance=ExtResource("177_menu_sac")]
 visible = false
+
+[node name="Lettre" parent="Interface" instance=ExtResource("189_lettre")]
+visible = false
+
 [node name="Cuisine" parent="Interface" unique_id=298464905 instance=ExtResource("83_cuisine")]
 visible = false
 grow_horizontal = 2
