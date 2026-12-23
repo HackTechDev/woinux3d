@@ -279,6 +279,7 @@
 [ext_resource type="Script" path="res://jeu/expressions.gd" id="157_expressions"]
 [ext_resource type="Script" path="res://jeu/orage.gd" id="158_orage"]
 [ext_resource type="AudioStream" path="res://sons/tonnerre.tres" id="159_tonnerre"]
+[ext_resource type="PackedScene" path="res://jeu/objets/tas_feuilles.tscn" id="160_tas_feuilles"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -697,6 +698,23 @@ light_specular = 0.3
 stream = ExtResource("159_tonnerre")
 volume_db = -2.0
 bus = &"Ambiance"
+
+[node name="TasFeuilles" type="Node3D" parent="."]
+
+[node name="Tas1" parent="TasFeuilles" instance=ExtResource("160_tas_feuilles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.36, 3, -2.20)
+
+[node name="Tas2" parent="TasFeuilles" instance=ExtResource("160_tas_feuilles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.69, 3, -10.30)
+
+[node name="Tas3" parent="TasFeuilles" instance=ExtResource("160_tas_feuilles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.77, 3, 6.48)
+
+[node name="Tas4" parent="TasFeuilles" instance=ExtResource("160_tas_feuilles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.70, 3, 9.30)
+
+[node name="Tas5" parent="TasFeuilles" instance=ExtResource("160_tas_feuilles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.66, 3, -11.36)
 
 [node name="Ecosysteme" type="Node3D" parent="."]
 script = ExtResource("148_ecosysteme")

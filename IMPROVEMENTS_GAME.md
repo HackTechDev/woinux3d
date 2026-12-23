@@ -155,7 +155,7 @@ Pistes pour faire de la clairière de Woinux (`godot/`) un vrai petit jeu. Chaqu
 - [x] **86. Écosystème** : les glands non ramassés deviennent de jeunes chênes ; les écureuils enterrent des réserves que Woinux peut déterrer en hiver.
 - [x] **87. Traces d'animaux** : des empreintes de renard, de cerf ou de blaireau à suivre jusqu'à l'animal, pour le photographier pour le carnet.
 - [x] **88. Orage** : du tonnerre, des éclairs qui illuminent la forêt, et Woinux qui s'abrite sous un arbre ou dans la cabane, l'air inquiet.
-- [ ] **89. Feuilles qui tombent** : en automne, des tas de feuilles où Woinux saute, et qui s'envolent quand il fonce dedans.
+- [x] **89. Feuilles qui tombent** : en automne, des tas de feuilles où Woinux saute, et qui s'envolent quand il fonce dedans.
 
 ## Jeux et défis
 
