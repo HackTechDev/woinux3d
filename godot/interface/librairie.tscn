@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://interface/theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://jeu/librairie.gd" id="2_librairie"]
+[ext_resource type="Resource" path="res://jeu/livres/petit_livre_linux.tres" id="l_petit_livre_linux"]
+[ext_resource type="Resource" path="res://jeu/livres/histoire_gnu.tres" id="l_histoire_gnu"]
+[ext_resource type="Resource" path="res://jeu/livres/terminal_sans_peur.tres" id="l_terminal_sans_peur"]
+[ext_resource type="Resource" path="res://jeu/livres/pourquoi_partager.tres" id="l_pourquoi_partager"]
+[ext_resource type="Resource" path="res://jeu/livres/encyclopedie_de_tous.tres" id="l_encyclopedie_de_tous"]
+[ext_resource type="Resource" path="res://jeu/livres/carte_du_monde.tres" id="l_carte_du_monde"]
+[ext_resource type="Script" path="res://jeu/livre.gd" id="3_livre"]
+
+[node name="Librairie" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_theme")
+script = ExtResource("2_librairie")
+livres = Array[ExtResource("3_livre")]([ExtResource("l_petit_livre_linux"), ExtResource("l_histoire_gnu"), ExtResource("l_terminal_sans_peur"), ExtResource("l_pourquoi_partager"), ExtResource("l_encyclopedie_de_tous"), ExtResource("l_carte_du_monde")])
+
+[node name="Fond" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.45)
+
+[node name="Panneau" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -280.0
+offset_right = 440.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Contenu" type="VBoxContainer" parent="Panneau"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Titre" type="Label" parent="Panneau/Contenu"]
+layout_mode = 2
+theme_type_variation = &"Titre"
+text = "La librairie de Tux — emprunt libre"
+horizontal_alignment = 1
+
+[node name="Corps" type="HBoxContainer" parent="Panneau/Contenu"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="Defilement" type="ScrollContainer" parent="Panneau/Contenu/Corps"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Liste" type="VBoxContainer" parent="Panneau/Contenu/Corps/Defilement"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Lecture" type="VBoxContainer" parent="Panneau/Contenu/Corps"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="TitreLivre" type="Label" parent="Panneau/Contenu/Corps/Lecture"]
+layout_mode = 2
+theme_type_variation = &"Titre"
+autowrap_mode = 3
+
+[node name="Texte" type="Label" parent="Panneau/Contenu/Corps/Lecture"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Bas" type="HBoxContainer" parent="Panneau/Contenu"]
+layout_mode = 2
+alignment = 2
+
+[node name="Aide" type="Label" parent="Panneau/Contenu/Bas"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Discret"
+text = "Choisis un livre pour l'emprunter : ici, tout se partage."
+
+[node name="Fermer" type="Button" parent="Panneau/Contenu/Bas"]
+layout_mode = 2
+text = "Fermer"

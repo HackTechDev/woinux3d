@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Livre" format=3]
+
+[ext_resource type="Script" path="res://jeu/livre.gd" id="1_livre"]
+[ext_resource type="Resource" path="res://jeu/cartes/man.tres" id="2_carte"]
+
+[resource]
+script = ExtResource("1_livre")
+titre = "Le terminal sans peur"
+texte = "Le terminal permet de parler à l'ordinateur en tapant des commandes. Il fait un peu peur au début, mais il suffit de quelques mots : ls pour voir, cd pour se déplacer, cat pour lire. Et quand on est perdu, man affiche le manuel de n'importe quelle commande. Essaie sur le vieil ordinateur de la cabane !"
+carte = ExtResource("2_carte")
+couleur = Color(0.1, 0.12, 0.1, 1)

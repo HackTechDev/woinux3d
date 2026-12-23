@@ -76,6 +76,14 @@ msgstr "Woinux's journal"
 msgid "Frise"
 msgstr "Timeline"
 
+#: interface/librairie.tscn:50
+msgid "La librairie de Tux — emprunt libre"
+msgstr "Tux's library — free lending"
+
+#: interface/librairie.tscn:91
+msgid "Choisis un livre pour l'emprunter : ici, tout se partage."
+msgstr "Pick a book to borrow it: here, everything is shared."
+
 #: interface/menu.tscn:21 main.gd:23 main.gd:23
 msgid "avancer"
 msgstr "forward"
@@ -468,6 +476,10 @@ msgstr "talk to the guardian"
 msgid "grimper sur la souche"
 msgstr "climb the stump"
 
+#: jeu/objets/librairie_tux.tscn:367
+msgid "emprunter un livre"
+msgstr "borrow a book"
+
 #: jeu/objets/ordinateur.tscn:101
 msgid "utiliser l'ordinateur"
 msgstr "use the computer"
@@ -540,99 +552,107 @@ msgstr "look out over the forest"
 msgid "Tour de guet"
 msgstr "Watchtower"
 
-#: main.tscn:537
+#: main.tscn:541
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr "play hide-and-seek with the squirrel"
 
-#: main.tscn:904
+#: main.tscn:908
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr "sleep in the cabin until morning"
 
-#: main.tscn:922
+#: main.tscn:926
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr "Sit on what was once a tree, among the red hats with white spots, and dig at its feet."
 
-#: main.tscn:927
+#: main.tscn:931
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr "Where a boar loves to wallow when it is hot, the earth keeps a secret."
 
-#: main.tscn:932
+#: main.tscn:936
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr "To the north, planks stride over the singing water. Dig on the bank, on the clearing side."
 
-#: main.tscn:937
+#: main.tscn:941
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr "In the village, a bucket goes down it to bring up fresh water. Dig close by."
 
-#: main.tscn:986
+#: main.tscn:990
 msgid "le boulanger"
 msgstr "the baker"
 
-#: main.tscn:993 jeu/table_cartes.gd:5
+#: main.tscn:997 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr "Mirabelle"
 
-#: main.tscn:994
+#: main.tscn:998
 msgid "la jardinière"
 msgstr "the gardener"
 
-#: main.tscn:1002 jeu/table_cartes.gd:5
+#: main.tscn:1006 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr "Barnabé"
 
-#: main.tscn:1004
+#: main.tscn:1008
 msgid "l'ancien du village"
 msgstr "the village elder"
 
-#: main.tscn:1023
+#: main.tscn:1027
 msgid "Bonshommes de neige"
 msgstr "Snowmen"
 
-#: main.tscn:1037
+#: main.tscn:1041
 msgid "Chasse aux œufs"
 msgstr "Egg hunt"
 
-#: main.tscn:1038
+#: main.tscn:1042
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr "Spring: painted eggs are hidden in the forest!"
 
-#: main.tscn:1207
+#: main.tscn:1211
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr "Guardian of freedom 0: use"
 
-#: main.tscn:1214
+#: main.tscn:1218
 msgid "Gardien de la liberté 1 : étudier"
 msgstr "Guardian of freedom 1: study"
 
-#: main.tscn:1221
+#: main.tscn:1225
 msgid "Gardienne de la liberté 2 : partager"
 msgstr "Guardian of freedom 2: share"
 
-#: main.tscn:1228
+#: main.tscn:1232
 msgid "Gardien de la liberté 3 : modifier"
 msgstr "Guardian of freedom 3: modify"
 
-#: main.tscn:1428
+#: main.tscn:1250
+msgid "Le marchand de licences"
+msgstr "The licence merchant"
+
+#: main.tscn:1256
+msgid "© Licences ©"
+msgstr "© Licences ©"
+
+#: main.tscn:1450
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr "Z forward   S back   Q turn left   D turn right   Arrows: camera\n1 Idle   2 Wave   3 Walk   4 Show   0 All   Space: pause"
 
-#: main.tscn:1445
+#: main.tscn:1467
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr "Woinux's walking speed (A and W keys)"
 
-#: main.tscn:1452
+#: main.tscn:1474
 msgid "Vitesse"
 msgstr "Speed"
 
-#: main.tscn:1468 main.gd:65
+#: main.tscn:1490 main.gd:65
 msgid "Hérisson"
 msgstr "Hedgehog"
 
-#: main.tscn:1484
+#: main.tscn:1506
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr "Woinux's stamina: running wears it down, eating (V) and sleeping restore it"
 
-#: main.tscn:1498
+#: main.tscn:1520
 msgid "Forces"
 msgstr "Stamina"
 
@@ -1400,6 +1420,30 @@ msgstr "New page in the journal: %s"
 msgid "%d h %02d"
 msgstr "%d:%02d"
 
+#: jeu/librairie.gd:10 jeu/licences/foret_secrete.tres:9
+msgid "livre sous licence"
+msgstr "licensed book"
+
+#: jeu/librairie.gd:10 jeu/licences/musique_licence.tres:9
+msgid "musique sous licence"
+msgstr "licensed music"
+
+#: jeu/librairie.gd:11
+msgid "Tux regarde l'étiquette : « Sous licence : prêt interdit. » Dommage ! Ce que tu as acheté au marchand, tu n'as pas le droit de le partager, même avec la bibliothèque. Les livres d'ici, eux, sont libres : emprunte, recopie, fais-les lire à tes amis !"
+msgstr "Tux reads the label: \"Licensed: lending forbidden.\" Too bad! What you bought from the merchant, you may not share, not even with the library. The books here are free: borrow them, copy them, let your friends read them!"
+
+#: jeu/librairie.gd:12
+msgid "Prêter « %s » à la bibliothèque"
+msgstr "Lend the %s to the library"
+
+#: jeu/librairie.gd:13
+msgid "Tux te laisse une copie de la carte « %s » : la copier ne prive personne !"
+msgstr "Tux lets you keep a copy of the card \"%s\": copying deprives no one!"
+
+#: jeu/librairie.gd:14
+msgid "Sous licence"
+msgstr "Licensed"
+
 #: jeu/menu_album.gd:10
 msgid "Logiciels"
 msgstr "Software"
@@ -2011,18 +2055,6 @@ msgstr "Shooting: %d/%d targets   %d cones   %d s"
 #: jeu/tour_guet.gd:37
 msgid "Depuis la tour, toute la carte se dévoile !"
 msgstr "From the tower, the whole map is revealed!"
-
-#: jeu/tux.gd:63
-msgid "Tux vous accompagne !"
-msgstr "Tux is coming with you!"
-
-#: jeu/tux.gd:122
-msgid "Tux rentre au village. Bonne nuit !"
-msgstr "Tux is going back to the village. Good night!"
-
-#: jeu/tux.gd:172
-msgid "Tux a flairé une truffe : fouillez là où il vous fait signe !"
-msgstr "Tux has sniffed out a truffle: dig where he points!"
 
 #: main.gd:23 main.gd:23
 msgid "courir"
@@ -3091,6 +3123,70 @@ msgstr "Keep it, because sharing is forbidden"
 #: jeu/libertes/liberte_3.tres:10
 msgid "On peut modifier un logiciel libre et distribuer sa version améliorée : c'est ainsi que des milliers de personnes l'améliorent ensemble."
 msgstr "You can modify free software and distribute your improved version: that is how thousands of people improve it together."
+
+#: jeu/licences/foret_secrete.tres:7
+msgid "Livre sous licence : La forêt secrète"
+msgstr "Licensed book: The Secret Forest"
+
+#: jeu/licences/foret_secrete.tres:8
+msgid "Un beau livre sur les secrets de la forêt. Sous licence : interdit de le prêter, de le copier ou de le revendre."
+msgstr "A beautiful book about the secrets of the forest. Licensed: you may not lend it, copy it or resell it."
+
+#: jeu/licences/musique_licence.tres:7
+msgid "Musique sous licence"
+msgstr "Licensed music"
+
+#: jeu/licences/musique_licence.tres:8
+msgid "Une chanson pour danser. Sous licence : elle ne s'écoute que sur un seul appareil, et il est interdit de la partager."
+msgstr "A song to dance to. Licensed: it only plays on a single device, and sharing it is forbidden."
+
+#: jeu/livres/carte_du_monde.tres:8
+msgid "La carte du monde que nous dessinons"
+msgstr "The world map we draw together"
+
+#: jeu/livres/carte_du_monde.tres:9
+msgid "OpenStreetMap est une carte du monde libre, née en 2004. Ses contributeurs y ajoutent les rues, les chemins, les fontaines ou les bancs qu'ils connaissent. Ses données sont libres : de nombreuses applications de randonnée ou de vélo les utilisent."
+msgstr "OpenStreetMap is a free map of the world, born in 2004. Its contributors add the streets, paths, fountains or benches they know. Its data is free: many hiking and cycling apps use it."
+
+#: jeu/livres/encyclopedie_de_tous.tres:8
+msgid "L'encyclopédie de tous"
+msgstr "Everyone's encyclopedia"
+
+#: jeu/livres/encyclopedie_de_tous.tres:9
+msgid "Wikipédia est née en 2001. Ses articles sont écrits et corrigés par des bénévoles du monde entier, dans des centaines de langues. Ses textes sont sous licence libre : on peut les recopier et les réutiliser, à condition de citer la source et de partager à son tour."
+msgstr "Wikipedia was born in 2001. Its articles are written and corrected by volunteers all over the world, in hundreds of languages. Its texts are under a free licence: you can copy and reuse them, as long as you cite the source and share alike."
+
+#: jeu/livres/histoire_gnu.tres:8
+msgid "L'histoire du projet GNU"
+msgstr "The story of the GNU project"
+
+#: jeu/livres/histoire_gnu.tres:9
+msgid "En 1983, Richard Stallman décide d'écrire un système d'exploitation entièrement libre, qu'il appelle GNU. Avec des bénévoles, il écrit un compilateur, un éditeur de texte et des centaines d'outils. Quand le noyau Linux arrive en 1991, il complète GNU : c'est pourquoi on parle parfois de « GNU/Linux »."
+msgstr "In 1983, Richard Stallman decides to write an entirely free operating system, which he calls GNU. With volunteers, he writes a compiler, a text editor and hundreds of tools. When the Linux kernel arrives in 1991, it completes GNU: that is why people sometimes say \"GNU/Linux\"."
+
+#: jeu/livres/petit_livre_linux.tres:8
+msgid "Le petit livre de Linux"
+msgstr "The little book of Linux"
+
+#: jeu/livres/petit_livre_linux.tres:9
+msgid "Linux est le cœur d'un système d'exploitation : il fait le lien entre les logiciels et l'ordinateur. Linus Torvalds l'a commencé en 1991 et l'a partagé tout de suite. Aujourd'hui, des milliers de personnes et d'entreprises l'améliorent ensemble. On le trouve dans les ordinateurs, les serveurs d'internet, les box, les téléphones Android… et même sur Mars, dans le petit hélicoptère Ingenuity !"
+msgstr "Linux is the heart of an operating system: it links the software to the computer. Linus Torvalds started it in 1991 and shared it right away. Today, thousands of people and companies improve it together. You find it in computers, internet servers, routers, Android phones… and even on Mars, in the little Ingenuity helicopter!"
+
+#: jeu/livres/pourquoi_partager.tres:8
+msgid "Pourquoi partager ?"
+msgstr "Why share?"
+
+#: jeu/livres/pourquoi_partager.tres:9
+msgid "Quand tu partages une pomme, tu en as moins. Quand tu partages une idée, une recette ou un logiciel, tout le monde en a autant ! C'est pour protéger ce partage que la licence GPL a été écrite en 1989 : chacun peut utiliser, étudier, modifier et redistribuer le logiciel, à condition de laisser les mêmes libertés aux autres."
+msgstr "When you share an apple, you have less of it. When you share an idea, a recipe or software, everyone has just as much! The GPL licence was written in 1989 to protect that sharing: anyone can use, study, modify and redistribute the software, as long as they leave the same freedoms to others."
+
+#: jeu/livres/terminal_sans_peur.tres:8
+msgid "Le terminal sans peur"
+msgstr "The terminal without fear"
+
+#: jeu/livres/terminal_sans_peur.tres:9
+msgid "Le terminal permet de parler à l'ordinateur en tapant des commandes. Il fait un peu peur au début, mais il suffit de quelques mots : ls pour voir, cd pour se déplacer, cat pour lire. Et quand on est perdu, man affiche le manuel de n'importe quelle commande. Essaie sur le vieil ordinateur de la cabane !"
+msgstr "The terminal lets you talk to the computer by typing commands. It is a little scary at first, but a few words are enough: ls to look, cd to move around, cat to read. And when you are lost, man shows the manual of any command. Try it on the cabin's old computer!"
 
 #: jeu/partages/barnabe_lanterne.tres:7
 msgid "Ma vue baisse… Tu me prêterais ta lanterne pour lire, une nuit ou deux ?"

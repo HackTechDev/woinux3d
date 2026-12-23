@@ -247,6 +247,10 @@
 [ext_resource type="Resource" path="res://jeu/partages/gaston_glands.tres" id="p_gaston_glands"]
 [ext_resource type="Resource" path="res://jeu/partages/barnabe_lanterne.tres" id="p_barnabe_lanterne"]
 [ext_resource type="PackedScene" path="res://jeu/objets/atelier.tscn" id="137_atelier"]
+[ext_resource type="PackedScene" path="res://interface/librairie.tscn" id="138_librairie"]
+[ext_resource type="PackedScene" path="res://jeu/objets/librairie_tux.tscn" id="139_librairie_tux"]
+[ext_resource type="Resource" path="res://jeu/licences/foret_secrete.tres" id="o_foret_secrete"]
+[ext_resource type="Resource" path="res://jeu/licences/musique_licence.tres" id="o_musique_licence"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -1235,6 +1239,24 @@ script = ExtResource("135_quiz")
 [node name="Atelier" parent="." instance=ExtResource("137_atelier")]
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -5.5, 2.2, -45.5)
 
+[node name="LibrairieTux" parent="." instance=ExtResource("139_librairie_tux")]
+transform = Transform3D(-0.5, 0, -0.866, 0, 1, 0, 0.866, 0, -0.5, 12, 2.2, -50.5)
+menu = NodePath("../Interface/Librairie")
+
+[node name="MarchandLicences" parent="." instance=ExtResource("48_etal")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7, 2.07, -51.5)
+offres = Array[ExtResource("50_offre")]([ExtResource("o_foret_secrete"), ExtResource("o_musique_licence")])
+menu = NodePath("../Interface/Troc")
+titre = "Le marchand de licences"
+
+[node name="Enseigne" type="Label3D" parent="MarchandLicences"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 0.5)
+pixel_size = 0.006
+modulate = Color(0.95, 0.85, 0.4, 1)
+text = "© Licences ©"
+font_size = 64
+outline_size = 14
+
 [node name="Cartes" type="Node" parent="."]
 script = ExtResource("123_collection")
 cartes = Array[ExtResource("124_carte_info")]([ExtResource("c_audacity"), ExtResource("c_blender"), ExtResource("c_firefox"), ExtResource("c_gimp"), ExtResource("c_godot"), ExtResource("c_inkscape"), ExtResource("c_libreoffice"), ExtResource("c_vlc"), ExtResource("c_debian"), ExtResource("c_ubuntu"), ExtResource("c_mint"), ExtResource("c_raspberry_pi_os"), ExtResource("c_fedora"), ExtResource("c_arch"), ExtResource("c_manjaro"), ExtResource("c_opensuse"), ExtResource("c_slackware"), ExtResource("c_unix"), ExtResource("c_gnu"), ExtResource("c_fsf"), ExtResource("c_gpl"), ExtResource("c_linux"), ExtResource("c_tux"), ExtResource("c_open_source"), ExtResource("c_wikipedia"), ExtResource("c_creative_commons"), ExtResource("c_openstreetmap"), ExtResource("c_git"), ExtResource("c_pwd"), ExtResource("c_ls"), ExtResource("c_cd"), ExtResource("c_mkdir"), ExtResource("c_cp"), ExtResource("c_mv"), ExtResource("c_cat"), ExtResource("c_man"), ExtResource("c_echo"), ExtResource("c_grep"), ExtResource("c_rm"), ExtResource("c_chmod"), ExtResource("c_quatre_libertes")])
@@ -1654,3 +1676,5 @@ grow_vertical = 2
 [node name="Terminal" parent="Interface" instance=ExtResource("130_terminal")]
 
 [node name="Question" parent="Interface" instance=ExtResource("134_question")]
+
+[node name="Librairie" parent="Interface" instance=ExtResource("138_librairie")]

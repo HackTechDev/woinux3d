@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Livre" format=3]
+
+[ext_resource type="Script" path="res://jeu/livre.gd" id="1_livre"]
+[ext_resource type="Resource" path="res://jeu/cartes/gnu.tres" id="2_carte"]
+
+[resource]
+script = ExtResource("1_livre")
+titre = "L'histoire du projet GNU"
+texte = "En 1983, Richard Stallman décide d'écrire un système d'exploitation entièrement libre, qu'il appelle GNU. Avec des bénévoles, il écrit un compilateur, un éditeur de texte et des centaines d'outils. Quand le noyau Linux arrive en 1991, il complète GNU : c'est pourquoi on parle parfois de « GNU/Linux »."
+carte = ExtResource("2_carte")
+couleur = Color(0.55, 0.3, 0.15, 1)

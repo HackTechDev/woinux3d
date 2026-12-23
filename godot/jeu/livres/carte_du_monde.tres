@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Livre" format=3]
+
+[ext_resource type="Script" path="res://jeu/livre.gd" id="1_livre"]
+[ext_resource type="Resource" path="res://jeu/cartes/openstreetmap.tres" id="2_carte"]
+
+[resource]
+script = ExtResource("1_livre")
+titre = "La carte du monde que nous dessinons"
+texte = "OpenStreetMap est une carte du monde libre, née en 2004. Ses contributeurs y ajoutent les rues, les chemins, les fontaines ou les bancs qu'ils connaissent. Ses données sont libres : de nombreuses applications de randonnée ou de vélo les utilisent."
+carte = ExtResource("2_carte")
+couleur = Color(0.45, 0.65, 0.3, 1)

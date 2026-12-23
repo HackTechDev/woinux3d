@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Livre" format=3]
+
+[ext_resource type="Script" path="res://jeu/livre.gd" id="1_livre"]
+[ext_resource type="Resource" path="res://jeu/cartes/linux.tres" id="2_carte"]
+
+[resource]
+script = ExtResource("1_livre")
+titre = "Le petit livre de Linux"
+texte = "Linux est le cœur d'un système d'exploitation : il fait le lien entre les logiciels et l'ordinateur. Linus Torvalds l'a commencé en 1991 et l'a partagé tout de suite. Aujourd'hui, des milliers de personnes et d'entreprises l'améliorent ensemble. On le trouve dans les ordinateurs, les serveurs d'internet, les box, les téléphones Android… et même sur Mars, dans le petit hélicoptère Ingenuity !"
+carte = ExtResource("2_carte")
+couleur = Color(0.15, 0.25, 0.45, 1)

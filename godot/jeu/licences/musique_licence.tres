@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Offre" format=3]
+
+[ext_resource type="Script" path="res://jeu/offre.gd" id="1_offre"]
+
+[resource]
+script = ExtResource("1_offre")
+nom = "Musique sous licence"
+description = "Une chanson pour danser. Sous licence : elle ne s'écoute que sur un seul appareil, et il est interdit de la partager."
+objet = "musique sous licence"
+glands = 6
+chataignes = 0
+truffes = 0

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Livre" format=3]
+
+[ext_resource type="Script" path="res://jeu/livre.gd" id="1_livre"]
+[ext_resource type="Resource" path="res://jeu/cartes/wikipedia.tres" id="2_carte"]
+
+[resource]
+script = ExtResource("1_livre")
+titre = "L'encyclopédie de tous"
+texte = "Wikipédia est née en 2001. Ses articles sont écrits et corrigés par des bénévoles du monde entier, dans des centaines de langues. Ses textes sont sous licence libre : on peut les recopier et les réutiliser, à condition de citer la source et de partager à son tour."
+carte = ExtResource("2_carte")
+couleur = Color(0.5, 0.5, 0.55, 1)
