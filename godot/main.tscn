@@ -242,6 +242,10 @@
 [ext_resource type="Resource" path="res://jeu/libertes/liberte_2.tres" id="q_liberte_2"]
 [ext_resource type="Resource" path="res://jeu/libertes/liberte_3.tres" id="q_liberte_3"]
 [ext_resource type="Script" path="res://jeu/quiz.gd" id="135_quiz"]
+[ext_resource type="Script" path="res://jeu/partage.gd" id="136_partage"]
+[ext_resource type="Resource" path="res://jeu/partages/mirabelle_truffe.tres" id="p_mirabelle_truffe"]
+[ext_resource type="Resource" path="res://jeu/partages/gaston_glands.tres" id="p_gaston_glands"]
+[ext_resource type="Resource" path="res://jeu/partages/barnabe_lanterne.tres" id="p_barnabe_lanterne"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -981,6 +985,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 2.2, -49.9)
 metier = "le boulanger"
 couleur_habit = Color(0.92, 0.9, 0.84, 1)
 horaires = Array[ExtResource("102_horaire")]([ExtResource("h_gaston_matin"), ExtResource("h_gaston_apres_midi"), ExtResource("h_gaston_nuit")])
+partages = Array[ExtResource("136_partage")]([ExtResource("p_gaston_glands")])
 demandes = Array[ExtResource("103_demande")]([ExtResource("h_gaston_glands"), ExtResource("h_gaston_chataignes")])
 
 [node name="Mirabelle" parent="Habitants" unique_id=2033081644 instance=ExtResource("100_habitant")]
@@ -989,6 +994,7 @@ metier = "la jardinière"
 couleur = Color(0.62, 0.44, 0.32, 1)
 couleur_habit = Color(0.42, 0.62, 0.3, 1)
 horaires = Array[ExtResource("102_horaire")]([ExtResource("h_mirabelle_matin"), ExtResource("h_mirabelle_midi"), ExtResource("h_mirabelle_soir"), ExtResource("h_mirabelle_nuit")])
+partages = Array[ExtResource("136_partage")]([ExtResource("p_mirabelle_truffe")])
 demandes = Array[ExtResource("103_demande")]([ExtResource("h_mirabelle_truffes"), ExtResource("h_mirabelle_glands")])
 
 [node name="Barnabe" parent="Habitants" unique_id=416908682 instance=ExtResource("100_habitant")]
@@ -999,6 +1005,7 @@ couleur = Color(0.52, 0.49, 0.46, 1)
 couleur_habit = Color(0.3, 0.4, 0.62, 1)
 chapeau = true
 horaires = Array[ExtResource("102_horaire")]([ExtResource("h_barnabe_jour"), ExtResource("h_barnabe_soir"), ExtResource("h_barnabe_nuit")])
+partages = Array[ExtResource("136_partage")]([ExtResource("p_barnabe_lanterne")])
 demandes = Array[ExtResource("103_demande")]([ExtResource("h_barnabe_chataignes"), ExtResource("h_barnabe_truffe")])
 
 [node name="Evenements" type="Node3D" parent="." unique_id=1083768301]

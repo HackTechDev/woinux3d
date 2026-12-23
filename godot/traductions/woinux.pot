@@ -532,99 +532,99 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:532
+#: main.tscn:536
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:899
+#: main.tscn:903
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:917
+#: main.tscn:921
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:922
+#: main.tscn:926
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:927
+#: main.tscn:931
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:932
+#: main.tscn:936
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:981
+#: main.tscn:985
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:987 jeu/table_cartes.gd:5
+#: main.tscn:992 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: main.tscn:988
+#: main.tscn:993
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:995 jeu/table_cartes.gd:5
+#: main.tscn:1001 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
-#: main.tscn:997
+#: main.tscn:1003
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1015
+#: main.tscn:1022
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1029
+#: main.tscn:1036
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1030
+#: main.tscn:1037
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1199
+#: main.tscn:1206
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1206
+#: main.tscn:1213
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1213
+#: main.tscn:1220
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1220
+#: main.tscn:1227
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1417
+#: main.tscn:1424
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1434
+#: main.tscn:1441
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1441
+#: main.tscn:1448
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1457 main.gd:65
+#: main.tscn:1464 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1473
+#: main.tscn:1480
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1487
+#: main.tscn:1494
 msgid "Forces"
 msgstr ""
 
@@ -1256,23 +1256,27 @@ msgstr ""
 msgid "Gaston"
 msgstr ""
 
-#: jeu/habitant.gd:140
+#: jeu/habitant.gd:155
+msgid "Le partage fait grandir"
+msgstr ""
+
+#: jeu/habitant.gd:167 jeu/habitant.gd:187
 msgid "%s donne %d %s à Woinux."
 msgstr ""
 
-#: jeu/habitant.gd:143
+#: jeu/habitant.gd:190
 msgid "Tu m'apportes %d %s ? Tu en as %d."
 msgstr ""
 
-#: jeu/habitant.gd:149
+#: jeu/habitant.gd:200
 msgid "Bonjour, Woinux !"
 msgstr ""
 
-#: jeu/habitant.gd:151
+#: jeu/habitant.gd:202
 msgid "Je %s."
 msgstr ""
 
-#: jeu/habitant.gd:154
+#: jeu/habitant.gd:205
 msgid "%s, %s"
 msgstr ""
 
@@ -3038,6 +3042,50 @@ msgstr ""
 
 #: jeu/libertes/liberte_3.tres:10
 msgid "On peut modifier un logiciel libre et distribuer sa version améliorée : c'est ainsi que des milliers de personnes l'améliorent ensemble."
+msgstr ""
+
+#: jeu/partages/barnabe_lanterne.tres:7
+msgid "Ma vue baisse… Tu me prêterais ta lanterne pour lire, une nuit ou deux ?"
+msgstr ""
+
+#: jeu/partages/barnabe_lanterne.tres:10
+msgid "Merci, Woinux. Je te la rendrai, promis !"
+msgstr ""
+
+#: jeu/partages/barnabe_lanterne.tres:14
+msgid "Voici ta lanterne, merci ! Grâce à elle, j'ai relu mes vieux livres et j'en ai prêté aux enfants du village. Prends ces châtaignes."
+msgstr ""
+
+#: jeu/partages/gaston_glands.tres:7
+msgid "J'ai une idée de tarte aux glands pour tout le village. Tu me donnes cinq glands pour l'essayer ?"
+msgstr ""
+
+#: jeu/partages/gaston_glands.tres:10
+msgid "Merci ! Je fais la tarte et je la partage avec tout le monde. Repasse demain."
+msgstr ""
+
+#: jeu/partages/gaston_glands.tres:14
+msgid "Tout le village a goûté ta tarte ! Chacun a voulu me donner des glands en échange : en voilà dix pour toi."
+msgstr ""
+
+#: jeu/partages/gaston_glands.tres:16
+msgid "Les voisins ont encore apporté des glands pour la tarte : deux pour toi !"
+msgstr ""
+
+#: jeu/partages/mirabelle_truffe.tres:7
+msgid "Tu me donnerais une truffe ? Je voudrais la semer dans mon jardin, pour voir…"
+msgstr ""
+
+#: jeu/partages/mirabelle_truffe.tres:10
+msgid "Merci ! Je la sème tout de suite. Repasse demain."
+msgstr ""
+
+#: jeu/partages/mirabelle_truffe.tres:14
+msgid "Ta truffe a fait des petits ! Tiens, en voilà trois. Et il en poussera encore."
+msgstr ""
+
+#: jeu/partages/mirabelle_truffe.tres:16
+msgid "Le jardin de la truffe partagée donne encore : une truffe pour toi !"
 msgstr ""
 
 #: jeu/quiz/android.tres:7

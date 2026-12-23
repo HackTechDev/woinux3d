@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Partage" format=3]
+
+[ext_resource type="Script" path="res://jeu/partage.gd" id="1_partage"]
+
+[resource]
+script = ExtResource("1_partage")
+texte = "J'ai une idée de tarte aux glands pour tout le village. Tu me donnes cinq glands pour l'essayer ?"
+objet = "gland"
+nombre = 5
+merci = "Merci ! Je fais la tarte et je la partage avec tout le monde. Repasse demain."
+delai = 1
+retour = "gland"
+retour_nombre = 10
+texte_retour = "Tout le village a goûté ta tarte ! Chacun a voulu me donner des glands en échange : en voilà dix pour toi."
+chaque_jour = 2
+texte_chaque_jour = "Les voisins ont encore apporté des glands pour la tarte : deux pour toi !"

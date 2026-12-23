@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Partage" format=3]
+
+[ext_resource type="Script" path="res://jeu/partage.gd" id="1_partage"]
+
+[resource]
+script = ExtResource("1_partage")
+texte = "Ma vue baisse… Tu me prêterais ta lanterne pour lire, une nuit ou deux ?"
+objet = "lanterne"
+nombre = 1
+merci = "Merci, Woinux. Je te la rendrai, promis !"
+delai = 2
+retour = "chataigne"
+retour_nombre = 4
+texte_retour = "Voici ta lanterne, merci ! Grâce à elle, j'ai relu mes vieux livres et j'en ai prêté aux enfants du village. Prends ces châtaignes."
+chaque_jour = 0
+texte_chaque_jour = ""

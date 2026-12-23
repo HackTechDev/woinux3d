@@ -15,6 +15,8 @@ extends Animal
 ## Repliques au hasard quand il n'a rien a demander.
 @export_multiline var repliques: PackedStringArray = []
 @export var demandes: Array[Demande] = []
+## Partages (jeu/partage.gd) qu'il propose une fois ses demandes faites.
+@export var partages: Array[Partage] = []
 ## Quiz (jeu/quiz.gd) qu'il propose quand il n'a rien a demander (vide : aucun).
 @export var quiz: NodePath
 @export var vitesse := 0.9
@@ -120,6 +122,51 @@ func etape() -> int:
 	return Partie.habitants.get(nom, 0)
 
 
+## Le partage en cours (le premier pas fini) : propose, recoit, rend plus tard, puis chaque jour.
+## Renvoie [texte, en_attente].
+func _partager() -> Array:
+	for pa in partages:
+		var cle := "partage:" + pa.id()
+		var etat: Dictionary = Partie.habitants.get(cle, {})
+		var e: int = etat.get("etat", -1)
+		if e == -1:
+			Partie.habitants[cle] = {"etat": 0}
+			return [tr(pa.texte), false]
+		if e == 0:
+			var ok := false
+			if pa.prete():
+				ok = Partie.objets.has(pa.objet)
+				if ok:
+					Partie.objets.erase(pa.objet)
+			else:
+				ok = Partie.payer({pa.objet: pa.nombre})
+			if not ok:
+				return [tr(pa.texte), true]
+			Partie.habitants[cle] = {"etat": 1, "jour": Partie.jour}
+			Partie.change.emit()
+			return [tr(pa.merci), false]
+		if e == 1:
+			if Partie.jour < int(etat.get("jour", 0)) + pa.delai:
+				continue
+			if pa.prete() and not Partie.objets.has(pa.objet):
+				Partie.objets.append(pa.objet)
+			_recevoir(pa.retour, pa.retour_nombre)
+			Partie.habitants[cle] = {"etat": 2, "jour": Partie.jour}
+			Partie.decouvrir("partage_" + pa.id(), tr("Le partage fait grandir"), tr(pa.texte_retour))
+			return [tr(pa.texte_retour), false]
+		if e == 2 and pa.chaque_jour > 0 and Partie.jour > int(etat.get("jour", 0)):
+			_recevoir(pa.retour, pa.chaque_jour)
+			Partie.habitants[cle] = {"etat": 2, "jour": Partie.jour}
+			return [tr(pa.texte_chaque_jour), false]
+	return ["", false]
+
+
+func _recevoir(sorte: String, n: int) -> void:
+	Partie.panier[sorte] = Partie.panier.get(sorte, 0) + n
+	Partie.change.emit()
+	Partie.annoncer(tr("%s donne %d %s à Woinux.") % [nom, n, Partie.nom(sorte, n)])
+
+
 ## Woinux lui parle : il demande, recoit ce qu'il a demande, ou dit une replique.
 func parler() -> void:
 	_parle = 4.0
@@ -141,6 +188,10 @@ func parler() -> void:
 		else:
 			en_attente = true
 			texte = tr("Tu m'apportes %d %s ? Tu en as %d.") % [d.nombre, Partie.nom(d.objet, d.nombre), Partie.panier.get(d.objet, 0)]
+	if texte == "":
+		var r := _partager()
+		texte = r[0]
+		en_attente = en_attente or r[1]
 	var qz := get_node_or_null(quiz) if not quiz.is_empty() else null
 	if qz and texte == "":  # plus rien a demander : le quiz remplace ses repliques
 		qz.lancer(nom)

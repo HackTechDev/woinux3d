@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Partage" format=3]
+
+[ext_resource type="Script" path="res://jeu/partage.gd" id="1_partage"]
+
+[resource]
+script = ExtResource("1_partage")
+texte = "Tu me donnerais une truffe ? Je voudrais la semer dans mon jardin, pour voir…"
+objet = "truffe"
+nombre = 1
+merci = "Merci ! Je la sème tout de suite. Repasse demain."
+delai = 1
+retour = "truffe"
+retour_nombre = 3
+texte_retour = "Ta truffe a fait des petits ! Tiens, en voilà trois. Et il en poussera encore."
+chaque_jour = 1
+texte_chaque_jour = "Le jardin de la truffe partagée donne encore : une truffe pour toi !"
