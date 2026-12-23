@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Slackware"
+serie = "distributions"
+texte = "Créée par Patrick Volkerding, c'est la plus ancienne distribution encore maintenue. Elle cherche à rester simple et proche d'un Unix classique, sans outils automatiques qui cachent ce qui se passe."
+detail = "La doyenne des distributions encore vivantes"
+annee = 1993
+public = "expert"
+etoiles = 5
+force = 8
+couleur = Color(0.35, 0.35, 0.45, 1)
+symbole = "Slack"

@@ -188,6 +188,15 @@
 [ext_resource type="PackedScene" path="res://jeu/objets/carte_cachee.tscn" id="125_carte_cachee"]
 [ext_resource type="PackedScene" path="res://interface/nouvelle_carte.tscn" id="126_nouvelle_carte"]
 [ext_resource type="Resource" path="res://jeu/troc/carte_hasard.tres" id="o_carte_hasard"]
+[ext_resource type="Resource" path="res://jeu/cartes/debian.tres" id="c_debian"]
+[ext_resource type="Resource" path="res://jeu/cartes/ubuntu.tres" id="c_ubuntu"]
+[ext_resource type="Resource" path="res://jeu/cartes/mint.tres" id="c_mint"]
+[ext_resource type="Resource" path="res://jeu/cartes/raspberry_pi_os.tres" id="c_raspberry_pi_os"]
+[ext_resource type="Resource" path="res://jeu/cartes/fedora.tres" id="c_fedora"]
+[ext_resource type="Resource" path="res://jeu/cartes/arch.tres" id="c_arch"]
+[ext_resource type="Resource" path="res://jeu/cartes/manjaro.tres" id="c_manjaro"]
+[ext_resource type="Resource" path="res://jeu/cartes/opensuse.tres" id="c_opensuse"]
+[ext_resource type="Resource" path="res://jeu/cartes/slackware.tres" id="c_slackware"]
 [ext_resource type="Resource" path="res://jeu/cartes/audacity.tres" id="c_audacity"]
 [ext_resource type="Resource" path="res://jeu/cartes/blender.tres" id="c_blender"]
 [ext_resource type="Resource" path="res://jeu/cartes/firefox.tres" id="c_firefox"]
@@ -1136,7 +1145,7 @@ fov = 30.0
 
 [node name="Cartes" type="Node" parent="."]
 script = ExtResource("123_collection")
-cartes = Array[ExtResource("124_carte_info")]([ExtResource("c_audacity"), ExtResource("c_blender"), ExtResource("c_firefox"), ExtResource("c_gimp"), ExtResource("c_godot"), ExtResource("c_inkscape"), ExtResource("c_libreoffice"), ExtResource("c_vlc")])
+cartes = Array[ExtResource("124_carte_info")]([ExtResource("c_audacity"), ExtResource("c_blender"), ExtResource("c_firefox"), ExtResource("c_gimp"), ExtResource("c_godot"), ExtResource("c_inkscape"), ExtResource("c_libreoffice"), ExtResource("c_vlc"), ExtResource("c_debian"), ExtResource("c_ubuntu"), ExtResource("c_mint"), ExtResource("c_raspberry_pi_os"), ExtResource("c_fedora"), ExtResource("c_arch"), ExtResource("c_manjaro"), ExtResource("c_opensuse"), ExtResource("c_slackware")])
 
 [node name="CartesCachees" type="Node3D" parent="."]
 

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Fedora"
+serie = "distributions"
+texte = "Une distribution communautaire soutenue par l'entreprise Red Hat. Elle adopte tôt les nouvelles technologies du monde du libre, avant qu'elles n'arrivent ailleurs."
+detail = "Toujours à la pointe des nouveautés"
+annee = 2003
+public = "curieux"
+etoiles = 3
+force = 7
+couleur = Color(0.2, 0.35, 0.65, 1)
+symbole = "Fed"

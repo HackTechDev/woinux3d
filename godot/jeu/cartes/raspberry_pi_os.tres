@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+[ext_resource type="Resource" path="res://jeu/cartes/debian.tres" id="2_famille"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Raspberry Pi OS"
+serie = "distributions"
+texte = "La distribution des petits ordinateurs Raspberry Pi, basée sur Debian, longtemps appelée Raspbian. Elle sert beaucoup à l'école pour apprendre à programmer et à brancher des montages électroniques."
+detail = "Un ordinateur grand comme une carte de crédit"
+annee = 2012
+public = "débutant"
+famille = ExtResource("2_famille")
+etoiles = 2
+force = 5
+couleur = Color(0.7, 0.15, 0.3, 1)
+symbole = "π"

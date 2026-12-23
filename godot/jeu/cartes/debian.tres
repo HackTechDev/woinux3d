@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Debian"
+serie = "distributions"
+texte = "Une des plus anciennes distributions, fondée par Ian Murdock et faite par une communauté de bénévoles du monde entier. Ses versions portent des noms de personnages de Toy Story."
+detail = "Le « système d'exploitation universel », réputé pour sa stabilité"
+annee = 1993
+public = "curieux"
+etoiles = 3
+force = 9
+couleur = Color(0.75, 0.1, 0.25, 1)
+symbole = "Deb"

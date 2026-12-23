@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+[ext_resource type="Resource" path="res://jeu/cartes/arch.tres" id="2_famille"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Manjaro"
+serie = "distributions"
+texte = "Une distribution basée sur Arch Linux, avec un installateur graphique et des mises à jour testées un peu plus longtemps avant d'arriver."
+detail = "La force d'Arch, en plus simple à installer"
+annee = 2011
+public = "curieux"
+famille = ExtResource("2_famille")
+etoiles = 2
+force = 5
+couleur = Color(0.2, 0.7, 0.45, 1)
+symbole = "Mjr"

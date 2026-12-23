@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "openSUSE"
+serie = "distributions"
+texte = "Une distribution communautaire, liée à l'entreprise allemande SUSE, dont la première distribution date de 1994. Son outil YaST permet de régler presque tout le système depuis un seul endroit."
+detail = "Deux saveurs : Leap (stable) et Tumbleweed (en continu)"
+annee = 2005
+public = "curieux"
+etoiles = 3
+force = 6
+couleur = Color(0.45, 0.7, 0.2, 1)
+symbole = "SUSE"

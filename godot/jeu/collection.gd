@@ -13,6 +13,9 @@ signal carte_obtenue(carte: CarteInfo)
 @export var carte_par_succes := true
 @export var affichage: NodePath = ^"../Interface/NouvelleCarte"
 @export var annonce := "Nouvelle carte : %s !"
+## Annonce et page du journal quand toutes les distributions d'une famille sont trouvees.
+@export var annonce_famille := "Arbre de la famille %s complété !"
+@export var titre_famille := "Famille %s"
 
 
 func _ready() -> void:
@@ -72,4 +75,43 @@ func donner(c: CarteInfo) -> bool:
 		a.montrer(c)
 	Partie.decouvrir("carte_" + c.id(), c.titre, c.texte)
 	carte_obtenue.emit(c)
+	var r := racine(c)
+	if not enfants(r).is_empty() and famille_complete(r):
+		Partie.annoncer(tr(annonce_famille) % tr(r.titre))
+		Partie.decouvrir("famille_" + r.id(), tr(titre_famille) % tr(r.titre), arbre(r))
 	return true
+
+
+## Ancetre le plus lointain d'une carte (elle-meme si elle ne derive de rien).
+func racine(c: CarteInfo) -> CarteInfo:
+	var r := c
+	while r.famille != null and r.famille != r:
+		r = r.famille
+	return r
+
+
+## Cartes qui derivent directement de celle-ci.
+func enfants(c: CarteInfo) -> Array[CarteInfo]:
+	var l: Array[CarteInfo] = []
+	for e in cartes:
+		if e.famille != null and e.famille.resource_path == c.resource_path:
+			l.append(e)
+	return l
+
+
+## Toute la famille (la racine et ses descendants) est-elle possedee ?
+func famille_complete(r: CarteInfo) -> bool:
+	if not possede(r):
+		return false
+	for e in enfants(r):
+		if not famille_complete(e):
+			return false
+	return true
+
+
+## Arbre genealogique en texte : une ligne par carte, decalee selon la generation.
+func arbre(r: CarteInfo, profondeur := 0) -> String:
+	var t := "    ".repeat(profondeur) + ("└ " if profondeur > 0 else "") + "%s (%d)" % [tr(r.titre), r.annee]
+	for e in enfants(r):
+		t += "\n" + arbre(e, profondeur + 1)
+	return t

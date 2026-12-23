@@ -12,8 +12,8 @@ extends Resource
 @export var detail := ""
 ## Annee de creation (0 : inconnue). Sert aussi a la bataille de cartes (anciennete).
 @export var annee := 0
-## Distributions : public conseille (debutant, curieux, expert) et carte dont elle derive.
-@export var public := ""
+## Distributions : public conseille (débutant, curieux, expert) et carte dont elle derive.
+@export_placeholder("débutant, curieux ou expert") var public := ""
 @export var famille: CarteInfo
 ## Difficulte ou rarete, de 1 a 5 etoiles.
 @export_range(1, 5) var etoiles := 1

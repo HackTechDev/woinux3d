@@ -480,83 +480,83 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:486
+#: main.tscn:495
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:853
+#: main.tscn:862
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:871
+#: main.tscn:880
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:876
+#: main.tscn:885
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:881
+#: main.tscn:890
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:886
+#: main.tscn:895
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:935
+#: main.tscn:944
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:941
+#: main.tscn:950
 msgid "Mirabelle"
 msgstr ""
 
-#: main.tscn:942
+#: main.tscn:951
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:949
+#: main.tscn:958
 msgid "Barnabé"
 msgstr ""
 
-#: main.tscn:950
+#: main.tscn:959
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:968
+#: main.tscn:977
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:982
+#: main.tscn:991
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:983
+#: main.tscn:992
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1327
+#: main.tscn:1336
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1344
+#: main.tscn:1353
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1351
+#: main.tscn:1360
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1367 main.gd:65
+#: main.tscn:1376 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1383
+#: main.tscn:1392
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1397
+#: main.tscn:1406
 msgid "Forces"
 msgstr ""
 
@@ -804,6 +804,10 @@ msgstr ""
 msgid "Une carte en double : tu as déjà toute la collection !"
 msgstr ""
 
+#: jeu/carte_info.gd:16
+msgid "débutant, curieux ou expert"
+msgstr ""
+
 #: jeu/carte_vue.gd:21
 msgid "Logiciel libre"
 msgstr ""
@@ -936,6 +940,18 @@ msgstr ""
 msgid "Nouvelle carte : %s !"
 msgstr ""
 
+#: jeu/collection.gd:17
+msgid "Arbre de la famille %s complété !"
+msgstr ""
+
+#: jeu/collection.gd:18
+msgid "Famille %s"
+msgstr ""
+
+#: jeu/collection.gd:114
+msgid "%s (%d)"
+msgstr ""
+
 #: jeu/construction.gd:68
 msgid "Rien à construire : échangez d'abord un banc, un cabanon, une lanterne ou un nichoir au village."
 msgstr ""
@@ -1040,7 +1056,7 @@ msgstr ""
 msgid "Woinux : rien ici…"
 msgstr ""
 
-#: jeu/garde_robe.gd:10 jeu/piece_tenue.gd:7
+#: jeu/garde_robe.gd:10 jeu/piece_tenue.gd:7 jeu/cartes/arch.tres:7
 msgid "Arch Linux"
 msgstr ""
 
@@ -1390,6 +1406,14 @@ msgstr ""
 
 #: jeu/mode_photo.gd:22
 msgid "Couleurs vives"
+msgstr ""
+
+#: jeu/nouvelle_carte.gd:5
+msgid "Dérive de : %s"
+msgstr ""
+
+#: jeu/nouvelle_carte.gd:6
+msgid "Pour : %s"
 msgstr ""
 
 #: jeu/offre.gd:26
@@ -2048,6 +2072,18 @@ msgstr ""
 msgid "Manchot venu de loin, qui habite au village. Il salue tout le monde et a un flair étonnant pour les truffes."
 msgstr ""
 
+#: jeu/cartes/arch.tres:9
+msgid "Une distribution légère et minimaliste : on l'installe pièce par pièce, et elle se met à jour en continu (« rolling release »), sans grandes versions. Son wiki est une mine d'informations pour toutes les distributions."
+msgstr ""
+
+#: jeu/cartes/arch.tres:10
+msgid "On choisit soi-même chaque morceau du système"
+msgstr ""
+
+#: jeu/cartes/arch.tres:16
+msgid "Arch"
+msgstr ""
+
 #: jeu/cartes/audacity.tres:7
 msgid "Audacity"
 msgstr ""
@@ -2074,6 +2110,38 @@ msgstr ""
 
 #: jeu/cartes/blender.tres:10
 msgid "Peut remplacer : Autodesk Maya, 3ds Max"
+msgstr ""
+
+#: jeu/cartes/debian.tres:7
+msgid "Debian"
+msgstr ""
+
+#: jeu/cartes/debian.tres:9
+msgid "Une des plus anciennes distributions, fondée par Ian Murdock et faite par une communauté de bénévoles du monde entier. Ses versions portent des noms de personnages de Toy Story."
+msgstr ""
+
+#: jeu/cartes/debian.tres:10
+msgid "Le « système d'exploitation universel », réputé pour sa stabilité"
+msgstr ""
+
+#: jeu/cartes/debian.tres:16
+msgid "Deb"
+msgstr ""
+
+#: jeu/cartes/fedora.tres:7
+msgid "Fedora"
+msgstr ""
+
+#: jeu/cartes/fedora.tres:9
+msgid "Une distribution communautaire soutenue par l'entreprise Red Hat. Elle adopte tôt les nouvelles technologies du monde du libre, avant qu'elles n'arrivent ailleurs."
+msgstr ""
+
+#: jeu/cartes/fedora.tres:10
+msgid "Toujours à la pointe des nouveautés"
+msgstr ""
+
+#: jeu/cartes/fedora.tres:16
+msgid "Fed"
 msgstr ""
 
 #: jeu/cartes/firefox.tres:7
@@ -2142,6 +2210,94 @@ msgstr ""
 
 #: jeu/cartes/libreoffice.tres:15
 msgid "Doc"
+msgstr ""
+
+#: jeu/cartes/manjaro.tres:8
+msgid "Manjaro"
+msgstr ""
+
+#: jeu/cartes/manjaro.tres:10
+msgid "Une distribution basée sur Arch Linux, avec un installateur graphique et des mises à jour testées un peu plus longtemps avant d'arriver."
+msgstr ""
+
+#: jeu/cartes/manjaro.tres:11
+msgid "La force d'Arch, en plus simple à installer"
+msgstr ""
+
+#: jeu/cartes/manjaro.tres:18
+msgid "Mjr"
+msgstr ""
+
+#: jeu/cartes/mint.tres:8
+msgid "Linux Mint"
+msgstr ""
+
+#: jeu/cartes/mint.tres:10
+msgid "Une distribution basée sur Ubuntu, pensée pour être prise en main tout de suite par celles et ceux qui viennent de Windows. Son bureau maison s'appelle Cinnamon."
+msgstr ""
+
+#: jeu/cartes/mint.tres:11
+msgid "Un bureau familier, prêt à l'emploi"
+msgstr ""
+
+#: jeu/cartes/mint.tres:13 jeu/cartes/raspberry_pi_os.tres:13 jeu/cartes/ubuntu.tres:13
+msgid "débutant"
+msgstr ""
+
+#: jeu/cartes/mint.tres:18
+msgid "Mint"
+msgstr ""
+
+#: jeu/cartes/opensuse.tres:9
+msgid "Une distribution communautaire, liée à l'entreprise allemande SUSE, dont la première distribution date de 1994. Son outil YaST permet de régler presque tout le système depuis un seul endroit."
+msgstr ""
+
+#: jeu/cartes/opensuse.tres:10
+msgid "Deux saveurs : Leap (stable) et Tumbleweed (en continu)"
+msgstr ""
+
+#: jeu/cartes/raspberry_pi_os.tres:8
+msgid "Raspberry Pi OS"
+msgstr ""
+
+#: jeu/cartes/raspberry_pi_os.tres:10
+msgid "La distribution des petits ordinateurs Raspberry Pi, basée sur Debian, longtemps appelée Raspbian. Elle sert beaucoup à l'école pour apprendre à programmer et à brancher des montages électroniques."
+msgstr ""
+
+#: jeu/cartes/raspberry_pi_os.tres:11
+msgid "Un ordinateur grand comme une carte de crédit"
+msgstr ""
+
+#: jeu/cartes/slackware.tres:7
+msgid "Slackware"
+msgstr ""
+
+#: jeu/cartes/slackware.tres:9
+msgid "Créée par Patrick Volkerding, c'est la plus ancienne distribution encore maintenue. Elle cherche à rester simple et proche d'un Unix classique, sans outils automatiques qui cachent ce qui se passe."
+msgstr ""
+
+#: jeu/cartes/slackware.tres:10
+msgid "La doyenne des distributions encore vivantes"
+msgstr ""
+
+#: jeu/cartes/slackware.tres:16
+msgid "Slack"
+msgstr ""
+
+#: jeu/cartes/ubuntu.tres:8
+msgid "Ubuntu"
+msgstr ""
+
+#: jeu/cartes/ubuntu.tres:10
+msgid "Une distribution basée sur Debian, soutenue par l'entreprise Canonical. Une nouvelle version sort tous les six mois, en avril et en octobre, et une version suivie plus longtemps (LTS) tous les deux ans."
+msgstr ""
+
+#: jeu/cartes/ubuntu.tres:11
+msgid "Son nom vient d'un mot d'Afrique australe qui évoque l'entraide"
+msgstr ""
+
+#: jeu/cartes/ubuntu.tres:18
+msgid "Ubu"
 msgstr ""
 
 #: jeu/cartes/vlc.tres:9

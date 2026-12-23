@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CarteInfo" format=3]
+
+[ext_resource type="Script" path="res://jeu/carte_info.gd" id="1_carte"]
+[ext_resource type="Resource" path="res://jeu/cartes/debian.tres" id="2_famille"]
+
+[resource]
+script = ExtResource("1_carte")
+titre = "Ubuntu"
+serie = "distributions"
+texte = "Une distribution basée sur Debian, soutenue par l'entreprise Canonical. Une nouvelle version sort tous les six mois, en avril et en octobre, et une version suivie plus longtemps (LTS) tous les deux ans."
+detail = "Son nom vient d'un mot d'Afrique australe qui évoque l'entraide"
+annee = 2004
+public = "débutant"
+famille = ExtResource("2_famille")
+etoiles = 1
+force = 8
+couleur = Color(0.85, 0.3, 0.1, 1)
+symbole = "Ubu"
