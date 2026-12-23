@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jeu/echelle.gd" id="1_echelle"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_bois"]
+albedo_color = Color(0.52, 0.36, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_montant"]
+resource_local_to_scene = true
+material = SubResource("Mat_bois")
+size = Vector3(0.08, 3.25, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_barreau"]
+material = SubResource("Mat_bois")
+size = Vector3(0.7, 0.05, 0.06)
+
+[sub_resource type="MultiMesh" id="MultiMesh_barreaux"]
+resource_local_to_scene = true
+transform_format = 1
+mesh = SubResource("Mesh_barreau")
+
+[node name="Echelle" type="Node3D"]
+script = ExtResource("1_echelle")
+
+[node name="MontantG" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.625, 0)
+mesh = SubResource("Mesh_montant")
+
+[node name="MontantD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 1.625, 0)
+mesh = SubResource("Mesh_montant")
+
+[node name="Barreaux" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("MultiMesh_barreaux")

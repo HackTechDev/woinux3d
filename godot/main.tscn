@@ -287,6 +287,10 @@
 [ext_resource type="Script" path="res://interaction.gd" id="165_interaction_ci"]
 [ext_resource type="Script" path="res://jeu/defis.gd" id="166_defis"]
 [ext_resource type="Script" path="res://jeu/humeur.gd" id="167_humeur"]
+[ext_resource type="Script" path="res://jeu/mouvements.gd" id="168_mouvements"]
+[ext_resource type="PackedScene" path="res://jeu/objets/vasque.tscn" id="169_vasque"]
+[ext_resource type="PackedScene" path="res://jeu/objets/branche.tscn" id="170_branche"]
+[ext_resource type="Script" path="res://jeu/au_sol.gd" id="171_au_sol"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -780,6 +784,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.50, 0, -12.90)
 [node name="Defis" type="Node" parent="."]
 script = ExtResource("166_defis")
 
+[node name="Vasque" parent="." instance=ExtResource("169_vasque")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 2.9, 46.5)
+
+[node name="Agilite" type="Node3D" parent="."]
+script = ExtResource("171_au_sol")
+
+[node name="ArbreBranche" parent="Agilite" instance=ExtResource("170_branche")]
+transform = Transform3D(0.94, 0, 0.342, 0, 1, 0, -0.342, 0, 0.94, -11.5, 0, 51.5)
+
 [node name="Ecosysteme" type="Node3D" parent="."]
 script = ExtResource("148_ecosysteme")
 
@@ -944,6 +957,9 @@ script = ExtResource("87_escalade")
 
 [node name="Endurance" type="Node" parent="Joueur" unique_id=170535231]
 script = ExtResource("92_endurance")
+
+[node name="Mouvements" type="Node" parent="Joueur"]
+script = ExtResource("168_mouvements")
 
 [node name="Humeur" type="Node" parent="Joueur"]
 script = ExtResource("167_humeur")
@@ -1568,6 +1584,16 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=730972393]
+
+[node name="SousLEau" type="ColorRect" parent="Interface"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.32, 0.45, 0.38)
 
 [node name="Titre" type="Label" parent="Interface" unique_id=1475190018]
 offset_left = 16.0
