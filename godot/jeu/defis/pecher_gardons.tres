@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Defi" format=3]
+
+[ext_resource type="Script" path="res://jeu/defi.gd" id="1_defi"]
+
+[resource]
+script = ExtResource("1_defi")
+texte = "Pêcher deux gardons"
+quoi = "pecher"
+cible = "gardon"
+nombre = 2
+recompense = "gland"
+recompense_nombre = 4

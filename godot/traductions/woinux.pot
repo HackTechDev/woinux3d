@@ -452,11 +452,11 @@ msgstr ""
 msgid "Gaston"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:38 main.tscn:1200 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:38 main.tscn:1204 jeu/table_cartes.gd:5
 msgid "Mirabelle"
 msgstr ""
 
-#: jeu/evenements/install_party.tscn:42 main.tscn:1209 jeu/table_cartes.gd:5
+#: jeu/evenements/install_party.tscn:42 main.tscn:1213 jeu/table_cartes.gd:5
 msgid "Barnabé"
 msgstr ""
 
@@ -524,7 +524,7 @@ msgstr ""
 msgid "utiliser l'ordinateur"
 msgstr ""
 
-#: jeu/objets/panneau_info.tscn:82 main.tscn:1475 jeu/panneau_info.gd:6
+#: jeu/objets/panneau_info.tscn:82 main.tscn:1479 jeu/panneau_info.gd:6
 msgid "Open source"
 msgstr ""
 
@@ -612,151 +612,151 @@ msgstr ""
 msgid "Tour de guet"
 msgstr ""
 
-#: main.tscn:614
+#: main.tscn:615
 msgid "jouer à cache-cache avec l'écureuil"
 msgstr ""
 
-#: main.tscn:672
+#: main.tscn:673
 msgid "Des empreintes de renard ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:683
+#: main.tscn:684
 msgid "Des empreintes de cerf ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:694
+#: main.tscn:695
 msgid "Des empreintes de blaireau ! Suis-les sans courir…"
 msgstr ""
 
-#: main.tscn:742
+#: main.tscn:743
 msgid "jouer à cache-cache"
 msgstr ""
 
-#: main.tscn:1106
+#: main.tscn:1110
 msgid "dormir dans la cabane jusqu'au matin"
 msgstr ""
 
-#: main.tscn:1124
+#: main.tscn:1128
 msgid "Assieds-toi sur ce qui fut un arbre, parmi les chapeaux rouges à pois blancs, et creuse à ses pieds."
 msgstr ""
 
-#: main.tscn:1129
+#: main.tscn:1133
 msgid "Là où un sanglier aime se rouler quand il fait chaud, la terre garde un secret."
 msgstr ""
 
-#: main.tscn:1134
+#: main.tscn:1138
 msgid "Au nord, des planches enjambent l'eau qui chante. Creuse sur la rive, du côté de la clairière."
 msgstr ""
 
-#: main.tscn:1139
+#: main.tscn:1143
 msgid "Au village, on y descend un seau pour remonter l'eau fraîche. Creuse tout près."
 msgstr ""
 
-#: main.tscn:1193
+#: main.tscn:1197
 msgid "le boulanger"
 msgstr ""
 
-#: main.tscn:1201
+#: main.tscn:1205
 msgid "la jardinière"
 msgstr ""
 
-#: main.tscn:1211
+#: main.tscn:1215
 msgid "l'ancien du village"
 msgstr ""
 
-#: main.tscn:1233
+#: main.tscn:1237
 msgid "Bonshommes de neige"
 msgstr ""
 
-#: main.tscn:1247
+#: main.tscn:1251
 msgid "Chasse aux œufs"
 msgstr ""
 
-#: main.tscn:1248
+#: main.tscn:1252
 msgid "Printemps : des œufs peints sont cachés dans la forêt !"
 msgstr ""
 
-#: main.tscn:1417
+#: main.tscn:1421
 msgid "Gardienne de la liberté 0 : utiliser"
 msgstr ""
 
-#: main.tscn:1424
+#: main.tscn:1428
 msgid "Gardien de la liberté 1 : étudier"
 msgstr ""
 
-#: main.tscn:1431
+#: main.tscn:1435
 msgid "Gardienne de la liberté 2 : partager"
 msgstr ""
 
-#: main.tscn:1438
+#: main.tscn:1442
 msgid "Gardien de la liberté 3 : modifier"
 msgstr ""
 
-#: main.tscn:1459
+#: main.tscn:1463
 msgid "Le marchand de licences"
 msgstr ""
 
-#: main.tscn:1465
+#: main.tscn:1469
 msgid "© Licences ©"
 msgstr ""
 
-#: main.tscn:1476
+#: main.tscn:1480
 msgid "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 msgstr ""
 
-#: main.tscn:1480
+#: main.tscn:1484
 msgid "Licence"
 msgstr ""
 
-#: main.tscn:1481
+#: main.tscn:1485
 msgid "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 msgstr ""
 
-#: main.tscn:1485
+#: main.tscn:1489
 msgid "Communauté"
 msgstr ""
 
-#: main.tscn:1486
+#: main.tscn:1490
 msgid "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 msgstr ""
 
-#: main.tscn:1490
+#: main.tscn:1494
 msgid "Format ouvert"
 msgstr ""
 
-#: main.tscn:1491
+#: main.tscn:1495
 msgid "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 msgstr ""
 
-#: main.tscn:1495
+#: main.tscn:1499
 msgid "Libre ou gratuit ?"
 msgstr ""
 
-#: main.tscn:1496
+#: main.tscn:1500
 msgid "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 msgstr ""
 
-#: main.tscn:1703
+#: main.tscn:1718
 msgid "Z avancer   S reculer   Q tourner à gauche   D tourner à droite   Flèches : caméra\n1 Repos   2 Saluer   3 Marcher   4 Spectacle   0 Tout   Espace : pause"
 msgstr ""
 
-#: main.tscn:1720
+#: main.tscn:1735
 msgid "Vitesse de marche de Woinux (touches A et W)"
 msgstr ""
 
-#: main.tscn:1727
+#: main.tscn:1742
 msgid "Vitesse"
 msgstr ""
 
-#: main.tscn:1743 main.gd:65
+#: main.tscn:1758 main.gd:65
 msgid "Hérisson"
 msgstr ""
 
-#: main.tscn:1759
+#: main.tscn:1774
 msgid "Forces de Woinux : la course les use, manger (V) et dormir les rendent"
 msgstr ""
 
-#: main.tscn:1773
+#: main.tscn:1788
 msgid "Forces"
 msgstr ""
 
@@ -1354,6 +1354,26 @@ msgstr ""
 
 #: jeu/curseur_vitesse.gd:32
 msgid ","
+msgstr ""
+
+#: jeu/defis.gd:13
+msgid "Défis du jour"
+msgstr ""
+
+#: jeu/defis.gd:14
+msgid "Nouveaux défis du jour ! (en haut à gauche)"
+msgstr ""
+
+#: jeu/defis.gd:15
+msgid "Défi réussi : %s ! +%d %s"
+msgstr ""
+
+#: jeu/defis.gd:16
+msgid "Tous les défis du jour sont réussis ! Bonus : +%d %s"
+msgstr ""
+
+#: jeu/defis.gd:144
+msgid "%s %s (%d/%d)"
 msgstr ""
 
 #: jeu/deux_joueurs.gd:62
@@ -3366,6 +3386,42 @@ msgstr ""
 
 #: jeu/constructions/poteau_lanterne.tres:8
 msgid "Lanterne sur poteau"
+msgstr ""
+
+#: jeu/defis/deterrer_truffe.tres:7
+msgid "Déterrer une truffe en fouillant"
+msgstr ""
+
+#: jeu/defis/lucioles.tres:7
+msgid "Attraper 3 lucioles"
+msgstr ""
+
+#: jeu/defis/pecher_gardons.tres:7
+msgid "Pêcher deux gardons"
+msgstr ""
+
+#: jeu/defis/pecher_poisson.tres:7
+msgid "Pêcher un poisson"
+msgstr ""
+
+#: jeu/defis/photographier.tres:7
+msgid "Photographier une nouvelle espèce"
+msgstr ""
+
+#: jeu/defis/planter.tres:7
+msgid "Planter un gland"
+msgstr ""
+
+#: jeu/defis/ramasser_chataignes.tres:7
+msgid "Ramasser 3 châtaignes"
+msgstr ""
+
+#: jeu/defis/ramasser_glands.tres:7
+msgid "Ramasser 5 glands"
+msgstr ""
+
+#: jeu/defis/ramasser_truffes.tres:7
+msgid "Ramasser 2 truffes"
 msgstr ""
 
 #: jeu/habitants/barnabe_chataignes.tres:7

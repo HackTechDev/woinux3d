@@ -60,6 +60,10 @@ var constellations := {}
 var journal: Array = []
 ## Cartes a collectionner possedees (jeu/collection.gd) : noms des fichiers de jeu/cartes/.
 var cartes: PackedStringArray = []
+## Compteurs (jeu/defis.gd) : objets ramasses par sorte, truffes deterrees...
+var compteurs := {}
+## Defis du jour (jeu/defis.gd) : jour, ids, valeurs de depart, defis reussis.
+var defis := {}
 ## Reserves enterrees par les ecureuils (jeu/ecosysteme.gd) : [x, y, z] de chacune.
 var reserves: Array = []
 ## Records, gardes d'une partie a l'autre dans user://records.cfg : temps de la course aux fanions
@@ -98,6 +102,8 @@ func reinitialiser() -> void:
 	journal = []
 	cartes = PackedStringArray()
 	reserves = []
+	compteurs = {}
+	defis = {}
 	objets = PackedStringArray()
 	succes = PackedStringArray()
 	plantations = []
@@ -122,9 +128,14 @@ func battre_record(cle: String, valeur: float, plus_petit := true) -> bool:
 
 func ramasser(objet: Node, sorte: String, nombre := 1) -> void:
 	panier[sorte] = panier.get(sorte, 0) + nombre
+	compter(sorte, nombre)
 	if objet and objet.is_inside_tree():
 		ramasses.append(String(objet.get_path()))
 	change.emit()
+
+
+func compter(cle: String, nombre := 1) -> void:
+	compteurs[cle] = compteurs.get(cle, 0) + nombre
 
 
 func nom(sorte: String, nombre: int) -> String:
