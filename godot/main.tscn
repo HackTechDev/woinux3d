@@ -5,7 +5,6 @@
 [ext_resource type="AudioStream" uid="uid://bkna3136me745" path="res://woinux_spectacle.ogg" id="3_son"]
 [ext_resource type="PackedScene" path="res://decor/clairiere.tscn" id="4_decor"]
 [ext_resource type="PackedScene" path="res://jeu/cueillette.tscn" id="5_cueillette"]
-[ext_resource type="Script" uid="uid://batii1o877tu3" path="res://interaction.gd" id="6_interaction_cc"]
 [ext_resource type="Script" uid="uid://cftwylwphgrkr" path="res://jeu/panier.gd" id="6_panier"]
 [ext_resource type="Script" uid="uid://cbimok3um7gtd" path="res://jeu/fouille.gd" id="7_fouille"]
 [ext_resource type="PackedScene" path="res://jeu/quetes.tscn" id="8_quetes"]
@@ -25,7 +24,7 @@
 [ext_resource type="Script" uid="uid://cuseao8nkbdjv" path="res://jeu/traces.gd" id="22_traces"]
 [ext_resource type="Script" uid="uid://dljawiqljhi0a" path="res://jeu/melange.gd" id="24_melange"]
 [ext_resource type="AnimationNodeBlendTree" uid="uid://lqilnytl2224" path="res://jeu/melange.tres" id="25_arbre"]
-[ext_resource type="AnimationLibrary" path="res://personnage/animations/bibliotheque.tres" id="26_bib"]
+[ext_resource type="AnimationLibrary" uid="uid://bi1bl287myhtf" path="res://personnage/animations/bibliotheque.tres" id="26_bib"]
 [ext_resource type="PackedScene" path="res://interface/garde_robe.tscn" id="27_garde_robe"]
 [ext_resource type="PackedScene" path="res://interface/menu.tscn" id="28_menu"]
 [ext_resource type="Script" uid="uid://cgnq6hnrnhlll" path="res://jeu/reglages.gd" id="29_reglages"]
@@ -117,13 +116,132 @@
 [ext_resource type="Script" uid="uid://bip7h65h048bc" path="res://jeu/journal.gd" id="118_journal"]
 [ext_resource type="PackedScene" path="res://interface/journal.tscn" id="119_menu_journal"]
 [ext_resource type="Script" uid="uid://b7rnmhbybvi8h" path="res://jeu/bouche.gd" id="122_bouche"]
+[ext_resource type="Script" uid="uid://60h841yisalq" path="res://jeu/collection.gd" id="123_collection"]
+[ext_resource type="Script" uid="uid://3jkso7jqapu4" path="res://jeu/carte_info.gd" id="124_carte_info"]
+[ext_resource type="PackedScene" path="res://jeu/objets/carte_cachee.tscn" id="125_carte_cachee"]
+[ext_resource type="PackedScene" path="res://interface/nouvelle_carte.tscn" id="126_nouvelle_carte"]
+[ext_resource type="PackedScene" path="res://interface/album.tscn" id="127_album"]
+[ext_resource type="PackedScene" path="res://interface/bataille.tscn" id="128_bataille"]
+[ext_resource type="PackedScene" path="res://jeu/objets/table_cartes.tscn" id="129_table_cartes"]
+[ext_resource type="PackedScene" path="res://interface/terminal.tscn" id="130_terminal"]
+[ext_resource type="PackedScene" path="res://jeu/objets/ordinateur.tscn" id="131_ordinateur"]
+[ext_resource type="Script" uid="uid://b7fyafefju3cl" path="res://jeu/quete_libertes.gd" id="132_quete_libertes"]
+[ext_resource type="PackedScene" path="res://jeu/objets/gardien.tscn" id="133_gardien"]
+[ext_resource type="PackedScene" path="res://interface/question.tscn" id="134_question"]
+[ext_resource type="Script" uid="uid://ued7iab3et71" path="res://jeu/quiz.gd" id="135_quiz"]
+[ext_resource type="Script" uid="uid://cxq84db2lqg4l" path="res://jeu/partage.gd" id="136_partage"]
+[ext_resource type="PackedScene" path="res://jeu/objets/atelier.tscn" id="137_atelier"]
+[ext_resource type="PackedScene" path="res://interface/librairie.tscn" id="138_librairie"]
+[ext_resource type="PackedScene" path="res://jeu/objets/librairie_tux.tscn" id="139_librairie_tux"]
+[ext_resource type="PackedScene" path="res://jeu/evenements/install_party.tscn" id="140_install_party"]
+[ext_resource type="PackedScene" path="res://interface/install_party.tscn" id="141_menu_install"]
+[ext_resource type="Script" uid="uid://skjrpd1x633j" path="res://jeu/panneaux_info.gd" id="142_panneaux_info"]
+[ext_resource type="PackedScene" path="res://jeu/objets/panneau_info.tscn" id="143_panneau_info"]
+[ext_resource type="Script" uid="uid://b6lwpriq1pobe" path="res://jeu/gouttes.gd" id="144_gouttes"]
+[ext_resource type="Shader" uid="uid://c8nlg6afyvy1k" path="res://shaders/gouttes.gdshader" id="145_gouttes_shader"]
+[ext_resource type="PackedScene" path="res://interface/parties.tscn" id="146_parties"]
+[ext_resource type="Script" uid="uid://b47j74k5qobu8" path="res://jeu/mods.gd" id="147_mods"]
+[ext_resource type="Script" uid="uid://dgbrrka6bpek7" path="res://jeu/ecosysteme.gd" id="148_ecosysteme"]
+[ext_resource type="Script" uid="uid://vn7tfa838ou0" path="res://jeu/piste_animal.gd" id="149_piste_animal"]
+[ext_resource type="PackedScene" path="res://jeu/animaux/renard.tscn" id="150_renard"]
+[ext_resource type="PackedScene" path="res://jeu/animaux/cerf.tscn" id="151_cerf"]
+[ext_resource type="PackedScene" path="res://jeu/animaux/blaireau.tscn" id="152_blaireau"]
+[ext_resource type="PackedScene" path="res://jeu/objets/empreinte_renard.tscn" id="153_emp_renard"]
+[ext_resource type="PackedScene" path="res://jeu/objets/empreinte_cerf.tscn" id="154_emp_cerf"]
+[ext_resource type="PackedScene" path="res://jeu/objets/empreinte_blaireau.tscn" id="155_emp_blaireau"]
+[ext_resource type="Script" uid="uid://gd2h3eq3d00j" path="res://jeu/orage.gd" id="158_orage"]
+[ext_resource type="AudioStream" path="res://sons/tonnerre.tres" id="159_tonnerre"]
+[ext_resource type="PackedScene" path="res://jeu/objets/tas_feuilles.tscn" id="160_tas_feuilles"]
+[ext_resource type="PackedScene" path="res://jeu/objets/tux_coureur.tscn" id="161_tux_coureur"]
+[ext_resource type="PackedScene" path="res://jeu/objets/labyrinthe.tscn" id="162_labyrinthe"]
+[ext_resource type="Script" uid="uid://dudwmyg07gtb3" path="res://jeu/cache_cache_inverse.gd" id="163_cache_inverse"]
+[ext_resource type="PackedScene" path="res://jeu/objets/buisson.tscn" id="164_buisson"]
+[ext_resource type="Script" uid="uid://batii1o877tu3" path="res://interaction.gd" id="165_interaction_ci"]
+[ext_resource type="Script" uid="uid://bt6d5v056xvs6" path="res://jeu/defis.gd" id="166_defis"]
+[ext_resource type="Script" uid="uid://bubnnkwhy4lt5" path="res://jeu/humeur.gd" id="167_humeur"]
+[ext_resource type="Script" uid="uid://cbwfh2en082l2" path="res://jeu/mouvements.gd" id="168_mouvements"]
+[ext_resource type="PackedScene" path="res://jeu/objets/vasque.tscn" id="169_vasque"]
+[ext_resource type="PackedScene" path="res://jeu/objets/branche.tscn" id="170_branche"]
+[ext_resource type="Script" uid="uid://3fgsrsnq17pp" path="res://jeu/au_sol.gd" id="171_au_sol"]
+[ext_resource type="Script" uid="uid://cbopwsxvn4jia" path="res://jeu/sac.gd" id="172_sac"]
+[ext_resource type="Script" uid="uid://cq2txv58cqev0" path="res://jeu/objet_sac.gd" id="173_objet_sac"]
+[ext_resource type="Resource" path="res://jeu/sac/lanterne.tres" id="174_sac_lanterne"]
+[ext_resource type="Resource" path="res://jeu/sac/parapluie.tres" id="175_sac_parapluie"]
+[ext_resource type="Resource" path="res://jeu/sac/canne.tres" id="176_sac_canne"]
+[ext_resource type="PackedScene" path="res://interface/sac.tscn" id="177_menu_sac"]
+[ext_resource type="Script" uid="uid://baeapggj8tpj3" path="res://jeu/amitie.gd" id="178_amitie"]
+[ext_resource type="Resource" path="res://jeu/amities/gaston_1.tres" id="179_am_gaston1"]
+[ext_resource type="Resource" path="res://jeu/amities/gaston_2.tres" id="180_am_gaston2"]
+[ext_resource type="Resource" path="res://jeu/amities/gaston_3.tres" id="181_am_gaston3"]
+[ext_resource type="Resource" path="res://jeu/amities/mirabelle_1.tres" id="182_am_mirabelle1"]
+[ext_resource type="Resource" path="res://jeu/amities/mirabelle_2.tres" id="183_am_mirabelle2"]
+[ext_resource type="Resource" path="res://jeu/amities/mirabelle_3.tres" id="184_am_mirabelle3"]
+[ext_resource type="Resource" path="res://jeu/amities/barnabe_1.tres" id="185_am_barnabe1"]
+[ext_resource type="Resource" path="res://jeu/amities/barnabe_2.tres" id="186_am_barnabe2"]
+[ext_resource type="Resource" path="res://jeu/amities/barnabe_3.tres" id="187_am_barnabe3"]
+[ext_resource type="PackedScene" path="res://jeu/objets/boite_lettres.tscn" id="188_boite_lettres"]
+[ext_resource type="PackedScene" path="res://interface/lettre.tscn" id="189_lettre"]
+[ext_resource type="PackedScene" path="res://interface/album_saison.tscn" id="190_album_saison"]
+[ext_resource type="PackedScene" path="res://interface/photo_finish.tscn" id="191_photo_finish"]
+[ext_resource type="Script" uid="uid://cl6cjmitcfysk" path="res://jeu/menu_vivant.gd" id="192_menu_vivant"]
+[ext_resource type="Script" uid="uid://cetuaudtiigh2" path="res://jeu/salon.gd" id="193_salon"]
+[ext_resource type="PackedScene" path="res://interface/association.tscn" id="194_association"]
+[ext_resource type="PackedScene" path="res://interface/diplome.tscn" id="195_diplome"]
+[ext_resource type="Script" uid="uid://mf75g2y17rm3" path="res://jeu/parcours.gd" id="196_parcours"]
+[ext_resource type="PackedScene" path="res://interface/parcours.tscn" id="197_parcours_hud"]
+[ext_resource type="Resource" path="res://jeu/cartes/arch.tres" id="c_arch"]
+[ext_resource type="Resource" path="res://jeu/cartes/audacity.tres" id="c_audacity"]
 [ext_resource type="Resource" path="res://jeu/constructions/banc.tres" id="c_banc"]
+[ext_resource type="Resource" path="res://jeu/cartes/blender.tres" id="c_blender"]
 [ext_resource type="Resource" path="res://jeu/constructions/cabanon.tres" id="c_cabanon"]
+[ext_resource type="Resource" path="res://jeu/cartes/cat.tres" id="c_cat"]
+[ext_resource type="Resource" path="res://jeu/cartes/cd.tres" id="c_cd"]
+[ext_resource type="Resource" path="res://jeu/cartes/chmod.tres" id="c_chmod"]
+[ext_resource type="Resource" path="res://jeu/cartes/cp.tres" id="c_cp"]
+[ext_resource type="Resource" path="res://jeu/cartes/creative_commons.tres" id="c_creative_commons"]
+[ext_resource type="Resource" path="res://jeu/cartes/debian.tres" id="c_debian"]
+[ext_resource type="Resource" path="res://jeu/cartes/echo.tres" id="c_echo"]
+[ext_resource type="Resource" path="res://jeu/cartes/fedora.tres" id="c_fedora"]
+[ext_resource type="Resource" path="res://jeu/cartes/firefox.tres" id="c_firefox"]
+[ext_resource type="Resource" path="res://jeu/constructions/fontaine.tres" id="c_fontaine"]
+[ext_resource type="Resource" path="res://jeu/cartes/fsf.tres" id="c_fsf"]
+[ext_resource type="Resource" path="res://jeu/cartes/gimp.tres" id="c_gimp"]
+[ext_resource type="Resource" path="res://jeu/cartes/git.tres" id="c_git"]
+[ext_resource type="Resource" path="res://jeu/cartes/gnu.tres" id="c_gnu"]
+[ext_resource type="Resource" path="res://jeu/cartes/godot.tres" id="c_godot"]
+[ext_resource type="Resource" path="res://jeu/cartes/gpl.tres" id="c_gpl"]
+[ext_resource type="Resource" path="res://jeu/cartes/grep.tres" id="c_grep"]
+[ext_resource type="Resource" path="res://jeu/cartes/inkscape.tres" id="c_inkscape"]
+[ext_resource type="Resource" path="res://jeu/cartes/lexique_libre.tres" id="c_lexique_libre"]
+[ext_resource type="Resource" path="res://jeu/cartes/libreoffice.tres" id="c_libreoffice"]
+[ext_resource type="Resource" path="res://jeu/cartes/linux.tres" id="c_linux"]
+[ext_resource type="Resource" path="res://jeu/cartes/ls.tres" id="c_ls"]
+[ext_resource type="Resource" path="res://jeu/cartes/man.tres" id="c_man"]
+[ext_resource type="Resource" path="res://jeu/cartes/manjaro.tres" id="c_manjaro"]
+[ext_resource type="Resource" path="res://jeu/cartes/mint.tres" id="c_mint"]
+[ext_resource type="Resource" path="res://jeu/cartes/mkdir.tres" id="c_mkdir"]
+[ext_resource type="Resource" path="res://jeu/cartes/mv.tres" id="c_mv"]
 [ext_resource type="Resource" path="res://jeu/constructions/nichoir_poteau.tres" id="c_nichoir_poteau"]
+[ext_resource type="Resource" path="res://jeu/cartes/openstreetmap.tres" id="c_openstreetmap"]
+[ext_resource type="Resource" path="res://jeu/cartes/opensuse.tres" id="c_opensuse"]
+[ext_resource type="Resource" path="res://jeu/cartes/open_source.tres" id="c_open_source"]
 [ext_resource type="Resource" path="res://jeu/constructions/poteau_lanterne.tres" id="c_poteau_lanterne"]
+[ext_resource type="Resource" path="res://jeu/cartes/pwd.tres" id="c_pwd"]
+[ext_resource type="Resource" path="res://jeu/cartes/quatre_libertes.tres" id="c_quatre_libertes"]
+[ext_resource type="Resource" path="res://jeu/cartes/raspberry_pi_os.tres" id="c_raspberry_pi_os"]
+[ext_resource type="Resource" path="res://jeu/cartes/rm.tres" id="c_rm"]
+[ext_resource type="Resource" path="res://jeu/cartes/slackware.tres" id="c_slackware"]
+[ext_resource type="Resource" path="res://jeu/constructions/statue_tux.tres" id="c_statue_tux"]
+[ext_resource type="Resource" path="res://jeu/cartes/tux.tres" id="c_tux"]
+[ext_resource type="Resource" path="res://jeu/cartes/ubuntu.tres" id="c_ubuntu"]
+[ext_resource type="Resource" path="res://jeu/cartes/unix.tres" id="c_unix"]
+[ext_resource type="Resource" path="res://jeu/cartes/vlc.tres" id="c_vlc"]
+[ext_resource type="Resource" path="res://jeu/cartes/wikipedia.tres" id="c_wikipedia"]
 [ext_resource type="Resource" path="res://jeu/carnet/amanite.tres" id="e_amanite"]
+[ext_resource type="Resource" path="res://jeu/carnet/blaireau.tres" id="e_blaireau"]
 [ext_resource type="Resource" path="res://jeu/carnet/brochet.tres" id="e_brochet"]
 [ext_resource type="Resource" path="res://jeu/carnet/carpe.tres" id="e_carpe"]
+[ext_resource type="Resource" path="res://jeu/carnet/cerf.tres" id="e_cerf"]
 [ext_resource type="Resource" path="res://jeu/carnet/chabot.tres" id="e_chabot"]
 [ext_resource type="Resource" path="res://jeu/carnet/chataigne.tres" id="e_chataigne"]
 [ext_resource type="Resource" path="res://jeu/carnet/chene.tres" id="e_chene"]
@@ -141,6 +259,7 @@
 [ext_resource type="Resource" path="res://jeu/carnet/oiseau.tres" id="e_oiseau"]
 [ext_resource type="Resource" path="res://jeu/carnet/papillon.tres" id="e_papillon"]
 [ext_resource type="Resource" path="res://jeu/carnet/poisson.tres" id="e_poisson"]
+[ext_resource type="Resource" path="res://jeu/carnet/renard.tres" id="e_renard"]
 [ext_resource type="Resource" path="res://jeu/carnet/truffe.tres" id="e_truffe"]
 [ext_resource type="Resource" path="res://jeu/carnet/truite.tres" id="e_truite"]
 [ext_resource type="Resource" path="res://jeu/carnet/tux.tres" id="e_tux"]
@@ -164,11 +283,29 @@
 [ext_resource type="Resource" path="res://jeu/constellations/chouette.tres" id="k_chouette"]
 [ext_resource type="Resource" path="res://jeu/constellations/grand_sanglier.tres" id="k_grand_sanglier"]
 [ext_resource type="Resource" path="res://jeu/constellations/manchot.tres" id="k_manchot"]
+[ext_resource type="AudioStream" uid="uid://b80mjcwwh6k2v" path="res://sons/musique_grotte.ogg" id="m_grotte"]
+[ext_resource type="AudioStream" uid="uid://djooy1kjdwggu" path="res://sons/musique_hiver.ogg" id="m_hiver"]
+[ext_resource type="AudioStream" uid="uid://du32id46y0fcj" path="res://sons/musique_nuit.ogg" id="m_nuit"]
+[ext_resource type="AudioStream" uid="uid://b1gpdq0qruh76" path="res://sons/musique_village.ogg" id="m_village"]
 [ext_resource type="Resource" path="res://jeu/troc/banc.tres" id="o_banc"]
 [ext_resource type="Resource" path="res://jeu/troc/cabanon.tres" id="o_cabanon"]
+[ext_resource type="Resource" path="res://jeu/troc/canne.tres" id="o_canne"]
+[ext_resource type="Resource" path="res://jeu/troc/carte_hasard.tres" id="o_carte_hasard"]
 [ext_resource type="Resource" path="res://jeu/troc/chapeau_paille.tres" id="o_chapeau_paille"]
+[ext_resource type="Resource" path="res://jeu/troc/fontaine.tres" id="o_fontaine"]
+[ext_resource type="Resource" path="res://jeu/licences/foret_secrete.tres" id="o_foret_secrete"]
 [ext_resource type="Resource" path="res://jeu/troc/lanterne.tres" id="o_lanterne"]
+[ext_resource type="Resource" path="res://jeu/licences/musique_licence.tres" id="o_musique_licence"]
 [ext_resource type="Resource" path="res://jeu/troc/nichoir.tres" id="o_nichoir"]
+[ext_resource type="Resource" path="res://jeu/troc/parapluie.tres" id="o_parapluie"]
+[ext_resource type="Resource" path="res://jeu/troc/statue_tux.tres" id="o_statue_tux"]
+[ext_resource type="Resource" path="res://jeu/partages/barnabe_lanterne.tres" id="p_barnabe_lanterne"]
+[ext_resource type="Resource" path="res://jeu/partages/gaston_glands.tres" id="p_gaston_glands"]
+[ext_resource type="Resource" path="res://jeu/partages/mirabelle_truffe.tres" id="p_mirabelle_truffe"]
+[ext_resource type="Resource" path="res://jeu/libertes/liberte_0.tres" id="q_liberte_0"]
+[ext_resource type="Resource" path="res://jeu/libertes/liberte_1.tres" id="q_liberte_1"]
+[ext_resource type="Resource" path="res://jeu/libertes/liberte_2.tres" id="q_liberte_2"]
+[ext_resource type="Resource" path="res://jeu/libertes/liberte_3.tres" id="q_liberte_3"]
 [ext_resource type="Resource" path="res://jeu/succes/ami_tux.tres" id="s_ami_tux"]
 [ext_resource type="Resource" path="res://jeu/succes/belle_etoile.tres" id="s_belle_etoile"]
 [ext_resource type="Resource" path="res://jeu/succes/boueux.tres" id="s_boueux"]
@@ -183,146 +320,6 @@
 [ext_resource type="Resource" path="res://jeu/succes/patauge.tres" id="s_patauge"]
 [ext_resource type="Resource" path="res://jeu/succes/pluie.tres" id="s_pluie"]
 [ext_resource type="Resource" path="res://jeu/succes/trufficulteur.tres" id="s_trufficulteur"]
-[ext_resource type="Script" path="res://jeu/collection.gd" id="123_collection"]
-[ext_resource type="Script" path="res://jeu/carte_info.gd" id="124_carte_info"]
-[ext_resource type="PackedScene" path="res://jeu/objets/carte_cachee.tscn" id="125_carte_cachee"]
-[ext_resource type="PackedScene" path="res://interface/nouvelle_carte.tscn" id="126_nouvelle_carte"]
-[ext_resource type="Resource" path="res://jeu/troc/carte_hasard.tres" id="o_carte_hasard"]
-[ext_resource type="Resource" path="res://jeu/cartes/pwd.tres" id="c_pwd"]
-[ext_resource type="Resource" path="res://jeu/cartes/ls.tres" id="c_ls"]
-[ext_resource type="Resource" path="res://jeu/cartes/cd.tres" id="c_cd"]
-[ext_resource type="Resource" path="res://jeu/cartes/mkdir.tres" id="c_mkdir"]
-[ext_resource type="Resource" path="res://jeu/cartes/cp.tres" id="c_cp"]
-[ext_resource type="Resource" path="res://jeu/cartes/mv.tres" id="c_mv"]
-[ext_resource type="Resource" path="res://jeu/cartes/cat.tres" id="c_cat"]
-[ext_resource type="Resource" path="res://jeu/cartes/man.tres" id="c_man"]
-[ext_resource type="Resource" path="res://jeu/cartes/echo.tres" id="c_echo"]
-[ext_resource type="Resource" path="res://jeu/cartes/grep.tres" id="c_grep"]
-[ext_resource type="Resource" path="res://jeu/cartes/rm.tres" id="c_rm"]
-[ext_resource type="Resource" path="res://jeu/cartes/chmod.tres" id="c_chmod"]
-[ext_resource type="Resource" path="res://jeu/cartes/unix.tres" id="c_unix"]
-[ext_resource type="Resource" path="res://jeu/cartes/gnu.tres" id="c_gnu"]
-[ext_resource type="Resource" path="res://jeu/cartes/fsf.tres" id="c_fsf"]
-[ext_resource type="Resource" path="res://jeu/cartes/gpl.tres" id="c_gpl"]
-[ext_resource type="Resource" path="res://jeu/cartes/linux.tres" id="c_linux"]
-[ext_resource type="Resource" path="res://jeu/cartes/tux.tres" id="c_tux"]
-[ext_resource type="Resource" path="res://jeu/cartes/open_source.tres" id="c_open_source"]
-[ext_resource type="Resource" path="res://jeu/cartes/wikipedia.tres" id="c_wikipedia"]
-[ext_resource type="Resource" path="res://jeu/cartes/creative_commons.tres" id="c_creative_commons"]
-[ext_resource type="Resource" path="res://jeu/cartes/openstreetmap.tres" id="c_openstreetmap"]
-[ext_resource type="Resource" path="res://jeu/cartes/git.tres" id="c_git"]
-[ext_resource type="Resource" path="res://jeu/cartes/debian.tres" id="c_debian"]
-[ext_resource type="Resource" path="res://jeu/cartes/ubuntu.tres" id="c_ubuntu"]
-[ext_resource type="Resource" path="res://jeu/cartes/mint.tres" id="c_mint"]
-[ext_resource type="Resource" path="res://jeu/cartes/raspberry_pi_os.tres" id="c_raspberry_pi_os"]
-[ext_resource type="Resource" path="res://jeu/cartes/fedora.tres" id="c_fedora"]
-[ext_resource type="Resource" path="res://jeu/cartes/arch.tres" id="c_arch"]
-[ext_resource type="Resource" path="res://jeu/cartes/manjaro.tres" id="c_manjaro"]
-[ext_resource type="Resource" path="res://jeu/cartes/opensuse.tres" id="c_opensuse"]
-[ext_resource type="Resource" path="res://jeu/cartes/slackware.tres" id="c_slackware"]
-[ext_resource type="Resource" path="res://jeu/cartes/audacity.tres" id="c_audacity"]
-[ext_resource type="Resource" path="res://jeu/cartes/blender.tres" id="c_blender"]
-[ext_resource type="Resource" path="res://jeu/cartes/firefox.tres" id="c_firefox"]
-[ext_resource type="Resource" path="res://jeu/cartes/gimp.tres" id="c_gimp"]
-[ext_resource type="Resource" path="res://jeu/cartes/godot.tres" id="c_godot"]
-[ext_resource type="Resource" path="res://jeu/cartes/inkscape.tres" id="c_inkscape"]
-[ext_resource type="Resource" path="res://jeu/cartes/libreoffice.tres" id="c_libreoffice"]
-[ext_resource type="Resource" path="res://jeu/cartes/vlc.tres" id="c_vlc"]
-[ext_resource type="PackedScene" path="res://interface/album.tscn" id="127_album"]
-[ext_resource type="PackedScene" path="res://interface/bataille.tscn" id="128_bataille"]
-[ext_resource type="PackedScene" path="res://jeu/objets/table_cartes.tscn" id="129_table_cartes"]
-[ext_resource type="PackedScene" path="res://interface/terminal.tscn" id="130_terminal"]
-[ext_resource type="PackedScene" path="res://jeu/objets/ordinateur.tscn" id="131_ordinateur"]
-[ext_resource type="Script" path="res://jeu/quete_libertes.gd" id="132_quete_libertes"]
-[ext_resource type="PackedScene" path="res://jeu/objets/gardien.tscn" id="133_gardien"]
-[ext_resource type="Resource" path="res://jeu/cartes/quatre_libertes.tres" id="c_quatre_libertes"]
-[ext_resource type="PackedScene" path="res://interface/question.tscn" id="134_question"]
-[ext_resource type="Resource" path="res://jeu/libertes/liberte_0.tres" id="q_liberte_0"]
-[ext_resource type="Resource" path="res://jeu/libertes/liberte_1.tres" id="q_liberte_1"]
-[ext_resource type="Resource" path="res://jeu/libertes/liberte_2.tres" id="q_liberte_2"]
-[ext_resource type="Resource" path="res://jeu/libertes/liberte_3.tres" id="q_liberte_3"]
-[ext_resource type="Script" path="res://jeu/quiz.gd" id="135_quiz"]
-[ext_resource type="Script" path="res://jeu/partage.gd" id="136_partage"]
-[ext_resource type="Resource" path="res://jeu/partages/mirabelle_truffe.tres" id="p_mirabelle_truffe"]
-[ext_resource type="Resource" path="res://jeu/partages/gaston_glands.tres" id="p_gaston_glands"]
-[ext_resource type="Resource" path="res://jeu/partages/barnabe_lanterne.tres" id="p_barnabe_lanterne"]
-[ext_resource type="PackedScene" path="res://jeu/objets/atelier.tscn" id="137_atelier"]
-[ext_resource type="PackedScene" path="res://interface/librairie.tscn" id="138_librairie"]
-[ext_resource type="PackedScene" path="res://jeu/objets/librairie_tux.tscn" id="139_librairie_tux"]
-[ext_resource type="Resource" path="res://jeu/licences/foret_secrete.tres" id="o_foret_secrete"]
-[ext_resource type="Resource" path="res://jeu/licences/musique_licence.tres" id="o_musique_licence"]
-[ext_resource type="PackedScene" path="res://jeu/evenements/install_party.tscn" id="140_install_party"]
-[ext_resource type="PackedScene" path="res://interface/install_party.tscn" id="141_menu_install"]
-[ext_resource type="Script" path="res://jeu/panneaux_info.gd" id="142_panneaux_info"]
-[ext_resource type="PackedScene" path="res://jeu/objets/panneau_info.tscn" id="143_panneau_info"]
-[ext_resource type="Resource" path="res://jeu/cartes/lexique_libre.tres" id="c_lexique_libre"]
-[ext_resource type="Script" path="res://jeu/gouttes.gd" id="144_gouttes"]
-[ext_resource type="Shader" path="res://shaders/gouttes.gdshader" id="145_gouttes_shader"]
-[ext_resource type="AudioStream" path="res://sons/musique_village.ogg" id="m_village"]
-[ext_resource type="AudioStream" path="res://sons/musique_nuit.ogg" id="m_nuit"]
-[ext_resource type="AudioStream" path="res://sons/musique_hiver.ogg" id="m_hiver"]
-[ext_resource type="AudioStream" path="res://sons/musique_grotte.ogg" id="m_grotte"]
-[ext_resource type="PackedScene" path="res://interface/parties.tscn" id="146_parties"]
-[ext_resource type="Script" path="res://jeu/mods.gd" id="147_mods"]
-[ext_resource type="Script" path="res://jeu/ecosysteme.gd" id="148_ecosysteme"]
-[ext_resource type="Script" path="res://jeu/piste_animal.gd" id="149_piste_animal"]
-[ext_resource type="PackedScene" path="res://jeu/animaux/renard.tscn" id="150_renard"]
-[ext_resource type="PackedScene" path="res://jeu/animaux/cerf.tscn" id="151_cerf"]
-[ext_resource type="PackedScene" path="res://jeu/animaux/blaireau.tscn" id="152_blaireau"]
-[ext_resource type="PackedScene" path="res://jeu/objets/empreinte_renard.tscn" id="153_emp_renard"]
-[ext_resource type="PackedScene" path="res://jeu/objets/empreinte_cerf.tscn" id="154_emp_cerf"]
-[ext_resource type="PackedScene" path="res://jeu/objets/empreinte_blaireau.tscn" id="155_emp_blaireau"]
-[ext_resource type="Resource" path="res://jeu/carnet/renard.tres" id="e_renard"]
-[ext_resource type="Resource" path="res://jeu/carnet/cerf.tres" id="e_cerf"]
-[ext_resource type="Resource" path="res://jeu/carnet/blaireau.tres" id="e_blaireau"]
-[ext_resource type="Script" path="res://jeu/regard.gd" id="156_regard"]
-[ext_resource type="Script" path="res://jeu/expressions.gd" id="157_expressions"]
-[ext_resource type="Script" path="res://jeu/orage.gd" id="158_orage"]
-[ext_resource type="AudioStream" path="res://sons/tonnerre.tres" id="159_tonnerre"]
-[ext_resource type="PackedScene" path="res://jeu/objets/tas_feuilles.tscn" id="160_tas_feuilles"]
-[ext_resource type="PackedScene" path="res://jeu/objets/tux_coureur.tscn" id="161_tux_coureur"]
-[ext_resource type="PackedScene" path="res://jeu/objets/labyrinthe.tscn" id="162_labyrinthe"]
-[ext_resource type="Script" path="res://jeu/cache_cache_inverse.gd" id="163_cache_inverse"]
-[ext_resource type="PackedScene" path="res://jeu/objets/buisson.tscn" id="164_buisson"]
-[ext_resource type="Script" path="res://interaction.gd" id="165_interaction_ci"]
-[ext_resource type="Script" path="res://jeu/defis.gd" id="166_defis"]
-[ext_resource type="Script" path="res://jeu/humeur.gd" id="167_humeur"]
-[ext_resource type="Script" path="res://jeu/mouvements.gd" id="168_mouvements"]
-[ext_resource type="PackedScene" path="res://jeu/objets/vasque.tscn" id="169_vasque"]
-[ext_resource type="PackedScene" path="res://jeu/objets/branche.tscn" id="170_branche"]
-[ext_resource type="Script" path="res://jeu/au_sol.gd" id="171_au_sol"]
-[ext_resource type="Script" path="res://jeu/sac.gd" id="172_sac"]
-[ext_resource type="Script" path="res://jeu/objet_sac.gd" id="173_objet_sac"]
-[ext_resource type="Resource" path="res://jeu/sac/lanterne.tres" id="174_sac_lanterne"]
-[ext_resource type="Resource" path="res://jeu/sac/parapluie.tres" id="175_sac_parapluie"]
-[ext_resource type="Resource" path="res://jeu/sac/canne.tres" id="176_sac_canne"]
-[ext_resource type="PackedScene" path="res://interface/sac.tscn" id="177_menu_sac"]
-[ext_resource type="Resource" path="res://jeu/troc/parapluie.tres" id="o_parapluie"]
-[ext_resource type="Resource" path="res://jeu/troc/canne.tres" id="o_canne"]
-[ext_resource type="Resource" path="res://jeu/troc/statue_tux.tres" id="o_statue_tux"]
-[ext_resource type="Resource" path="res://jeu/troc/fontaine.tres" id="o_fontaine"]
-[ext_resource type="Resource" path="res://jeu/constructions/statue_tux.tres" id="c_statue_tux"]
-[ext_resource type="Resource" path="res://jeu/constructions/fontaine.tres" id="c_fontaine"]
-[ext_resource type="Script" path="res://jeu/amitie.gd" id="178_amitie"]
-[ext_resource type="Resource" path="res://jeu/amities/gaston_1.tres" id="179_am_gaston1"]
-[ext_resource type="Resource" path="res://jeu/amities/gaston_2.tres" id="180_am_gaston2"]
-[ext_resource type="Resource" path="res://jeu/amities/gaston_3.tres" id="181_am_gaston3"]
-[ext_resource type="Resource" path="res://jeu/amities/mirabelle_1.tres" id="182_am_mirabelle1"]
-[ext_resource type="Resource" path="res://jeu/amities/mirabelle_2.tres" id="183_am_mirabelle2"]
-[ext_resource type="Resource" path="res://jeu/amities/mirabelle_3.tres" id="184_am_mirabelle3"]
-[ext_resource type="Resource" path="res://jeu/amities/barnabe_1.tres" id="185_am_barnabe1"]
-[ext_resource type="Resource" path="res://jeu/amities/barnabe_2.tres" id="186_am_barnabe2"]
-[ext_resource type="Resource" path="res://jeu/amities/barnabe_3.tres" id="187_am_barnabe3"]
-[ext_resource type="PackedScene" path="res://jeu/objets/boite_lettres.tscn" id="188_boite_lettres"]
-[ext_resource type="PackedScene" path="res://interface/lettre.tscn" id="189_lettre"]
-[ext_resource type="PackedScene" path="res://interface/album_saison.tscn" id="190_album_saison"]
-[ext_resource type="PackedScene" path="res://interface/photo_finish.tscn" id="191_photo_finish"]
-[ext_resource type="Script" path="res://jeu/menu_vivant.gd" id="192_menu_vivant"]
-[ext_resource type="Script" path="res://jeu/salon.gd" id="193_salon"]
-[ext_resource type="PackedScene" path="res://interface/association.tscn" id="194_association"]
-[ext_resource type="PackedScene" path="res://interface/diplome.tscn" id="195_diplome"]
-[ext_resource type="Script" path="res://jeu/parcours.gd" id="196_parcours"]
-[ext_resource type="PackedScene" path="res://interface/parcours.tscn" id="197_parcours_hud"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.24, 0.44, 0.78, 1)
@@ -430,6 +427,30 @@ shader = ExtResource("63_etoile")
 shader_parameter/intensite = 0.0
 shader_parameter/couleur = Color(0.85, 0.92, 1, 1)
 
+[sub_resource type="Curve3D" id="Curve3D_piste_renard"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 2.8, 3, 16, 0, 0, 0, 0, 0, 0, 6, 3, 18.5, 0, 0, 0, 0, 0, 0, 9.5, 3, 17.5, 0, 0, 0, 0, 0, 0, 13, 3, 20.5),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_piste_cerf"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 24.5, 3, -13.5, 0, 0, 0, 0, 0, 0, 25.5, 3, -18, 0, 0, 0, 0, 0, 0, 23.5, 3, -23, 0, 0, 0, 0, 0, 0, 27, 3, -28),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_piste_blaireau"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -24.5, 3, -13.5, 0, 0, 0, 0, 0, 0, -22, 3, -17.5, 0, 0, 0, 0, 0, 0, -23.5, 3, -21.5, 0, 0, 0, 0, 0, 0, -20.5, 3, -25),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="CylinderShape3D" id="Shape_cache_inverse"]
+radius = 1.6
+
 [sub_resource type="StandardMaterial3D" id="Mat_luge"]
 albedo_color = Color(0.75, 0.15, 0.1, 1)
 roughness = 0.6
@@ -482,6 +503,13 @@ rings = 3
 offsets = PackedFloat32Array(0, 0.2, 0.5, 0.8, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.2, 1, 1, 1, 1, 1, 1, 1, 0)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gouttes"]
+shader = ExtResource("145_gouttes_shader")
+shader_parameter/intensite = 0.0
+shader_parameter/taille = 9.0
+shader_parameter/vitesse = 0.08
+shader_parameter/deformation = 0.035
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_filtre"]
 shader = ExtResource("74_filtre")
 shader_parameter/filtre = 0
@@ -512,6 +540,13 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_humeur"]
+bg_color = Color(0.95, 0.5, 0.72, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
 [sub_resource type="LabelSettings" id="LabelSettings_enigme"]
 font_size = 17
 font_color = Color(0.25, 0.15, 0.06, 1)
@@ -530,56 +565,20 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gouttes"]
-shader = ExtResource("145_gouttes_shader")
-shader_parameter/intensite = 0.0
-
-[sub_resource type="Curve3D" id="Curve3D_piste_renard"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 2.8, 3, 16, 0, 0, 0, 0, 0, 0, 6, 3, 18.5, 0, 0, 0, 0, 0, 0, 9.5, 3, 17.5, 0, 0, 0, 0, 0, 0, 13, 3, 20.5),
-"tilts": PackedFloat32Array(0, 0, 0, 0)
-}
-point_count = 4
-
-[sub_resource type="Curve3D" id="Curve3D_piste_cerf"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 24.5, 3, -13.5, 0, 0, 0, 0, 0, 0, 25.5, 3, -18, 0, 0, 0, 0, 0, 0, 23.5, 3, -23, 0, 0, 0, 0, 0, 0, 27, 3, -28),
-"tilts": PackedFloat32Array(0, 0, 0, 0)
-}
-point_count = 4
-
-[sub_resource type="Curve3D" id="Curve3D_piste_blaireau"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -24.5, 3, -13.5, 0, 0, 0, 0, 0, 0, -22, 3, -17.5, 0, 0, 0, 0, 0, 0, -23.5, 3, -21.5, 0, 0, 0, 0, 0, 0, -20.5, 3, -25),
-"tilts": PackedFloat32Array(0, 0, 0, 0)
-}
-point_count = 4
-
-[sub_resource type="CylinderShape3D" id="Shape_cache_inverse"]
-height = 2.0
-radius = 1.6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_humeur"]
-bg_color = Color(0.95, 0.5, 0.72, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
 [node name="Scene" type="Node3D" unique_id=1202316339]
 script = ExtResource("1_main")
 
-[node name="Salon" type="Node" parent="."]
+[node name="Salon" type="Node" parent="." unique_id=146431125]
 script = ExtResource("193_salon")
 
 [node name="Sauvegarde" type="Node" parent="." unique_id=1668903445]
 script = ExtResource("31_sauvegarde")
 
-[node name="Vue" type="SubViewport" parent="Sauvegarde"]
+[node name="Vue" type="SubViewport" parent="Sauvegarde" unique_id=470524262]
 size = Vector2i(256, 144)
 render_target_update_mode = 0
 
-[node name="Camera" type="Camera3D" parent="Sauvegarde/Vue"]
+[node name="Camera" type="Camera3D" parent="Sauvegarde/Vue" unique_id=1664291451]
 current = true
 fov = 40.0
 
@@ -600,7 +599,7 @@ script = ExtResource("12_lucioles")
 
 [node name="Course" parent="." unique_id=414346900 instance=ExtResource("13_course")]
 
-[node name="Rival" parent="Course" instance=ExtResource("161_tux_coureur")]
+[node name="Rival" parent="Course" unique_id=1062875499 instance=ExtResource("161_tux_coureur")]
 
 [node name="Fouille" type="Node" parent="." unique_id=774273551]
 script = ExtResource("7_fouille")
@@ -657,7 +656,7 @@ script = ExtResource("53_cache_cache")
 [node name="Interaction" type="Area3D" parent="CacheCache" unique_id=1407711405]
 collision_layer = 0
 monitorable = false
-script = ExtResource("6_interaction_cc")
+script = ExtResource("165_interaction_ci")
 animation = "Saluer"
 invite = "jouer à cache-cache avec l'écureuil"
 
@@ -708,20 +707,19 @@ script = ExtResource("57_saisons")
 [node name="Jardin" type="Node3D" parent="." unique_id=724442251]
 script = ExtResource("56_jardin")
 
-[node name="Pistes" type="Node3D" parent="."]
+[node name="Pistes" type="Node3D" parent="." unique_id=189417861]
 
-[node name="PisteRenard" type="Path3D" parent="Pistes"]
+[node name="PisteRenard" type="Path3D" parent="Pistes" unique_id=917072484]
 curve = SubResource("Curve3D_piste_renard")
 script = ExtResource("149_piste_animal")
 empreinte = ExtResource("153_emp_renard")
-pas = 0.6
 ecart = 0.08
 animal = NodePath("Renard")
 texte = "Des empreintes de renard ! Suis-les sans courir…"
 
-[node name="Renard" parent="Pistes/PisteRenard" instance=ExtResource("150_renard")]
+[node name="Renard" parent="Pistes/PisteRenard" unique_id=1833999674 instance=ExtResource("150_renard")]
 
-[node name="PisteCerf" type="Path3D" parent="Pistes"]
+[node name="PisteCerf" type="Path3D" parent="Pistes" unique_id=698427091]
 curve = SubResource("Curve3D_piste_cerf")
 script = ExtResource("149_piste_animal")
 empreinte = ExtResource("154_emp_cerf")
@@ -730,131 +728,130 @@ ecart = 0.14
 animal = NodePath("Cerf")
 texte = "Des empreintes de cerf ! Suis-les sans courir…"
 
-[node name="Cerf" parent="Pistes/PisteCerf" instance=ExtResource("151_cerf")]
+[node name="Cerf" parent="Pistes/PisteCerf" unique_id=1472085412 instance=ExtResource("151_cerf")]
 
-[node name="PisteBlaireau" type="Path3D" parent="Pistes"]
+[node name="PisteBlaireau" type="Path3D" parent="Pistes" unique_id=1966131833]
 curve = SubResource("Curve3D_piste_blaireau")
 script = ExtResource("149_piste_animal")
 empreinte = ExtResource("155_emp_blaireau")
 pas = 0.45
-ecart = 0.1
 animal = NodePath("Blaireau")
 texte = "Des empreintes de blaireau ! Suis-les sans courir…"
 
-[node name="Blaireau" parent="Pistes/PisteBlaireau" instance=ExtResource("152_blaireau")]
+[node name="Blaireau" parent="Pistes/PisteBlaireau" unique_id=1825568353 instance=ExtResource("152_blaireau")]
 
-[node name="Orage" type="Node" parent="."]
+[node name="Orage" type="Node" parent="." unique_id=869257929]
 script = ExtResource("158_orage")
 
-[node name="Eclair" type="DirectionalLight3D" parent="Orage"]
+[node name="Eclair" type="DirectionalLight3D" parent="Orage" unique_id=1412918186]
 transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
 visible = false
 light_color = Color(0.78, 0.84, 1, 1)
 light_energy = 0.0
 light_specular = 0.3
 
-[node name="Tonnerre" type="AudioStreamPlayer" parent="Orage"]
+[node name="Tonnerre" type="AudioStreamPlayer" parent="Orage" unique_id=1848306450]
 stream = ExtResource("159_tonnerre")
 volume_db = -2.0
 bus = &"Ambiance"
 
-[node name="TasFeuilles" type="Node3D" parent="."]
+[node name="TasFeuilles" type="Node3D" parent="." unique_id=333707402]
 
-[node name="Tas1" parent="TasFeuilles" instance=ExtResource("160_tas_feuilles")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.36, 3, -2.20)
+[node name="Tas1" parent="TasFeuilles" unique_id=921227179 instance=ExtResource("160_tas_feuilles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.36, 3, -2.2)
 
-[node name="Tas2" parent="TasFeuilles" instance=ExtResource("160_tas_feuilles")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.69, 3, -10.30)
+[node name="Tas2" parent="TasFeuilles" unique_id=737743417 instance=ExtResource("160_tas_feuilles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.69, 3, -10.3)
 
-[node name="Tas3" parent="TasFeuilles" instance=ExtResource("160_tas_feuilles")]
+[node name="Tas3" parent="TasFeuilles" unique_id=1492463354 instance=ExtResource("160_tas_feuilles")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.77, 3, 6.48)
 
-[node name="Tas4" parent="TasFeuilles" instance=ExtResource("160_tas_feuilles")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.70, 3, 9.30)
+[node name="Tas4" parent="TasFeuilles" unique_id=841546890 instance=ExtResource("160_tas_feuilles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, 3, 9.3)
 
-[node name="Tas5" parent="TasFeuilles" instance=ExtResource("160_tas_feuilles")]
+[node name="Tas5" parent="TasFeuilles" unique_id=1131984641 instance=ExtResource("160_tas_feuilles")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.66, 3, -11.36)
 
-[node name="Labyrinthe" parent="." instance=ExtResource("162_labyrinthe")]
+[node name="Labyrinthe" parent="." unique_id=255933794 instance=ExtResource("162_labyrinthe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 2, -53)
 
-[node name="CacheCacheInverse" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 2.2, -45.6)
+[node name="CacheCacheInverse" type="Node3D" parent="." unique_id=818384985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.2, -45.6)
 script = ExtResource("163_cache_inverse")
 
-[node name="Interaction" type="Area3D" parent="CacheCacheInverse"]
+[node name="Interaction" type="Area3D" parent="CacheCacheInverse" unique_id=193937317]
 collision_layer = 0
 monitorable = false
 script = ExtResource("165_interaction_ci")
 animation = "Saluer"
 invite = "jouer à cache-cache"
 
-[node name="Portee" type="CollisionShape3D" parent="CacheCacheInverse/Interaction"]
+[node name="Portee" type="CollisionShape3D" parent="CacheCacheInverse/Interaction" unique_id=1714736740]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("Shape_cache_inverse")
 
-[node name="Buissons" type="Node3D" parent="CacheCacheInverse"]
+[node name="Buissons" type="Node3D" parent="CacheCacheInverse" unique_id=930039552]
 
-[node name="Buisson1" parent="CacheCacheInverse/Buissons" instance=ExtResource("164_buisson")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.00, 0, 5.60)
+[node name="Buisson1" parent="CacheCacheInverse/Buissons" unique_id=417688679 instance=ExtResource("164_buisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 5.6)
 
-[node name="Buisson2" parent="CacheCacheInverse/Buissons" instance=ExtResource("164_buisson")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.00, 0, -1.90)
+[node name="Buisson2" parent="CacheCacheInverse/Buissons" unique_id=1741742122 instance=ExtResource("164_buisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -1.9)
 
-[node name="Buisson3" parent="CacheCacheInverse/Buissons" instance=ExtResource("164_buisson")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.50, 0, -9.90)
+[node name="Buisson3" parent="CacheCacheInverse/Buissons" unique_id=298492310 instance=ExtResource("164_buisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, -9.9)
 
-[node name="Buisson4" parent="CacheCacheInverse/Buissons" instance=ExtResource("164_buisson")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.00, 0, 6.10)
+[node name="Buisson4" parent="CacheCacheInverse/Buissons" unique_id=933379213 instance=ExtResource("164_buisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 6.1)
 
-[node name="Buisson5" parent="CacheCacheInverse/Buissons" instance=ExtResource("164_buisson")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.00, 0, 0.60)
+[node name="Buisson5" parent="CacheCacheInverse/Buissons" unique_id=1955087429 instance=ExtResource("164_buisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0.6)
 
-[node name="Buisson6" parent="CacheCacheInverse/Buissons" instance=ExtResource("164_buisson")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.50, 0, -10.40)
+[node name="Buisson6" parent="CacheCacheInverse/Buissons" unique_id=763311470 instance=ExtResource("164_buisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -10.4)
 
-[node name="Buisson7" parent="CacheCacheInverse/Buissons" instance=ExtResource("164_buisson")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.50, 0, -12.90)
+[node name="Buisson7" parent="CacheCacheInverse/Buissons" unique_id=221007644 instance=ExtResource("164_buisson")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -12.9)
 
-[node name="Defis" type="Node" parent="."]
+[node name="Defis" type="Node" parent="." unique_id=1518124329]
 script = ExtResource("166_defis")
 
-[node name="Vasque" parent="." instance=ExtResource("169_vasque")]
+[node name="Vasque" parent="." unique_id=1363446661 instance=ExtResource("169_vasque")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 2.9, 46.5)
 
-[node name="Agilite" type="Node3D" parent="."]
+[node name="Agilite" type="Node3D" parent="." unique_id=469640036]
 script = ExtResource("171_au_sol")
 
-[node name="ArbreBranche" parent="Agilite" instance=ExtResource("170_branche")]
+[node name="ArbreBranche" parent="Agilite" unique_id=366498152 instance=ExtResource("170_branche")]
 transform = Transform3D(0.94, 0, 0.342, 0, 1, 0, -0.342, 0, 0.94, -11.5, 0, 51.5)
 
-[node name="BoiteLettres" parent="." instance=ExtResource("188_boite_lettres")]
+[node name="BoiteLettres" parent="." unique_id=232522622 instance=ExtResource("188_boite_lettres")]
 transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -35, 2.2, -20.2)
 
-[node name="MenuVivant" type="Node3D" parent="."]
+[node name="MenuVivant" type="Node3D" parent="." unique_id=353847064]
 script = ExtResource("192_menu_vivant")
 
-[node name="Promenade" type="Node3D" parent="MenuVivant"]
+[node name="Promenade" type="Node3D" parent="MenuVivant" unique_id=1756251168]
 
-[node name="Repere1" type="Marker3D" parent="MenuVivant/Promenade"]
+[node name="Repere1" type="Marker3D" parent="MenuVivant/Promenade" unique_id=336289160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2, 3)
 
-[node name="Repere2" type="Marker3D" parent="MenuVivant/Promenade"]
+[node name="Repere2" type="Marker3D" parent="MenuVivant/Promenade" unique_id=1070306916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2, 7)
 
-[node name="Repere3" type="Marker3D" parent="MenuVivant/Promenade"]
+[node name="Repere3" type="Marker3D" parent="MenuVivant/Promenade" unique_id=47194537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2, 6)
 
-[node name="Repere4" type="Marker3D" parent="MenuVivant/Promenade"]
+[node name="Repere4" type="Marker3D" parent="MenuVivant/Promenade" unique_id=221828468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2, 0.5)
 
-[node name="Repere5" type="Marker3D" parent="MenuVivant/Promenade"]
+[node name="Repere5" type="Marker3D" parent="MenuVivant/Promenade" unique_id=1742370986]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, -5.5)
 
-[node name="Repere6" type="Marker3D" parent="MenuVivant/Promenade"]
+[node name="Repere6" type="Marker3D" parent="MenuVivant/Promenade" unique_id=576691082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2, -4.5)
 
-[node name="Ecosysteme" type="Node3D" parent="."]
+[node name="Ecosysteme" type="Node3D" parent="." unique_id=444003673]
 script = ExtResource("148_ecosysteme")
 
 [node name="Bauges" type="Node3D" parent="." unique_id=551935313]
@@ -927,12 +924,6 @@ script = ExtResource("24_melange")
 
 [node name="Bouche" type="Node" parent="Joueur" unique_id=242063498]
 script = ExtResource("122_bouche")
-
-[node name="Regard" type="SkeletonModifier3D" parent="Joueur/Woinux/Squelette/Skeleton3D"]
-script = ExtResource("156_regard")
-
-[node name="Expressions" type="SkeletonModifier3D" parent="Joueur/Woinux/Squelette/Skeleton3D"]
-script = ExtResource("157_expressions")
 
 [node name="Pas" type="AudioStreamPlayer3D" parent="Joueur" unique_id=2073255887 node_paths=PackedStringArray("squelette", "corps", "muet_pendant")]
 stream = ExtResource("33_pas_herbe")
@@ -1019,14 +1010,14 @@ script = ExtResource("87_escalade")
 [node name="Endurance" type="Node" parent="Joueur" unique_id=170535231]
 script = ExtResource("92_endurance")
 
-[node name="Sac" type="Node" parent="Joueur"]
+[node name="Sac" type="Node" parent="Joueur" unique_id=943248112]
 script = ExtResource("172_sac")
 objets = Array[ExtResource("173_objet_sac")]([ExtResource("175_sac_parapluie"), ExtResource("176_sac_canne"), ExtResource("174_sac_lanterne")])
 
-[node name="Mouvements" type="Node" parent="Joueur"]
+[node name="Mouvements" type="Node" parent="Joueur" unique_id=2007195312]
 script = ExtResource("168_mouvements")
 
-[node name="Humeur" type="Node" parent="Joueur"]
+[node name="Humeur" type="Node" parent="Joueur" unique_id=531591614]
 script = ExtResource("167_humeur")
 
 [node name="Luge" type="Node" parent="Joueur" unique_id=1236024072 node_paths=PackedStringArray("scene", "corps", "meteo")]
@@ -1115,7 +1106,7 @@ piste_hiver = ExtResource("m_hiver")
 piste_village = ExtResource("m_village")
 piste_grotte = ExtResource("m_grotte")
 
-[node name="Relais" type="AudioStreamPlayer" parent="Musique"]
+[node name="Relais" type="AudioStreamPlayer" parent="Musique" unique_id=304795010]
 bus = &"Musique"
 
 [node name="Reglages" type="Node" parent="." unique_id=100072248]
@@ -1197,7 +1188,7 @@ script = ExtResource("93_sommeil")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 collision_layer = 0
 monitorable = false
-script = ExtResource("6_interaction_cc")
+script = ExtResource("165_interaction_ci")
 animation = "Bailler"
 invite = "dormir dans la cabane jusqu'au matin"
 
@@ -1240,11 +1231,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.9, 0, 16.7)
 [node name="PisteLuge" parent="." unique_id=699980032 instance=ExtResource("97_piste_luge")]
 transform = Transform3D(0.9662, 0, 0.2577, 0, 1, 0, -0.2577, 0, 0.9662, -50.83, 0, 4.242)
 
-[node name="Rival" parent="PisteLuge/Course" instance=ExtResource("161_tux_coureur")]
-vitesse = 6.0
-a_plat = true
-joueur = NodePath("../../../Joueur")
-
 [node name="Tir" parent="." unique_id=1269390222 instance=ExtResource("99_stand_tir")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.88, -38.5)
 
@@ -1286,34 +1272,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 2.2, -49.9)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 2.2, -49.9)
 
 [node name="Gaston" parent="Habitants" unique_id=1658376656 instance=ExtResource("100_habitant")]
-amities = Array[ExtResource("178_amitie")]([ExtResource("179_am_gaston1"), ExtResource("180_am_gaston2"), ExtResource("181_am_gaston3")])
 metier = "le boulanger"
 couleur_habit = Color(0.92, 0.9, 0.84, 1)
 horaires = Array[ExtResource("102_horaire")]([ExtResource("h_gaston_matin"), ExtResource("h_gaston_apres_midi"), ExtResource("h_gaston_nuit")])
-partages = Array[ExtResource("136_partage")]([ExtResource("p_gaston_glands")])
 demandes = Array[ExtResource("103_demande")]([ExtResource("h_gaston_glands"), ExtResource("h_gaston_chataignes")])
+partages = Array[ExtResource("136_partage")]([ExtResource("p_gaston_glands")])
+amities = Array[ExtResource("178_amitie")]([ExtResource("179_am_gaston1"), ExtResource("180_am_gaston2"), ExtResource("181_am_gaston3")])
 
 [node name="Mirabelle" parent="Habitants" unique_id=2033081644 instance=ExtResource("100_habitant")]
-amities = Array[ExtResource("178_amitie")]([ExtResource("182_am_mirabelle1"), ExtResource("183_am_mirabelle2"), ExtResource("184_am_mirabelle3")])
 nom = "Mirabelle"
 metier = "la jardinière"
 couleur = Color(0.62, 0.44, 0.32, 1)
 couleur_habit = Color(0.42, 0.62, 0.3, 1)
 horaires = Array[ExtResource("102_horaire")]([ExtResource("h_mirabelle_matin"), ExtResource("h_mirabelle_midi"), ExtResource("h_mirabelle_soir"), ExtResource("h_mirabelle_nuit")])
-partages = Array[ExtResource("136_partage")]([ExtResource("p_mirabelle_truffe")])
 demandes = Array[ExtResource("103_demande")]([ExtResource("h_mirabelle_truffes"), ExtResource("h_mirabelle_glands")])
+partages = Array[ExtResource("136_partage")]([ExtResource("p_mirabelle_truffe")])
+amities = Array[ExtResource("178_amitie")]([ExtResource("182_am_mirabelle1"), ExtResource("183_am_mirabelle2"), ExtResource("184_am_mirabelle3")])
 
 [node name="Barnabe" parent="Habitants" unique_id=416908682 instance=ExtResource("100_habitant")]
-amities = Array[ExtResource("178_amitie")]([ExtResource("185_am_barnabe1"), ExtResource("186_am_barnabe2"), ExtResource("187_am_barnabe3")])
 nom = "Barnabé"
-quiz = NodePath("../../Quiz")
 metier = "l'ancien du village"
 couleur = Color(0.52, 0.49, 0.46, 1)
 couleur_habit = Color(0.3, 0.4, 0.62, 1)
 chapeau = true
 horaires = Array[ExtResource("102_horaire")]([ExtResource("h_barnabe_jour"), ExtResource("h_barnabe_soir"), ExtResource("h_barnabe_nuit")])
-partages = Array[ExtResource("136_partage")]([ExtResource("p_barnabe_lanterne")])
 demandes = Array[ExtResource("103_demande")]([ExtResource("h_barnabe_chataignes"), ExtResource("h_barnabe_truffe")])
+partages = Array[ExtResource("136_partage")]([ExtResource("p_barnabe_lanterne")])
+amities = Array[ExtResource("178_amitie")]([ExtResource("185_am_barnabe1"), ExtResource("186_am_barnabe2"), ExtResource("187_am_barnabe3")])
+quiz = NodePath("../../Quiz")
 
 [node name="Evenements" type="Node3D" parent="." unique_id=1083768301]
 
@@ -1323,7 +1309,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3.4, -38)
 [node name="MarcheNoel" parent="Evenements" unique_id=630536130 instance=ExtResource("105_marche")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3.6, -37.5)
 
-[node name="InstallParty" parent="Evenements" instance=ExtResource("140_install_party")]
+[node name="InstallParty" parent="Evenements" unique_id=535177522 instance=ExtResource("140_install_party")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3.6, -38.5)
 
 [node name="Bonshommes" type="Node3D" parent="Evenements" unique_id=1030231399]
@@ -1498,66 +1484,65 @@ render_target_update_mode = 0
 current = true
 fov = 30.0
 
-[node name="TableCartes" parent="." instance=ExtResource("129_table_cartes")]
+[node name="TableCartes" parent="." unique_id=1693465747 instance=ExtResource("129_table_cartes")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 2.2, -44.5)
 menu = NodePath("../Interface/Bataille")
 
-[node name="Ordinateur" parent="." instance=ExtResource("131_ordinateur")]
+[node name="Ordinateur" parent="." unique_id=641026344 instance=ExtResource("131_ordinateur")]
 transform = Transform3D(0.5010362, 0, 0.8654263, 0, 1, 0, -0.8654263, 0, 0.5010362, -34.97, 2.2, -22.44)
 menu = NodePath("../Interface/Terminal")
 
-[node name="QuatreLibertes" type="Node3D" parent="."]
+[node name="QuatreLibertes" type="Node3D" parent="." unique_id=1907378565]
 script = ExtResource("132_quete_libertes")
 carte = ExtResource("c_quatre_libertes")
 
-[node name="Gardien0" parent="QuatreLibertes" instance=ExtResource("133_gardien")]
+[node name="Gardien0" parent="QuatreLibertes" unique_id=610354127 instance=ExtResource("133_gardien")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.22, 3, -9.12)
-liberte = 0
 nom = "Gardienne de la liberté 0 : utiliser"
 question = ExtResource("q_liberte_0")
-couleur = Color(0.4, 0.75, 1.0, 1)
+couleur = Color(0.4, 0.75, 1, 1)
 
-[node name="Gardien1" parent="QuatreLibertes" instance=ExtResource("133_gardien")]
+[node name="Gardien1" parent="QuatreLibertes" unique_id=247210254 instance=ExtResource("133_gardien")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.82, 3, -8.43)
 liberte = 1
 nom = "Gardien de la liberté 1 : étudier"
 question = ExtResource("q_liberte_1")
 couleur = Color(0.5, 0.9, 0.4, 1)
 
-[node name="Gardien2" parent="QuatreLibertes" instance=ExtResource("133_gardien")]
+[node name="Gardien2" parent="QuatreLibertes" unique_id=293451730 instance=ExtResource("133_gardien")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 3, 18.43)
 liberte = 2
 nom = "Gardienne de la liberté 2 : partager"
 question = ExtResource("q_liberte_2")
-couleur = Color(1.0, 0.75, 0.3, 1)
+couleur = Color(1, 0.75, 0.3, 1)
 
-[node name="Gardien3" parent="QuatreLibertes" instance=ExtResource("133_gardien")]
+[node name="Gardien3" parent="QuatreLibertes" unique_id=1882449448 instance=ExtResource("133_gardien")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.6, 3, -11.9)
 liberte = 3
 nom = "Gardien de la liberté 3 : modifier"
 question = ExtResource("q_liberte_3")
 couleur = Color(0.95, 0.45, 0.6, 1)
 
-[node name="Quiz" type="Node" parent="."]
+[node name="Quiz" type="Node" parent="." unique_id=819625306]
 script = ExtResource("135_quiz")
 
-[node name="Mods" type="Node" parent="."]
+[node name="Mods" type="Node" parent="." unique_id=1445238874]
 script = ExtResource("147_mods")
 
-[node name="Atelier" parent="." instance=ExtResource("137_atelier")]
+[node name="Atelier" parent="." unique_id=553096673 instance=ExtResource("137_atelier")]
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -5.5, 2.2, -45.5)
 
-[node name="LibrairieTux" parent="." instance=ExtResource("139_librairie_tux")]
+[node name="LibrairieTux" parent="." unique_id=1682788241 instance=ExtResource("139_librairie_tux")]
 transform = Transform3D(-0.5, 0, -0.866, 0, 1, 0, 0.866, 0, -0.5, 12, 2.2, -50.5)
 menu = NodePath("../Interface/Librairie")
 
-[node name="MarchandLicences" parent="." instance=ExtResource("48_etal")]
+[node name="MarchandLicences" parent="." unique_id=613970461 instance=ExtResource("48_etal")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7, 2.07, -51.5)
 offres = Array[ExtResource("50_offre")]([ExtResource("o_foret_secrete"), ExtResource("o_musique_licence")])
 menu = NodePath("../Interface/Troc")
 titre = "Le marchand de licences"
 
-[node name="Enseigne" type="Label3D" parent="MarchandLicences"]
+[node name="Enseigne" type="Label3D" parent="MarchandLicences" unique_id=1669204794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 0.5)
 pixel_size = 0.006
 modulate = Color(0.95, 0.85, 0.4, 1)
@@ -1565,70 +1550,69 @@ text = "© Licences ©"
 font_size = 64
 outline_size = 14
 
-[node name="PanneauxInfo" type="Node3D" parent="."]
+[node name="PanneauxInfo" type="Node3D" parent="." unique_id=157362712]
 script = ExtResource("142_panneaux_info")
 carte = ExtResource("c_lexique_libre")
 
-[node name="OpenSource" parent="PanneauxInfo" instance=ExtResource("143_panneau_info")]
+[node name="OpenSource" parent="PanneauxInfo" unique_id=723803816 instance=ExtResource("143_panneau_info")]
 transform = Transform3D(-0.9191, 0, 0.3939, 0, 1, 0, -0.3939, 0, -0.9191, -13.28, 3, -4.38)
-titre = "Open source"
 texte = "Le code source d'un logiciel, c'est sa recette, écrite par des humains. « Open source » veut dire que cette recette est ouverte : tout le monde peut la lire et l'étudier."
 
-[node name="Licence" parent="PanneauxInfo" instance=ExtResource("143_panneau_info")]
-transform = Transform3D(0.8580, 0, 0.5136, 0, 1, 0, -0.5136, 0, 0.8580, 12.68, 3, -8.47)
+[node name="Licence" parent="PanneauxInfo" unique_id=1993732379 instance=ExtResource("143_panneau_info")]
+transform = Transform3D(0.858, 0, 0.5136, 0, 1, 0, -0.5136, 0, 0.858, 12.68, 3, -8.47)
 titre = "Licence"
 texte = "Une licence dit ce qu'on a le droit de faire avec un logiciel ou une œuvre. Une licence libre permet de l'utiliser, de l'étudier, de le modifier et de le partager."
 
-[node name="Communaute" parent="PanneauxInfo" instance=ExtResource("143_panneau_info")]
-transform = Transform3D(0.2070, 0, 0.9783, 0, 1, 0, -0.9783, 0, 0.2070, -1.26, 3, 13.5)
+[node name="Communaute" parent="PanneauxInfo" unique_id=18315057 instance=ExtResource("143_panneau_info")]
+transform = Transform3D(0.207, 0, 0.9783, 0, 1, 0, -0.9783, 0, 0.207, -1.26, 3, 13.5)
 titre = "Communauté"
 texte = "Un logiciel libre est souvent fait par une communauté : des personnes du monde entier qui s'entraident. Signaler une erreur, traduire ou dessiner, c'est déjà y participer !"
 
-[node name="FormatOuvert" parent="PanneauxInfo" instance=ExtResource("143_panneau_info")]
+[node name="FormatOuvert" parent="PanneauxInfo" unique_id=1007641656 instance=ExtResource("143_panneau_info")]
 transform = Transform3D(-0.3312, 0, 0.9436, 0, 1, 0, -0.9436, 0, -0.3312, 0.12, 3, 28.03)
 titre = "Format ouvert"
 texte = "Un format ouvert est une façon d'enregistrer un fichier dont les règles sont publiques, comme PNG, ODT ou SVG. Tes fichiers restent lisibles, quel que soit le logiciel que tu utilises."
 
-[node name="LibreGratuit" parent="PanneauxInfo" instance=ExtResource("143_panneau_info")]
-transform = Transform3D(-0.7495, 0, 0.6620, 0, 1, 0, -0.6620, 0, -0.7495, -23.76, 3, -10.2)
+[node name="LibreGratuit" parent="PanneauxInfo" unique_id=873818877 instance=ExtResource("143_panneau_info")]
+transform = Transform3D(-0.7495, 0, 0.662, 0, 1, 0, -0.662, 0, -0.7495, -23.76, 3, -10.2)
 titre = "Libre ou gratuit ?"
 texte = "Un logiciel gratuit ne coûte rien, mais il n'est pas forcément libre. Un logiciel libre, lui, te donne des libertés : l'utiliser, l'étudier, le modifier et le partager."
 
-[node name="Cartes" type="Node" parent="."]
+[node name="Cartes" type="Node" parent="." unique_id=2015863792]
 script = ExtResource("123_collection")
 cartes = Array[ExtResource("124_carte_info")]([ExtResource("c_audacity"), ExtResource("c_blender"), ExtResource("c_firefox"), ExtResource("c_gimp"), ExtResource("c_godot"), ExtResource("c_inkscape"), ExtResource("c_libreoffice"), ExtResource("c_vlc"), ExtResource("c_debian"), ExtResource("c_ubuntu"), ExtResource("c_mint"), ExtResource("c_raspberry_pi_os"), ExtResource("c_fedora"), ExtResource("c_arch"), ExtResource("c_manjaro"), ExtResource("c_opensuse"), ExtResource("c_slackware"), ExtResource("c_unix"), ExtResource("c_gnu"), ExtResource("c_fsf"), ExtResource("c_gpl"), ExtResource("c_linux"), ExtResource("c_tux"), ExtResource("c_open_source"), ExtResource("c_wikipedia"), ExtResource("c_creative_commons"), ExtResource("c_openstreetmap"), ExtResource("c_git"), ExtResource("c_pwd"), ExtResource("c_ls"), ExtResource("c_cd"), ExtResource("c_mkdir"), ExtResource("c_cp"), ExtResource("c_mv"), ExtResource("c_cat"), ExtResource("c_man"), ExtResource("c_echo"), ExtResource("c_grep"), ExtResource("c_rm"), ExtResource("c_chmod"), ExtResource("c_quatre_libertes"), ExtResource("c_lexique_libre")])
 
-[node name="CartesCachees" type="Node3D" parent="."]
+[node name="CartesCachees" type="Node3D" parent="." unique_id=1527435968]
 
-[node name="Carte1" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+[node name="Carte1" parent="CartesCachees" unique_id=1598720358 instance=ExtResource("125_carte_cachee")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, 10)
 
-[node name="Carte2" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+[node name="Carte2" parent="CartesCachees" unique_id=2147227859 instance=ExtResource("125_carte_cachee")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3, 18)
 
-[node name="Carte3" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+[node name="Carte3" parent="CartesCachees" unique_id=1936860687 instance=ExtResource("125_carte_cachee")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 3, -8)
 
-[node name="Carte4" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+[node name="Carte4" parent="CartesCachees" unique_id=125979380 instance=ExtResource("125_carte_cachee")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 3, -8)
 
-[node name="Carte5" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+[node name="Carte5" parent="CartesCachees" unique_id=571683133 instance=ExtResource("125_carte_cachee")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3, 30)
 
-[node name="Carte6" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+[node name="Carte6" parent="CartesCachees" unique_id=1697840300 instance=ExtResource("125_carte_cachee")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 3, 32)
 
-[node name="Carte7" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+[node name="Carte7" parent="CartesCachees" unique_id=1209733027 instance=ExtResource("125_carte_cachee")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3, 10)
 
-[node name="Carte8" parent="CartesCachees" instance=ExtResource("125_carte_cachee")]
+[node name="Carte8" parent="CartesCachees" unique_id=2051435720 instance=ExtResource("125_carte_cachee")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, -30)
 
-[node name="Gouttes" type="CanvasLayer" parent="."]
+[node name="Gouttes" type="CanvasLayer" parent="." unique_id=1103702761]
 layer = 0
 script = ExtResource("144_gouttes")
 
-[node name="Ecran" type="ColorRect" parent="Gouttes"]
+[node name="Ecran" type="ColorRect" parent="Gouttes" unique_id=1243478122]
 visible = false
 material = SubResource("ShaderMaterial_gouttes")
 anchors_preset = 15
@@ -1653,7 +1637,7 @@ mouse_filter = 2
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=730972393]
 
-[node name="SousLEau" type="ColorRect" parent="Interface"]
+[node name="SousLEau" type="ColorRect" parent="Interface" unique_id=1103191559]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -1729,16 +1713,15 @@ offset_bottom = 72.0
 mouse_filter = 2
 script = ExtResource("68_boussole")
 
-[node name="Defis" type="Label" parent="Interface"]
+[node name="Defis" type="Label" parent="Interface" unique_id=244993509]
 offset_left = 16.0
 offset_top = 82.0
 offset_right = 436.0
 offset_bottom = 190.0
-mouse_filter = 2
-theme_override_font_sizes/font_size = 15
 theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
 theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
 
 [node name="CacheCache" type="Label" parent="Interface" unique_id=1803540492]
 anchors_preset = 1
@@ -1894,7 +1877,7 @@ text = "Forces"
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 1
 
-[node name="Humeur" type="ProgressBar" parent="Interface"]
+[node name="Humeur" type="ProgressBar" parent="Interface" unique_id=1594949002]
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
@@ -1913,7 +1896,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_humeur")
 value = 70.0
 show_percentage = false
 
-[node name="Titre" type="Label" parent="Interface/Humeur"]
+[node name="Titre" type="Label" parent="Interface/Humeur" unique_id=956818864]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -1966,7 +1949,7 @@ grow_horizontal = 0
 label_settings = SubResource("LabelSettings_texte")
 horizontal_alignment = 2
 
-[node name="Labyrinthe" type="Label" parent="Interface"]
+[node name="Labyrinthe" type="Label" parent="Interface" unique_id=742567939]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -2042,7 +2025,9 @@ constellations = Array[ExtResource("116_constellation")]([ExtResource("k_grand_s
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="NouvelleCarte" parent="Interface" instance=ExtResource("126_nouvelle_carte")]
+[node name="NouvelleCarte" parent="Interface" unique_id=401360317 instance=ExtResource("126_nouvelle_carte")]
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Tactile" parent="Interface" unique_id=447027056 instance=ExtResource("71_tactile")]
 
@@ -2074,12 +2059,15 @@ grow_vertical = 2
 grow_horizontal = 2
 grow_vertical = 2
 
-
-[node name="Sac" parent="Interface" instance=ExtResource("177_menu_sac")]
+[node name="Sac" parent="Interface" unique_id=2043805552 instance=ExtResource("177_menu_sac")]
 visible = false
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Lettre" parent="Interface" instance=ExtResource("189_lettre")]
+[node name="Lettre" parent="Interface" unique_id=1159629258 instance=ExtResource("189_lettre")]
 visible = false
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Cuisine" parent="Interface" unique_id=298464905 instance=ExtResource("83_cuisine")]
 visible = false
@@ -2091,43 +2079,64 @@ anchors_preset = 15
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Album" parent="Interface" instance=ExtResource("127_album")]
+[node name="Album" parent="Interface" unique_id=927214556 instance=ExtResource("127_album")]
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Bataille" parent="Interface" instance=ExtResource("128_bataille")]
+[node name="Bataille" parent="Interface" unique_id=1668245723 instance=ExtResource("128_bataille")]
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Terminal" parent="Interface" instance=ExtResource("130_terminal")]
+[node name="Terminal" parent="Interface" unique_id=1252607173 instance=ExtResource("130_terminal")]
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Question" parent="Interface" instance=ExtResource("134_question")]
+[node name="Question" parent="Interface" unique_id=852721921 instance=ExtResource("134_question")]
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Librairie" parent="Interface" instance=ExtResource("138_librairie")]
+[node name="Librairie" parent="Interface" unique_id=326039651 instance=ExtResource("138_librairie")]
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="InstallParty" parent="Interface" instance=ExtResource("141_menu_install")]
+[node name="InstallParty" parent="Interface" unique_id=455176007 instance=ExtResource("141_menu_install")]
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Parties" parent="Interface" instance=ExtResource("146_parties")]
+[node name="Parties" parent="Interface" unique_id=580140002 instance=ExtResource("146_parties")]
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="AlbumSaison" parent="Interface" instance=ExtResource("190_album_saison")]
+[node name="AlbumSaison" parent="Interface" unique_id=2046875273 instance=ExtResource("190_album_saison")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PhotoFinish" parent="Interface" unique_id=14850925 instance=ExtResource("191_photo_finish")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Association" parent="Interface" unique_id=1113378091 instance=ExtResource("194_association")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Diplome" parent="Interface" unique_id=1572032223 instance=ExtResource("195_diplome")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Parcours" parent="Interface" unique_id=2063677635 instance=ExtResource("197_parcours_hud")]
 visible = false
 
-[node name="PhotoFinish" parent="Interface" instance=ExtResource("191_photo_finish")]
-visible = false
-
-[node name="Association" parent="Interface" instance=ExtResource("194_association")]
-visible = false
-
-[node name="Diplome" parent="Interface" instance=ExtResource("195_diplome")]
-visible = false
-
-[node name="Parcours" type="Node3D" parent="."]
+[node name="Parcours" type="Node3D" parent="." unique_id=283837091]
 script = ExtResource("196_parcours")
 
-[node name="Fleche" type="Label3D" parent="Parcours"]
-pixel_size = 0.005
+[node name="Fleche" type="Label3D" parent="Parcours" unique_id=1289863397]
 billboard = 1
 no_depth_test = true
 modulate = Color(1, 0.78, 0.25, 1)
 text = "▼"
 font_size = 96
 outline_size = 18
-
-[node name="Parcours" parent="Interface" instance=ExtResource("197_parcours_hud")]
-visible = false
