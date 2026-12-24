@@ -1576,10 +1576,6 @@ msgstr ""
 msgid "Repos"
 msgstr ""
 
-#: jeu/fichier_sur.gd:129
-msgid "Resource"
-msgstr ""
-
 #: jeu/fouille.gd:84
 msgid "Woinux : une truffe !"
 msgstr ""
@@ -2558,6 +2554,18 @@ msgstr ""
 
 #: jeu/salon.gd:23
 msgid "Plus personne ? La partie recommence dans %d s."
+msgstr ""
+
+#: jeu/sauvegarde.gd:22
+msgid "Sauvegarde abîmée : la partie reprend de la copie précédente."
+msgstr ""
+
+#: jeu/sauvegarde.gd:23
+msgid "Sauvegarde illisible : elle est mise de côté, une nouvelle partie commence."
+msgstr ""
+
+#: jeu/sauvegarde.gd:24
+msgid "La partie n'a pas pu être enregistrée."
 msgstr ""
 
 #: jeu/sommeil.gd:47

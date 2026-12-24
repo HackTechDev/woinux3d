@@ -1576,10 +1576,6 @@ msgstr "Walk"
 msgid "Repos"
 msgstr "Idle"
 
-#: jeu/fichier_sur.gd:129
-msgid "Resource"
-msgstr ""
-
 #: jeu/fouille.gd:84
 msgid "Woinux : une truffe !"
 msgstr "Woinux: a truffle!"
@@ -2559,6 +2555,18 @@ msgstr "Winter is here!"
 #: jeu/salon.gd:23
 msgid "Plus personne ? La partie recommence dans %d s."
 msgstr "Nobody here? The game restarts in %d s."
+
+#: jeu/sauvegarde.gd:22
+msgid "Sauvegarde abîmée : la partie reprend de la copie précédente."
+msgstr "Damaged save: resuming from the previous copy."
+
+#: jeu/sauvegarde.gd:23
+msgid "Sauvegarde illisible : elle est mise de côté, une nouvelle partie commence."
+msgstr "Unreadable save: it has been set aside and a new game begins."
+
+#: jeu/sauvegarde.gd:24
+msgid "La partie n'a pas pu être enregistrée."
+msgstr "The game could not be saved."
 
 #: jeu/sommeil.gd:47
 msgid "Woinux n'a pas sommeil : il ira se coucher après %d h."

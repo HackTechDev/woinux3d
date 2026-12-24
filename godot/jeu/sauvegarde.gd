@@ -7,6 +7,8 @@ extends Node
 ## Trois emplacements de partie (« fichiers ») : celui en cours est garde dans « fichier_choix ».
 ## Chaque partie enregistre aussi sa date, son jour et sa saison, et une miniature (image .png a
 ## cote du fichier) prise sans l'interface par le SubViewport enfant « Vue ».
+## La sauvegarde precedente reste a cote, en .bak : si le fichier est abime, elle prend le relais, et
+## le fichier abime est mis de cote en .illisible au lieu d'etre ecrase.
 
 ## Fichiers des emplacements de partie (le premier reprend l'ancienne sauvegarde unique).
 @export var fichiers: PackedStringArray = ["user://partie.cfg", "user://partie_2.cfg", "user://partie_3.cfg"]
@@ -16,6 +18,10 @@ extends Node
 @export var intervalle_miniature := 45.0
 @export var saisons: NodePath = ^"../Saisons"
 @export var intervalle := 30.0
+## Annonces quand la sauvegarde est abimee : reprise de la copie, ou partie perdue.
+@export var texte_copie := "Sauvegarde abîmée : la partie reprend de la copie précédente."
+@export var texte_perdue := "Sauvegarde illisible : elle est mise de côté, une nouvelle partie commence."
+@export var texte_echec := "La partie n'a pas pu être enregistrée."
 ## Delai apres un changement (objet ramasse, tenue...) avant d'enregistrer.
 @export var delai_changement := 1.0
 @export var joueur: NodePath = ^"../Joueur"
@@ -34,6 +40,8 @@ var fichier := "user://partie.cfg"  # celui de l'emplacement en cours
 var _attente := -1.0
 var _chrono := 0.0
 var _monde := {}  # ce qui se restaure une fois la scene prete
+var _message := ""  # a annoncer des que Woinux est libre (le menu cache les annonces)
+var _echec := false  # le dernier enregistrement a rate
 var _miniature: Image
 var _chrono_miniature := 0.0
 var _photo_en_cours := false
@@ -51,9 +59,16 @@ func _enter_tree() -> void:
 		emplacement = 0
 	if fichiers.size() > 0:
 		fichier = fichiers[emplacement]
-	var c := ConfigFile.new()
-	if c.load(fichier) != OK:
-		return
+	var c := _lire(fichier)
+	if c == null and FileAccess.file_exists(fichier):
+		push_warning("Sauvegarde illisible, gardée dans %s.illisible" % fichier)
+		DirAccess.rename_absolute(fichier, fichier + ".illisible")
+		_message = texte_perdue
+	if c == null:
+		c = _lire(fichier + ".bak")
+		if c == null:
+			return
+		_message = texte_copie
 	var p := _partie()
 	for k in cles:
 		if k in p:
@@ -69,6 +84,23 @@ func _ready() -> void:
 	_partie().change.connect(func(): _attente = delai_changement)
 	if chargee:
 		_restaurer.call_deferred()
+
+
+## La sauvegarde de ce chemin, ou null si elle n'existe pas ou n'est pas lisible.
+func _lire(chemin: String) -> ConfigFile:
+	var c := ConfigFile.new()
+	return c if FileAccess.file_exists(chemin) and c.load(chemin) == OK and c.has_section("partie") else null
+
+
+## Ecrit d'abord a cote, puis remplace : une coupure ne laisse jamais un fichier a moitie ecrit.
+## L'ancienne sauvegarde devient la copie .bak.
+func _ecrire(c: ConfigFile) -> bool:
+	var neuf := fichier + ".tmp"
+	if c.save(neuf) != OK or _lire(neuf) == null:
+		return false
+	if FileAccess.file_exists(fichier) and DirAccess.rename_absolute(fichier, fichier + ".bak") != OK:
+		return false
+	return DirAccess.rename_absolute(neuf, fichier) == OK
 
 
 func _partie() -> Node:
@@ -125,7 +157,11 @@ func enregistrer() -> void:
 	var sa := get_node_or_null(saisons)
 	if sa and sa.has_method("saison"):
 		c.set_value("info", "saison", sa.saison())
-	c.save(fichier)
+	var ok := _ecrire(c)
+	if not ok and not _echec:  # une seule annonce, pas une a chaque essai
+		push_warning("Enregistrement impossible : %s" % fichier)
+		_message = texte_echec
+	_echec = not ok
 	if _miniature:
 		_miniature.save_png(miniature(emplacement))
 	_chrono = 0.0
@@ -133,7 +169,7 @@ func enregistrer() -> void:
 
 
 func existe() -> bool:
-	return FileAccess.file_exists(fichier)
+	return FileAccess.file_exists(fichier) or FileAccess.file_exists(fichier + ".bak")
 
 
 func miniature(i: int) -> String:
@@ -144,8 +180,12 @@ func miniature(i: int) -> String:
 ## image (Texture2D ou null).
 func infos(i: int) -> Dictionary:
 	var r := {"existe": false, "date": "", "jour": 0, "saison": -1, "image": null}
-	var c := ConfigFile.new()
-	if i < 0 or i >= fichiers.size() or c.load(fichiers[i]) != OK:
+	if i < 0 or i >= fichiers.size():
+		return r
+	var c := _lire(fichiers[i])
+	if c == null:
+		c = _lire(fichiers[i] + ".bak")
+	if c == null:
 		return r
 	r["existe"] = true
 	r["date"] = str(c.get_value("info", "date", ""))
@@ -180,9 +220,9 @@ func _retenir(i: int) -> void:
 	ch.save(fichier_choix)
 
 
-## Efface l'emplacement i (sa partie et sa miniature).
+## Efface l'emplacement i (sa partie, sa copie et sa miniature).
 func effacer(i: int) -> void:
-	for f in [fichiers[i], miniature(i)]:
+	for f in [fichiers[i], fichiers[i] + ".bak", fichiers[i] + ".tmp", miniature(i)]:
 		if FileAccess.file_exists(f):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(f))
 
@@ -222,6 +262,9 @@ func _process(delta: float) -> void:
 	var m := get_node_or_null(main)
 	if m and "mode" in m and m.mode != 2:  # rien a garder tant qu'on ne joue pas librement
 		return
+	if _message != "" and m != null and not m.commandes_bloquees:
+		_partie().annoncer(_message)
+		_message = ""
 	_chrono += delta
 	_chrono_miniature += delta
 	if (_miniature == null or _chrono_miniature >= intervalle_miniature) and m != null and not m.commandes_bloquees:
