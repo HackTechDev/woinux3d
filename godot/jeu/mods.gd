@@ -11,9 +11,9 @@ extends Node
 ##   - .tres TextePanneau (jeu/texte_panneau.gd) : un panneau d'information plante dans la foret ;
 ##   - .txt : des questions du quiz au format texte (voir lire_questions).
 ## Modeles et mode d'emploi : dossier contenus/ a la racine du depot. Les tenues et chapeaux
-## viennent de user://tenues (jeu/tenues_joueurs.gd). Par securite, un fichier de user:// qui
-## contient du code (script integre, script non permis, renvoi vers un autre fichier) est refuse,
-## de meme que les ressources binaires ; ceux de res://contenus font partie du jeu.
+## viennent de user://tenues (jeu/tenues_joueurs.gd). Par securite, un fichier de user:// n'est
+## charge que s'il ne contient que des donnees simples (jeu/fichier_sur.gd) ; ceux de
+## res://contenus font partie du jeu.
 
 @export var dossiers: PackedStringArray = ["res://contenus", "user://mods"]
 @export var habitants: NodePath = ^"../Habitants"
@@ -29,13 +29,6 @@ extends Node
 @export var scripts_permis: PackedStringArray = ["res://jeu/demande.gd", "res://jeu/offre.gd", "res://jeu/question.gd", "res://jeu/carte_info.gd", "res://jeu/texte_panneau.gd"]
 ## Autres fichiers vers lesquels un fichier de user:// peut renvoyer (la famille d'une carte).
 @export var dossiers_permis: PackedStringArray = ["res://jeu/cartes/"]
-
-## Mots qui trahissent du code dans un .tres.
-const INTERDITS: Array[StringName] = [
-	&"GDScript",
-	&"CSharpScript",
-	&"Object(",
-]
 
 var quetes := 0
 var offres := 0
@@ -82,7 +75,7 @@ func charger(dossier: String) -> void:
 			continue
 		if not du_jeu and not sur(chemin):
 			refuses.append(f)
-			push_warning("Contenu refusé (il contient du code) : %s" % chemin)
+			push_warning("Contenu refusé (il contient autre chose que des données simples) : %s" % chemin)
 			continue
 		var r := ResourceLoader.load(chemin, "", ResourceLoader.CACHE_MODE_IGNORE)
 		if r is Demande:
@@ -99,32 +92,9 @@ func charger(dossier: String) -> void:
 			push_warning("Contenu ignoré (type inconnu) : %s" % chemin)
 
 
-## Un .tres sans code : pas de ressource integree de type script, et pour seules ressources
-## externes les scripts permis et les fichiers des dossiers permis.
+## Un .tres sans code, qui ne renvoie qu'aux scripts permis et aux dossiers permis (jeu/fichier_sur.gd).
 func sur(chemin: String) -> bool:
-	var t := FileAccess.get_file_as_string(chemin)
-	if t == "" or not t.begins_with("[gd_resource"):
-		return false
-	for mot in INTERDITS:
-		if t.contains(mot):
-			return false
-	if RegEx.create_from_string("\\[sub_resource[^\\]]*type=\"Script\"").search(t):
-		return false
-	var re := RegEx.create_from_string("\\[ext_resource([^\\]]*)\\]")
-	var chemin_re := RegEx.create_from_string("path=\"([^\"]+)\"")
-	for m in re.search_all(t):
-		var p := chemin_re.search(m.get_string(1))
-		if p == null:
-			return false
-		var c := p.get_string(1)
-		if scripts_permis.has(c):
-			continue
-		var ok := false
-		for d in dossiers_permis:
-			ok = ok or (c.begins_with(d) and c.get_extension() == "tres" and not c.contains(".."))
-		if not ok:
-			return false
-	return true
+	return FichierSur.ressource(chemin, scripts_permis, dossiers_permis)
 
 
 ## Questions au format texte, separees par une ligne vide :

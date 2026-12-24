@@ -38,7 +38,8 @@ avec n'importe quel éditeur de texte (ou avec l'inspecteur de Godot).
   (deux ou trois phrases).
 - N'utilisez pas de logos ni d'images de marques : les cartes du jeu sont dessinées avec une
   couleur et un symbole.
-- Par sécurité, un fichier de `user://mods` qui contient du code est refusé. Ne changez pas la
+- Par sécurité, un fichier de `user://mods` qui contient autre chose que des données simples est
+  refusé. Partez toujours d'un modèle, et ne changez pas la
   ligne `[ext_resource ...]` des modèles.
 - Les textes ajoutés restent en français dans la version anglaise du jeu, sauf si on ajoute leur
   traduction dans `godot/traductions/en.po`.

@@ -11,7 +11,9 @@ extends RefCounted
 ##   rotation=Vector3(0, 0, 0)   ; en degres
 ##   echelle=1.0
 ##
-## Sans .cfg, c'est un chapeau pose sur la tete. Les scenes .tscn avec un script sont refusees.
+## Sans .cfg, c'est un chapeau pose sur la tete. Par securite, une scene .tscn
+## n'est acceptee que si elle n'a que des noeuds visibles, sans script, animation ni autre scene, et un
+## .cfg que s'il n'a que des valeurs simples (jeu/fichier_sur.gd). Un .glb garde tout.
 
 const EXTENSIONS := ["glb", "gltf", "tscn"]
 
@@ -33,7 +35,12 @@ static func lister(dossier: String) -> Array[Dictionary]:
 			continue
 		var chemin := dossier.path_join(f)
 		var c := ConfigFile.new()
-		c.load(chemin.get_basename() + ".cfg")
+		var cfg := chemin.get_basename() + ".cfg"
+		if FileAccess.file_exists(cfg):
+			if FichierSur.reglages(cfg):
+				c.load(cfg)
+			else:
+				push_warning("Réglages de tenue refusés (autre chose que des valeurs simples) : %s" % cfg)
 		var genre: String = c.get_value("tenue", "genre", "chapeau")
 		if not DEFAUT.has(genre):
 			genre = "chapeau"
@@ -54,9 +61,8 @@ static func lister(dossier: String) -> Array[Dictionary]:
 static func charger(chemin: String) -> Node3D:
 	var ext := chemin.get_extension().to_lower()
 	if ext == "tscn":
-		var texte := FileAccess.get_file_as_string(chemin)
-		if texte.contains("type=\"Script\"") or texte.contains("GDScript") or texte.contains("script ="):
-			push_warning("Tenue refusée (la scène contient un script) : %s" % chemin)
+		if not FichierSur.scene(chemin):
+			push_warning("Tenue refusée (la scène contient autre chose que des nœuds visibles) : %s" % chemin)
 			return null
 		var s := ResourceLoader.load(chemin, "PackedScene", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
 		var n := s.instantiate() if s else null
