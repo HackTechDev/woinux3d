@@ -26,6 +26,9 @@ extends Control
 @export var ouverture: NodePath = ^"../../Ouverture"
 ## Noeud de la sauvegarde (jeu/sauvegarde.gd) : enregistree en quittant ; Nouvelle partie l'efface.
 @export var sauvegarde: NodePath = ^"../../Sauvegarde"
+## Bouton Nouvelle partie, puis ce qu'il demande avant d'effacer la partie en cours.
+@export var texte_nouvelle := "Nouvelle partie"
+@export var texte_confirmer := "Effacer la partie ?"
 ## Noeud des reglages (jeu/reglages.gd), modifie par le panneau Reglages.
 @export var reglages: NodePath = ^"../../Reglages"
 ## Jeux en cours (propriete « actif ») pendant lesquels Echap ne fait rien.
@@ -45,6 +48,8 @@ extends Control
 	["pause", "pause"], ["menu", "ce menu"],
 ]
 
+var _confirmer := false  # Nouvelle partie presse une fois : la prochaine efface
+
 @onready var _choix: Control = $Choix
 @onready var _liste: GridContainer = $Commandes/Contenu/Defilement/Liste
 
@@ -55,6 +60,7 @@ func _ready() -> void:
 	$Choix/Commandes.pressed.connect(montrer_commandes)
 	$Choix/Quitter.pressed.connect(quitter)
 	$Choix/Nouvelle.pressed.connect(nouvelle_partie)
+	$Choix/Nouvelle.focus_exited.connect(_demander.bind(false))
 	$Commandes/Contenu/Retour.pressed.connect(_retour)
 	$Commandes/Contenu/Retablir.pressed.connect(retablir_touches)
 	$Choix/Reglages.pressed.connect(montrer_reglages)
@@ -102,6 +108,7 @@ func ouvrir() -> void:
 	$Reglages.visible = false
 	_cacher(true)
 	var s := get_node_or_null(sauvegarde)
+	_demander(false)
 	$Choix/Nouvelle.visible = s != null and s.existe()
 	$Choix/Jouer.text = "Continuer" if s and s.existe() else "Jouer"
 	if s and visible and s.existe() and _main() and _main().mode == 2:
@@ -161,7 +168,18 @@ func quitter() -> void:
 	get_tree().quit()
 
 
+func _demander(oui: bool) -> void:
+	_confirmer = oui
+	$Choix/Nouvelle.text = texte_confirmer if oui else texte_nouvelle
+
+
+## Nouvelle partie efface celle en cours : le bouton demande d'abord confirmation, et y renonce
+## des qu'on passe a un autre bouton.
 func nouvelle_partie() -> void:
+	if not _confirmer:
+		_demander(true)
+		return
+	_demander(false)
 	var s := get_node_or_null(sauvegarde)
 	if s:
 		s.nouvelle_partie()
